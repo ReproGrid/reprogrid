@@ -1,0 +1,47 @@
+{
+  "source_table": "I, accepted PDF p. 7",
+  "rated_mechanical_speed_rad_per_s": 157,
+  "rated_torque_Nm": 72.0,
+  "prior_zero_d_tolerance_Nm": 1.5,
+  "assumed_balanced_linear_SVPWM": true,
+  "inputs": {
+    "pole_pairs": 4,
+    "flux_Wb": 0.432,
+    "Ld_H": 0.00932,
+    "Lq_H": 0.01414,
+    "R_ohm": 0.602
+  },
+  "cases": [
+    {
+      "convention": "20 A phase peak",
+      "peak_current_A": 20.0,
+      "zero_d_torque_Nm": 51.84,
+      "zero_d_within_frozen_rating_tolerance": false,
+      "maximum_electromagnetic_torque_Nm": 53.06010424062786,
+      "best_d_A": -4.08972826429232,
+      "rating_reachable_on_circle_or_inside": false
+    },
+    {
+      "convention": "20 A phase RMS (sinusoidal)",
+      "peak_current_A": 28.284271247461902,
+      "zero_d_torque_Nm": 73.31283107342125,
+      "zero_d_within_frozen_rating_tolerance": true,
+      "maximum_electromagnetic_torque_Nm": 76.60474028447474,
+      "best_d_A": -7.627632457015529,
+      "rating_reachable_on_circle_or_inside": true
+    }
+  ],
+  "minimum_peak_current_for_72_Nm_A": 26.69914770027297,
+  "minimum_phase_rms_A": 18.879148390764232,
+  "MTPA_for_72_Nm": {
+    "d_A": -6.89318528676013,
+    "q_A": 25.793962171860784,
+    "minimum_dc_bus_at_this_point_V": 587.7063829670424
+  },
+  "minimum_dc_bus_across_20_rms_A_disk_for_72_Nm_V": 508.98408381247407,
+  "minimum_bus_point": {
+    "d_A": -15.44592943366522,
+    "q_A": 23.694371988517304
+  },
+  "measured_dc_bus_available": false
+}

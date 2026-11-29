@@ -1,0 +1,75 @@
+{
+  "manuscript_pages": {
+    "topology": 4,
+    "cap_expression": 6,
+    "battery_and_capacitors_table_II": 8
+  },
+  "bus_V": 750.0,
+  "battery_V": 650.0,
+  "frequency_hz": 8000.0,
+  "voltage_ripple_pp_V": 7.5,
+  "source_mF": 0.87,
+  "original_tolerance_mF": 0.03,
+  "illustrative_total_bus_power_W": 300000.0,
+  "total_output_current_A": 400.0,
+  "ideal_input_current_A": 461.53846153846155,
+  "battery_discharge_limit_A": 320.0,
+  "ideal_power_limit_kW": 208.0,
+  "with_branch_copper_loss_limit_kW": 201.17333333333335,
+  "formula_cases": [
+    {
+      "d_definition": "low_side_gate",
+      "d": 0.1333333333333333,
+      "bus_current_fraction": 1.0,
+      "C_mF": 5.777777777777779,
+      "within_frozen_band": false
+    },
+    {
+      "d_definition": "low_side_gate",
+      "d": 0.1333333333333333,
+      "bus_current_fraction": 0.25,
+      "C_mF": 1.4444444444444446,
+      "within_frozen_band": false
+    },
+    {
+      "d_definition": "high_side_gate",
+      "d": 0.8666666666666667,
+      "bus_current_fraction": 1.0,
+      "C_mF": 0.8888888888888887,
+      "within_frozen_band": true
+    },
+    {
+      "d_definition": "high_side_gate",
+      "d": 0.8666666666666667,
+      "bus_current_fraction": 0.25,
+      "C_mF": 0.22222222222222218,
+      "within_frozen_band": false
+    }
+  ],
+  "charge_balance_cases": [
+    {
+      "power_kW": 180.0,
+      "gates": "interleaved",
+      "required_total_bus_C_mF": 0.12307692307692329,
+      "ideal_battery_current_within_limit": true
+    },
+    {
+      "power_kW": 180.0,
+      "gates": "coincident",
+      "required_total_bus_C_mF": 0.5333333333333332,
+      "ideal_battery_current_within_limit": true
+    },
+    {
+      "power_kW": 300.0,
+      "gates": "interleaved",
+      "required_total_bus_C_mF": 0.20512820512820554,
+      "ideal_battery_current_within_limit": false
+    },
+    {
+      "power_kW": 300.0,
+      "gates": "coincident",
+      "required_total_bus_C_mF": 0.8888888888888891,
+      "ideal_battery_current_within_limit": false
+    }
+  ]
+}
