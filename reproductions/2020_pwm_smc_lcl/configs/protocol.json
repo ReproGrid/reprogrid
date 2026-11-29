@@ -1,0 +1,70 @@
+{
+  "doi": "10.1109/TPEL.2020.2990496",
+  "frozen_utc": "2026-11-27T15:33:35.357176+00:00",
+  "frozen_inputs": {
+    "Vdc_V": 350.0,
+    "grid_rms_V": 110.0,
+    "grid_f_Hz": 50.0,
+    "L1_H": 0.0012,
+    "L2_H": 0.0012,
+    "C_F": 6e-06,
+    "r1_ohm": 0.2,
+    "r2_ohm": 0.2,
+    "T_s": 8.333333333333333e-05,
+    "kp": 10.0,
+    "kr": 800.0,
+    "rd1": 4.0,
+    "rd2": -0.4,
+    "PR_cutoff_rad_s_assumed": 10.0,
+    "current_peak_A": [
+      12.86,
+      6.43
+    ],
+    "time_start_step_s": 0.1,
+    "time_end_s": 0.22,
+    "carrier_substeps": 160,
+    "L1_range_H": [
+      0.0008,
+      0.002
+    ],
+    "C_range_F": [
+      4e-06,
+      9e-06
+    ],
+    "Lg_range_H": [
+      0.0,
+      0.006
+    ]
+  },
+  "source_checks": [
+    {
+      "id": "resonance_in_fig15_case_Hz",
+      "locator": "Fig. 15 specified circuit and adjacent text, PDF p.9",
+      "atol": 45.0,
+      "basis": "Hz with L1=1.6 mH, L2=1.2+1.9 mH and C=6 μF",
+      "source": 2000.0
+    },
+    {
+      "id": "critical_kp_floating",
+      "locator": "Fig. 13 and Fig. 19, PDF p.8,11",
+      "atol": 1.2,
+      "basis": "critical gain with simulation exact ZOH+one command sample",
+      "source": 13.0
+    },
+    {
+      "id": "amplitude_before_after_A",
+      "locator": "Experimental Section VI-A, Fig. 18, PDF p.10–11",
+      "atol": 0.65,
+      "basis": "phase current fundamental peak A",
+      "source": [
+        12.86,
+        6.43
+      ]
+    }
+  ],
+  "assumptions": [
+    "Use the original LCL stage and controller coefficients with direct grid disturbance. In an alpha-beta implementation each component sees a stationary LCL branch. Figure comparisons use the corresponding phase-current equivalent.",
+    "Source confirms a PR cutoff parameter but waveform record does not tabulate its numerical value. Use an explicitly assumed 10 rad/s and scan 2/10/30/60 rad/s.",
+    "Nominal run uses direct state feedback to isolate the control plant. The Eq. (32) grid current only observer is evaluated separately with disclosed pole selection. Use exact ZOH plant and one complete computation sample, which naturally includes the half-step hold."
+  ]
+}

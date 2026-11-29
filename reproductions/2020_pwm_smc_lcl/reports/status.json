@@ -1,0 +1,55 @@
+{
+  "doi": "10.1109/TPEL.2020.2990496",
+  "state": "report_ready",
+  "scope": "Independent numerical model. Two paper-scalar comparisons and one command-tracking check. Bench-waveform replication remains open.",
+  "source_scalar_comparisons": [
+    {
+      "id": "resonance_in_fig15_case_Hz",
+      "source": 2000.0,
+      "locator": "Fig. 15 specified circuit and adjacent text, PDF p.9",
+      "model": 2000.1040865030834,
+      "difference": 0.10408650308340839,
+      "atol": 45.0,
+      "within_tolerance": true,
+      "basis": "paper scalar"
+    },
+    {
+      "id": "critical_kp_floating",
+      "source": 13.0,
+      "locator": "Fig. 13 and Fig. 19, PDF p.8,11",
+      "model": 13.608530200056665,
+      "difference": 0.6085302000566646,
+      "atol": 1.2,
+      "within_tolerance": true,
+      "basis": "paper scalar"
+    }
+  ],
+  "reference_tracking": {
+    "id": "amplitude_before_after_A",
+    "source": [
+      12.86,
+      6.43
+    ],
+    "locator": "Experimental Section VI-A, Fig. 18, PDF p.10–11",
+    "model": [
+      12.861526671883366,
+      6.430433047657601
+    ],
+    "difference": [
+      0.001526671883366859,
+      0.0004330476576015485
+    ],
+    "atol": 0.65,
+    "within_tolerance": true,
+    "basis": "tracking of supplied amplitude targets"
+  },
+  "internal_checks": {
+    "finite_traces": true,
+    "monotonic_time": true,
+    "cutoff_root_residual_below_1e-10": true
+  },
+  "sensitivity": {
+    "radius_at_paper_kp13_assumed_cutoff10": 0.9902972629084335,
+    "cutoff_for_unit_radius_at_kp13_rad_s": 17.501078482894112
+  }
+}

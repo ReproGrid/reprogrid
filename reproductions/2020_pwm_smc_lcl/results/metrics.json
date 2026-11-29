@@ -1,0 +1,82 @@
+{
+  "doi": "10.1109/TPEL.2020.2990496",
+  "comparisons": [
+    {
+      "id": "resonance_in_fig15_case_Hz",
+      "source": 2000.0,
+      "locator": "Fig. 15 specified circuit and adjacent text, PDF p.9",
+      "model": 2000.1040865030834,
+      "difference": 0.10408650308340839,
+      "atol": 45.0,
+      "within_tolerance": true,
+      "basis": "paper scalar"
+    },
+    {
+      "id": "critical_kp_floating",
+      "source": 13.0,
+      "locator": "Fig. 13 and Fig. 19, PDF p.8,11",
+      "model": 13.608530200056665,
+      "difference": 0.6085302000566646,
+      "atol": 1.2,
+      "within_tolerance": true,
+      "basis": "paper scalar"
+    },
+    {
+      "id": "amplitude_before_after_A",
+      "source": [
+        12.86,
+        6.43
+      ],
+      "locator": "Experimental Section VI-A, Fig. 18, PDF p.10\u201311",
+      "model": [
+        12.861526671883366,
+        6.430433047657601
+      ],
+      "difference": [
+        0.001526671883366859,
+        0.0004330476576015485
+      ],
+      "atol": 0.65,
+      "within_tolerance": true,
+      "basis": "tracking of supplied amplitude targets"
+    }
+  ],
+  "internal": {
+    "nominal_exact_zoh_pole_radius": 0.9922930416827803,
+    "nominal_observer_late_current_rms_difference_A": 0.28604063880942227,
+    "radius_at_paper_kp13_assumed_cutoff10": 0.9902972629084335,
+    "cutoff_for_unit_radius_at_kp13_rad_s": 17.501078482894112
+  },
+  "checks": {
+    "finite_traces": true,
+    "monotonic_time": true,
+    "cutoff_root_residual_below_1e-10": true
+  },
+  "sensitivity": {
+    "L1_0.0008": 0.9922700479795793,
+    "L1_0.001": 0.9922815675217941,
+    "L1_0.0012000000000000001": 0.9922930416827802,
+    "L1_0.0014000000000000002": 0.9923044722749954,
+    "L1_0.0016": 0.9923158603306498,
+    "L1_0.0018": 0.9923272065382336,
+    "L1_0.002": 0.9923385114148983,
+    "C_4e-06": 0.9922929993796701,
+    "C_4.833333333333333e-06": 0.9922930170450873,
+    "C_5.666666666666667e-06": 0.9922930346511514,
+    "C_6.5000000000000004e-06": 0.9922930522216945,
+    "C_7.333333333333333e-06": 0.9922930697692139,
+    "C_8.166666666666668e-06": 0.9922930873011533,
+    "C_9e-06": 0.9922931048218856,
+    "Lg_0.0": 0.9922930416827803,
+    "Lg_0.001": 0.9923268146668534,
+    "Lg_0.002": 0.9923602320467809,
+    "Lg_0.003": 0.99239330066122,
+    "Lg_0.004": 0.9924260270618253,
+    "Lg_0.005": 0.9924584175966035,
+    "Lg_0.006": 0.9924904784299045,
+    "pr_cutoff_rad_s_2": 0.9901757407866278,
+    "pr_cutoff_rad_s_10": 0.9922930416827803,
+    "pr_cutoff_rad_s_30": 1.026766804780877,
+    "pr_cutoff_rad_s_60": 1.1806424518599155
+  }
+}
