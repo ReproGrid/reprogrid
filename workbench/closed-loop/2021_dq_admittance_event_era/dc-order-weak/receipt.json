@@ -1,0 +1,188 @@
+{
+  "project": "dc-order-weak.peproj.json",
+  "sha256": "e3a54443a9eac00b61f21c4c9761b629c4b4cdd3edad6ce4bf01ec817bac2026",
+  "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+  "dt": 8.333333333333334e-06,
+  "half_dt": 4.166666666666667e-06,
+  "controller_sample_s": 8.333333333333334e-06,
+  "trace_sha256": "598fef20a97dbf7378e7d2a8701fb7ee1bd764e27a75d3e10cda1993be80bb74",
+  "periodic_trim": {
+    "primary": {
+      "state": [
+        -9.35868888472513e-06,
+        8.770167485148432e-06,
+        5.862490553732047e-07,
+        2.0630266677396227e-06,
+        9.267744745816926e-11,
+        -2.6857312122061405e-08,
+        -4.7043394658332155e-05,
+        0.00033179056542524807,
+        1.8153052415160372e-08
+      ],
+      "residual": 8.347678104314582e-11,
+      "iterations": 2,
+      "cycle_s": 0.016666666666666666,
+      "measurement": "all 9 periodic-state differences"
+    },
+    "fine": {
+      "state": [
+        0.0001329095784525119,
+        0.0001433956209588703,
+        5.433264893653505e-07,
+        -0.0005723491769131556,
+        3.4584307791890537e-06,
+        7.090357543511365e-06,
+        -4.310559095793227e-05,
+        0.0003059799714906151,
+        1.3309734019206473e-08
+      ],
+      "residual": 1.3448406832594628e-09,
+      "iterations": 2,
+      "cycle_s": 0.016666666666666666,
+      "measurement": "all 9 periodic-state differences"
+    }
+  },
+  "half_project": "half-step.peproj.json",
+  "half_trace_sha256": "36f1cc11c1a2b14d1feddb225d0e2bfd5fb2f8f98110c9063e94c0316a52ff61",
+  "identical": true,
+  "samples": 5001,
+  "signals": [
+    "Cdc.y",
+    "ANGLE.y",
+    "IA.y",
+    "VA.y",
+    "IB.y",
+    "VB.y",
+    "IC.y",
+    "VC.y"
+  ],
+  "observations": {
+    "pre_event_interval_s": [
+      0.65,
+      0.9
+    ],
+    "pre_event_mean_pu": {
+      "V": 0.9999999231083797,
+      "P": 1.0000001568831116,
+      "Q": 0.3548662987845768,
+      "Vdc": 1.0000000013380628
+    },
+    "pre_event_max_abs_discrepancy_pu": {
+      "V": 9.14178697186685e-08,
+      "P": 3.709228080239768e-08,
+      "Q": 6.468014265292865e-07,
+      "Vdc": 2.1952705653305316e-08
+    },
+    "workpoint_check_tolerance_pu": 0.003,
+    "workpoint_pass": true,
+    "frequency_Hz": 5.230125523012552,
+    "peak_times_s": [
+      1.2236,
+      1.4148,
+      1.606,
+      1.7972000000000001
+    ],
+    "half_swing_amplitude_pu": [
+      0.010516306124910668,
+      0.02003999297622172,
+      0.03819669061629105,
+      0.07363795559958031
+    ],
+    "growth_rate_per_s": 3.3910667804381034,
+    "growth_sign_source": "growth",
+    "growth_sign_pass": true,
+    "source_numeric_gate": {
+      "metric": "主弱网低频振荡",
+      "source": "Fig. 4 / 弱网回比",
+      "reference": 5.0,
+      "prior_calculation": 5.6138904060290855,
+      "absolute_tolerance": 0.35,
+      "unit": "Hz",
+      "prior_within": false
+    },
+    "frequency_pass": true,
+    "source_late_pcc_readback": {
+      "source_time_window_s": [
+        1.7,
+        1.98
+      ],
+      "Vmin_pu": 0.9895968660478867,
+      "Vmax_pu": 1.0113420410446652,
+      "span_pu": 0.021745174996778527,
+      "source": "Fig. 6",
+      "tolerance": null,
+      "method": "line vertices in calibrated vector axes, no original waveform republished"
+    },
+    "native_late_peak_to_peak_pu": 0.27971652291680116,
+    "late_excursion_ratio": 12.863383392326813,
+    "amplitude_tolerance": null,
+    "amplitude_claim": "No quantitative waveform agreement declared."
+  },
+  "halfStep": {
+    "pre_event_interval_s": [
+      0.65,
+      0.9
+    ],
+    "pre_event_mean_pu": {
+      "V": 0.999999927506579,
+      "P": 1.0003459869156084,
+      "Q": 0.3541545620907926,
+      "Vdc": 1.0000000015244568
+    },
+    "pre_event_max_abs_discrepancy_pu": {
+      "V": 1.1882038086774571e-07,
+      "P": 0.00034586190625418567,
+      "Q": 0.0007111348759525349,
+      "Vdc": 2.8316742728407007e-08
+    },
+    "workpoint_check_tolerance_pu": 0.003,
+    "workpoint_pass": true,
+    "frequency_Hz": 5.2264808362369335,
+    "peak_times_s": [
+      1.2236,
+      1.4148,
+      1.606,
+      1.7976
+    ],
+    "half_swing_amplitude_pu": [
+      0.010512064153036904,
+      0.020028016857323694,
+      0.03816670184805876,
+      0.07356386766030415
+    ],
+    "growth_rate_per_s": 3.3879026197110735,
+    "growth_sign_source": "growth",
+    "growth_sign_pass": true,
+    "source_numeric_gate": {
+      "metric": "主弱网低频振荡",
+      "source": "Fig. 4 / 弱网回比",
+      "reference": 5.0,
+      "prior_calculation": 5.6138904060290855,
+      "absolute_tolerance": 0.35,
+      "unit": "Hz",
+      "prior_within": false
+    },
+    "frequency_pass": true,
+    "source_late_pcc_readback": {
+      "source_time_window_s": [
+        1.7,
+        1.98
+      ],
+      "Vmin_pu": 0.9895968660478867,
+      "Vmax_pu": 1.0113420410446652,
+      "span_pu": 0.021745174996778527,
+      "source": "Fig. 6",
+      "tolerance": null,
+      "method": "line vertices in calibrated vector axes, no original waveform republished"
+    },
+    "native_late_peak_to_peak_pu": 0.27886164577281836,
+    "late_excursion_ratio": 12.824069974793524,
+    "amplitude_tolerance": null,
+    "amplitude_claim": "No quantitative waveform agreement declared."
+  },
+  "parts": 26,
+  "wires": 52,
+  "source": "Fig. 1, Fig. 2, Fig. 6, pp. 5–6",
+  "half_samples": 5001,
+  "half_project_sha256": "190d0464b4ac2e8893fae31cd46105967d3732b431f844fbc4a3b6a9736b0b49"
+}

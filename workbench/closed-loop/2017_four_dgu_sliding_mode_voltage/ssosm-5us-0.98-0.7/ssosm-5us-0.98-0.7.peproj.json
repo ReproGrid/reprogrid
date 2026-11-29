@@ -1,0 +1,2468 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "Four DGUs · Fig. 2 ring · SSOSM",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 80,
+      "y": 70,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "VP",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 160,
+      "y": 140,
+      "rotate": 90,
+      "params": {
+        "v": 1600
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "VN",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 355,
+      "y": 140,
+      "rotate": 90,
+      "params": {
+        "v": 1600
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CTRL0",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 1040,
+      "y": 590,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000005,
+        "nin": 6,
+        "nout": 5
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=(2/3)*(in[0]*cos((376.99111843077515*t+(0)))+in[1]*cos((376.99111843077515*t+(-2.0943951023931953)))+in[2]*cos((376.99111843077515*t+(2.0943951023931953))))-(169.7056274847714);\nstate[1]=(2/3)*(in[3]*cos((376.99111843077515*t+(0)))+in[4]*cos((376.99111843077515*t+(-2.0943951023931953)))+in[5]*cos((376.99111843077515*t+(2.0943951023931953))));\nstate[2]=state[0]-state[3];\nstate[4]=(t<Ts/2)?state[0]:((state[2]*state[5]<0)?state[3]:state[4]);\nstate[6]=state[0]-0.5*state[4];\nstate[7]=-700*((state[6]>0)-(state[6]<0));\nstate[3]=state[0];\nstate[5]=state[2];\nstate[12]=(-2/3)*(in[0]*sin((376.99111843077515*t+(0)))+in[1]*sin((376.99111843077515*t+(-2.0943951023931953)))+in[2]*sin((376.99111843077515*t+(2.0943951023931953))))-(0);\nstate[13]=(-2/3)*(in[3]*sin((376.99111843077515*t+(0)))+in[4]*sin((376.99111843077515*t+(-2.0943951023931953)))+in[5]*sin((376.99111843077515*t+(2.0943951023931953))));\nstate[14]=state[12]-state[15];\nstate[16]=(t<Ts/2)?state[12]:((state[14]*state[17]<0)?state[15]:state[16]);\nstate[18]=state[12]-0.5*state[16];\nstate[19]=-700*((state[18]>0)-(state[18]<0));\nstate[15]=state[12];\nstate[17]=state[14];\nout[0]=0.5+(state[7]*cos((376.99111843077515*t+(0)))-state[19]*sin((376.99111843077515*t+(0))))/3200;\nout[1]=0.5+(state[7]*cos((376.99111843077515*t+(-2.0943951023931953)))-state[19]*sin((376.99111843077515*t+(-2.0943951023931953))))/3200;\nout[2]=0.5+(state[7]*cos((376.99111843077515*t+(2.0943951023931953)))-state[19]*sin((376.99111843077515*t+(2.0943951023931953))))/3200;\nout[3]=(2/3)*(in[0]*cos((376.99111843077515*t+(0)))+in[1]*cos((376.99111843077515*t+(-2.0943951023931953)))+in[2]*cos((376.99111843077515*t+(2.0943951023931953))));\nout[4]=state[1];"
+    },
+    {
+      "id": "LOAD0",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 1050,
+      "y": 800,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000005,
+        "nin": 0,
+        "nout": 3
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=0.5+((50)*cos((376.99111843077515*t+(0)))-(-20)*sin((376.99111843077515*t+(0))))/400;\nout[1]=0.5+((50)*cos((376.99111843077515*t+(-2.0943951023931953)))-(-20)*sin((376.99111843077515*t+(-2.0943951023931953))))/400;\nout[2]=0.5+((50)*cos((376.99111843077515*t+(2.0943951023931953)))-(-20)*sin((376.99111843077515*t+(2.0943951023931953))))/400;"
+    },
+    {
+      "id": "BR0A",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 160,
+      "y": 330,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "IL0A",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 370,
+      "y": 330,
+      "rotate": 0,
+      "params": {
+        "l": 0.0095,
+        "r": 0.0402,
+        "i0": 63.054158004513624
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CF0A",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 600,
+      "y": 330,
+      "rotate": 90,
+      "params": {
+        "c": 0.00006286,
+        "esr": 0,
+        "v0": 166.311514935076
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "DR0A",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 690,
+      "y": 800,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LD0A",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 850,
+      "y": 330,
+      "rotate": 0,
+      "params": {
+        "gm": 0.125
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BR0B",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 160,
+      "y": 475,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "IL0B",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 370,
+      "y": 475,
+      "rotate": 0,
+      "params": {
+        "l": 0.0095,
+        "r": 0.0402,
+        "i0": -45.39917994339185
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CF0B",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 600,
+      "y": 475,
+      "rotate": 90,
+      "params": {
+        "c": 0.00006286,
+        "esr": 0,
+        "v0": -83.15575746753795
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "DR0B",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 690,
+      "y": 945,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LD0B",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 850,
+      "y": 475,
+      "rotate": 0,
+      "params": {
+        "gm": 0.125
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BR0C",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 160,
+      "y": 620,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "IL0C",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 370,
+      "y": 620,
+      "rotate": 0,
+      "params": {
+        "l": 0.0095,
+        "r": 0.0402,
+        "i0": -17.654978061121746
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CF0C",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 600,
+      "y": 620,
+      "rotate": 90,
+      "params": {
+        "c": 0.00006286,
+        "esr": 0,
+        "v0": -83.15575746753795
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "DR0C",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 690,
+      "y": 1090,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LD0C",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 850,
+      "y": 620,
+      "rotate": 0,
+      "params": {
+        "gm": 0.125
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "VD0",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1170,
+      "y": 330,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "ID0",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1170,
+      "y": 450,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "CTRL1",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 2340,
+      "y": 590,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000005,
+        "nin": 6,
+        "nout": 5
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=(2/3)*(in[0]*cos((376.99111843077515*t+(0)))+in[1]*cos((376.99111843077515*t+(-2.0943951023931953)))+in[2]*cos((376.99111843077515*t+(2.0943951023931953))))-(((t>=0.04)?161.22034611053286:169.7056274847714));\nstate[1]=(2/3)*(in[3]*cos((376.99111843077515*t+(0)))+in[4]*cos((376.99111843077515*t+(-2.0943951023931953)))+in[5]*cos((376.99111843077515*t+(2.0943951023931953))));\nstate[2]=state[0]-state[3];\nstate[4]=(t<Ts/2)?state[0]:((state[2]*state[5]<0)?state[3]:state[4]);\nstate[6]=state[0]-0.5*state[4];\nstate[7]=-700*((state[6]>0)-(state[6]<0));\nstate[3]=state[0];\nstate[5]=state[2];\nstate[12]=(-2/3)*(in[0]*sin((376.99111843077515*t+(0)))+in[1]*sin((376.99111843077515*t+(-2.0943951023931953)))+in[2]*sin((376.99111843077515*t+(2.0943951023931953))))-(0);\nstate[13]=(-2/3)*(in[3]*sin((376.99111843077515*t+(0)))+in[4]*sin((376.99111843077515*t+(-2.0943951023931953)))+in[5]*sin((376.99111843077515*t+(2.0943951023931953))));\nstate[14]=state[12]-state[15];\nstate[16]=(t<Ts/2)?state[12]:((state[14]*state[17]<0)?state[15]:state[16]);\nstate[18]=state[12]-0.5*state[16];\nstate[19]=-700*((state[18]>0)-(state[18]<0));\nstate[15]=state[12];\nstate[17]=state[14];\nout[0]=0.5+(state[7]*cos((376.99111843077515*t+(0)))-state[19]*sin((376.99111843077515*t+(0))))/3200;\nout[1]=0.5+(state[7]*cos((376.99111843077515*t+(-2.0943951023931953)))-state[19]*sin((376.99111843077515*t+(-2.0943951023931953))))/3200;\nout[2]=0.5+(state[7]*cos((376.99111843077515*t+(2.0943951023931953)))-state[19]*sin((376.99111843077515*t+(2.0943951023931953))))/3200;\nout[3]=(2/3)*(in[0]*cos((376.99111843077515*t+(0)))+in[1]*cos((376.99111843077515*t+(-2.0943951023931953)))+in[2]*cos((376.99111843077515*t+(2.0943951023931953))));\nout[4]=state[1];"
+    },
+    {
+      "id": "LOAD1",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 2350,
+      "y": 800,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000005,
+        "nin": 0,
+        "nout": 3
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=0.5+((100)*cos((376.99111843077515*t+(0)))-(-15)*sin((376.99111843077515*t+(0))))/400;\nout[1]=0.5+((100)*cos((376.99111843077515*t+(-2.0943951023931953)))-(-15)*sin((376.99111843077515*t+(-2.0943951023931953))))/400;\nout[2]=0.5+((100)*cos((376.99111843077515*t+(2.0943951023931953)))-(-15)*sin((376.99111843077515*t+(2.0943951023931953))))/400;"
+    },
+    {
+      "id": "BR1A",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 1460,
+      "y": 330,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "IL1A",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1670,
+      "y": 330,
+      "rotate": 0,
+      "params": {
+        "l": 0.0092,
+        "r": 0.0387,
+        "i0": 87.42925419627007
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CF1A",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 1900,
+      "y": 330,
+      "rotate": 90,
+      "params": {
+        "c": 0.00006286,
+        "esr": 0,
+        "v0": 166.311514935076
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "DR1A",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 1990,
+      "y": 800,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LD1A",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 2150,
+      "y": 330,
+      "rotate": 0,
+      "params": {
+        "gm": 0.125
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BR1B",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 1460,
+      "y": 475,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "IL1B",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1670,
+      "y": 475,
+      "rotate": 0,
+      "params": {
+        "l": 0.0092,
+        "r": 0.0387,
+        "i0": -53.202416695858695
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CF1B",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 1900,
+      "y": 475,
+      "rotate": 90,
+      "params": {
+        "c": 0.00006286,
+        "esr": 0,
+        "v0": -83.15575746753795
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "DR1B",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 1990,
+      "y": 945,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LD1B",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 2150,
+      "y": 475,
+      "rotate": 0,
+      "params": {
+        "gm": 0.125
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BR1C",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 1460,
+      "y": 620,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "IL1C",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1670,
+      "y": 620,
+      "rotate": 0,
+      "params": {
+        "l": 0.0092,
+        "r": 0.0387,
+        "i0": -34.22683750041133
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CF1C",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 1900,
+      "y": 620,
+      "rotate": 90,
+      "params": {
+        "c": 0.00006286,
+        "esr": 0,
+        "v0": -83.15575746753795
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "DR1C",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 1990,
+      "y": 1090,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LD1C",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 2150,
+      "y": 620,
+      "rotate": 0,
+      "params": {
+        "gm": 0.125
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "VD1",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 2470,
+      "y": 330,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "ID1",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 2470,
+      "y": 450,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "CTRL2",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 1040,
+      "y": 1640,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000005,
+        "nin": 6,
+        "nout": 5
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=(2/3)*(in[0]*cos((376.99111843077515*t+(0)))+in[1]*cos((376.99111843077515*t+(-2.0943951023931953)))+in[2]*cos((376.99111843077515*t+(2.0943951023931953))))-(173.09974003446686);\nstate[1]=(2/3)*(in[3]*cos((376.99111843077515*t+(0)))+in[4]*cos((376.99111843077515*t+(-2.0943951023931953)))+in[5]*cos((376.99111843077515*t+(2.0943951023931953))));\nstate[2]=state[0]-state[3];\nstate[4]=(t<Ts/2)?state[0]:((state[2]*state[5]<0)?state[3]:state[4]);\nstate[6]=state[0]-0.5*state[4];\nstate[7]=-700*((state[6]>0)-(state[6]<0));\nstate[3]=state[0];\nstate[5]=state[2];\nstate[12]=(-2/3)*(in[0]*sin((376.99111843077515*t+(0)))+in[1]*sin((376.99111843077515*t+(-2.0943951023931953)))+in[2]*sin((376.99111843077515*t+(2.0943951023931953))))-(0);\nstate[13]=(-2/3)*(in[3]*sin((376.99111843077515*t+(0)))+in[4]*sin((376.99111843077515*t+(-2.0943951023931953)))+in[5]*sin((376.99111843077515*t+(2.0943951023931953))));\nstate[14]=state[12]-state[15];\nstate[16]=(t<Ts/2)?state[12]:((state[14]*state[17]<0)?state[15]:state[16]);\nstate[18]=state[12]-0.5*state[16];\nstate[19]=-700*((state[18]>0)-(state[18]<0));\nstate[15]=state[12];\nstate[17]=state[14];\nout[0]=0.5+(state[7]*cos((376.99111843077515*t+(0)))-state[19]*sin((376.99111843077515*t+(0))))/3200;\nout[1]=0.5+(state[7]*cos((376.99111843077515*t+(-2.0943951023931953)))-state[19]*sin((376.99111843077515*t+(-2.0943951023931953))))/3200;\nout[2]=0.5+(state[7]*cos((376.99111843077515*t+(2.0943951023931953)))-state[19]*sin((376.99111843077515*t+(2.0943951023931953))))/3200;\nout[3]=(2/3)*(in[0]*cos((376.99111843077515*t+(0)))+in[1]*cos((376.99111843077515*t+(-2.0943951023931953)))+in[2]*cos((376.99111843077515*t+(2.0943951023931953))));\nout[4]=state[1];"
+    },
+    {
+      "id": "LOAD2",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 1050,
+      "y": 1850,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000005,
+        "nin": 0,
+        "nout": 3
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=0.5+((40)*cos((376.99111843077515*t+(0)))-(-10)*sin((376.99111843077515*t+(0))))/400;\nout[1]=0.5+((40)*cos((376.99111843077515*t+(-2.0943951023931953)))-(-10)*sin((376.99111843077515*t+(-2.0943951023931953))))/400;\nout[2]=0.5+((40)*cos((376.99111843077515*t+(2.0943951023931953)))-(-10)*sin((376.99111843077515*t+(2.0943951023931953))))/400;"
+    },
+    {
+      "id": "BR2A",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 160,
+      "y": 1380,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "IL2A",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 370,
+      "y": 1380,
+      "rotate": 0,
+      "params": {
+        "l": 0.0087,
+        "r": 0.0346,
+        "i0": 80.85479093779946
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CF2A",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 600,
+      "y": 1380,
+      "rotate": 90,
+      "params": {
+        "c": 0.00006286,
+        "esr": 0,
+        "v0": 169.6377452337775
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "DR2A",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 690,
+      "y": 1850,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LD2A",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 850,
+      "y": 1380,
+      "rotate": 0,
+      "params": {
+        "gm": 0.125
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BR2B",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 160,
+      "y": 1525,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "IL2B",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 370,
+      "y": 1525,
+      "rotate": 0,
+      "params": {
+        "l": 0.0087,
+        "r": 0.0346,
+        "i0": -45.62417997502856
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CF2B",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 600,
+      "y": 1525,
+      "rotate": 90,
+      "params": {
+        "c": 0.00006286,
+        "esr": 0,
+        "v0": -84.81887261688873
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "DR2B",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 690,
+      "y": 1995,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LD2B",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 850,
+      "y": 1525,
+      "rotate": 0,
+      "params": {
+        "gm": 0.125
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BR2C",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 160,
+      "y": 1670,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "IL2C",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 370,
+      "y": 1670,
+      "rotate": 0,
+      "params": {
+        "l": 0.0087,
+        "r": 0.0346,
+        "i0": -35.23061096277086
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CF2C",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 600,
+      "y": 1670,
+      "rotate": 90,
+      "params": {
+        "c": 0.00006286,
+        "esr": 0,
+        "v0": -84.81887261688873
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "DR2C",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 690,
+      "y": 2140,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LD2C",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 850,
+      "y": 1670,
+      "rotate": 0,
+      "params": {
+        "gm": 0.125
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "VD2",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1170,
+      "y": 1380,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "ID2",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1170,
+      "y": 1500,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "CTRL3",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 2340,
+      "y": 1640,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000005,
+        "nin": 6,
+        "nout": 5
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=(2/3)*(in[0]*cos((376.99111843077515*t+(0)))+in[1]*cos((376.99111843077515*t+(-2.0943951023931953)))+in[2]*cos((376.99111843077515*t+(2.0943951023931953))))-(166.311514935076);\nstate[1]=(2/3)*(in[3]*cos((376.99111843077515*t+(0)))+in[4]*cos((376.99111843077515*t+(-2.0943951023931953)))+in[5]*cos((376.99111843077515*t+(2.0943951023931953))));\nstate[2]=state[0]-state[3];\nstate[4]=(t<Ts/2)?state[0]:((state[2]*state[5]<0)?state[3]:state[4]);\nstate[6]=state[0]-0.5*state[4];\nstate[7]=-700*((state[6]>0)-(state[6]<0));\nstate[3]=state[0];\nstate[5]=state[2];\nstate[12]=(-2/3)*(in[0]*sin((376.99111843077515*t+(0)))+in[1]*sin((376.99111843077515*t+(-2.0943951023931953)))+in[2]*sin((376.99111843077515*t+(2.0943951023931953))))-(0);\nstate[13]=(-2/3)*(in[3]*sin((376.99111843077515*t+(0)))+in[4]*sin((376.99111843077515*t+(-2.0943951023931953)))+in[5]*sin((376.99111843077515*t+(2.0943951023931953))));\nstate[14]=state[12]-state[15];\nstate[16]=(t<Ts/2)?state[12]:((state[14]*state[17]<0)?state[15]:state[16]);\nstate[18]=state[12]-0.5*state[16];\nstate[19]=-700*((state[18]>0)-(state[18]<0));\nstate[15]=state[12];\nstate[17]=state[14];\nout[0]=0.5+(state[7]*cos((376.99111843077515*t+(0)))-state[19]*sin((376.99111843077515*t+(0))))/3200;\nout[1]=0.5+(state[7]*cos((376.99111843077515*t+(-2.0943951023931953)))-state[19]*sin((376.99111843077515*t+(-2.0943951023931953))))/3200;\nout[2]=0.5+(state[7]*cos((376.99111843077515*t+(2.0943951023931953)))-state[19]*sin((376.99111843077515*t+(2.0943951023931953))))/3200;\nout[3]=(2/3)*(in[0]*cos((376.99111843077515*t+(0)))+in[1]*cos((376.99111843077515*t+(-2.0943951023931953)))+in[2]*cos((376.99111843077515*t+(2.0943951023931953))));\nout[4]=state[1];"
+    },
+    {
+      "id": "LOAD3",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 2350,
+      "y": 1850,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000005,
+        "nin": 0,
+        "nout": 3
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=0.5+(((t>=0.06?100:80))*cos((376.99111843077515*t+(0)))-(-18)*sin((376.99111843077515*t+(0))))/400;\nout[1]=0.5+(((t>=0.06?100:80))*cos((376.99111843077515*t+(-2.0943951023931953)))-(-18)*sin((376.99111843077515*t+(-2.0943951023931953))))/400;\nout[2]=0.5+(((t>=0.06?100:80))*cos((376.99111843077515*t+(2.0943951023931953)))-(-18)*sin((376.99111843077515*t+(2.0943951023931953))))/400;"
+    },
+    {
+      "id": "BR3A",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 1460,
+      "y": 1380,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "IL3A",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1670,
+      "y": 1380,
+      "rotate": 0,
+      "params": {
+        "l": 0.0083,
+        "r": 0.0318,
+        "i0": 38.661796861416846
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CF3A",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 1900,
+      "y": 1380,
+      "rotate": 90,
+      "params": {
+        "c": 0.00006286,
+        "esr": 0,
+        "v0": 162.98528463637447
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "DR3A",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 1990,
+      "y": 1850,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LD3A",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 2150,
+      "y": 1380,
+      "rotate": 0,
+      "params": {
+        "gm": 0.125
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BR3B",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 1460,
+      "y": 1525,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "IL3B",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1670,
+      "y": 1525,
+      "rotate": 0,
+      "params": {
+        "l": 0.0083,
+        "r": 0.0318,
+        "i0": -31.40250079855763
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CF3B",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 1900,
+      "y": 1525,
+      "rotate": 90,
+      "params": {
+        "c": 0.00006286,
+        "esr": 0,
+        "v0": -81.4926423181872
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "DR3B",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 1990,
+      "y": 1995,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LD3B",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 2150,
+      "y": 1525,
+      "rotate": 0,
+      "params": {
+        "gm": 0.125
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BR3C",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 1460,
+      "y": 1670,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "IL3C",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1670,
+      "y": 1670,
+      "rotate": 0,
+      "params": {
+        "l": 0.0083,
+        "r": 0.0318,
+        "i0": -7.259296062859203
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CF3C",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 1900,
+      "y": 1670,
+      "rotate": 90,
+      "params": {
+        "c": 0.00006286,
+        "esr": 0,
+        "v0": -81.4926423181872
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "DR3C",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 1990,
+      "y": 2140,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LD3C",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 2150,
+      "y": 1670,
+      "rotate": 0,
+      "params": {
+        "gm": 0.125
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "VD3",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 2470,
+      "y": 1380,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "ID3",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 2470,
+      "y": 1500,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "LINE0A",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 450,
+      "y": 2500,
+      "rotate": 0,
+      "params": {
+        "l": 0.0000012,
+        "r": 0.25,
+        "i0": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LINE0B",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 450,
+      "y": 2625,
+      "rotate": 0,
+      "params": {
+        "l": 0.0000012,
+        "r": 0.25,
+        "i0": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LINE0C",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 450,
+      "y": 2750,
+      "rotate": 0,
+      "params": {
+        "l": 0.0000012,
+        "r": 0.25,
+        "i0": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LINE1A",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 770,
+      "y": 2500,
+      "rotate": 0,
+      "params": {
+        "l": 0.0000013,
+        "r": 0.27,
+        "i0": -12.570745803729931
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LINE1B",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 770,
+      "y": 2625,
+      "rotate": 0,
+      "params": {
+        "l": 0.0000013,
+        "r": 0.27,
+        "i0": 6.305133604512151
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LINE1C",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 770,
+      "y": 2750,
+      "rotate": 0,
+      "params": {
+        "l": 0.0000013,
+        "r": 0.27,
+        "i0": 6.265612199217775
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LINE2A",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1090,
+      "y": 2500,
+      "rotate": 0,
+      "params": {
+        "l": 0.0000018,
+        "r": 0.24,
+        "i0": 28.284045134069533
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LINE2B",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1090,
+      "y": 2625,
+      "rotate": 0,
+      "params": {
+        "l": 0.0000018,
+        "r": 0.24,
+        "i0": -14.211279704195658
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LINE2C",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1090,
+      "y": 2750,
+      "rotate": 0,
+      "params": {
+        "l": 0.0000018,
+        "r": 0.24,
+        "i0": -14.072765429873861
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LINE3A",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1410,
+      "y": 2500,
+      "rotate": 0,
+      "params": {
+        "l": 0.0000021,
+        "r": 0.26,
+        "i0": 13.054158004513623
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LINE3B",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1410,
+      "y": 2625,
+      "rotate": 0,
+      "params": {
+        "l": 0.0000021,
+        "r": 0.26,
+        "i0": -6.561502624098799
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LINE3C",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1410,
+      "y": 2750,
+      "rotate": 0,
+      "params": {
+        "l": 0.0000021,
+        "r": 0.26,
+        "i0": -6.492655380414818
+      },
+      "record": false,
+      "unit": ""
+    }
+  ],
+  "wires": [
+    {
+      "a": "LOAD0.y0",
+      "b": "DR0A.g",
+      "via": []
+    },
+    {
+      "a": "CF0A.y",
+      "b": "CTRL0.u0",
+      "via": []
+    },
+    {
+      "a": "IL0A.y",
+      "b": "CTRL0.u3",
+      "via": []
+    },
+    {
+      "a": "CTRL0.y0",
+      "b": "BR0A.g",
+      "via": []
+    },
+    {
+      "a": "LOAD0.y1",
+      "b": "DR0B.g",
+      "via": []
+    },
+    {
+      "a": "CF0B.y",
+      "b": "CTRL0.u1",
+      "via": []
+    },
+    {
+      "a": "IL0B.y",
+      "b": "CTRL0.u4",
+      "via": []
+    },
+    {
+      "a": "CTRL0.y1",
+      "b": "BR0B.g",
+      "via": []
+    },
+    {
+      "a": "LOAD0.y2",
+      "b": "DR0C.g",
+      "via": []
+    },
+    {
+      "a": "CF0C.y",
+      "b": "CTRL0.u2",
+      "via": []
+    },
+    {
+      "a": "IL0C.y",
+      "b": "CTRL0.u5",
+      "via": []
+    },
+    {
+      "a": "CTRL0.y2",
+      "b": "BR0C.g",
+      "via": []
+    },
+    {
+      "a": "CTRL0.y3",
+      "b": "VD0.u",
+      "via": []
+    },
+    {
+      "a": "CTRL0.y4",
+      "b": "ID0.u",
+      "via": []
+    },
+    {
+      "a": "LOAD1.y0",
+      "b": "DR1A.g",
+      "via": []
+    },
+    {
+      "a": "CF1A.y",
+      "b": "CTRL1.u0",
+      "via": []
+    },
+    {
+      "a": "IL1A.y",
+      "b": "CTRL1.u3",
+      "via": []
+    },
+    {
+      "a": "CTRL1.y0",
+      "b": "BR1A.g",
+      "via": []
+    },
+    {
+      "a": "LOAD1.y1",
+      "b": "DR1B.g",
+      "via": []
+    },
+    {
+      "a": "CF1B.y",
+      "b": "CTRL1.u1",
+      "via": []
+    },
+    {
+      "a": "IL1B.y",
+      "b": "CTRL1.u4",
+      "via": []
+    },
+    {
+      "a": "CTRL1.y1",
+      "b": "BR1B.g",
+      "via": []
+    },
+    {
+      "a": "LOAD1.y2",
+      "b": "DR1C.g",
+      "via": []
+    },
+    {
+      "a": "CF1C.y",
+      "b": "CTRL1.u2",
+      "via": []
+    },
+    {
+      "a": "IL1C.y",
+      "b": "CTRL1.u5",
+      "via": []
+    },
+    {
+      "a": "CTRL1.y2",
+      "b": "BR1C.g",
+      "via": []
+    },
+    {
+      "a": "CTRL1.y3",
+      "b": "VD1.u",
+      "via": []
+    },
+    {
+      "a": "CTRL1.y4",
+      "b": "ID1.u",
+      "via": []
+    },
+    {
+      "a": "LOAD2.y0",
+      "b": "DR2A.g",
+      "via": []
+    },
+    {
+      "a": "CF2A.y",
+      "b": "CTRL2.u0",
+      "via": []
+    },
+    {
+      "a": "IL2A.y",
+      "b": "CTRL2.u3",
+      "via": []
+    },
+    {
+      "a": "CTRL2.y0",
+      "b": "BR2A.g",
+      "via": []
+    },
+    {
+      "a": "LOAD2.y1",
+      "b": "DR2B.g",
+      "via": []
+    },
+    {
+      "a": "CF2B.y",
+      "b": "CTRL2.u1",
+      "via": []
+    },
+    {
+      "a": "IL2B.y",
+      "b": "CTRL2.u4",
+      "via": []
+    },
+    {
+      "a": "CTRL2.y1",
+      "b": "BR2B.g",
+      "via": []
+    },
+    {
+      "a": "LOAD2.y2",
+      "b": "DR2C.g",
+      "via": []
+    },
+    {
+      "a": "CF2C.y",
+      "b": "CTRL2.u2",
+      "via": []
+    },
+    {
+      "a": "IL2C.y",
+      "b": "CTRL2.u5",
+      "via": []
+    },
+    {
+      "a": "CTRL2.y2",
+      "b": "BR2C.g",
+      "via": []
+    },
+    {
+      "a": "CTRL2.y3",
+      "b": "VD2.u",
+      "via": []
+    },
+    {
+      "a": "CTRL2.y4",
+      "b": "ID2.u",
+      "via": []
+    },
+    {
+      "a": "LOAD3.y0",
+      "b": "DR3A.g",
+      "via": []
+    },
+    {
+      "a": "CF3A.y",
+      "b": "CTRL3.u0",
+      "via": []
+    },
+    {
+      "a": "IL3A.y",
+      "b": "CTRL3.u3",
+      "via": []
+    },
+    {
+      "a": "CTRL3.y0",
+      "b": "BR3A.g",
+      "via": []
+    },
+    {
+      "a": "LOAD3.y1",
+      "b": "DR3B.g",
+      "via": []
+    },
+    {
+      "a": "CF3B.y",
+      "b": "CTRL3.u1",
+      "via": []
+    },
+    {
+      "a": "IL3B.y",
+      "b": "CTRL3.u4",
+      "via": []
+    },
+    {
+      "a": "CTRL3.y1",
+      "b": "BR3B.g",
+      "via": []
+    },
+    {
+      "a": "LOAD3.y2",
+      "b": "DR3C.g",
+      "via": []
+    },
+    {
+      "a": "CF3C.y",
+      "b": "CTRL3.u2",
+      "via": []
+    },
+    {
+      "a": "IL3C.y",
+      "b": "CTRL3.u5",
+      "via": []
+    },
+    {
+      "a": "CTRL3.y2",
+      "b": "BR3C.g",
+      "via": []
+    },
+    {
+      "a": "CTRL3.y3",
+      "b": "VD3.u",
+      "via": []
+    },
+    {
+      "a": "CTRL3.y4",
+      "b": "ID3.u",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "VP.n",
+      "via": []
+    },
+    {
+      "a": "VP.n",
+      "b": "VN.p",
+      "via": []
+    },
+    {
+      "a": "VN.p",
+      "b": "CF0A.n",
+      "via": []
+    },
+    {
+      "a": "CF0A.n",
+      "b": "CF0B.n",
+      "via": []
+    },
+    {
+      "a": "CF0B.n",
+      "b": "CF0C.n",
+      "via": []
+    },
+    {
+      "a": "CF0A.n",
+      "b": "LD0A.cn",
+      "via": []
+    },
+    {
+      "a": "LD0A.cn",
+      "b": "LD0A.n",
+      "via": []
+    },
+    {
+      "a": "LD0A.cn",
+      "b": "LD0B.cn",
+      "via": []
+    },
+    {
+      "a": "LD0B.cn",
+      "b": "LD0B.n",
+      "via": []
+    },
+    {
+      "a": "LD0B.cn",
+      "b": "LD0C.cn",
+      "via": []
+    },
+    {
+      "a": "LD0C.cn",
+      "b": "LD0C.n",
+      "via": []
+    },
+    {
+      "a": "CF0C.n",
+      "b": "CF2A.n",
+      "via": []
+    },
+    {
+      "a": "CF2A.n",
+      "b": "CF2B.n",
+      "via": []
+    },
+    {
+      "a": "CF2B.n",
+      "b": "CF2C.n",
+      "via": []
+    },
+    {
+      "a": "CF2A.n",
+      "b": "LD2A.cn",
+      "via": []
+    },
+    {
+      "a": "LD2A.cn",
+      "b": "LD2A.n",
+      "via": []
+    },
+    {
+      "a": "LD2A.cn",
+      "b": "LD2B.cn",
+      "via": []
+    },
+    {
+      "a": "LD2B.cn",
+      "b": "LD2B.n",
+      "via": []
+    },
+    {
+      "a": "LD2B.cn",
+      "b": "LD2C.cn",
+      "via": []
+    },
+    {
+      "a": "LD2C.cn",
+      "b": "LD2C.n",
+      "via": []
+    },
+    {
+      "a": "LD0A.n",
+      "b": "CF1A.n",
+      "via": []
+    },
+    {
+      "a": "CF1A.n",
+      "b": "CF1B.n",
+      "via": []
+    },
+    {
+      "a": "CF1B.n",
+      "b": "CF1C.n",
+      "via": []
+    },
+    {
+      "a": "CF1A.n",
+      "b": "LD1A.cn",
+      "via": []
+    },
+    {
+      "a": "LD1A.cn",
+      "b": "LD1A.n",
+      "via": []
+    },
+    {
+      "a": "LD1A.cn",
+      "b": "LD1B.cn",
+      "via": []
+    },
+    {
+      "a": "LD1B.cn",
+      "b": "LD1B.n",
+      "via": []
+    },
+    {
+      "a": "LD1B.cn",
+      "b": "LD1C.cn",
+      "via": []
+    },
+    {
+      "a": "LD1C.cn",
+      "b": "LD1C.n",
+      "via": []
+    },
+    {
+      "a": "CF1C.n",
+      "b": "CF3A.n",
+      "via": []
+    },
+    {
+      "a": "CF3A.n",
+      "b": "CF3B.n",
+      "via": []
+    },
+    {
+      "a": "CF3B.n",
+      "b": "CF3C.n",
+      "via": []
+    },
+    {
+      "a": "CF3A.n",
+      "b": "LD3A.cn",
+      "via": []
+    },
+    {
+      "a": "LD3A.cn",
+      "b": "LD3A.n",
+      "via": []
+    },
+    {
+      "a": "LD3A.cn",
+      "b": "LD3B.cn",
+      "via": []
+    },
+    {
+      "a": "LD3B.cn",
+      "b": "LD3B.n",
+      "via": []
+    },
+    {
+      "a": "LD3B.cn",
+      "b": "LD3C.cn",
+      "via": []
+    },
+    {
+      "a": "LD3C.cn",
+      "b": "LD3C.n",
+      "via": []
+    },
+    {
+      "a": "VP.p",
+      "b": "BR0A.p",
+      "via": []
+    },
+    {
+      "a": "BR0A.p",
+      "b": "BR0B.p",
+      "via": []
+    },
+    {
+      "a": "BR0B.p",
+      "b": "BR0C.p",
+      "via": []
+    },
+    {
+      "a": "BR0C.p",
+      "b": "DR0A.p",
+      "via": []
+    },
+    {
+      "a": "DR0A.p",
+      "b": "DR0B.p",
+      "via": []
+    },
+    {
+      "a": "DR0B.p",
+      "b": "DR0C.p",
+      "via": []
+    },
+    {
+      "a": "BR0C.p",
+      "b": "BR2A.p",
+      "via": []
+    },
+    {
+      "a": "BR2A.p",
+      "b": "BR2B.p",
+      "via": []
+    },
+    {
+      "a": "BR2B.p",
+      "b": "BR2C.p",
+      "via": []
+    },
+    {
+      "a": "BR2C.p",
+      "b": "DR2A.p",
+      "via": []
+    },
+    {
+      "a": "DR2A.p",
+      "b": "DR2B.p",
+      "via": []
+    },
+    {
+      "a": "DR2B.p",
+      "b": "DR2C.p",
+      "via": []
+    },
+    {
+      "a": "DR0A.p",
+      "b": "BR1C.p",
+      "via": []
+    },
+    {
+      "a": "BR1C.p",
+      "b": "BR1B.p",
+      "via": []
+    },
+    {
+      "a": "BR1B.p",
+      "b": "BR1A.p",
+      "via": []
+    },
+    {
+      "a": "BR1C.p",
+      "b": "DR1A.p",
+      "via": []
+    },
+    {
+      "a": "DR1A.p",
+      "b": "DR1B.p",
+      "via": []
+    },
+    {
+      "a": "DR1B.p",
+      "b": "DR1C.p",
+      "via": []
+    },
+    {
+      "a": "BR1C.p",
+      "b": "BR3A.p",
+      "via": []
+    },
+    {
+      "a": "BR3A.p",
+      "b": "BR3B.p",
+      "via": []
+    },
+    {
+      "a": "BR3B.p",
+      "b": "BR3C.p",
+      "via": []
+    },
+    {
+      "a": "BR3C.p",
+      "b": "DR3A.p",
+      "via": []
+    },
+    {
+      "a": "DR3A.p",
+      "b": "DR3B.p",
+      "via": []
+    },
+    {
+      "a": "DR3B.p",
+      "b": "DR3C.p",
+      "via": []
+    },
+    {
+      "a": "VN.n",
+      "b": "BR0A.b",
+      "via": []
+    },
+    {
+      "a": "BR0A.b",
+      "b": "BR0A.n",
+      "via": []
+    },
+    {
+      "a": "BR0A.n",
+      "b": "BR0B.b",
+      "via": []
+    },
+    {
+      "a": "BR0B.b",
+      "b": "BR0B.n",
+      "via": []
+    },
+    {
+      "a": "BR0B.n",
+      "b": "BR0C.b",
+      "via": []
+    },
+    {
+      "a": "BR0C.b",
+      "b": "BR0C.n",
+      "via": []
+    },
+    {
+      "a": "BR0C.n",
+      "b": "DR0A.b",
+      "via": []
+    },
+    {
+      "a": "DR0A.b",
+      "b": "DR0A.n",
+      "via": []
+    },
+    {
+      "a": "DR0A.n",
+      "b": "DR0B.b",
+      "via": []
+    },
+    {
+      "a": "DR0B.b",
+      "b": "DR0B.n",
+      "via": []
+    },
+    {
+      "a": "DR0B.n",
+      "b": "DR0C.b",
+      "via": []
+    },
+    {
+      "a": "DR0C.b",
+      "b": "DR0C.n",
+      "via": []
+    },
+    {
+      "a": "BR0C.n",
+      "b": "BR2A.b",
+      "via": []
+    },
+    {
+      "a": "BR2A.b",
+      "b": "BR2A.n",
+      "via": []
+    },
+    {
+      "a": "BR2A.n",
+      "b": "BR2B.b",
+      "via": []
+    },
+    {
+      "a": "BR2B.b",
+      "b": "BR2B.n",
+      "via": []
+    },
+    {
+      "a": "BR2B.n",
+      "b": "BR2C.b",
+      "via": []
+    },
+    {
+      "a": "BR2C.b",
+      "b": "BR2C.n",
+      "via": []
+    },
+    {
+      "a": "BR2C.n",
+      "b": "DR2A.b",
+      "via": []
+    },
+    {
+      "a": "DR2A.b",
+      "b": "DR2A.n",
+      "via": []
+    },
+    {
+      "a": "DR2A.n",
+      "b": "DR2B.b",
+      "via": []
+    },
+    {
+      "a": "DR2B.b",
+      "b": "DR2B.n",
+      "via": []
+    },
+    {
+      "a": "DR2B.n",
+      "b": "DR2C.b",
+      "via": []
+    },
+    {
+      "a": "DR2C.b",
+      "b": "DR2C.n",
+      "via": []
+    },
+    {
+      "a": "DR0A.b",
+      "b": "BR1C.n",
+      "via": []
+    },
+    {
+      "a": "BR1C.n",
+      "b": "BR1C.b",
+      "via": []
+    },
+    {
+      "a": "BR1C.b",
+      "b": "BR1B.n",
+      "via": []
+    },
+    {
+      "a": "BR1B.n",
+      "b": "BR1B.b",
+      "via": []
+    },
+    {
+      "a": "BR1B.b",
+      "b": "BR1A.n",
+      "via": []
+    },
+    {
+      "a": "BR1A.n",
+      "b": "BR1A.b",
+      "via": []
+    },
+    {
+      "a": "BR1C.n",
+      "b": "DR1A.b",
+      "via": []
+    },
+    {
+      "a": "DR1A.b",
+      "b": "DR1A.n",
+      "via": []
+    },
+    {
+      "a": "DR1A.n",
+      "b": "DR1B.b",
+      "via": []
+    },
+    {
+      "a": "DR1B.b",
+      "b": "DR1B.n",
+      "via": []
+    },
+    {
+      "a": "DR1B.n",
+      "b": "DR1C.b",
+      "via": []
+    },
+    {
+      "a": "DR1C.b",
+      "b": "DR1C.n",
+      "via": []
+    },
+    {
+      "a": "BR1C.n",
+      "b": "BR3A.b",
+      "via": []
+    },
+    {
+      "a": "BR3A.b",
+      "b": "BR3A.n",
+      "via": []
+    },
+    {
+      "a": "BR3A.n",
+      "b": "BR3B.b",
+      "via": []
+    },
+    {
+      "a": "BR3B.b",
+      "b": "BR3B.n",
+      "via": []
+    },
+    {
+      "a": "BR3B.n",
+      "b": "BR3C.b",
+      "via": []
+    },
+    {
+      "a": "BR3C.b",
+      "b": "BR3C.n",
+      "via": []
+    },
+    {
+      "a": "BR3C.n",
+      "b": "DR3A.b",
+      "via": []
+    },
+    {
+      "a": "DR3A.b",
+      "b": "DR3A.n",
+      "via": []
+    },
+    {
+      "a": "DR3A.n",
+      "b": "DR3B.b",
+      "via": []
+    },
+    {
+      "a": "DR3B.b",
+      "b": "DR3B.n",
+      "via": []
+    },
+    {
+      "a": "DR3B.n",
+      "b": "DR3C.b",
+      "via": []
+    },
+    {
+      "a": "DR3C.b",
+      "b": "DR3C.n",
+      "via": []
+    },
+    {
+      "a": "BR0A.a",
+      "b": "IL0A.p",
+      "via": []
+    },
+    {
+      "a": "IL0A.n",
+      "b": "CF0A.p",
+      "via": []
+    },
+    {
+      "a": "CF0A.p",
+      "b": "LD0A.p",
+      "via": []
+    },
+    {
+      "a": "IL0A.n",
+      "b": "LINE0A.p",
+      "via": []
+    },
+    {
+      "a": "LINE0A.p",
+      "b": "LINE3A.p",
+      "via": []
+    },
+    {
+      "a": "DR0A.a",
+      "b": "LD0A.cp",
+      "via": []
+    },
+    {
+      "a": "BR0B.a",
+      "b": "IL0B.p",
+      "via": []
+    },
+    {
+      "a": "IL0B.n",
+      "b": "CF0B.p",
+      "via": []
+    },
+    {
+      "a": "CF0B.p",
+      "b": "LD0B.p",
+      "via": []
+    },
+    {
+      "a": "IL0B.n",
+      "b": "LINE0B.p",
+      "via": []
+    },
+    {
+      "a": "LINE0B.p",
+      "b": "LINE3B.p",
+      "via": []
+    },
+    {
+      "a": "DR0B.a",
+      "b": "LD0B.cp",
+      "via": []
+    },
+    {
+      "a": "BR0C.a",
+      "b": "IL0C.p",
+      "via": []
+    },
+    {
+      "a": "IL0C.n",
+      "b": "CF0C.p",
+      "via": []
+    },
+    {
+      "a": "CF0C.p",
+      "b": "LD0C.p",
+      "via": []
+    },
+    {
+      "a": "IL0C.n",
+      "b": "LINE0C.p",
+      "via": []
+    },
+    {
+      "a": "LINE0C.p",
+      "b": "LINE3C.p",
+      "via": []
+    },
+    {
+      "a": "DR0C.a",
+      "b": "LD0C.cp",
+      "via": []
+    },
+    {
+      "a": "BR1A.a",
+      "b": "IL1A.p",
+      "via": []
+    },
+    {
+      "a": "IL1A.n",
+      "b": "CF1A.p",
+      "via": []
+    },
+    {
+      "a": "CF1A.p",
+      "b": "LD1A.p",
+      "via": []
+    },
+    {
+      "a": "IL1A.n",
+      "b": "LINE1A.p",
+      "via": []
+    },
+    {
+      "a": "LINE1A.p",
+      "b": "LINE0A.n",
+      "via": []
+    },
+    {
+      "a": "DR1A.a",
+      "b": "LD1A.cp",
+      "via": []
+    },
+    {
+      "a": "BR1B.a",
+      "b": "IL1B.p",
+      "via": []
+    },
+    {
+      "a": "IL1B.n",
+      "b": "CF1B.p",
+      "via": []
+    },
+    {
+      "a": "CF1B.p",
+      "b": "LD1B.p",
+      "via": []
+    },
+    {
+      "a": "IL1B.n",
+      "b": "LINE1B.p",
+      "via": []
+    },
+    {
+      "a": "LINE1B.p",
+      "b": "LINE0B.n",
+      "via": []
+    },
+    {
+      "a": "DR1B.a",
+      "b": "LD1B.cp",
+      "via": []
+    },
+    {
+      "a": "BR1C.a",
+      "b": "IL1C.p",
+      "via": []
+    },
+    {
+      "a": "IL1C.n",
+      "b": "CF1C.p",
+      "via": []
+    },
+    {
+      "a": "CF1C.p",
+      "b": "LD1C.p",
+      "via": []
+    },
+    {
+      "a": "IL1C.n",
+      "b": "LINE1C.p",
+      "via": []
+    },
+    {
+      "a": "LINE1C.p",
+      "b": "LINE0C.n",
+      "via": []
+    },
+    {
+      "a": "DR1C.a",
+      "b": "LD1C.cp",
+      "via": []
+    },
+    {
+      "a": "BR2A.a",
+      "b": "IL2A.p",
+      "via": []
+    },
+    {
+      "a": "IL2A.n",
+      "b": "CF2A.p",
+      "via": []
+    },
+    {
+      "a": "CF2A.p",
+      "b": "LD2A.p",
+      "via": []
+    },
+    {
+      "a": "LD2A.p",
+      "b": "LINE1A.n",
+      "via": []
+    },
+    {
+      "a": "LINE1A.n",
+      "b": "LINE2A.p",
+      "via": []
+    },
+    {
+      "a": "DR2A.a",
+      "b": "LD2A.cp",
+      "via": []
+    },
+    {
+      "a": "BR2B.a",
+      "b": "IL2B.p",
+      "via": []
+    },
+    {
+      "a": "IL2B.n",
+      "b": "CF2B.p",
+      "via": []
+    },
+    {
+      "a": "CF2B.p",
+      "b": "LD2B.p",
+      "via": []
+    },
+    {
+      "a": "LD2B.p",
+      "b": "LINE1B.n",
+      "via": []
+    },
+    {
+      "a": "LINE1B.n",
+      "b": "LINE2B.p",
+      "via": []
+    },
+    {
+      "a": "DR2B.a",
+      "b": "LD2B.cp",
+      "via": []
+    },
+    {
+      "a": "BR2C.a",
+      "b": "IL2C.p",
+      "via": []
+    },
+    {
+      "a": "IL2C.n",
+      "b": "CF2C.p",
+      "via": []
+    },
+    {
+      "a": "CF2C.p",
+      "b": "LD2C.p",
+      "via": []
+    },
+    {
+      "a": "LD2C.p",
+      "b": "LINE1C.n",
+      "via": []
+    },
+    {
+      "a": "LINE1C.n",
+      "b": "LINE2C.p",
+      "via": []
+    },
+    {
+      "a": "DR2C.a",
+      "b": "LD2C.cp",
+      "via": []
+    },
+    {
+      "a": "BR3A.a",
+      "b": "IL3A.p",
+      "via": []
+    },
+    {
+      "a": "IL3A.n",
+      "b": "CF3A.p",
+      "via": []
+    },
+    {
+      "a": "CF3A.p",
+      "b": "LD3A.p",
+      "via": []
+    },
+    {
+      "a": "IL3A.n",
+      "b": "LINE3A.n",
+      "via": []
+    },
+    {
+      "a": "LINE3A.n",
+      "b": "LINE2A.n",
+      "via": []
+    },
+    {
+      "a": "DR3A.a",
+      "b": "LD3A.cp",
+      "via": []
+    },
+    {
+      "a": "BR3B.a",
+      "b": "IL3B.p",
+      "via": []
+    },
+    {
+      "a": "IL3B.n",
+      "b": "CF3B.p",
+      "via": []
+    },
+    {
+      "a": "CF3B.p",
+      "b": "LD3B.p",
+      "via": []
+    },
+    {
+      "a": "IL3B.n",
+      "b": "LINE3B.n",
+      "via": []
+    },
+    {
+      "a": "LINE3B.n",
+      "b": "LINE2B.n",
+      "via": []
+    },
+    {
+      "a": "DR3B.a",
+      "b": "LD3B.cp",
+      "via": []
+    },
+    {
+      "a": "BR3C.a",
+      "b": "IL3C.p",
+      "via": []
+    },
+    {
+      "a": "IL3C.n",
+      "b": "CF3C.p",
+      "via": []
+    },
+    {
+      "a": "CF3C.p",
+      "b": "LD3C.p",
+      "via": []
+    },
+    {
+      "a": "IL3C.n",
+      "b": "LINE3C.n",
+      "via": []
+    },
+    {
+      "a": "LINE3C.n",
+      "b": "LINE2C.n",
+      "via": []
+    },
+    {
+      "a": "DR3C.a",
+      "b": "LD3C.cp",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 0.0000025,
+    "stop": 0.25,
+    "stride": 8,
+    "method": "trap",
+    "align": false
+  },
+  "paper": null
+}

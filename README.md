@@ -69,3 +69,5 @@ diff -r -x '._*' papers/rfpsc-linear/results /tmp/reprogrid-rfpsc
 ## 原生电路工程 · Native circuits
 
 17 篇研究的 74 个可编辑电路工程附有控制代码、波形核验和结果图。Each paper specifies its validated scope and outstanding experimental conditions. [工程目录与下载 · Projects and downloads](workbench/native-circuits/README.md)
+
+[功率电路与论文控制器的闭环复跑 · Closed-loop circuits and source comparisons](workbench/closed-loop/README.md)

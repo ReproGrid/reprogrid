@@ -1,0 +1,516 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "Fixed-period predictive sliding-mode current regulation · Fig. 5",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 65,
+      "y": 75,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DC",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 100,
+      "y": 270,
+      "rotate": 90,
+      "params": {
+        "v": 350
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Ha",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 320,
+      "y": 220,
+      "rotate": 0,
+      "params": {
+        "average": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Ia",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 540,
+      "y": 220,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "Pa",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 575,
+      "y": 310,
+      "rotate": 0,
+      "params": {
+        "ts": 5e-7,
+        "nin": 3,
+        "nout": 2
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=(t<Ts*.5)?1:state[0];\nstate[1]=(t<Ts*.5)?2:state[1];\nstate[2]=(t<Ts*.5)?2:state[2];\nstate[3]=round(t/Ts)-10*floor(round(t/Ts)/10);\nstate[4]=state[4]+((state[0]>0)?1:0);\nstate[5]=state[5]+1;\nstate[6]=(t<0.15)?8.709677419354838:-8.709677419354838;\nstate[7]=-0.0015*(state[6]*sin((in[2]-(0)))+in[0])+in[1];\nstate[1]=(state[3]==0)?state[2]:state[1];\nstate[8]=(state[1]<0.0000049999999999999996)?state[1]:0.0000049999999999999996;\nstate[9]=(state[1]<0.0000049999999999999996)?(-state[0]):state[0];\nstate[10]=state[7]+(state[11]-(175)*state[0])*state[8]+(state[11]-(175)*state[9])*(0.0000049999999999999996-state[8]);\nstate[12]=round(t/Ts)-250*floor(round(t/Ts)/250);\nstate[13]=(state[12]==0)?clamp(0.0034999999999999996*(1-state[11]*state[11]/30625),.00005,.02):state[13];\nstate[14]=state[11]-(175)*state[9];\nstate[15]=(fabs(state[14])>0.00001)?(-state[9]*state[13]-state[10])/state[14]:2;\nstate[2]=(state[3]==0)?((state[14]*state[9]<0 && state[15]<0.0000049999999999999996)?clamp(state[15],0,0.0000049999999999999996):2):state[2];\nstate[16]=(state[1]<0.0000049999999999999996 && state[3]==clamp(round(state[1]/Ts),0,9));\nstate[17]=(state[16] && state[0]<0);\nstate[11]=(state[17] && state[18]>.5)?175*(2*state[4]/state[5]-1):state[11];\nstate[19]=state[17]?state[5]*Ts*1000000:state[19];\nstate[18]=state[17]?1:state[18];\nstate[4]=state[17]?0:state[4];\nstate[5]=state[17]?0:state[5];\nstate[0]=state[16]?-state[0]:state[0];\nout[0]=(state[0]+1)/2;\nout[1]=state[19];"
+    },
+    {
+      "id": "VSa",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 395,
+      "y": 280,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "Hb",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 320,
+      "y": 418,
+      "rotate": 0,
+      "params": {
+        "average": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Ib",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 540,
+      "y": 418,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "Pb",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 575,
+      "y": 508,
+      "rotate": 0,
+      "params": {
+        "ts": 5e-7,
+        "nin": 3,
+        "nout": 2
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=(t<Ts*.5)?-1:state[0];\nstate[1]=(t<Ts*.5)?2:state[1];\nstate[2]=(t<Ts*.5)?2:state[2];\nstate[3]=round(t/Ts)-10*floor(round(t/Ts)/10);\nstate[4]=state[4]+((state[0]>0)?1:0);\nstate[5]=state[5]+1;\nstate[6]=(t<0.15)?8.709677419354838:-8.709677419354838;\nstate[7]=-0.0015*(state[6]*sin((in[2]-(2.0943951023931953)))+in[0])+in[1];\nstate[1]=(state[3]==0)?state[2]:state[1];\nstate[8]=(state[1]<0.0000049999999999999996)?state[1]:0.0000049999999999999996;\nstate[9]=(state[1]<0.0000049999999999999996)?(-state[0]):state[0];\nstate[10]=state[7]+(state[11]-(175)*state[0])*state[8]+(state[11]-(175)*state[9])*(0.0000049999999999999996-state[8]);\nstate[12]=round(t/Ts)-250*floor(round(t/Ts)/250);\nstate[13]=(state[12]==0)?clamp(0.0034999999999999996*(1-state[11]*state[11]/30625),.00005,.02):state[13];\nstate[14]=state[11]-(175)*state[9];\nstate[15]=(fabs(state[14])>0.00001)?(-state[9]*state[13]-state[10])/state[14]:2;\nstate[2]=(state[3]==0)?((state[14]*state[9]<0 && state[15]<0.0000049999999999999996)?clamp(state[15],0,0.0000049999999999999996):2):state[2];\nstate[16]=(state[1]<0.0000049999999999999996 && state[3]==clamp(round(state[1]/Ts),0,9));\nstate[17]=(state[16] && state[0]<0);\nstate[11]=(state[17] && state[18]>.5)?175*(2*state[4]/state[5]-1):state[11];\nstate[19]=state[17]?state[5]*Ts*1000000:state[19];\nstate[18]=state[17]?1:state[18];\nstate[4]=state[17]?0:state[4];\nstate[5]=state[17]?0:state[5];\nstate[0]=state[16]?-state[0]:state[0];\nout[0]=(state[0]+1)/2;\nout[1]=state[19];"
+    },
+    {
+      "id": "VSb",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 395,
+      "y": 478,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "Hc",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 320,
+      "y": 616,
+      "rotate": 0,
+      "params": {
+        "average": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Ic",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 540,
+      "y": 616,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "Pc",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 575,
+      "y": 706,
+      "rotate": 0,
+      "params": {
+        "ts": 5e-7,
+        "nin": 3,
+        "nout": 2
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=(t<Ts*.5)?-1:state[0];\nstate[1]=(t<Ts*.5)?2:state[1];\nstate[2]=(t<Ts*.5)?2:state[2];\nstate[3]=round(t/Ts)-10*floor(round(t/Ts)/10);\nstate[4]=state[4]+((state[0]>0)?1:0);\nstate[5]=state[5]+1;\nstate[6]=(t<0.15)?8.709677419354838:-8.709677419354838;\nstate[7]=-0.0015*(state[6]*sin((in[2]-(4.1887902047863905)))+in[0])+in[1];\nstate[1]=(state[3]==0)?state[2]:state[1];\nstate[8]=(state[1]<0.0000049999999999999996)?state[1]:0.0000049999999999999996;\nstate[9]=(state[1]<0.0000049999999999999996)?(-state[0]):state[0];\nstate[10]=state[7]+(state[11]-(175)*state[0])*state[8]+(state[11]-(175)*state[9])*(0.0000049999999999999996-state[8]);\nstate[12]=round(t/Ts)-250*floor(round(t/Ts)/250);\nstate[13]=(state[12]==0)?clamp(0.0034999999999999996*(1-state[11]*state[11]/30625),.00005,.02):state[13];\nstate[14]=state[11]-(175)*state[9];\nstate[15]=(fabs(state[14])>0.00001)?(-state[9]*state[13]-state[10])/state[14]:2;\nstate[2]=(state[3]==0)?((state[14]*state[9]<0 && state[15]<0.0000049999999999999996)?clamp(state[15],0,0.0000049999999999999996):2):state[2];\nstate[16]=(state[1]<0.0000049999999999999996 && state[3]==clamp(round(state[1]/Ts),0,9));\nstate[17]=(state[16] && state[0]<0);\nstate[11]=(state[17] && state[18]>.5)?175*(2*state[4]/state[5]-1):state[11];\nstate[19]=state[17]?state[5]*Ts*1000000:state[19];\nstate[18]=state[17]?1:state[18];\nstate[4]=state[17]?0:state[4];\nstate[5]=state[17]?0:state[5];\nstate[0]=state[16]?-state[0]:state[0];\nout[0]=(state[0]+1)/2;\nout[1]=state[19];"
+    },
+    {
+      "id": "VSc",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 395,
+      "y": 676,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "NEU",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 330,
+      "y": 910,
+      "rotate": 0,
+      "params": {
+        "ts": 5e-7,
+        "nin": 3,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=state[0]-Ts*((in[0]+in[1]+in[2])/3-(175));\nout[0]=state[0];"
+    },
+    {
+      "id": "M",
+      "kind": "synchronousMotor",
+      "model": "synchronousMotor@1.0.0",
+      "x": 830,
+      "y": 455,
+      "rotate": 0,
+      "params": {
+        "rs": 0.36,
+        "ld": 0.0015,
+        "lq": 0.0015,
+        "flux": 0.20666666666666667,
+        "we": 0,
+        "angle": 0,
+        "shaftMode": 1,
+        "pairs": 3,
+        "j": 0.00457,
+        "b": 0.00875,
+        "w0": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "FRAME",
+      "kind": "mechRef",
+      "model": "mechRef@1.0.0",
+      "x": 1250,
+      "y": 475,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LOAD",
+      "kind": "torqueSource",
+      "model": "torqueSource@1.0.0",
+      "x": 1000,
+      "y": 475,
+      "rotate": 0,
+      "params": {
+        "value": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "TORQUE",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1110,
+      "y": 665,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "N m"
+    },
+    {
+      "id": "SPEED",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1110,
+      "y": 765,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "rad/s"
+    },
+    {
+      "id": "GATE",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1110,
+      "y": 865,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "1"
+    },
+    {
+      "id": "PERIOD",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1110,
+      "y": 965,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "us"
+    }
+  ],
+  "wires": [
+    {
+      "a": "Ia.y",
+      "b": "Pa.u0",
+      "via": []
+    },
+    {
+      "a": "NEU.y0",
+      "b": "Pa.u1",
+      "via": []
+    },
+    {
+      "a": "M.angle",
+      "b": "Pa.u2",
+      "via": []
+    },
+    {
+      "a": "Pa.y0",
+      "b": "Ha.g",
+      "via": []
+    },
+    {
+      "a": "VSa.y",
+      "b": "NEU.u0",
+      "via": []
+    },
+    {
+      "a": "Ib.y",
+      "b": "Pb.u0",
+      "via": []
+    },
+    {
+      "a": "NEU.y0",
+      "b": "Pb.u1",
+      "via": []
+    },
+    {
+      "a": "M.angle",
+      "b": "Pb.u2",
+      "via": []
+    },
+    {
+      "a": "Pb.y0",
+      "b": "Hb.g",
+      "via": []
+    },
+    {
+      "a": "VSb.y",
+      "b": "NEU.u1",
+      "via": []
+    },
+    {
+      "a": "Ic.y",
+      "b": "Pc.u0",
+      "via": []
+    },
+    {
+      "a": "NEU.y0",
+      "b": "Pc.u1",
+      "via": []
+    },
+    {
+      "a": "M.angle",
+      "b": "Pc.u2",
+      "via": []
+    },
+    {
+      "a": "Pc.y0",
+      "b": "Hc.g",
+      "via": []
+    },
+    {
+      "a": "VSc.y",
+      "b": "NEU.u2",
+      "via": []
+    },
+    {
+      "a": "M.torque",
+      "b": "TORQUE.u",
+      "via": []
+    },
+    {
+      "a": "M.speed",
+      "b": "SPEED.u",
+      "via": []
+    },
+    {
+      "a": "Pa.y0",
+      "b": "GATE.u",
+      "via": []
+    },
+    {
+      "a": "Pa.y1",
+      "b": "PERIOD.u",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "DC.n",
+      "via": []
+    },
+    {
+      "a": "DC.n",
+      "b": "Ha.n",
+      "via": []
+    },
+    {
+      "a": "Ha.n",
+      "b": "Ha.b",
+      "via": []
+    },
+    {
+      "a": "Ha.n",
+      "b": "VSa.n",
+      "via": []
+    },
+    {
+      "a": "Ha.n",
+      "b": "Hb.b",
+      "via": []
+    },
+    {
+      "a": "Hb.b",
+      "b": "Hb.n",
+      "via": []
+    },
+    {
+      "a": "Hb.n",
+      "b": "VSb.n",
+      "via": []
+    },
+    {
+      "a": "Hb.n",
+      "b": "Hc.b",
+      "via": []
+    },
+    {
+      "a": "Hc.b",
+      "b": "Hc.n",
+      "via": []
+    },
+    {
+      "a": "Hc.n",
+      "b": "VSc.n",
+      "via": []
+    },
+    {
+      "a": "DC.p",
+      "b": "Ha.p",
+      "via": []
+    },
+    {
+      "a": "Ha.p",
+      "b": "Hb.p",
+      "via": []
+    },
+    {
+      "a": "Hb.p",
+      "b": "Hc.p",
+      "via": []
+    },
+    {
+      "a": "Ha.a",
+      "b": "VSa.p",
+      "via": []
+    },
+    {
+      "a": "VSa.p",
+      "b": "Ia.p",
+      "via": []
+    },
+    {
+      "a": "Ia.n",
+      "b": "M.a",
+      "via": []
+    },
+    {
+      "a": "Hb.a",
+      "b": "VSb.p",
+      "via": []
+    },
+    {
+      "a": "VSb.p",
+      "b": "Ib.p",
+      "via": []
+    },
+    {
+      "a": "Ib.n",
+      "b": "M.b",
+      "via": []
+    },
+    {
+      "a": "Hc.a",
+      "b": "VSc.p",
+      "via": []
+    },
+    {
+      "a": "VSc.p",
+      "b": "Ic.p",
+      "via": []
+    },
+    {
+      "a": "Ic.n",
+      "b": "M.c",
+      "via": []
+    },
+    {
+      "a": "M.shaft",
+      "b": "LOAD.a",
+      "via": []
+    },
+    {
+      "a": "FRAME.g",
+      "b": "LOAD.b",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 5e-7,
+    "stop": 0.3,
+    "stride": 8,
+    "method": "be",
+    "align": false
+  },
+  "paper": null
+}

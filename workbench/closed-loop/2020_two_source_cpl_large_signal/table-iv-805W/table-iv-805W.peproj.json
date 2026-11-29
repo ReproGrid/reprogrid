@@ -1,0 +1,458 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "Two current-mode converters with dynamic virtual output impedance · 805 W",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 55,
+      "y": 85,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CONTROL",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 100,
+      "y": 120,
+      "rotate": 90,
+      "params": {
+        "v": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "MID",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 250,
+      "y": 120,
+      "rotate": 90,
+      "params": {
+        "v": 0.5
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "VC0",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 450,
+      "y": 290,
+      "rotate": 90,
+      "params": {
+        "c": 5,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "FEED0",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 690,
+      "y": 290,
+      "rotate": 0,
+      "params": {
+        "l": 0.5,
+        "r": 3,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "HSRC0",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 100,
+      "y": 290,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "GSRC0",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 245,
+      "y": 290,
+      "rotate": 0,
+      "params": {
+        "gm": 800
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "REG0",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 375,
+      "y": 435,
+      "rotate": 0,
+      "params": {
+        "ts": 0.001,
+        "nin": 1,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[1]=100-in[0];\nout[0]=0.5+(state[0]+state[1]/0.6)/800;\nstate[0]=0.9991004048785274*state[0]+0.0009995501349696005*state[1];"
+    },
+    {
+      "id": "VC1",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 450,
+      "y": 630,
+      "rotate": 90,
+      "params": {
+        "c": 5,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "FEED1",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 690,
+      "y": 630,
+      "rotate": 0,
+      "params": {
+        "l": 0.5,
+        "r": 3,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "HSRC1",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 100,
+      "y": 630,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "GSRC1",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 245,
+      "y": 630,
+      "rotate": 0,
+      "params": {
+        "gm": 800
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "REG1",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 375,
+      "y": 775,
+      "rotate": 0,
+      "params": {
+        "ts": 0.001,
+        "nin": 1,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[1]=100-in[0];\nout[0]=0.5+(state[0]+state[1]/0.6)/800;\nstate[0]=0.9991004048785274*state[0]+0.0009995501349696005*state[1];"
+    },
+    {
+      "id": "VL",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 925,
+      "y": 290,
+      "rotate": 90,
+      "params": {
+        "c": 1,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "LOAD",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 1090,
+      "y": 360,
+      "rotate": 90,
+      "params": {
+        "r": 2
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "HCPL",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 890,
+      "y": 600,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "GCPL",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 1035,
+      "y": 600,
+      "rotate": 0,
+      "params": {
+        "gm": 400
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LOADLAW",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 1120,
+      "y": 750,
+      "rotate": 0,
+      "params": {
+        "ts": 0.001,
+        "nin": 1,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=0.5+((t>=20)?805/(in[0]>10?in[0]:10):0)/400;"
+    }
+  ],
+  "wires": [
+    {
+      "a": "VC0.y",
+      "b": "REG0.u0",
+      "via": []
+    },
+    {
+      "a": "REG0.y0",
+      "b": "HSRC0.g",
+      "via": []
+    },
+    {
+      "a": "VC1.y",
+      "b": "REG1.u0",
+      "via": []
+    },
+    {
+      "a": "REG1.y0",
+      "b": "HSRC1.g",
+      "via": []
+    },
+    {
+      "a": "VL.y",
+      "b": "LOADLAW.u0",
+      "via": []
+    },
+    {
+      "a": "LOADLAW.y0",
+      "b": "HCPL.g",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "CONTROL.n",
+      "via": []
+    },
+    {
+      "a": "CONTROL.n",
+      "b": "MID.n",
+      "via": []
+    },
+    {
+      "a": "MID.n",
+      "b": "GSRC0.p",
+      "via": []
+    },
+    {
+      "a": "GSRC0.p",
+      "b": "HSRC0.b",
+      "via": []
+    },
+    {
+      "a": "HSRC0.b",
+      "b": "HSRC0.n",
+      "via": []
+    },
+    {
+      "a": "GSRC0.p",
+      "b": "VC0.n",
+      "via": []
+    },
+    {
+      "a": "HSRC0.n",
+      "b": "HSRC1.b",
+      "via": []
+    },
+    {
+      "a": "HSRC1.b",
+      "b": "HSRC1.n",
+      "via": []
+    },
+    {
+      "a": "HSRC1.b",
+      "b": "GSRC1.p",
+      "via": []
+    },
+    {
+      "a": "GSRC1.p",
+      "b": "VC1.n",
+      "via": []
+    },
+    {
+      "a": "VC0.n",
+      "b": "VL.n",
+      "via": []
+    },
+    {
+      "a": "VL.n",
+      "b": "LOAD.n",
+      "via": []
+    },
+    {
+      "a": "LOAD.n",
+      "b": "GCPL.n",
+      "via": []
+    },
+    {
+      "a": "GCPL.n",
+      "b": "HCPL.n",
+      "via": []
+    },
+    {
+      "a": "HCPL.n",
+      "b": "HCPL.b",
+      "via": []
+    },
+    {
+      "a": "CONTROL.p",
+      "b": "HSRC0.p",
+      "via": []
+    },
+    {
+      "a": "HSRC0.p",
+      "b": "HSRC1.p",
+      "via": []
+    },
+    {
+      "a": "HSRC1.p",
+      "b": "HCPL.p",
+      "via": []
+    },
+    {
+      "a": "MID.p",
+      "b": "GSRC0.cn",
+      "via": []
+    },
+    {
+      "a": "GSRC0.cn",
+      "b": "GSRC1.cn",
+      "via": []
+    },
+    {
+      "a": "GSRC1.cn",
+      "b": "GCPL.cn",
+      "via": []
+    },
+    {
+      "a": "VC0.p",
+      "b": "GSRC0.n",
+      "via": []
+    },
+    {
+      "a": "VC0.p",
+      "b": "FEED0.p",
+      "via": []
+    },
+    {
+      "a": "FEED0.n",
+      "b": "VL.p",
+      "via": []
+    },
+    {
+      "a": "VL.p",
+      "b": "LOAD.p",
+      "via": []
+    },
+    {
+      "a": "LOAD.p",
+      "b": "GCPL.p",
+      "via": []
+    },
+    {
+      "a": "FEED0.n",
+      "b": "FEED1.n",
+      "via": []
+    },
+    {
+      "a": "HSRC0.a",
+      "b": "GSRC0.cp",
+      "via": []
+    },
+    {
+      "a": "VC1.p",
+      "b": "GSRC1.n",
+      "via": []
+    },
+    {
+      "a": "VC1.p",
+      "b": "FEED1.p",
+      "via": []
+    },
+    {
+      "a": "HSRC1.a",
+      "b": "GSRC1.cp",
+      "via": []
+    },
+    {
+      "a": "HCPL.a",
+      "b": "GCPL.cp",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 0.001,
+    "stop": 200,
+    "stride": 100,
+    "method": "trap",
+    "align": false
+  },
+  "paper": null
+}

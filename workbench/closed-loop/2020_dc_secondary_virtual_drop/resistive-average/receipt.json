@@ -1,0 +1,195 @@
+{
+  "id": "2020_dc_secondary_virtual_drop",
+  "doi": "10.1109/tsg.2019.2956515",
+  "project": "resistive-average.peproj.json",
+  "sha256": "aa236342eafa6eec4d37dc9c46247407f7f9acd8a2837ea587604741124617d2",
+  "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+  "parts": 32,
+  "wires": 68,
+  "samples": 8001,
+  "signals": [
+    "LB0.y",
+    "VC0.y",
+    "FEED0.y",
+    "SEC0.y",
+    "LB1.y",
+    "VC1.y",
+    "FEED1.y",
+    "SEC1.y",
+    "LB2.y",
+    "VC2.y",
+    "FEED2.y",
+    "SEC2.y",
+    "LB3.y",
+    "VC3.y",
+    "FEED3.y",
+    "SEC3.y",
+    "VB.y"
+  ],
+  "dt_s": 8e-06,
+  "identical": true,
+  "trace_sha256": "b323c2cd6dba7db5f395bd42e57f9d006e54ab68762081594afada69f056e1f8",
+  "observations": {
+    "windows_s": [
+      [
+        1.5,
+        1.9
+      ],
+      [
+        3.5,
+        3.9
+      ],
+      [
+        5.5,
+        5.9
+      ],
+      [
+        7.5,
+        7.9
+      ]
+    ],
+    "comparisons": [
+      {
+        "metric": "阻性负荷 平台 1 电压",
+        "source": {
+          "pdf_page": 6,
+          "location": "Fig. 4(b)",
+          "readout": "原图或正文与独立计算对照"
+        },
+        "reference": 42,
+        "measured": 42.33173564220454,
+        "error": 0.3317356422045421,
+        "tolerance_abs": 0.5,
+        "unit": "V",
+        "pass": true
+      },
+      {
+        "metric": "阻性负荷 平台 2 电压",
+        "source": {
+          "pdf_page": 6,
+          "location": "Fig. 4(b)",
+          "readout": "原图或正文与独立计算对照"
+        },
+        "reference": 48,
+        "measured": 48.00000000000147,
+        "error": 1.4708234630234074e-12,
+        "tolerance_abs": 0.5,
+        "unit": "V",
+        "pass": true
+      },
+      {
+        "metric": "阻性负荷 平台 3 电压",
+        "source": {
+          "pdf_page": 6,
+          "location": "Fig. 4(b)",
+          "readout": "原图或正文与独立计算对照"
+        },
+        "reference": 48,
+        "measured": 48.00000000000037,
+        "error": 3.694822225952521e-13,
+        "tolerance_abs": 0.5,
+        "unit": "V",
+        "pass": true
+      },
+      {
+        "metric": "阻性负荷 平台 4 电压",
+        "source": {
+          "pdf_page": 6,
+          "location": "Fig. 4(b)",
+          "readout": "原图或正文与独立计算对照"
+        },
+        "reference": 48,
+        "measured": 47.99999999999846,
+        "error": -1.5418777365994174e-12,
+        "tolerance_abs": 0.5,
+        "unit": "V",
+        "pass": true
+      }
+    ],
+    "source_filter_sensitivity_s": 0.01,
+    "secondary_feedback": "four-node ring, Eq.12",
+    "buck_choke_assumption_H": 0.003
+  },
+  "halfStep": {
+    "windows_s": [
+      [
+        1.5,
+        1.9
+      ],
+      [
+        3.5,
+        3.9
+      ],
+      [
+        5.5,
+        5.9
+      ],
+      [
+        7.5,
+        7.9
+      ]
+    ],
+    "comparisons": [
+      {
+        "metric": "阻性负荷 平台 1 电压",
+        "source": {
+          "pdf_page": 6,
+          "location": "Fig. 4(b)",
+          "readout": "原图或正文与独立计算对照"
+        },
+        "reference": 42,
+        "measured": 42.33173564220488,
+        "error": 0.33173564220488316,
+        "tolerance_abs": 0.5,
+        "unit": "V",
+        "pass": true
+      },
+      {
+        "metric": "阻性负荷 平台 2 电压",
+        "source": {
+          "pdf_page": 6,
+          "location": "Fig. 4(b)",
+          "readout": "原图或正文与独立计算对照"
+        },
+        "reference": 48,
+        "measured": 48.0000000000024,
+        "error": 2.4016344468691386e-12,
+        "tolerance_abs": 0.5,
+        "unit": "V",
+        "pass": true
+      },
+      {
+        "metric": "阻性负荷 平台 3 电压",
+        "source": {
+          "pdf_page": 6,
+          "location": "Fig. 4(b)",
+          "readout": "原图或正文与独立计算对照"
+        },
+        "reference": 48,
+        "measured": 48.00000000000211,
+        "error": 2.1103119252074976e-12,
+        "tolerance_abs": 0.5,
+        "unit": "V",
+        "pass": true
+      },
+      {
+        "metric": "阻性负荷 平台 4 电压",
+        "source": {
+          "pdf_page": 6,
+          "location": "Fig. 4(b)",
+          "readout": "原图或正文与独立计算对照"
+        },
+        "reference": 48,
+        "measured": 47.999999999998536,
+        "error": -1.4637180356658064e-12,
+        "tolerance_abs": 0.5,
+        "unit": "V",
+        "pass": true
+      }
+    ],
+    "source_filter_sensitivity_s": 0.01,
+    "secondary_feedback": "four-node ring, Eq.12",
+    "buck_choke_assumption_H": 0.003
+  },
+  "half_trace_sha256": "1ef43a321466e9ca3d6c288428cb3bcafb2afa4196583775b80c43b6dd51ab2d"
+}

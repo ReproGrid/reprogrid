@@ -1,0 +1,110 @@
+{
+  "primary": {
+    "2021_converter_admittance_nyquist": "https://www.osti.gov/servlets/purl/2202804",
+    "2021_dq_admittance_event_era": "https://www.osti.gov/servlets/purl/1972001"
+  },
+  "figure_parameters": {
+    "base_hz": 60,
+    "filter_r_pu": 0.003,
+    "filter_x_pu": 0.15,
+    "grid_r_pu": 0.001,
+    "grid_x_pu": 0.1,
+    "current_pi": [
+      0.3,
+      5
+    ],
+    "outer_pi": [
+      1,
+      100
+    ],
+    "pll_pi": [
+      60,
+      1400
+    ],
+    "dc_time_constant_s": 0.0272
+  },
+  "numerics": {
+    "bridge": "lossless three-leg averaged bridge, nonlinear bilinear power balance via topology stamps",
+    "dc_input": "constant PV power, DC source current varies with measured DC-link voltage",
+    "Ts": 8.333333333333334e-06,
+    "dt": 8.333333333333334e-06,
+    "half_dt": 4.166666666666667e-06,
+    "output_s": 0.0004,
+    "pre_event_gate_pu": 0.003,
+    "pre_event_from": 0.65,
+    "pre_event_to": 0.9,
+    "peak_window_s": [
+      1.17,
+      1.98
+    ],
+    "reversal_time_s": 1.0,
+    "reference_step_unit": "increase Vdc command by 0.005 pu; the implemented squared reference is (1.005)^2",
+    "power_bases": "normalized phase voltage and current peak 1 each, three-phase base power 1.5. DC base voltage 3 with C=2*S*tau/Vdc_base^2. Base ratio chosen solely as implementation scaling; no clipping permitted.",
+    "initialization": "For each integration mesh, solve the nine pre-event native control/plant states for a periodic 60 Hz equilibrium, with the source event disabled during the trim. Solve and compare all nine states over successive cycles. No post-event source waveform is used."
+  },
+  "scope_zh": "原文分析模型采用平均电压源变换器。三相功率桥、电容和线路接回两个电压外环、电流 PI 与 PLL。400 kW 光伏台架属于另一套试验。",
+  "cases": [
+    {
+      "id": "2021_dq_admittance_event_era",
+      "doi": "10.1109/TPWRS.2020.3040360",
+      "case": "dc-order-weak",
+      "event": "dc_reference",
+      "original_source": "Fig. 1, Fig. 2, Fig. 6, pp. 5–6",
+      "conditions": {
+        "V": 0.9999999104595068,
+        "P": 1.0000001652537183,
+        "Q": 0.3548656713540015,
+        "Rg": 0.08,
+        "Xg": 0.8
+      },
+      "source_gate": {
+        "metric": "主弱网低频振荡",
+        "source": "Fig. 4 / 弱网回比",
+        "reference": 5.0,
+        "prior_calculation": 5.6138904060290855,
+        "absolute_tolerance": 0.35,
+        "unit": "Hz",
+        "prior_within": false
+      },
+      "source_response": "growth",
+      "event_s": 1.0,
+      "event_size": 0.005
+    },
+    {
+      "id": "2021_dq_admittance_event_era",
+      "doi": "10.1109/TPWRS.2020.3040360",
+      "case": "grid-d-event",
+      "event": "grid_d",
+      "original_source": "Fig. 1, Fig. 2 and Fig. 4, p. 5; Sec. III-A",
+      "conditions": {
+        "V": 1.0,
+        "P": 1.0,
+        "Q": -0.05,
+        "Rg": 0.001,
+        "Xg": 0.1
+      },
+      "source_gate": null,
+      "source_response": "ERA order 10 (nine plant states and one step-input pole)",
+      "event_s": 1.0,
+      "event_size": 0.001
+    },
+    {
+      "id": "2021_dq_admittance_event_era",
+      "doi": "10.1109/TPWRS.2020.3040360",
+      "case": "grid-q-event",
+      "event": "grid_q",
+      "original_source": "Fig. 1, Fig. 2 and Fig. 4, p. 5; Sec. III-A",
+      "conditions": {
+        "V": 1.0,
+        "P": 1.0,
+        "Q": -0.05,
+        "Rg": 0.001,
+        "Xg": 0.1
+      },
+      "source_gate": null,
+      "source_response": "ERA order 10 (nine plant states and one step-input pole)",
+      "event_s": 1.0,
+      "event_size": 0.001
+    }
+  ]
+}

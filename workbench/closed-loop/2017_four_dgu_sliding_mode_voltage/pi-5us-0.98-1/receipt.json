@@ -1,0 +1,88 @@
+{
+  "project": "pi-5us-0.98-1.peproj.json",
+  "sha256": "2a44085f0d091b693281991859288be34a536d11b1111b58a3e3b34aaf6eacd5",
+  "trace_sha256": "4c115c9f485b827d5c646b18d67c883557242f8c937b2b200d7bb86becb913cc",
+  "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+  "samples": 12501,
+  "signals": [
+    "VD0.y",
+    "ID0.y",
+    "VD1.y",
+    "ID1.y",
+    "VD2.y",
+    "ID2.y",
+    "VD3.y",
+    "ID3.y"
+  ],
+  "control": "PI",
+  "controller_period_s": 5e-06,
+  "initial_voltage_fraction": 0.98,
+  "relay_alpha": 1,
+  "observations": [
+    {
+      "signal": "VD1",
+      "window_s": [
+        0.073,
+        0.088
+      ],
+      "source": "Fig. 3(a)",
+      "source_value": 162.21620413483032,
+      "metric": "PI DGU2 d 轴电压 0.073–0.088 s",
+      "unit": "V",
+      "tolerance": 0.3,
+      "measured": 162.6235003440225,
+      "error": 0.40729620919216813,
+      "passed": false
+    },
+    {
+      "signal": "VD1",
+      "window_s": [
+        0.22,
+        0.24
+      ],
+      "source": "Fig. 3(a)",
+      "source_value": 161.30869759591732,
+      "metric": "PI DGU2 d 轴电压 0.22–0.24 s",
+      "unit": "V",
+      "tolerance": 0.3,
+      "measured": 161.30892159917687,
+      "error": 0.00022400325954663458,
+      "passed": true
+    }
+  ],
+  "halfStep": [
+    {
+      "signal": "VD1",
+      "window_s": [
+        0.073,
+        0.088
+      ],
+      "source": "Fig. 3(a)",
+      "source_value": 162.21620413483032,
+      "metric": "PI DGU2 d 轴电压 0.073–0.088 s",
+      "unit": "V",
+      "tolerance": 0.3,
+      "measured": 162.62346113473458,
+      "error": 0.4072569999042628,
+      "passed": false
+    },
+    {
+      "signal": "VD1",
+      "window_s": [
+        0.22,
+        0.24
+      ],
+      "source": "Fig. 3(a)",
+      "source_value": 161.30869759591732,
+      "metric": "PI DGU2 d 轴电压 0.22–0.24 s",
+      "unit": "V",
+      "tolerance": 0.3,
+      "measured": 161.3089105051718,
+      "error": 0.00021290925448624876,
+      "passed": true
+    }
+  ],
+  "identical": true,
+  "passed": false,
+  "half_trace_sha256": "d370c857f19f3dd6acd173e18526fa889fd67541b3f7abea8f8924fa3f65169d"
+}

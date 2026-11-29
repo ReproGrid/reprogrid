@@ -1,0 +1,120 @@
+{
+  "id": "2021_modular_nine_phase_pmsm",
+  "doi": "10.1109/tie.2020.3026271",
+  "source": "https://researchonline.ljmu.ac.uk/id/eprint/13811/1/TIE%202020%20-%20Sandro.pdf",
+  "paper_parameters": {
+    "doi": "10.1109/TIE.2020.3026271",
+    "table_i": {
+      "pole_pairs": 3,
+      "rated_nm": 7.1,
+      "rated_kw": 1.1,
+      "r_ohm": [
+        8.2,
+        7.9,
+        8.2
+      ],
+      "leak_h": [
+        0.0185,
+        0.0103,
+        0.0185
+      ],
+      "mag_h": 0.0105,
+      "pm_flux_wb": 0.265,
+      "rated_rms_a": 1.5,
+      "inertia_kg_m2": 0.0133
+    },
+    "test_bench": {
+      "dc_v": 450,
+      "sample_hz": 10000,
+      "pi_theoretical_hz": 600,
+      "pi_theoretical_overshoot": 0.2,
+      "step_torque_nm": [
+        -12.5,
+        12.5
+      ],
+      "constant_speed_rpm": 1500,
+      "dq_current_limit_a": 3.5
+    },
+    "assumptions": {
+      "duration_s": 0.02,
+      "pi_bandwidth_sweep_hz": [
+        400,
+        600,
+        800
+      ],
+      "voltage_scale": [
+        0.8660254037844386,
+        1.0
+      ],
+      "integrator_backcalc_rad_s": 1000,
+      "note": "Use the work's original -12.5/+12.5 Nm and 1500 rpm benchmark. PI gains are reconstructed to meet the disclosed isolated 600 Hz and 20% design targets, not taken from experiment traces. Use 450/sqrt(3) voltage-vector cap in the nominal SVPWM case; sensitivity uses a sinusoidal carrier 450/2. The original integrator recovery is not published."
+    }
+  },
+  "source_targets": [
+    {
+      "metric": "decoupled 工况末端转矩",
+      "source": {
+        "pdf_page": 7,
+        "location": "Sec. V",
+        "readout": "图后平台与原小系统模型独立计算"
+      },
+      "source_value": 12.5,
+      "unit": "N·m",
+      "tolerance_abs": 0.15
+    }
+  ],
+  "design": {
+    "w": [
+      0.5675675675675677,
+      1.0194174757281553,
+      0.5675675675675677
+    ],
+    "f": [
+      [
+        2.586985043295723,
+        -1.0194174757281553,
+        -0.5675675675675677
+      ],
+      [
+        -0.5675675675675677,
+        2.135135135135135,
+        -0.5675675675675677
+      ],
+      [
+        -0.5675675675675677,
+        -1.0194174757281553,
+        2.586985043295723
+      ]
+    ],
+    "ld": [
+      0.05835922330097087,
+      0.03249189189189189,
+      0.05835922330097087
+    ],
+    "g": [
+      [
+        131.65040773819737,
+        272996.8102246426
+      ],
+      [
+        68.00946105049302,
+        168615.1498848089
+      ],
+      [
+        131.65040773819737,
+        272996.8102246426
+      ]
+    ]
+  },
+  "additional_source": {
+    "page": 7,
+    "figure": "Fig. 13",
+    "set_offset_deg": 15,
+    "switch_hz": 5000,
+    "deadtime_s": 6e-06,
+    "sampling_hz": 10000
+  },
+  "observables": {
+    "torque": "Average electromagnetic torque over each of the two final 75 Hz electrical cycles in each plateau; positive plateau compared with the registered target. Op. point 1500 rpm, -12.5 to +12.5 Nm. Each cycle reported independently."
+  }
+}

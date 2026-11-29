@@ -1,0 +1,187 @@
+{
+  "doi": "10.1109/tie.2017.2694346",
+  "title": "Decentralized Sliding Mode Control of Islanded AC Microgrids With Arbitrary Topology",
+  "parameters": {
+    "frequency": 60,
+    "Rfilter": [
+      0.0402,
+      0.0387,
+      0.0346,
+      0.0318
+    ],
+    "Lfilter": [
+      0.0095,
+      0.0092,
+      0.0087,
+      0.0083
+    ],
+    "Cfilter": 6.286e-05,
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        0,
+        3
+      ]
+    ],
+    "Rline": [
+      0.25,
+      0.27,
+      0.24,
+      0.26
+    ],
+    "Lline": [
+      1.2e-06,
+      1.3e-06,
+      1.8e-06,
+      2.1e-06
+    ],
+    "Id": [
+      50,
+      100,
+      40,
+      80
+    ],
+    "Iq": [
+      -20,
+      -15,
+      -10,
+      -18
+    ],
+    "Vrms": [
+      120,
+      120,
+      122.4,
+      117.6
+    ],
+    "change_times": [
+      0.04,
+      0.06
+    ],
+    "DG2_Vrms_new": 114,
+    "DG4_Inew": 100,
+    "Umax": 1000,
+    "PI": [
+      10,
+      400,
+      20,
+      400
+    ]
+  },
+  "registered": [
+    {
+      "metric": "SSOSM DGU2 d 轴电压 0.022–0.037 s",
+      "source": {
+        "pdf_page": 7,
+        "location": "Fig. 3(a)",
+        "readout": "同一公开时间窗内的中位值"
+      },
+      "source_value": 169.6957672152276,
+      "unit": "V",
+      "tolerance_abs": 0.25
+    },
+    {
+      "metric": "SSOSM DGU2 d 轴电压 0.19–0.24 s",
+      "source": {
+        "pdf_page": 7,
+        "location": "Fig. 3(a)",
+        "readout": "同一公开时间窗内的中位值"
+      },
+      "source_value": 161.21450646614795,
+      "unit": "V",
+      "tolerance_abs": 0.25
+    },
+    {
+      "metric": "PI DGU2 d 轴电压 0.073–0.088 s",
+      "source": {
+        "pdf_page": 7,
+        "location": "Fig. 3(a)",
+        "readout": "同一公开时间窗内的中位值"
+      },
+      "source_value": 162.21620413483032,
+      "unit": "V",
+      "tolerance_abs": 0.3
+    },
+    {
+      "metric": "PI DGU2 d 轴电压 0.22–0.24 s",
+      "source": {
+        "pdf_page": 7,
+        "location": "Fig. 3(a)",
+        "readout": "同一公开时间窗内的中位值"
+      },
+      "source_value": 161.30869759591732,
+      "unit": "V",
+      "tolerance_abs": 0.3
+    },
+    {
+      "metric": "SSOSM DGU4 d 轴电流 0.045–0.057 s",
+      "source": {
+        "pdf_page": 7,
+        "location": "Fig. 3(c)",
+        "readout": "同一公开时间窗内的中位值"
+      },
+      "source_value": 38.59272860548782,
+      "unit": "A",
+      "tolerance_abs": 0.5
+    },
+    {
+      "metric": "SSOSM DGU4 d 轴电流 0.19–0.24 s",
+      "source": {
+        "pdf_page": 7,
+        "location": "Fig. 3(c)",
+        "readout": "同一公开时间窗内的中位值"
+      },
+      "source_value": 58.650912140919765,
+      "unit": "A",
+      "tolerance_abs": 0.5
+    }
+  ],
+  "initial_dq": [
+    169.7056274847714,
+    0.0,
+    169.7056274847714,
+    0.0,
+    173.09974003446686,
+    0.0,
+    166.311514935076,
+    0.0,
+    63.054158004513624,
+    -16.018122425179968,
+    87.42925419627007,
+    -10.955555756520596,
+    80.85479093779946,
+    -6.0007298670679345,
+    38.661796861416846,
+    -13.939085753255732,
+    0.0,
+    0.0,
+    -12.570745803729931,
+    0.022817693985460206,
+    28.284045134069533,
+    -0.07997125356629547,
+    13.054158004513623,
+    -0.03974897467391021
+  ],
+  "initial_command_dq": [
+    229.60795857473477,
+    225.1792181829156,
+    211.0864940248361,
+    302.8085013640103,
+    195.57864601760073,
+    264.9817559219088,
+    211.15672575785467,
+    120.53051559947691
+  ],
+  "reference": "Accepted manuscript, Fig. 2, Eq. (10), Tables I–III, and Fig. 3(a,c).",
+  "sampling": "Disclosed 60 Hz, voltage and load steps. Relay sampling and initialization are not specified; the pre-existing protocol uses 5 us, alpha=1, and 0.98 initial capacitor voltage."
+}

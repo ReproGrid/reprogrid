@@ -1,0 +1,431 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "Fig. 10 parallel droop sources · elliptic",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 55,
+      "y": 85,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CONTROL",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 100,
+      "y": 100,
+      "rotate": 90,
+      "params": {
+        "v": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "MID",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 275,
+      "y": 100,
+      "rotate": 90,
+      "params": {
+        "v": 0.5
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CABLE",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 620,
+      "y": 270,
+      "rotate": 90,
+      "params": {
+        "r": 0.2
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "V0",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 490,
+      "y": 320,
+      "rotate": 90,
+      "params": {
+        "c": 0.00084,
+        "esr": 0,
+        "v0": 400
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "HI0",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 120,
+      "y": 320,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "GI0",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 265,
+      "y": 320,
+      "rotate": 0,
+      "params": {
+        "gm": 100
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BRANCH0",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 870,
+      "y": 360,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "DROOP0",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 695,
+      "y": 425,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000008,
+        "nin": 1,
+        "nout": 2
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=clamp((400-in[0])/20,0,1);\nstate[1]=25*sqrt(state[0]*(2-state[0]));\nout[0]=0.5+state[1]/100;\nout[1]=state[1];"
+    },
+    {
+      "id": "V1",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 490,
+      "y": 600,
+      "rotate": 90,
+      "params": {
+        "c": 0.00084,
+        "esr": 0,
+        "v0": 400
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "HI1",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 120,
+      "y": 600,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "GI1",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 265,
+      "y": 600,
+      "rotate": 0,
+      "params": {
+        "gm": 100
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BRANCH1",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 870,
+      "y": 640,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "DROOP1",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 695,
+      "y": 705,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000008,
+        "nin": 1,
+        "nout": 2
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=clamp((400-in[0])/20,0,1);\nstate[1]=25*sqrt(state[0]*(2-state[0]));\nout[0]=0.5+state[1]/100;\nout[1]=state[1];"
+    },
+    {
+      "id": "HLOAD",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 950,
+      "y": 430,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "GLOAD",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 1095,
+      "y": 430,
+      "rotate": 0,
+      "params": {
+        "gm": 120
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "AMP",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1030,
+      "y": 695,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "RAMP",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 1130,
+      "y": 580,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000008,
+        "nin": 0,
+        "nout": 2
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=clamp(t*8,0,50);\nout[0]=0.5+state[0]/120;\nout[1]=state[0];"
+    }
+  ],
+  "wires": [
+    {
+      "a": "V0.y",
+      "b": "DROOP0.u0",
+      "via": []
+    },
+    {
+      "a": "DROOP0.y0",
+      "b": "HI0.g",
+      "via": []
+    },
+    {
+      "a": "DROOP0.y1",
+      "b": "BRANCH0.u",
+      "via": []
+    },
+    {
+      "a": "V1.y",
+      "b": "DROOP1.u0",
+      "via": []
+    },
+    {
+      "a": "DROOP1.y0",
+      "b": "HI1.g",
+      "via": []
+    },
+    {
+      "a": "DROOP1.y1",
+      "b": "BRANCH1.u",
+      "via": []
+    },
+    {
+      "a": "RAMP.y0",
+      "b": "HLOAD.g",
+      "via": []
+    },
+    {
+      "a": "RAMP.y1",
+      "b": "AMP.u",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "CONTROL.n",
+      "via": []
+    },
+    {
+      "a": "CONTROL.n",
+      "b": "MID.n",
+      "via": []
+    },
+    {
+      "a": "MID.n",
+      "b": "GI0.p",
+      "via": []
+    },
+    {
+      "a": "GI0.p",
+      "b": "HI0.b",
+      "via": []
+    },
+    {
+      "a": "HI0.b",
+      "b": "HI0.n",
+      "via": []
+    },
+    {
+      "a": "GI0.p",
+      "b": "V0.n",
+      "via": []
+    },
+    {
+      "a": "HI0.n",
+      "b": "HI1.b",
+      "via": []
+    },
+    {
+      "a": "HI1.b",
+      "b": "HI1.n",
+      "via": []
+    },
+    {
+      "a": "HI1.b",
+      "b": "GI1.p",
+      "via": []
+    },
+    {
+      "a": "GI1.p",
+      "b": "V1.n",
+      "via": []
+    },
+    {
+      "a": "V0.n",
+      "b": "HLOAD.b",
+      "via": []
+    },
+    {
+      "a": "HLOAD.b",
+      "b": "HLOAD.n",
+      "via": []
+    },
+    {
+      "a": "HLOAD.n",
+      "b": "GLOAD.n",
+      "via": []
+    },
+    {
+      "a": "CONTROL.p",
+      "b": "HI0.p",
+      "via": []
+    },
+    {
+      "a": "HI0.p",
+      "b": "HI1.p",
+      "via": []
+    },
+    {
+      "a": "HI0.p",
+      "b": "HLOAD.p",
+      "via": []
+    },
+    {
+      "a": "MID.p",
+      "b": "GI0.cn",
+      "via": []
+    },
+    {
+      "a": "GI0.cn",
+      "b": "GI1.cn",
+      "via": []
+    },
+    {
+      "a": "GI0.cn",
+      "b": "GLOAD.cn",
+      "via": []
+    },
+    {
+      "a": "CABLE.p",
+      "b": "V0.p",
+      "via": []
+    },
+    {
+      "a": "V0.p",
+      "b": "GI0.n",
+      "via": []
+    },
+    {
+      "a": "CABLE.n",
+      "b": "V1.p",
+      "via": []
+    },
+    {
+      "a": "V1.p",
+      "b": "GI1.n",
+      "via": []
+    },
+    {
+      "a": "CABLE.n",
+      "b": "GLOAD.p",
+      "via": []
+    },
+    {
+      "a": "HI0.a",
+      "b": "GI0.cp",
+      "via": []
+    },
+    {
+      "a": "HI1.a",
+      "b": "GI1.cp",
+      "via": []
+    },
+    {
+      "a": "HLOAD.a",
+      "b": "GLOAD.cp",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 0.000008,
+    "stop": 6.26,
+    "stride": 100,
+    "method": "trap",
+    "align": false
+  },
+  "paper": null
+}

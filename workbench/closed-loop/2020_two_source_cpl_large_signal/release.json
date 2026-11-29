@@ -1,0 +1,27 @@
+{
+  "id": "2020_two_source_cpl_large_signal",
+  "doi": "10.1109/tsg.2020.2998041",
+  "physical_power_circuit": true,
+  "feedback_controller": true,
+  "full_paper": false,
+  "conditions": "Figs. 3 and 7–8, Table IV. Two current-regulated sources drive R–L feeders into a common resistive/constant-power load. The constant power is enabled at 20 s.",
+  "scope_zh": "按图 3 与式 (2) 将两路输出电流接入母线电容和有损电感馈线。20 s 插入恒功率负载后，800、805 W 分别稳定到 30.00、29.02 V；810、825 W 降至模型规定的 10 V 边界。四种稳态分类在 1 ms 与 0.5 ms 步长下均与原文一致。",
+  "scope_en": "Both native source regulators implement the measured-voltage feedback of Eq. (2). For a 20 s load insertion, 800 and 805 W settled at 30.00 and 29.02 V. At 810 and 825 W the bus crossed the 10 V model boundary. All four published stable/collapsing classifications agreed at 1 ms and 0.5 ms.",
+  "gaps_zh": "原文用受控电流源表示变换器，器件开关和硬件尚待验证。恒功率负载在 10 V 以下限流，图中只显示至该边界。原协议仅核对稳定分类，失稳时刻受阈值影响。",
+  "gaps_en": "The paper represents the converters by regulated current sources. Device switching and hardware validation are open. Exact collapse times depend on the reading criterion. The load current is limited below 10 V, so the plots stop there; collapse times have no registered numerical tolerance.",
+  "source": "https://arxiv.org/abs/2005.12373",
+  "project_files": [
+    "table-iv-800W/table-iv-800W.peproj.json",
+    "table-iv-805W/table-iv-805W.peproj.json",
+    "table-iv-810W/table-iv-810W.peproj.json",
+    "table-iv-825W/table-iv-825W.peproj.json"
+  ],
+  "receipts": [
+    "table-iv-800W/receipt.json",
+    "table-iv-805W/receipt.json",
+    "table-iv-810W/receipt.json",
+    "table-iv-825W/receipt.json"
+  ],
+  "figure": "native.png",
+  "registered_pass": true
+}
