@@ -1,0 +1,130 @@
+{
+  "id": "2020_rc_droop_impedance_shaping",
+  "doi": "10.1109/TPEL.2019.2951729",
+  "source": "https://doi.org/10.1109/TPEL.2019.2951729",
+  "source_targets": [
+    {
+      "metric": "恒等效阻抗方法峰值 / Rd",
+      "source": {
+        "pdf_page": 8,
+        "location": "Fig. 13 及降压实验",
+        "readout": "原图或正文与独立计算对照"
+      },
+      "source_value": 1.9,
+      "unit": "倍",
+      "tolerance_abs": 0.12
+    },
+    {
+      "metric": "母线最终电压下降",
+      "source": {
+        "pdf_page": 8,
+        "location": "Fig. 13 及降压实验",
+        "readout": "原图或正文与独立计算对照"
+      },
+      "source_value": 2.9,
+      "unit": "V",
+      "tolerance_abs": 0.15
+    },
+    {
+      "metric": "暂态最大下陷，低前置负载档",
+      "source": {
+        "pdf_page": 8,
+        "location": "Fig. 13 及降压实验",
+        "readout": "原图或正文与独立计算对照"
+      },
+      "source_value": 5.5,
+      "unit": "V",
+      "tolerance_abs": 0.5
+    }
+  ],
+  "conditions": "Figs. 5, 12(a), and 13; Table I. Three averaged 380 V buck legs, each with 1.6 mH and 200 µF, 12.5 kHz two-loop PI, conventional 1.33 Ω droop, exact Eq. (20) and simplified Eq. (26). Twenty-four physical 50 mA multisine components span 10 Hz to 5 kHz. The analytic diagram senses terminal current. Two independent baseline powers of 1.2 kW and 2.4 kW are tested. At each operating point the controller changes at 0.3 and 0.6 s; each frequency estimate uses 0.2 s after 0.1 s settling. A half-cycle command latency and zero-order hold realize approximately one switching period in total.",
+  "published_scope_checks": [
+    {
+      "metric": "恒等效阻抗方法峰值 / Rd",
+      "source": {
+        "pdf_page": 8,
+        "location": "Fig. 13 及降压实验",
+        "readout": "原图或正文与独立计算对照"
+      },
+      "reference": 1.9,
+      "tolerance_abs": 0.12,
+      "unit": "倍"
+    }
+  ],
+  "source_parameters_and_declared_assumptions": {
+    "table_I": {
+      "buck": {
+        "vin": 380,
+        "vo": 200,
+        "pn": 3000,
+        "l": 0.0016,
+        "c": 0.0002,
+        "fs": 12500,
+        "rd": 1.33,
+        "gi": [
+          0.03,
+          5.7
+        ],
+        "gv": [
+          0.7,
+          267
+        ],
+        "voltage_bw_hz": 600
+      },
+      "boost": {
+        "vin": 200,
+        "vo": 380,
+        "pn": 3000,
+        "l": 0.001,
+        "c": 0.00013,
+        "fs": 20000,
+        "rd": 2.53,
+        "gi": [
+          0.034,
+          32
+        ],
+        "gv": [
+          0.75,
+          77
+        ],
+        "voltage_bw_hz": 550
+      }
+    },
+    "cases": {
+      "buck_sources": 3,
+      "load_step_w": 1200,
+      "frequency_hz": [
+        10,
+        5000
+      ]
+    },
+    "assumptions": {
+      "buck_prior_load_w": [
+        0,
+        1200,
+        2400,
+        3600
+      ],
+      "delay_in_switching_periods": [
+        0,
+        1,
+        1.5
+      ],
+      "note": "Original one-cycle delay, ideal duty and capacitor in the main calculation. Test prior CPL power separately. The proposed heterogeneous Fig. 16 PI for the third converter is not provided, so the Eq. (26) step trace is generated for three identical Table I units only."
+    }
+  },
+  "solver_steps": [
+    {
+      "case": "fig13-three-laws-io-1200W",
+      "integration_s": 2e-06,
+      "half_step_s": 1e-06
+    },
+    {
+      "case": "fig13-three-laws-io-2400W",
+      "integration_s": 2e-06,
+      "half_step_s": 1e-06
+    }
+  ],
+  "gaps_en": "Sec. IV-A uses choke current in the laboratory. Changing only the sensor gave a 1.7442 peak ratio, outside the registered band. The conventional 1.2 kW step did not reproduce the 5.5 ±0.5 V low-preload sag: 4.396 V from zero preload at the nominal delay. Electronic-load bandwidth, original preload, exact duty-update timing and passive losses are unknown. Fig. 16 uses an unspecified third-unit controller. The physical bench and the boost experiment remain open.",
+  "gaps_zh": "第四节 A 的实验用电感电流反馈；只换传感位置，峰值变为 1.7442 倍，超出原容差。传统下垂、零前置负荷和名义延迟的 1.2 kW 台阶下陷 4.396 V，超出低前置负荷登记带 5.5±0.5 V。缺电子负载带宽、实际先期负荷、占空比更新时间和无源损耗。图 16 的第三台参数未完整披露，实物和 Boost 实验仍待核实。"
+}

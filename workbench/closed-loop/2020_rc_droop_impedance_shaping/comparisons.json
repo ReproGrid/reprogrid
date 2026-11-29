@@ -1,0 +1,1202 @@
+{
+  "figure_13_sensor": "Sec. IV-A experimental branch measures choke current; Fig. 5 analytic branch measures terminal current.",
+  "figure_14": "1.2 kW total upward load change; original preload and electronic load bandwidth not reported. Independent variants, no complete hardware claim.",
+  "off_scope_sensitivities": [
+    {
+      "case": "fig13-il-constant",
+      "dt_s": 2e-06,
+      "coarse": {
+        "frequencies_Hz": [
+          10,
+          20,
+          40,
+          60,
+          80,
+          100,
+          120,
+          140,
+          160,
+          180,
+          200,
+          250,
+          320,
+          400,
+          500,
+          750,
+          1000,
+          1250,
+          1500,
+          2000,
+          2500,
+          3000,
+          4000,
+          5000
+        ],
+        "magnitude_ohm": [
+          1.3976049664619763,
+          1.56042307380284,
+          1.9123383899601787,
+          2.138910736026453,
+          2.255619382059007,
+          2.306807956181561,
+          2.319797336457008,
+          2.309456232927364,
+          2.284134336077139,
+          2.248850041421748,
+          2.206841528612789,
+          2.0854910950376735,
+          1.9038692667075312,
+          1.7067443161334745,
+          1.4931004893745874,
+          1.1136177886939427,
+          0.8836234072780006,
+          0.7382516888216338,
+          0.6447725565691222,
+          0.5553173811084372,
+          0.41043210684941545,
+          0.27020145582518157,
+          0.19446099274615486,
+          0.156776463401212
+        ],
+        "peak_frequency_Hz": 120,
+        "workpoint_valid": true,
+        "mean_bus_V": 197.30364777630112,
+        "peak_to_Rd": 1.7442085236518856,
+        "comparisons": [
+          {
+            "metric": "恒等效阻抗方法峰值 / Rd",
+            "source": {
+              "pdf_page": 8,
+              "location": "Fig. 13 及降压实验",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 1.9,
+            "measured": 1.7442085236518856,
+            "error": -0.1557914763481143,
+            "tolerance_abs": 0.12,
+            "unit": "倍",
+            "pass": false
+          }
+        ]
+      },
+      "half_step": {
+        "frequencies_Hz": [
+          10,
+          20,
+          40,
+          60,
+          80,
+          100,
+          120,
+          140,
+          160,
+          180,
+          200,
+          250,
+          320,
+          400,
+          500,
+          750,
+          1000,
+          1250,
+          1500,
+          2000,
+          2500,
+          3000,
+          4000,
+          5000
+        ],
+        "magnitude_ohm": [
+          1.397604805004786,
+          1.5604211966288253,
+          1.9123255956310192,
+          2.138888579255562,
+          2.2555990547091636,
+          2.306800349082748,
+          2.319810301926518,
+          2.309494767230754,
+          2.2842011914931106,
+          2.2489462710981787,
+          2.206966924519814,
+          2.0856831346733506,
+          1.9041306029533729,
+          1.7070495741338698,
+          1.4934215963630066,
+          1.1138876974606564,
+          0.8837852358432141,
+          0.7382349735543542,
+          0.644404663800665,
+          0.5525588466033483,
+          0.41070498437939046,
+          0.27124999693706525,
+          0.1945803001471888,
+          0.15680437740172648
+        ],
+        "peak_frequency_Hz": 120,
+        "workpoint_valid": true,
+        "mean_bus_V": 197.30364777626335,
+        "peak_to_Rd": 1.7442182721252013,
+        "comparisons": [
+          {
+            "metric": "恒等效阻抗方法峰值 / Rd",
+            "source": {
+              "pdf_page": 8,
+              "location": "Fig. 13 及降压实验",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 1.9,
+            "measured": 1.7442182721252013,
+            "error": -0.1557817278747986,
+            "tolerance_abs": 0.12,
+            "unit": "倍",
+            "pass": false
+          }
+        ]
+      }
+    },
+    {
+      "case": "fig13-il-lowpass",
+      "dt_s": 2e-06,
+      "coarse": {
+        "frequencies_Hz": [
+          10,
+          20,
+          40,
+          60,
+          80,
+          100,
+          120,
+          140,
+          160,
+          180,
+          200,
+          250,
+          320,
+          400,
+          500,
+          750,
+          1000,
+          1250,
+          1500,
+          2000,
+          2500,
+          3000,
+          4000,
+          5000
+        ],
+        "magnitude_ohm": [
+          1.3388532769825905,
+          1.350304282331335,
+          1.3291234530364302,
+          1.2826537758143348,
+          1.2453782515164535,
+          1.2204882586036088,
+          1.204350514905642,
+          1.1938268542385269,
+          1.1869171851690978,
+          1.1824084766007905,
+          1.1795591864743566,
+          1.177039573449237,
+          1.1799593695149215,
+          1.188831855075006,
+          1.2060657872416785,
+          1.271779257339721,
+          1.3247422215988278,
+          1.2158203388455555,
+          0.9280858281347946,
+          0.5058669072439521,
+          0.34258038736755947,
+          0.26822080944920723,
+          0.19588645389670076,
+          0.156961857676976
+        ],
+        "peak_frequency_Hz": 20,
+        "workpoint_valid": true,
+        "mean_bus_V": 197.30364815200926,
+        "peak_to_Rd": 1.0152663776927329,
+        "comparisons": []
+      },
+      "half_step": {
+        "frequencies_Hz": [
+          10,
+          20,
+          40,
+          60,
+          80,
+          100,
+          120,
+          140,
+          160,
+          180,
+          200,
+          250,
+          320,
+          400,
+          500,
+          750,
+          1000,
+          1250,
+          1500,
+          2000,
+          2500,
+          3000,
+          4000,
+          5000
+        ],
+        "magnitude_ohm": [
+          1.33885312978343,
+          1.3503025843677865,
+          1.3291140483413992,
+          1.282640120423447,
+          1.2453681501872103,
+          1.2204884566913836,
+          1.2043663841472656,
+          1.1938628607922401,
+          1.1869772233070757,
+          1.182496048493691,
+          1.1796774854545862,
+          1.1772469473729226,
+          1.1803144170877728,
+          1.1893727144916744,
+          1.2068235669340999,
+          1.2724122100426098,
+          1.3226044900127383,
+          1.2102317929647537,
+          0.9246022868802842,
+          0.5063394088631883,
+          0.3431912743128496,
+          0.26857949617159205,
+          0.19599314038267646,
+          0.15699970375091749
+        ],
+        "peak_frequency_Hz": 20,
+        "workpoint_valid": true,
+        "mean_bus_V": 197.30364815218138,
+        "peak_to_Rd": 1.0152651010284108,
+        "comparisons": []
+      }
+    },
+    {
+      "case": "fig13-il-shaped",
+      "dt_s": 2e-06,
+      "coarse": {
+        "frequencies_Hz": [
+          10,
+          20,
+          40,
+          60,
+          80,
+          100,
+          120,
+          140,
+          160,
+          180,
+          200,
+          250,
+          320,
+          400,
+          500,
+          750,
+          1000,
+          1250,
+          1500,
+          2000,
+          2500,
+          3000,
+          4000,
+          5000
+        ],
+        "magnitude_ohm": [
+          1.3358737432095413,
+          1.3392228690313064,
+          1.295509828460486,
+          1.229654977768033,
+          1.1793789534170416,
+          1.146355337034553,
+          1.1252474884790762,
+          1.1117839727971763,
+          1.1032802145125435,
+          1.0981130258482443,
+          1.0952905553284025,
+          1.0949411651586265,
+          1.1044228246193548,
+          1.1247215225348925,
+          1.1618251773486465,
+          1.3065647440279717,
+          1.4502535734455815,
+          1.2989933001827731,
+          0.9273992841677043,
+          0.4968103221713757,
+          0.3408786779669059,
+          0.2681311409130811,
+          0.1959685915162239,
+          0.1569756204000031
+        ],
+        "peak_frequency_Hz": 1000,
+        "workpoint_valid": true,
+        "mean_bus_V": 197.30364816741823,
+        "peak_to_Rd": 1.0904162206357755,
+        "comparisons": []
+      },
+      "half_step": {
+        "frequencies_Hz": [
+          10,
+          20,
+          40,
+          60,
+          80,
+          100,
+          120,
+          140,
+          160,
+          180,
+          200,
+          250,
+          320,
+          400,
+          500,
+          750,
+          1000,
+          1250,
+          1500,
+          2000,
+          2500,
+          3000,
+          4000,
+          5000
+        ],
+        "magnitude_ohm": [
+          1.3358735859898698,
+          1.3392211724910754,
+          1.2955005707761178,
+          1.2296416879255598,
+          1.1793692893102932,
+          1.1463558761916481,
+          1.125263498182482,
+          1.111819885184029,
+          1.1033399507559847,
+          1.0982001721735486,
+          1.095408450550761,
+          1.0951492143387764,
+          1.1047840292881776,
+          1.125283282689284,
+          1.1626370465919045,
+          1.307251104510817,
+          1.4469375196380083,
+          1.2922528640144106,
+          0.9245715544706502,
+          0.49738169740714544,
+          0.34145006200760747,
+          0.26846841207840794,
+          0.19607378476769716,
+          0.1570140372546067
+        ],
+        "peak_frequency_Hz": 1000,
+        "workpoint_valid": true,
+        "mean_bus_V": 197.3036481676569,
+        "peak_to_Rd": 1.0879229470962468,
+        "comparisons": []
+      }
+    },
+    {
+      "case": "pwm-step-constant-1200W",
+      "dt_s": 5e-07,
+      "coarse": {
+        "workpoint_valid": true,
+        "prior_bus_V": 197.09480988405988,
+        "loaded_bus_V": 194.31963786658812,
+        "min_bus_V": 192.3802223274113,
+        "steady_change_V": 2.7751720174717605,
+        "maximum_change_V": 4.714587556648581,
+        "comparisons": [
+          {
+            "metric": "母线最终电压下降",
+            "source": {
+              "pdf_page": 8,
+              "location": "Fig. 13 及降压实验",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 2.9,
+            "measured": 2.7751720174717605,
+            "error": -0.12482798252823946,
+            "tolerance_abs": 0.15,
+            "unit": "V",
+            "pass": true
+          },
+          {
+            "metric": "暂态最大下陷，低前置负载档",
+            "source": {
+              "pdf_page": 8,
+              "location": "Fig. 13 及降压实验",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 5.5,
+            "measured": 4.714587556648581,
+            "error": -0.7854124433514187,
+            "tolerance_abs": 0.5,
+            "unit": "V",
+            "pass": false
+          }
+        ]
+      },
+      "half_step": {
+        "workpoint_valid": true,
+        "prior_bus_V": 197.08149881217903,
+        "loaded_bus_V": 194.34551554287344,
+        "min_bus_V": 192.3822828744881,
+        "steady_change_V": 2.735983269305592,
+        "maximum_change_V": 4.699215937690923,
+        "comparisons": [
+          {
+            "metric": "母线最终电压下降",
+            "source": {
+              "pdf_page": 8,
+              "location": "Fig. 13 及降压实验",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 2.9,
+            "measured": 2.735983269305592,
+            "error": -0.1640167306944078,
+            "tolerance_abs": 0.15,
+            "unit": "V",
+            "pass": false
+          },
+          {
+            "metric": "暂态最大下陷，低前置负载档",
+            "source": {
+              "pdf_page": 8,
+              "location": "Fig. 13 及降压实验",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 5.5,
+            "measured": 4.699215937690923,
+            "error": -0.8007840623090772,
+            "tolerance_abs": 0.5,
+            "unit": "V",
+            "pass": false
+          }
+        ]
+      }
+    },
+    {
+      "case": "pwm-step-constant-2400W",
+      "dt_s": 5e-07,
+      "coarse": {
+        "workpoint_valid": true,
+        "prior_bus_V": 194.3207479503442,
+        "loaded_bus_V": 191.46565671224494,
+        "min_bus_V": 189.4747275310785,
+        "steady_change_V": 2.855091238099277,
+        "maximum_change_V": 4.846020419265699,
+        "comparisons": [
+          {
+            "metric": "母线最终电压下降",
+            "source": {
+              "pdf_page": 8,
+              "location": "Fig. 13 及降压实验",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 2.9,
+            "measured": 2.855091238099277,
+            "error": -0.044908761900722904,
+            "tolerance_abs": 0.15,
+            "unit": "V",
+            "pass": true
+          },
+          {
+            "metric": "暂态最大下陷，低前置负载档",
+            "source": {
+              "pdf_page": 8,
+              "location": "Fig. 13 及降压实验",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 5.5,
+            "measured": 4.846020419265699,
+            "error": -0.6539795807343012,
+            "tolerance_abs": 0.5,
+            "unit": "V",
+            "pass": false
+          }
+        ]
+      },
+      "half_step": {
+        "workpoint_valid": true,
+        "prior_bus_V": 194.34712886875096,
+        "loaded_bus_V": 191.49178146983232,
+        "min_bus_V": 189.4230431028686,
+        "steady_change_V": 2.8553473989186386,
+        "maximum_change_V": 4.924085765882353,
+        "comparisons": [
+          {
+            "metric": "母线最终电压下降",
+            "source": {
+              "pdf_page": 8,
+              "location": "Fig. 13 及降压实验",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 2.9,
+            "measured": 2.8553473989186386,
+            "error": -0.044652601081361265,
+            "tolerance_abs": 0.15,
+            "unit": "V",
+            "pass": true
+          },
+          {
+            "metric": "暂态最大下陷，低前置负载档",
+            "source": {
+              "pdf_page": 8,
+              "location": "Fig. 13 及降压实验",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 5.5,
+            "measured": 4.924085765882353,
+            "error": -0.5759142341176471,
+            "tolerance_abs": 0.5,
+            "unit": "V",
+            "pass": false
+          }
+        ]
+      }
+    },
+    {
+      "case": "step-constant-0W",
+      "dt_s": 2e-06,
+      "coarse": {
+        "workpoint_valid": true,
+        "prior_bus_V": 200.0000000000023,
+        "loaded_bus_V": 197.30364845019508,
+        "min_bus_V": 195.60397774143254,
+        "steady_change_V": 2.6963515498072184,
+        "maximum_change_V": 4.396022258569758,
+        "comparisons": [
+          {
+            "metric": "母线最终电压下降",
+            "source": {
+              "pdf_page": 8,
+              "location": "Fig. 13 及降压实验",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 2.9,
+            "measured": 2.6963515498072184,
+            "error": -0.20364845019278155,
+            "tolerance_abs": 0.15,
+            "unit": "V",
+            "pass": false
+          },
+          {
+            "metric": "暂态最大下陷，低前置负载档",
+            "source": {
+              "pdf_page": 8,
+              "location": "Fig. 13 及降压实验",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 5.5,
+            "measured": 4.396022258569758,
+            "error": -1.103977741430242,
+            "tolerance_abs": 0.5,
+            "unit": "V",
+            "pass": false
+          }
+        ]
+      },
+      "half_step": {
+        "workpoint_valid": true,
+        "prior_bus_V": 199.99999999999997,
+        "loaded_bus_V": 197.30364845019295,
+        "min_bus_V": 195.60363288761212,
+        "steady_change_V": 2.6963515498070194,
+        "maximum_change_V": 4.39636711238785,
+        "comparisons": [
+          {
+            "metric": "母线最终电压下降",
+            "source": {
+              "pdf_page": 8,
+              "location": "Fig. 13 及降压实验",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 2.9,
+            "measured": 2.6963515498070194,
+            "error": -0.2036484501929805,
+            "tolerance_abs": 0.15,
+            "unit": "V",
+            "pass": false
+          },
+          {
+            "metric": "暂态最大下陷，低前置负载档",
+            "source": {
+              "pdf_page": 8,
+              "location": "Fig. 13 及降压实验",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 5.5,
+            "measured": 4.39636711238785,
+            "error": -1.1036328876121502,
+            "tolerance_abs": 0.5,
+            "unit": "V",
+            "pass": false
+          }
+        ]
+      }
+    },
+    {
+      "case": "step-constant-1200W",
+      "dt_s": 2e-06,
+      "coarse": {
+        "workpoint_valid": true,
+        "prior_bus_V": 197.30365622782622,
+        "loaded_bus_V": 194.53041839341282,
+        "min_bus_V": 192.74378928658504,
+        "steady_change_V": 2.7732378344134077,
+        "maximum_change_V": 4.559866941241182,
+        "comparisons": [
+          {
+            "metric": "母线最终电压下降",
+            "source": {
+              "pdf_page": 8,
+              "location": "Fig. 13 及降压实验",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 2.9,
+            "measured": 2.7732378344134077,
+            "error": -0.12676216558659226,
+            "tolerance_abs": 0.15,
+            "unit": "V",
+            "pass": true
+          },
+          {
+            "metric": "暂态最大下陷，低前置负载档",
+            "source": {
+              "pdf_page": 8,
+              "location": "Fig. 13 及降压实验",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 5.5,
+            "measured": 4.559866941241182,
+            "error": -0.9401330587588177,
+            "tolerance_abs": 0.5,
+            "unit": "V",
+            "pass": false
+          }
+        ]
+      },
+      "half_step": {
+        "workpoint_valid": true,
+        "prior_bus_V": 197.3036523374361,
+        "loaded_bus_V": 194.5304183934118,
+        "min_bus_V": 192.7434788145803,
+        "steady_change_V": 2.773233944024298,
+        "maximum_change_V": 4.560173522855791,
+        "comparisons": [
+          {
+            "metric": "母线最终电压下降",
+            "source": {
+              "pdf_page": 8,
+              "location": "Fig. 13 及降压实验",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 2.9,
+            "measured": 2.773233944024298,
+            "error": -0.12676605597570179,
+            "tolerance_abs": 0.15,
+            "unit": "V",
+            "pass": true
+          },
+          {
+            "metric": "暂态最大下陷，低前置负载档",
+            "source": {
+              "pdf_page": 8,
+              "location": "Fig. 13 及降压实验",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 5.5,
+            "measured": 4.560173522855791,
+            "error": -0.9398264771442086,
+            "tolerance_abs": 0.5,
+            "unit": "V",
+            "pass": false
+          }
+        ]
+      }
+    },
+    {
+      "case": "step-constant-2400W",
+      "dt_s": 2e-06,
+      "coarse": {
+        "workpoint_valid": true,
+        "prior_bus_V": 194.5304336688991,
+        "loaded_bus_V": 191.67333309936706,
+        "min_bus_V": 189.7887136073139,
+        "steady_change_V": 2.8571005695320366,
+        "maximum_change_V": 4.741720061585198,
+        "comparisons": [
+          {
+            "metric": "母线最终电压下降",
+            "source": {
+              "pdf_page": 8,
+              "location": "Fig. 13 及降压实验",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 2.9,
+            "measured": 2.8571005695320366,
+            "error": -0.042899430467963295,
+            "tolerance_abs": 0.15,
+            "unit": "V",
+            "pass": true
+          },
+          {
+            "metric": "暂态最大下陷，低前置负载档",
+            "source": {
+              "pdf_page": 8,
+              "location": "Fig. 13 及降压实验",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 5.5,
+            "measured": 4.741720061585198,
+            "error": -0.7582799384148018,
+            "tolerance_abs": 0.5,
+            "unit": "V",
+            "pass": false
+          }
+        ]
+      },
+      "half_step": {
+        "workpoint_valid": true,
+        "prior_bus_V": 194.53042603260187,
+        "loaded_bus_V": 191.67333309937143,
+        "min_bus_V": 189.7884449214968,
+        "steady_change_V": 2.857092933230433,
+        "maximum_change_V": 4.741981111105076,
+        "comparisons": [
+          {
+            "metric": "母线最终电压下降",
+            "source": {
+              "pdf_page": 8,
+              "location": "Fig. 13 及降压实验",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 2.9,
+            "measured": 2.857092933230433,
+            "error": -0.04290706676956679,
+            "tolerance_abs": 0.15,
+            "unit": "V",
+            "pass": true
+          },
+          {
+            "metric": "暂态最大下陷，低前置负载档",
+            "source": {
+              "pdf_page": 8,
+              "location": "Fig. 13 及降压实验",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 5.5,
+            "measured": 4.741981111105076,
+            "error": -0.7580188888949237,
+            "tolerance_abs": 0.5,
+            "unit": "V",
+            "pass": false
+          }
+        ]
+      }
+    },
+    {
+      "case": "step-constant-3600W",
+      "dt_s": 2e-06,
+      "coarse": {
+        "workpoint_valid": true,
+        "prior_bus_V": 191.6733554942175,
+        "loaded_bus_V": 188.72429205951013,
+        "min_bus_V": 186.72835366916993,
+        "steady_change_V": 2.9490634347073694,
+        "maximum_change_V": 4.945001825047569,
+        "comparisons": [
+          {
+            "metric": "母线最终电压下降",
+            "source": {
+              "pdf_page": 8,
+              "location": "Fig. 13 及降压实验",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 2.9,
+            "measured": 2.9490634347073694,
+            "error": 0.04906343470736951,
+            "tolerance_abs": 0.15,
+            "unit": "V",
+            "pass": true
+          },
+          {
+            "metric": "暂态最大下陷，低前置负载档",
+            "source": {
+              "pdf_page": 8,
+              "location": "Fig. 13 及降压实验",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 5.5,
+            "measured": 4.945001825047569,
+            "error": -0.5549981749524306,
+            "tolerance_abs": 0.5,
+            "unit": "V",
+            "pass": false
+          }
+        ]
+      },
+      "half_step": {
+        "workpoint_valid": true,
+        "prior_bus_V": 191.673344301353,
+        "loaded_bus_V": 188.72429205951627,
+        "min_bus_V": 186.7281350103262,
+        "steady_change_V": 2.949052241836739,
+        "maximum_change_V": 4.945209291026799,
+        "comparisons": [
+          {
+            "metric": "母线最终电压下降",
+            "source": {
+              "pdf_page": 8,
+              "location": "Fig. 13 及降压实验",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 2.9,
+            "measured": 2.949052241836739,
+            "error": 0.049052241836739174,
+            "tolerance_abs": 0.15,
+            "unit": "V",
+            "pass": true
+          },
+          {
+            "metric": "暂态最大下陷，低前置负载档",
+            "source": {
+              "pdf_page": 8,
+              "location": "Fig. 13 及降压实验",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 5.5,
+            "measured": 4.945209291026799,
+            "error": -0.5547907089732007,
+            "tolerance_abs": 0.5,
+            "unit": "V",
+            "pass": false
+          }
+        ]
+      }
+    },
+    {
+      "case": "timing-1-constant-0W",
+      "dt_s": 2e-06,
+      "coarse": {
+        "workpoint_valid": true,
+        "prior_bus_V": 199.8926252816451,
+        "loaded_bus_V": 197.32954772557068,
+        "min_bus_V": 189.64032068137203,
+        "steady_change_V": 2.5630775560744326,
+        "maximum_change_V": 10.252304600273078,
+        "comparisons": [
+          {
+            "metric": "母线最终电压下降",
+            "source": {
+              "pdf_page": 8,
+              "location": "Fig. 13 及降压实验",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 2.9,
+            "measured": 2.5630775560744326,
+            "error": -0.33692244392556736,
+            "tolerance_abs": 0.15,
+            "unit": "V",
+            "pass": false
+          },
+          {
+            "metric": "暂态最大下陷，低前置负载档",
+            "source": {
+              "pdf_page": 8,
+              "location": "Fig. 13 及降压实验",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 5.5,
+            "measured": 10.252304600273078,
+            "error": 4.752304600273078,
+            "tolerance_abs": 0.5,
+            "unit": "V",
+            "pass": false
+          }
+        ]
+      },
+      "half_step": {
+        "workpoint_valid": true,
+        "prior_bus_V": 199.99999999253265,
+        "loaded_bus_V": 197.24537404700092,
+        "min_bus_V": 190.3345754813615,
+        "steady_change_V": 2.7546259455317283,
+        "maximum_change_V": 9.665424511171153,
+        "comparisons": [
+          {
+            "metric": "母线最终电压下降",
+            "source": {
+              "pdf_page": 8,
+              "location": "Fig. 13 及降压实验",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 2.9,
+            "measured": 2.7546259455317283,
+            "error": -0.14537405446827156,
+            "tolerance_abs": 0.15,
+            "unit": "V",
+            "pass": true
+          },
+          {
+            "metric": "暂态最大下陷，低前置负载档",
+            "source": {
+              "pdf_page": 8,
+              "location": "Fig. 13 及降压实验",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 5.5,
+            "measured": 9.665424511171153,
+            "error": 4.165424511171153,
+            "tolerance_abs": 0.5,
+            "unit": "V",
+            "pass": false
+          }
+        ]
+      }
+    },
+    {
+      "case": "timing-1-constant-1200W",
+      "dt_s": 2e-06,
+      "coarse": {
+        "workpoint_valid": true,
+        "prior_bus_V": 197.59076682394073,
+        "loaded_bus_V": 194.4950354586351,
+        "min_bus_V": 187.79405265811002,
+        "steady_change_V": 3.0957313653056246,
+        "maximum_change_V": 9.796714165830707,
+        "comparisons": [
+          {
+            "metric": "母线最终电压下降",
+            "source": {
+              "pdf_page": 8,
+              "location": "Fig. 13 及降压实验",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 2.9,
+            "measured": 3.0957313653056246,
+            "error": 0.19573136530562474,
+            "tolerance_abs": 0.15,
+            "unit": "V",
+            "pass": false
+          },
+          {
+            "metric": "暂态最大下陷，低前置负载档",
+            "source": {
+              "pdf_page": 8,
+              "location": "Fig. 13 及降压实验",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 5.5,
+            "measured": 9.796714165830707,
+            "error": 4.296714165830707,
+            "tolerance_abs": 0.5,
+            "unit": "V",
+            "pass": false
+          }
+        ]
+      },
+      "half_step": {
+        "workpoint_valid": true,
+        "prior_bus_V": 197.26637511130434,
+        "loaded_bus_V": 194.600634853619,
+        "min_bus_V": 187.97272477973303,
+        "steady_change_V": 2.665740257685343,
+        "maximum_change_V": 9.293650331571314,
+        "comparisons": [
+          {
+            "metric": "母线最终电压下降",
+            "source": {
+              "pdf_page": 8,
+              "location": "Fig. 13 及降压实验",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 2.9,
+            "measured": 2.665740257685343,
+            "error": -0.23425974231465707,
+            "tolerance_abs": 0.15,
+            "unit": "V",
+            "pass": false
+          },
+          {
+            "metric": "暂态最大下陷，低前置负载档",
+            "source": {
+              "pdf_page": 8,
+              "location": "Fig. 13 及降压实验",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 5.5,
+            "measured": 9.293650331571314,
+            "error": 3.793650331571314,
+            "tolerance_abs": 0.5,
+            "unit": "V",
+            "pass": false
+          }
+        ]
+      }
+    },
+    {
+      "case": "timing-1-constant-2400W",
+      "dt_s": 2e-06,
+      "coarse": {
+        "workpoint_valid": true,
+        "prior_bus_V": 194.70745993724256,
+        "loaded_bus_V": 191.6344165524567,
+        "min_bus_V": 184.54676253855948,
+        "steady_change_V": 3.073043384785848,
+        "maximum_change_V": 10.160697398683084,
+        "comparisons": [
+          {
+            "metric": "母线最终电压下降",
+            "source": {
+              "pdf_page": 8,
+              "location": "Fig. 13 及降压实验",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 2.9,
+            "measured": 3.073043384785848,
+            "error": 0.1730433847858479,
+            "tolerance_abs": 0.15,
+            "unit": "V",
+            "pass": false
+          },
+          {
+            "metric": "暂态最大下陷，低前置负载档",
+            "source": {
+              "pdf_page": 8,
+              "location": "Fig. 13 及降压实验",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 5.5,
+            "measured": 10.160697398683084,
+            "error": 4.660697398683084,
+            "tolerance_abs": 0.5,
+            "unit": "V",
+            "pass": false
+          }
+        ]
+      },
+      "half_step": {
+        "workpoint_valid": true,
+        "prior_bus_V": 194.50249479177756,
+        "loaded_bus_V": 191.76224726296095,
+        "min_bus_V": 184.78392557821084,
+        "steady_change_V": 2.74024752881661,
+        "maximum_change_V": 9.718569213566724,
+        "comparisons": [
+          {
+            "metric": "母线最终电压下降",
+            "source": {
+              "pdf_page": 8,
+              "location": "Fig. 13 及降压实验",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 2.9,
+            "measured": 2.74024752881661,
+            "error": -0.15975247118338975,
+            "tolerance_abs": 0.15,
+            "unit": "V",
+            "pass": false
+          },
+          {
+            "metric": "暂态最大下陷，低前置负载档",
+            "source": {
+              "pdf_page": 8,
+              "location": "Fig. 13 及降压实验",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 5.5,
+            "measured": 9.718569213566724,
+            "error": 4.218569213566724,
+            "tolerance_abs": 0.5,
+            "unit": "V",
+            "pass": false
+          }
+        ]
+      }
+    },
+    {
+      "case": "timing-1-constant-3600W",
+      "dt_s": 2e-06,
+      "coarse": {
+        "workpoint_valid": true,
+        "prior_bus_V": 191.7159132649507,
+        "loaded_bus_V": 188.72946381893297,
+        "min_bus_V": 181.57443598220743,
+        "steady_change_V": 2.9864494460177298,
+        "maximum_change_V": 10.141477282743267,
+        "comparisons": [
+          {
+            "metric": "母线最终电压下降",
+            "source": {
+              "pdf_page": 8,
+              "location": "Fig. 13 及降压实验",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 2.9,
+            "measured": 2.9864494460177298,
+            "error": 0.08644944601772986,
+            "tolerance_abs": 0.15,
+            "unit": "V",
+            "pass": true
+          },
+          {
+            "metric": "暂态最大下陷，低前置负载档",
+            "source": {
+              "pdf_page": 8,
+              "location": "Fig. 13 及降压实验",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 5.5,
+            "measured": 10.141477282743267,
+            "error": 4.641477282743267,
+            "tolerance_abs": 0.5,
+            "unit": "V",
+            "pass": false
+          }
+        ]
+      },
+      "half_step": {
+        "workpoint_valid": true,
+        "prior_bus_V": 191.53267295665964,
+        "loaded_bus_V": 188.81060498763904,
+        "min_bus_V": 181.36367576414722,
+        "steady_change_V": 2.7220679690205998,
+        "maximum_change_V": 10.168997192512421,
+        "comparisons": [
+          {
+            "metric": "母线最终电压下降",
+            "source": {
+              "pdf_page": 8,
+              "location": "Fig. 13 及降压实验",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 2.9,
+            "measured": 2.7220679690205998,
+            "error": -0.17793203097940014,
+            "tolerance_abs": 0.15,
+            "unit": "V",
+            "pass": false
+          },
+          {
+            "metric": "暂态最大下陷，低前置负载档",
+            "source": {
+              "pdf_page": 8,
+              "location": "Fig. 13 及降压实验",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 5.5,
+            "measured": 10.168997192512421,
+            "error": 4.668997192512421,
+            "tolerance_abs": 0.5,
+            "unit": "V",
+            "pass": false
+          }
+        ]
+      }
+    }
+  ]
+}

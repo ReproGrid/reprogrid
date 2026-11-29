@@ -1,0 +1,722 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "RFPSC · 1 pu · RFPSC · normalized · 700 V",
+  "parts": [
+    {
+      "id": "GRID",
+      "kind": "sequenceSource",
+      "model": "sequenceSource@1.0.0",
+      "x": 1130,
+      "y": 160,
+      "rotate": 0,
+      "params": {
+        "f": 50,
+        "pos": 326.5986323710904,
+        "neg": 0,
+        "zero": 0,
+        "pp": 90,
+        "np": 0,
+        "zp": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "RN",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 1130,
+      "y": 355,
+      "rotate": 90,
+      "params": {
+        "r": 100000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "IA",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 710,
+      "y": 80,
+      "rotate": 0,
+      "params": {
+        "l": 0.040107045659157625,
+        "r": 0,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "VPA",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 610,
+      "y": 117,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "VGA",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 1000,
+      "y": 125,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "IB",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 710,
+      "y": 176,
+      "rotate": 0,
+      "params": {
+        "l": 0.040107045659157625,
+        "r": 0,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "VPB",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 610,
+      "y": 213,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "VGB",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 1000,
+      "y": 221,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "IC",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 710,
+      "y": 272,
+      "rotate": 0,
+      "params": {
+        "l": 0.040107045659157625,
+        "r": 0,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "VPC",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 610,
+      "y": 309,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "VGC",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 1000,
+      "y": 317,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "ANGLEZ",
+      "kind": "delay",
+      "model": "delay@1.0.0",
+      "x": 439,
+      "y": 440,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000125,
+        "initial": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "TH",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 609,
+      "y": 455,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000125,
+        "nin": 1,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=314.1592653589793*t+in[0];"
+    },
+    {
+      "id": "IDQ",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 468,
+      "y": 600,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000125,
+        "nin": 4,
+        "nout": 2
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=(2*in[0]-in[1]-in[2])/3;state[1]=(in[1]-in[2])/sqrt(3);out[0]=state[0]*cos(in[3])+state[1]*sin(in[3]);out[1]=-state[0]*sin(in[3])+state[1]*cos(in[3]);\nout[0]=out[0]/25.88010819142764;\nout[1]=out[1]/25.88010819142764;"
+    },
+    {
+      "id": "VMAVGA",
+      "kind": "intervalMean",
+      "model": "intervalMean@1.0.0",
+      "x": 331,
+      "y": 1115,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00025,
+        "phase": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "VMAVGB",
+      "kind": "intervalMean",
+      "model": "intervalMean@1.0.0",
+      "x": 331,
+      "y": 1175,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00025,
+        "phase": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "VMAVGC",
+      "kind": "intervalMean",
+      "model": "intervalMean@1.0.0",
+      "x": 331,
+      "y": 1235,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00025,
+        "phase": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "PQ",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 170,
+      "y": 895,
+      "rotate": 0,
+      "params": {
+        "ts": 0.0000625,
+        "nin": 6,
+        "nout": 2
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=(2*in[0]-in[1]-in[2])/3;state[1]=(in[1]-in[2])/sqrt(3);state[2]=(2*in[3]-in[4]-in[5])/3;state[3]=(in[4]-in[5])/sqrt(3);out[0]=0.00011830948139131674*(state[0]*state[2]+state[1]*state[3]);out[1]=0.00011830948139131674*(state[1]*state[2]-state[0]*state[3]);"
+    },
+    {
+      "id": "P",
+      "kind": "lpf",
+      "model": "lpf@1.0.0",
+      "x": 325,
+      "y": 1025,
+      "rotate": 0,
+      "params": {
+        "w": 2500,
+        "initial": 0
+      },
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "Q",
+      "kind": "lpf",
+      "model": "lpf@1.0.0",
+      "x": 325,
+      "y": 1097,
+      "rotate": 0,
+      "params": {
+        "w": 2500,
+        "initial": 0
+      },
+      "record": false,
+      "unit": "pu"
+    },
+    {
+      "id": "REF",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 100,
+      "y": 545,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000125,
+        "nin": 0,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=t<.2?0:t<.4?.4:t<.6?.8:t<.8?1:0;"
+    },
+    {
+      "id": "PSC",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 780,
+      "y": 550,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000125,
+        "nin": 4,
+        "nout": 4
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=state[0]+Ts*62.83185307179586*(state[4]-state[5]);\nstate[1]=state[1]+0.003919290271836684*(state[6]-state[1]);\nstate[2]=state[2]+0.003919290271836684*(state[7]-state[2]);\nstate[4]=in[0];\nstate[5]=in[1];\nstate[6]=in[2];\nstate[7]=in[3];\nout[0]=state[0];\nout[1]=1+0.2*(in[0]-in[2]);\nout[2]=0.2*(state[2]-in[3]);\nout[3]=in[1];\nstate[10]=out[1];\nstate[11]=out[2];"
+    },
+    {
+      "id": "MOD",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 1110,
+      "y": 565,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000125,
+        "nin": 3,
+        "nout": 3
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=in[0]*cos(in[2]+0-0)-in[1]*sin(in[2]+0-0);\nstate[1]=in[0]*cos(in[2]+0-2.0943951023931953)-in[1]*sin(in[2]+0-2.0943951023931953);\nstate[2]=in[0]*cos(in[2]+0-4.1887902047863905)-in[1]*sin(in[2]+0-4.1887902047863905);state[3]=(fmax(state[0],fmax(state[1],state[2]))+fmin(state[0],fmin(state[1],state[2])))/2;out[0]=clamp(.5+(state[0]-state[3])*0.46656947481584343,0,1);\nout[1]=clamp(.5+(state[1]-state[3])*0.46656947481584343,0,1);\nout[2]=clamp(.5+(state[2]-state[3])*0.46656947481584343,0,1);"
+    },
+    {
+      "id": "BUS",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 40,
+      "y": 96,
+      "rotate": 90,
+      "params": {
+        "v": 700
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 40,
+      "y": 360,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BR",
+      "kind": "twoLevel",
+      "model": "twoLevel@1.0.0",
+      "x": 240,
+      "y": 128,
+      "rotate": 0,
+      "params": {
+        "legs": 3,
+        "level": 1,
+        "external": 0,
+        "f": 4000,
+        "phase": 0,
+        "sampling": 2,
+        "dead": 0,
+        "comp": 1,
+        "device": 0,
+        "ron": 0.000001,
+        "roff": 1000000000,
+        "vf": 0,
+        "vce": 0.8,
+        "mid": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DELTA",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1200,
+      "y": 690,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "rad"
+    },
+    {
+      "id": "I_PHASE_A",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1200,
+      "y": 755,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "POLE_A",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1110,
+      "y": 980,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    }
+  ],
+  "wires": [
+    {
+      "a": "PSC.y0",
+      "b": "ANGLEZ.u",
+      "via": [],
+      "signalLabel": "PSC.y0"
+    },
+    {
+      "a": "ANGLEZ.y",
+      "b": "TH.u0",
+      "via": [],
+      "signalLabel": "ANGLEZ.y"
+    },
+    {
+      "a": "IA.y",
+      "b": "IDQ.u0",
+      "via": [],
+      "signalLabel": "IA.y"
+    },
+    {
+      "a": "IB.y",
+      "b": "IDQ.u1",
+      "via": [],
+      "signalLabel": "IB.y"
+    },
+    {
+      "a": "IC.y",
+      "b": "IDQ.u2",
+      "via": [],
+      "signalLabel": "IC.y"
+    },
+    {
+      "a": "TH.y0",
+      "b": "IDQ.u3",
+      "via": [],
+      "signalLabel": "TH.y0"
+    },
+    {
+      "a": "VPA.y",
+      "b": "VMAVGA.u",
+      "via": [],
+      "signalLabel": "VPA.y"
+    },
+    {
+      "a": "VPB.y",
+      "b": "VMAVGB.u",
+      "via": [],
+      "signalLabel": "VPB.y"
+    },
+    {
+      "a": "VPC.y",
+      "b": "VMAVGC.u",
+      "via": [],
+      "signalLabel": "VPC.y"
+    },
+    {
+      "a": "VMAVGA.y",
+      "b": "PQ.u0",
+      "via": [],
+      "signalLabel": "VMAVGA.y"
+    },
+    {
+      "a": "VMAVGB.y",
+      "b": "PQ.u1",
+      "via": [],
+      "signalLabel": "VMAVGB.y"
+    },
+    {
+      "a": "VMAVGC.y",
+      "b": "PQ.u2",
+      "via": [],
+      "signalLabel": "VMAVGC.y"
+    },
+    {
+      "a": "IA.y",
+      "b": "PQ.u3",
+      "via": [],
+      "signalLabel": "IA.y"
+    },
+    {
+      "a": "IB.y",
+      "b": "PQ.u4",
+      "via": [],
+      "signalLabel": "IB.y"
+    },
+    {
+      "a": "IC.y",
+      "b": "PQ.u5",
+      "via": [],
+      "signalLabel": "IC.y"
+    },
+    {
+      "a": "PQ.y0",
+      "b": "P.u",
+      "via": [],
+      "signalLabel": "PQ.y0"
+    },
+    {
+      "a": "PQ.y1",
+      "b": "Q.u",
+      "via": [],
+      "signalLabel": "PQ.y1"
+    },
+    {
+      "a": "REF.y0",
+      "b": "PSC.u0",
+      "via": [],
+      "signalLabel": "REF.y0"
+    },
+    {
+      "a": "P.y",
+      "b": "PSC.u1",
+      "via": [],
+      "signalLabel": "P.y"
+    },
+    {
+      "a": "IDQ.y0",
+      "b": "PSC.u2",
+      "via": [],
+      "signalLabel": "IDQ.y0"
+    },
+    {
+      "a": "IDQ.y1",
+      "b": "PSC.u3",
+      "via": [],
+      "signalLabel": "IDQ.y1"
+    },
+    {
+      "a": "PSC.y1",
+      "b": "MOD.u0",
+      "via": [],
+      "signalLabel": "PSC.y1"
+    },
+    {
+      "a": "PSC.y2",
+      "b": "MOD.u1",
+      "via": [],
+      "signalLabel": "PSC.y2"
+    },
+    {
+      "a": "TH.y0",
+      "b": "MOD.u2",
+      "via": [],
+      "signalLabel": "TH.y0"
+    },
+    {
+      "a": "MOD.y0",
+      "b": "BR.ga",
+      "via": [],
+      "signalLabel": "MOD.y0"
+    },
+    {
+      "a": "MOD.y1",
+      "b": "BR.gb",
+      "via": [],
+      "signalLabel": "MOD.y1"
+    },
+    {
+      "a": "MOD.y2",
+      "b": "BR.gc",
+      "via": [],
+      "signalLabel": "MOD.y2"
+    },
+    {
+      "a": "PSC.y0",
+      "b": "DELTA.u",
+      "via": [],
+      "signalLabel": "PSC.y0"
+    },
+    {
+      "a": "IA.y",
+      "b": "I_PHASE_A.u",
+      "via": [],
+      "signalLabel": "IA.y"
+    },
+    {
+      "a": "GRID.a",
+      "b": "VGA.p",
+      "via": []
+    },
+    {
+      "a": "VGA.p",
+      "b": "IA.n",
+      "via": []
+    },
+    {
+      "a": "GRID.b",
+      "b": "VGB.p",
+      "via": []
+    },
+    {
+      "a": "VGB.p",
+      "b": "IB.n",
+      "via": []
+    },
+    {
+      "a": "GRID.c",
+      "b": "VGC.p",
+      "via": []
+    },
+    {
+      "a": "VGC.p",
+      "b": "IC.n",
+      "via": []
+    },
+    {
+      "a": "GRID.n",
+      "b": "VGA.n",
+      "via": []
+    },
+    {
+      "a": "VGA.n",
+      "b": "VGB.n",
+      "via": []
+    },
+    {
+      "a": "VGB.n",
+      "b": "VGC.n",
+      "via": []
+    },
+    {
+      "a": "VGC.n",
+      "b": "RN.p",
+      "via": []
+    },
+    {
+      "a": "VGA.n",
+      "b": "VPA.n",
+      "via": []
+    },
+    {
+      "a": "VPA.n",
+      "b": "VPB.n",
+      "via": []
+    },
+    {
+      "a": "VPB.n",
+      "b": "VPC.n",
+      "via": []
+    },
+    {
+      "a": "RN.n",
+      "b": "GND.g",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "BUS.n",
+      "via": []
+    },
+    {
+      "a": "BUS.n",
+      "b": "BR.n",
+      "via": []
+    },
+    {
+      "a": "IA.p",
+      "b": "VPA.p",
+      "via": []
+    },
+    {
+      "a": "VPA.p",
+      "b": "BR.a",
+      "via": []
+    },
+    {
+      "a": "IB.p",
+      "b": "VPB.p",
+      "via": []
+    },
+    {
+      "a": "VPB.p",
+      "b": "BR.b",
+      "via": []
+    },
+    {
+      "a": "IC.p",
+      "b": "VPC.p",
+      "via": []
+    },
+    {
+      "a": "VPC.p",
+      "b": "BR.c",
+      "via": []
+    },
+    {
+      "a": "BUS.p",
+      "b": "BR.p",
+      "via": []
+    },
+    {
+      "a": "BR.va",
+      "b": "POLE_A.u",
+      "via": []
+    }
+  ],
+  "solver": {
+    "method": "be",
+    "dt": 0.000001953125,
+    "stop": 1,
+    "stride": 32,
+    "align": false
+  },
+  "paper": null,
+  "emtPaper": {
+    "number": 1,
+    "index": 0
+  },
+  "paperModelId": "2020_rfpsc"
+}

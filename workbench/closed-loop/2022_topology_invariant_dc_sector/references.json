@@ -1,0 +1,107 @@
+{
+  "citation": "Author manuscript arXiv:2011.06707, pages 6–9, 15; DOI 10.1109/TPWRS.2021.3110803.",
+  "network_interpretation": "The Fig. 4 load is the abstract second-order plant with local PI from Eqs. 22–23, realized by electrical analog integrators and linear controlled sources; it is distinct from the mesh buck regulators.",
+  "load_impedance": "Zload(jw) = (wn^2+K-w^2) + j (a*w-K/(Ti*w)), a=2*zeta*wn. The line admittance phase is -atan(tau*w).",
+  "component_boundary_derivation": "For w>0 and K below the load boundary the line and load admittances cannot be antiparallel: antiparallel requires Re Z<0 and Im Z=tau*w*Re Z<0. This demands w^2>wn^2+K and w^2<K/(a*Ti), impossible for K<=a*Ti*wn^2/(1-a*Ti). At equality both parts vanish at w=sqrt(wn^2+K), a pole of load admittance where a continuous common-sector rotation ceases. This is the Fig. 6 loss location.",
+  "network_boundary_derivation": "Eq. 26 gives s^3+(a+tau*R)s^2+(wn^2+K+R)s+K/Ti. At a simple imaginary-axis crossing (a+tau*R)*(wn^2+K+R)=K/Ti and w^2=wn^2+K+R.",
+  "analytic": {
+    "coupled_gain": 20.774491731423694,
+    "local_gain": 18.08366001854875,
+    "ratio": 0.8704742456440093,
+    "local_frequency_rad_s": 7.586967617098822,
+    "coupled_frequency_rad_s": 7.82642378968716
+  },
+  "R_sensitivity": [
+    {
+      "total_ohm": 0.1,
+      "coupled_gain": 18.340590582896557,
+      "local_gain": 18.08366001854875
+    },
+    {
+      "total_ohm": 0.5,
+      "coupled_gain": 19.394817293827057,
+      "local_gain": 18.08366001854875
+    },
+    {
+      "total_ohm": 1,
+      "coupled_gain": 20.774491731423694,
+      "local_gain": 18.08366001854875
+    },
+    {
+      "total_ohm": 1.5,
+      "coupled_gain": 22.226646361038387,
+      "local_gain": 18.08366001854875
+    },
+    {
+      "total_ohm": 2,
+      "coupled_gain": 23.755555849348834,
+      "local_gain": 18.08366001854875
+    }
+  ],
+  "mesh_links_and_dc_solution": {
+    "edges": [
+      [
+        1,
+        2,
+        0.9157205592760576
+      ],
+      [
+        2,
+        3,
+        0.8472340067536626
+      ],
+      [
+        3,
+        4,
+        0.9904093886039973
+      ],
+      [
+        1,
+        5,
+        0.7524589093897113
+      ],
+      [
+        2,
+        6,
+        0.9632837437832223
+      ],
+      [
+        3,
+        7,
+        0.7068751496469049
+      ],
+      [
+        4,
+        8,
+        0.8559766419065709
+      ],
+      [
+        5,
+        6,
+        0.8859107034281192
+      ],
+      [
+        6,
+        7,
+        0.979009993696084
+      ],
+      [
+        7,
+        8,
+        0.9117130630113781
+      ]
+    ],
+    "voltage_V": [
+      29.663347249060863,
+      29.513781265853392,
+      29.51248987106359,
+      29.643647472456227,
+      30.0,
+      29.63017723934725,
+      29.617584838804607,
+      30.0
+    ],
+    "lengths": "km, independent truncated realization from Appendix A, RNG seed 2022"
+  },
+  "mesh_source": "Fig. 10 topology; Table I numerical parameters; Appendix A Eqs. 44–46. Independent lengths follow the stated normal sampling clipped to the Table I range, and each output reference is initialized to D times its own bus input voltage."
+}

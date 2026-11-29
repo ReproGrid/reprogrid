@@ -1,0 +1,584 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "Fig. 13 · switched line-voltage excitation at 10 kHz · nominal",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 55,
+      "y": 55,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DC",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 80,
+      "y": 220,
+      "rotate": 90,
+      "params": {
+        "v": 96
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "UPa",
+      "kind": "mos",
+      "model": "mos@1.0.0",
+      "x": 245,
+      "y": 215,
+      "rotate": 0,
+      "params": {
+        "ron": 0.00005,
+        "roff": 100000000,
+        "vf": 0.6
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LOWa",
+      "kind": "mos",
+      "model": "mos@1.0.0",
+      "x": 365,
+      "y": 215,
+      "rotate": 0,
+      "params": {
+        "ron": 0.00005,
+        "roff": 100000000,
+        "vf": 0.6
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Ia",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 540,
+      "y": 215,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "Pa",
+      "kind": "triPwm",
+      "model": "triPwm@1.0.0",
+      "x": 375,
+      "y": 280,
+      "rotate": 0,
+      "params": {
+        "f": 10000,
+        "phase": 0,
+        "sampling": 0,
+        "dead": 0,
+        "low": 0,
+        "startup": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Na",
+      "kind": "triPwm",
+      "model": "triPwm@1.0.0",
+      "x": 505,
+      "y": 280,
+      "rotate": 0,
+      "params": {
+        "f": 10000,
+        "phase": 0,
+        "sampling": 0,
+        "dead": 0,
+        "low": 1,
+        "startup": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Ua",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 675,
+      "y": 275,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "UPb",
+      "kind": "mos",
+      "model": "mos@1.0.0",
+      "x": 245,
+      "y": 375,
+      "rotate": 0,
+      "params": {
+        "ron": 0.00005,
+        "roff": 100000000,
+        "vf": 0.6
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LOWb",
+      "kind": "mos",
+      "model": "mos@1.0.0",
+      "x": 365,
+      "y": 375,
+      "rotate": 0,
+      "params": {
+        "ron": 0.00005,
+        "roff": 100000000,
+        "vf": 0.6
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Ib",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 540,
+      "y": 375,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "Pb",
+      "kind": "triPwm",
+      "model": "triPwm@1.0.0",
+      "x": 375,
+      "y": 440,
+      "rotate": 0,
+      "params": {
+        "f": 10000,
+        "phase": 0,
+        "sampling": 0,
+        "dead": 0,
+        "low": 0,
+        "startup": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Nb",
+      "kind": "triPwm",
+      "model": "triPwm@1.0.0",
+      "x": 505,
+      "y": 440,
+      "rotate": 0,
+      "params": {
+        "f": 10000,
+        "phase": 0,
+        "sampling": 0,
+        "dead": 0,
+        "low": 1,
+        "startup": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Ub",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 675,
+      "y": 435,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "UPc",
+      "kind": "mos",
+      "model": "mos@1.0.0",
+      "x": 245,
+      "y": 535,
+      "rotate": 0,
+      "params": {
+        "ron": 0.00005,
+        "roff": 100000000,
+        "vf": 0.6
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LOWc",
+      "kind": "mos",
+      "model": "mos@1.0.0",
+      "x": 365,
+      "y": 535,
+      "rotate": 0,
+      "params": {
+        "ron": 0.00005,
+        "roff": 100000000,
+        "vf": 0.6
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Ic",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 540,
+      "y": 535,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "Pc",
+      "kind": "triPwm",
+      "model": "triPwm@1.0.0",
+      "x": 375,
+      "y": 600,
+      "rotate": 0,
+      "params": {
+        "f": 10000,
+        "phase": 0,
+        "sampling": 0,
+        "dead": 0,
+        "low": 0,
+        "startup": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Nc",
+      "kind": "triPwm",
+      "model": "triPwm@1.0.0",
+      "x": 505,
+      "y": 600,
+      "rotate": 0,
+      "params": {
+        "f": 10000,
+        "phase": 0,
+        "sampling": 0,
+        "dead": 0,
+        "low": 1,
+        "startup": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Uc",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 675,
+      "y": 595,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "M",
+      "kind": "synchronousMotor",
+      "model": "synchronousMotor@1.0.0",
+      "x": 880,
+      "y": 385,
+      "rotate": 0,
+      "params": {
+        "rs": 0.009,
+        "ld": 0.00002,
+        "lq": 0.00004,
+        "flux": 0.021,
+        "we": 1507.9644737231006,
+        "angle": 0,
+        "shaftMode": 1,
+        "pairs": 4,
+        "j": 0.03,
+        "b": 0,
+        "w0": 376.99111843077515
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DYNO",
+      "kind": "speedSource",
+      "model": "speedSource@1.0.0",
+      "x": 1090,
+      "y": 385,
+      "rotate": 0,
+      "params": {
+        "value": 376.99111843077515
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "REF",
+      "kind": "mechRef",
+      "model": "mechRef@1.0.0",
+      "x": 1290,
+      "y": 385,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "FOC",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 720,
+      "y": 800,
+      "rotate": 0,
+      "params": {
+        "ts": 0.0001,
+        "nin": 4,
+        "nout": 3
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=(2*in[0]-in[1]-in[2])/3;\nstate[1]=(in[1]-in[2])/sqrt(3);\nstate[2]=cos(in[3]);\nstate[3]=sin(in[3]);\nstate[4]=state[0]*state[2]+state[1]*state[3];\nstate[5]=-state[0]*state[3]+state[1]*state[2];\nstate[6]=(t<0.025)?(-327.335184674274):(t<0.05)?(-140.6586409926663):(t<0.07500000000000001)?(20.311234748198473):(159.72109586104528);\nstate[7]=(t<0.025)?(320.6675263807454):(t<0.05)?(370.94314983381287):(t<0.07500000000000001)?(428.9321992929202):(496.0992163392106);\nstate[8]=state[6]-state[4];\nstate[9]=state[7]-state[5];\nstate[10]=clamp(state[10]+Ts*28.274333882308134*state[8],-45,45);\nstate[11]=clamp(state[11]+Ts*28.274333882308134*state[9],-45,45);\nstate[12]=state[10]+0.06283185307179587*state[8]-0.06031857894892403*state[5];\nstate[13]=state[11]+0.12566370614359174*state[9]+1507.9644737231006*(0.021+0.00002*state[4]);\nstate[14]=sqrt(state[12]*state[12]+state[13]*state[13]);\nstate[14]=(state[14]>55.42562584220408)?55.42562584220408/state[14]:1;\nstate[15]=in[3]+0.07539822368615504;\nstate[16]=state[14]*(state[12]*cos(state[15])-state[13]*sin(state[15]));\nstate[17]=state[14]*(state[12]*sin(state[15])+state[13]*cos(state[15]));\nstate[18]=-.5*state[16]+.8660254037844386*state[17];\nstate[19]=-.5*state[16]-.8660254037844386*state[17];\nstate[20]=.5*(fmax(state[16],fmax(state[18],state[19]))+fmin(state[16],fmin(state[18],state[19])));\nout[0]=clamp(.5+(state[16]-state[20])/96,0,1);\nout[1]=clamp(.5+(state[18]-state[20])/96,0,1);\nout[2]=clamp(.5+(state[19]-state[20])/96,0,1);"
+    },
+    {
+      "id": "TQ",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1100,
+      "y": 585,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "N m"
+    }
+  ],
+  "wires": [
+    {
+      "a": "FOC.y0",
+      "b": "Pa.d",
+      "via": []
+    },
+    {
+      "a": "FOC.y0",
+      "b": "Na.d",
+      "via": []
+    },
+    {
+      "a": "Pa.y",
+      "b": "UPa.g",
+      "via": []
+    },
+    {
+      "a": "Na.y",
+      "b": "LOWa.g",
+      "via": []
+    },
+    {
+      "a": "Ia.y",
+      "b": "FOC.u0",
+      "via": []
+    },
+    {
+      "a": "FOC.y1",
+      "b": "Pb.d",
+      "via": []
+    },
+    {
+      "a": "FOC.y1",
+      "b": "Nb.d",
+      "via": []
+    },
+    {
+      "a": "Pb.y",
+      "b": "UPb.g",
+      "via": []
+    },
+    {
+      "a": "Nb.y",
+      "b": "LOWb.g",
+      "via": []
+    },
+    {
+      "a": "Ib.y",
+      "b": "FOC.u1",
+      "via": []
+    },
+    {
+      "a": "FOC.y2",
+      "b": "Pc.d",
+      "via": []
+    },
+    {
+      "a": "FOC.y2",
+      "b": "Nc.d",
+      "via": []
+    },
+    {
+      "a": "Pc.y",
+      "b": "UPc.g",
+      "via": []
+    },
+    {
+      "a": "Nc.y",
+      "b": "LOWc.g",
+      "via": []
+    },
+    {
+      "a": "Ic.y",
+      "b": "FOC.u2",
+      "via": []
+    },
+    {
+      "a": "M.angle",
+      "b": "FOC.u3",
+      "via": []
+    },
+    {
+      "a": "M.torque",
+      "b": "TQ.u",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "DC.n",
+      "via": []
+    },
+    {
+      "a": "DC.n",
+      "b": "LOWa.n",
+      "via": []
+    },
+    {
+      "a": "LOWa.n",
+      "b": "LOWb.n",
+      "via": []
+    },
+    {
+      "a": "LOWb.n",
+      "b": "LOWc.n",
+      "via": []
+    },
+    {
+      "a": "DC.p",
+      "b": "UPa.p",
+      "via": []
+    },
+    {
+      "a": "UPa.p",
+      "b": "UPb.p",
+      "via": []
+    },
+    {
+      "a": "UPb.p",
+      "b": "UPc.p",
+      "via": []
+    },
+    {
+      "a": "UPa.n",
+      "b": "LOWa.p",
+      "via": []
+    },
+    {
+      "a": "LOWa.p",
+      "b": "Ia.p",
+      "via": []
+    },
+    {
+      "a": "Ia.n",
+      "b": "Ua.p",
+      "via": []
+    },
+    {
+      "a": "Ua.p",
+      "b": "M.a",
+      "via": []
+    },
+    {
+      "a": "M.a",
+      "b": "Uc.n",
+      "via": []
+    },
+    {
+      "a": "Ua.n",
+      "b": "Ib.n",
+      "via": []
+    },
+    {
+      "a": "Ib.n",
+      "b": "Ub.p",
+      "via": []
+    },
+    {
+      "a": "Ua.n",
+      "b": "M.b",
+      "via": []
+    },
+    {
+      "a": "UPb.n",
+      "b": "LOWb.p",
+      "via": []
+    },
+    {
+      "a": "LOWb.p",
+      "b": "Ib.p",
+      "via": []
+    },
+    {
+      "a": "Ub.n",
+      "b": "M.c",
+      "via": []
+    },
+    {
+      "a": "Ub.n",
+      "b": "Ic.n",
+      "via": []
+    },
+    {
+      "a": "Ic.n",
+      "b": "Uc.p",
+      "via": []
+    },
+    {
+      "a": "UPc.n",
+      "b": "LOWc.p",
+      "via": []
+    },
+    {
+      "a": "LOWc.p",
+      "b": "Ic.p",
+      "via": []
+    },
+    {
+      "a": "M.shaft",
+      "b": "DYNO.a",
+      "via": []
+    },
+    {
+      "a": "DYNO.b",
+      "b": "REF.g",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 0.000001,
+    "stop": 0.09999999999999999,
+    "stride": 1,
+    "method": "be",
+    "align": false
+  },
+  "paper": null
+}

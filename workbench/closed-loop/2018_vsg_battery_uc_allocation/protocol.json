@@ -1,0 +1,34 @@
+{
+  "doi": "10.1109/TPEL.2017.2759256",
+  "source": "https://doi.org/10.1109/TPEL.2017.2759256",
+  "published": {
+    "Table I": {
+      "S_W": 1000,
+      "Vac_phase_RMS_V": 110,
+      "f_Hz": 50,
+      "battery_V": 250,
+      "battery_L_H": 0.0056,
+      "rail_V": 400,
+      "Cdc_F": 0.00376,
+      "Lac_H": 0.001,
+      "Cac_F": 5e-05,
+      "H_s": 5,
+      "D": 1,
+      "droop": 0.05,
+      "Tg_s": 0.1,
+      "Tch_s": 0.2,
+      "Trh_s": 7,
+      "Fhp_fraction": 0.3,
+      "Kfv": 16.6
+    },
+    "Fig. 7–8": "3% load increase. Fig. 7 marked nadirs; Fig. 8 power split.",
+    "Fig. 9": "Variable renewable production with 10% rated power/s ramp limit."
+  },
+  "independent_realization": {
+    "plant": "250 V battery, physical series 5.6 mH reactor, bidirectional averaged half-cell, 400 V physical UC rail. Three energy-conserving averaged bridge legs energize separate LC phases and a balanced resistive island. The 1 kW initial load and nominal 110 V RMS per phase are simultaneous. Resistive switched loads add 1, 3, 5, 8, 10 or 15% of rated power.",
+    "control": "The measured three-phase capacitor voltage feeds a 15 Hz SRF PLL. Governor, reheat turbine and swing equation close on the measured power and frequency. Cascaded voltage and current PIs use independently selected 180/700 Hz AC bandwidths. Measured frequency also sets rail reference. DC voltage PI sets reactor current reference; battery current PI controls the actual bidirectional duty. DC voltage-loop design 25 Hz with 12 and 50 Hz alternatives, current loop 600 Hz. The source omits these gains. Winding resistances both 0.025 ohm. DC sampling 100 µs; native trapezoidal steps 25/12.5 µs on identical 100 µs control clocks.",
+    "res": "In both RES projects the PCC has a fixed 1.1 kW resistive load and a controlled, in-phase renewable current injection with 100 W baseline. The 10%/s rate limit is imposed on scheduled power at 110 V RMS. Identical deterministic targets are used for both controllers. The original random samples, switching waveforms and MPPT internals are unavailable.",
+    "power_measurement": "Battery electrical power = 250 V times simulated battery current. Positive capacitor power means discharge, from centered 25 ms changes of actual stored energy. Energy residual compares battery minus physical winding losses and instantaneous capacitor-terminal AC power with change in UC and reactor magnetic energy over t=1..23 s.",
+    "registered": "Fig. 7 nadir 49.83 ±0.015 Hz, 377 ±2 V; Table I 0.30 ±0.001 s. Source power curves independently read at three windows, without pass criteria. The six load-step sensitivity values and 15% DC headroom follow the corpus protocol."
+  }
+}

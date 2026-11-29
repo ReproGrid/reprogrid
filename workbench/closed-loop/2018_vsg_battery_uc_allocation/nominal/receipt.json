@@ -1,0 +1,88 @@
+{
+  "project": "nominal.peproj.json",
+  "sha256": "8031e5f87352442ca39e52430e8a67862d170c848ed585be8987cd36424b5443",
+  "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+  "dt": 2.5e-05,
+  "half_dt": 1.25e-05,
+  "controller_sample_s": 0.0001,
+  "trace_sha256": "69e70fb2a5796a6b67bed0db685219664279998bce4da08e2aa3d029f2ab7683",
+  "half_trace_sha256": "f3136c44fa5e02c510090cdf75d1fb89bf13dc36536d06026bc7de7a0d037755",
+  "identical": true,
+  "samples": 48001,
+  "half_samples": 48001,
+  "parts": 32,
+  "wires": 61,
+  "signals": [
+    "LB.y",
+    "UC.y",
+    "VSET.y",
+    "PLL.y",
+    "FGEN.y",
+    "PGRID.y",
+    "PMECH.y",
+    "LFA.y",
+    "CA.y",
+    "LFB.y",
+    "CB.y",
+    "LFC.y",
+    "CC.y"
+  ],
+  "source_case": "Fig. 7/8 frequency response and energy allocation; off-nominal cases are sensitivity experiments",
+  "load_step_pu": 0.03,
+  "kfv": 16.6,
+  "dc_outer_bandwidth_Hz": 25,
+  "observations": {
+    "primary": {
+      "pre_phase_rms_V": 110.00000057502469,
+      "pre_frequency_Hz": 49.99965900647148,
+      "pre_output_W": 1000.0949339307407,
+      "pre_rail_V": 399.9547021908109,
+      "frequency_nadir_Hz": 49.83756026465642,
+      "voltage_nadir_V": 378.4279730643198,
+      "frequency_nadir_time_from_step_s": 2.311,
+      "voltage_nadir_time_from_step_s": 2.3145000000000002,
+      "battery_power_increments_W": [
+        0.8340119135786879,
+        25.3997832441548,
+        30.084278237925105
+      ],
+      "ultracap_power_increments_W": [
+        29.266834676671472,
+        4.655187480409055,
+        -0.025394374445846836
+      ],
+      "battery_sigma_W": 5.532556731205691,
+      "ultracap_sigma_W": 5.501168028014207,
+      "battery_max_abs_200ms_change_W": 61.72746178581508,
+      "rail_max_V": 399.95170131762046,
+      "energy_balance_residual_J": -2.0417108842678964,
+      "relative_residual_pct_transferred_energy": 0.009003744671865396
+    },
+    "fine": {
+      "pre_phase_rms_V": 110.00000057042797,
+      "pre_frequency_Hz": 49.99964564594338,
+      "pre_output_W": 1000.0986815672535,
+      "pre_rail_V": 399.9529239583226,
+      "frequency_nadir_Hz": 49.8375386034151,
+      "voltage_nadir_V": 378.42509751998244,
+      "frequency_nadir_time_from_step_s": 2.311,
+      "voltage_nadir_time_from_step_s": 2.3145000000000002,
+      "battery_power_increments_W": [
+        0.8374150715617072,
+        25.40212572906816,
+        30.086451395023403
+      ],
+      "ultracap_power_increments_W": [
+        29.26270838204369,
+        4.652846128774114,
+        -0.027589596691049267
+      ],
+      "battery_sigma_W": 5.53382189046554,
+      "ultracap_sigma_W": 5.501577758674526,
+      "battery_max_abs_200ms_change_W": 62.407924123770385,
+      "rail_max_V": 399.95003526789725,
+      "energy_balance_residual_J": -2.1050492965114813,
+      "relative_residual_pct_transferred_energy": 0.0092830653198421
+    }
+  }
+}

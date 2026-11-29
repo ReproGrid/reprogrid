@@ -1,0 +1,401 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "PHIL · Table II · 40 µs · table",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 60,
+      "y": 60,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "POS",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 120,
+      "y": 90,
+      "rotate": 90,
+      "params": {
+        "v": 5
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "NEG",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 290,
+      "y": 90,
+      "rotate": 90,
+      "params": {
+        "v": 5
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "TEST",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 160,
+      "y": 320,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "ZSIM",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 350,
+      "y": 320,
+      "rotate": 90,
+      "params": {
+        "r": 0.066
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "PCC",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 480,
+      "y": 260,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "RETURN_CURRENT",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 250,
+      "y": 620,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "IINJECT",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 465,
+      "y": 600,
+      "rotate": 0,
+      "params": {
+        "gm": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "PI_AMP",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 970,
+      "y": 320,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "IHUT",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 1130,
+      "y": 320,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "RLOAD",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 1270,
+      "y": 320,
+      "rotate": 90,
+      "params": {
+        "r": 15.87
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "VECHO",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 1150,
+      "y": 480,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "REFERENCE",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 170,
+      "y": 490,
+      "rotate": 0,
+      "params": {
+        "ts": 3.333333333333333e-7,
+        "nin": 0,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=floor((round(t/3.333333333333333e-7)+0.001)/1200);\nout[0]=0.6-0.2*(state[0]-2*floor(state[0]/2));"
+    },
+    {
+      "id": "LINK",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 715,
+      "y": 570,
+      "rotate": 0,
+      "params": {
+        "ts": 3.333333333333333e-7,
+        "nin": 2,
+        "nout": 6
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=round(t/3.333333333333333e-7);\nstate[1]=floor(state[0]/1200);\nstate[2]=state[0]-1200*state[1];\nstate[3]=state[2]-200*floor((state[2]-state[1])/200);\nstate[4]=state[2]-120*floor(state[2]/120);\nstate[5]=1-2*(state[1]-2*floor(state[1]/2));\nstate[6]=state[2]==0?0:state[6];\nstate[7]=state[2]==0?0:state[7];\nstate[8]=state[2]==0?0:state[8];\nstate[16]=state[2]==0?-1:state[16];\nstate[9]=state[2]==206?in[0]:state[9];\nstate[6]=state[2]>=206?1:state[6];\nstate[10]=(state[3]==state[1]&&state[6]>0&&state[7]==0)?1:0;\nstate[11]=state[10]>0?state[2]:state[11];\nstate[7]=state[10]>0?1:state[7];\nstate[12]=(state[7]>0&&state[2]==state[11]+400)?state[9]:state[12];\nstate[13]=(in[1]*15.87)*state[5]>0.5?1:0;\nstate[14]=(state[13]>0&&state[8]==0&&state[7]>0)?1:0;\nstate[15]=state[14]>0?state[2]:state[15];\nstate[18]=state[14]>0?in[1]:state[18];\nstate[8]=state[14]>0?1:state[8];\nstate[17]=(state[8]>0&&state[4]==0&&state[2]>=state[15]+0&&state[16]<0)?1:0;\nstate[16]=state[17]>0?state[2]:state[16];\nstate[19]=state[17]>0?state[18]:state[19];\nout[0]=0.5+0.1*state[12];\nout[1]=0.5+0.1*state[19];\nout[2]=state[16]/3;\nout[3]=state[1];\nout[4]=state[2]/3;\nout[5]=state[11]/3;"
+    },
+    {
+      "id": "RETURN_US",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 900,
+      "y": 710,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "µs"
+    },
+    {
+      "id": "PHASE",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1045,
+      "y": 710,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "ticks"
+    },
+    {
+      "id": "FRAME_US",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1190,
+      "y": 710,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "µs"
+    },
+    {
+      "id": "PI_ACCEPT_US",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1335,
+      "y": 710,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "µs"
+    }
+  ],
+  "wires": [
+    {
+      "a": "REFERENCE.y0",
+      "b": "TEST.g",
+      "via": []
+    },
+    {
+      "a": "PCC.y",
+      "b": "LINK.u0",
+      "via": []
+    },
+    {
+      "a": "IHUT.y",
+      "b": "LINK.u1",
+      "via": []
+    },
+    {
+      "a": "LINK.y0",
+      "b": "PI_AMP.g",
+      "via": []
+    },
+    {
+      "a": "LINK.y1",
+      "b": "RETURN_CURRENT.g",
+      "via": []
+    },
+    {
+      "a": "LINK.y2",
+      "b": "RETURN_US.u",
+      "via": []
+    },
+    {
+      "a": "LINK.y3",
+      "b": "PHASE.u",
+      "via": []
+    },
+    {
+      "a": "LINK.y4",
+      "b": "FRAME_US.u",
+      "via": []
+    },
+    {
+      "a": "LINK.y5",
+      "b": "PI_ACCEPT_US.u",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "POS.n",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "NEG.p",
+      "via": []
+    },
+    {
+      "a": "NEG.p",
+      "b": "PCC.n",
+      "via": []
+    },
+    {
+      "a": "PCC.n",
+      "b": "IINJECT.n",
+      "via": []
+    },
+    {
+      "a": "IINJECT.n",
+      "b": "IINJECT.cn",
+      "via": []
+    },
+    {
+      "a": "IINJECT.n",
+      "b": "VECHO.n",
+      "via": []
+    },
+    {
+      "a": "VECHO.n",
+      "b": "RLOAD.n",
+      "via": []
+    },
+    {
+      "a": "POS.p",
+      "b": "TEST.p",
+      "via": []
+    },
+    {
+      "a": "TEST.p",
+      "b": "RETURN_CURRENT.p",
+      "via": []
+    },
+    {
+      "a": "TEST.p",
+      "b": "PI_AMP.p",
+      "via": []
+    },
+    {
+      "a": "NEG.n",
+      "b": "TEST.b",
+      "via": []
+    },
+    {
+      "a": "TEST.b",
+      "b": "TEST.n",
+      "via": []
+    },
+    {
+      "a": "TEST.n",
+      "b": "RETURN_CURRENT.b",
+      "via": []
+    },
+    {
+      "a": "RETURN_CURRENT.b",
+      "b": "RETURN_CURRENT.n",
+      "via": []
+    },
+    {
+      "a": "TEST.b",
+      "b": "PI_AMP.b",
+      "via": []
+    },
+    {
+      "a": "PI_AMP.b",
+      "b": "PI_AMP.n",
+      "via": []
+    },
+    {
+      "a": "TEST.a",
+      "b": "ZSIM.p",
+      "via": []
+    },
+    {
+      "a": "ZSIM.n",
+      "b": "PCC.p",
+      "via": []
+    },
+    {
+      "a": "ZSIM.n",
+      "b": "IINJECT.p",
+      "via": []
+    },
+    {
+      "a": "RETURN_CURRENT.a",
+      "b": "IINJECT.cp",
+      "via": []
+    },
+    {
+      "a": "PI_AMP.a",
+      "b": "IHUT.p",
+      "via": []
+    },
+    {
+      "a": "IHUT.p",
+      "b": "VECHO.p",
+      "via": []
+    },
+    {
+      "a": "IHUT.n",
+      "b": "RLOAD.p",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 3.333333333333333e-7,
+    "stop": 0.07999999999999999,
+    "stride": 40,
+    "method": "trap",
+    "align": false
+  },
+  "paper": null
+}

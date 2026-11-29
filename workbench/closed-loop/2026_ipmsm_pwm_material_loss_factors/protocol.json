@@ -1,0 +1,167 @@
+{
+  "id": "2026_ipmsm_pwm_material_loss_factors",
+  "doi": "10.1109/tte.2026.3677090",
+  "source": "https://opus.lib.uts.edu.au/bitstream/10453/196416/2/A%20Material-Informed%20Multiphysics%20Modeling%20Framework%20for%20Full%20Range%20Performance%20Estimation%20of%20PMSMs%20in%20Electric%20Vehicles.pdf",
+  "paper_parameters": {
+    "doi": "10.1109/TTE.2026.3677090",
+    "pub": {
+      "dc": 96.0,
+      "rpm": 3600.0,
+      "pole_pairs": 4,
+      "rated_W": 20000,
+      "modulation": [
+        0.6,
+        0.7,
+        0.8,
+        0.9
+      ],
+      "switching": [
+        5000,
+        10000,
+        15000,
+        20000
+      ]
+    },
+    "study": {
+      "cycles": 12,
+      "hysteresis": [
+        0.6,
+        0.65,
+        0.7
+      ],
+      "loops": [
+        1,
+        5,
+        20
+      ]
+    },
+    "assumptions": {
+      "topology": "原 8 极、3600 rpm、96 V 样机的硅钢支路。在 Fig. 13 调制度和载波组，按式 (14)/(15) 的三值脉冲磁通支路重做。同一 DC 的双极脉冲另作拓扑实现敏感性。",
+      "kernel": "额定母线每相脉冲峰值的说明不足，取半母线 48 V，此幅值从同基波比值中消去。固定温度与材料系数，原文式 (13) 的 Ch 0.6–0.7，未提供有效小回线数，独立扫 1、5、20 个有效局部波动值，避免将主要结论对齐 Fig. 13。",
+      "limitations": "原始钢片磁滞环、截面/匝数、全温度材料损耗曲面和热状态初值缺失；只报告归一化涡流、附加损耗和磁通包络。原材料实验原始数据不能凭论文总损耗曲线倒推。"
+    },
+    "source_verification": {
+      "pages": 12,
+      "page_checks": [
+        {
+          "page": 5,
+          "contains": [
+            "Eddy Current Loss",
+            "PWM excitation"
+          ]
+        },
+        {
+          "page": 8,
+          "contains": [
+            "SPECIFICATIONS OF THE IPMSM PROTOTYPE",
+            "96 V",
+            "3600 rpm"
+          ]
+        },
+        {
+          "page": 10,
+          "contains": [
+            "different modulation coefficients",
+            "switching frequencies"
+          ]
+        }
+      ],
+      "readback": {
+        "poles": 8,
+        "rated_rpm": 3600,
+        "source_dc": 96,
+        "source_fig13_modulation": [
+          0.6,
+          0.7,
+          0.8,
+          0.9
+        ],
+        "source_fig13_switching_kHz": [
+          5,
+          10,
+          15,
+          20
+        ]
+      },
+      "notes": "Original author source, read each declared paper page including topology, tables and diagrams. Comparison values stay separate from original equations."
+    },
+    "figures": [
+      {
+        "name": "core_loss_pwm.png",
+        "layout": [
+          1,
+          2
+        ],
+        "panels": [
+          {
+            "axes": {
+              "title": "Source voltage-pulse loss factors",
+              "xlabel": "Modulation index",
+              "ylabel": "Ratio to sine"
+            },
+            "series": [
+              {
+                "trace": "m",
+                "x": 0,
+                "y": 1,
+                "label": "Eddy integral"
+              },
+              {
+                "trace": "m",
+                "x": 0,
+                "y": 2,
+                "label": "Anomalous integral"
+              },
+              {
+                "trace": "m",
+                "x": 0,
+                "y": 3,
+                "label": "Eq. 21"
+              }
+            ]
+          },
+          {
+            "axes": {
+              "title": "Carrier-scale flux ripple",
+              "xlabel": "Carrier frequency (kHz)",
+              "ylabel": "Local ripple / fundamental peak"
+            },
+            "series": [
+              {
+                "trace": "f",
+                "x": 0,
+                "y": 1,
+                "label": "Unipolar"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "source_targets": [
+    {
+      "metric": "eddy 分量的电压积分模型在 m=.6→.9 时下降",
+      "source": {
+        "pdf_page": 10,
+        "location": "Fig. 13 / 调制指数方向",
+        "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+      },
+      "source_value": true,
+      "unit": "",
+      "tolerance_abs": null
+    },
+    {
+      "metric": "anomalous 分量的电压积分模型在 m=.6→.9 时下降",
+      "source": {
+        "pdf_page": 10,
+        "location": "Fig. 13 / 调制指数方向",
+        "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+      },
+      "source_value": true,
+      "unit": "",
+      "tolerance_abs": null
+    }
+  ],
+  "additional_source": "Accepted manuscript pp. 5, 8 and 10, Fig. 13 and Table I. 53 N m rated torque, 96 V, 8 poles and 3600 rpm. Fig. 13 reports total core watts; component direction is the registered voltage-integral model comparison only."
+}

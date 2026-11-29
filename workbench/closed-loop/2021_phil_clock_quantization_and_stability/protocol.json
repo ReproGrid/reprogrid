@@ -2,5 +2,12 @@
   "conditions": "Figs. 4–6 and Eqs. (22)–(26): Rsim=1, RHUT=1.005, amplifier natural frequency 6523.28 rad/s, damping 0.63. The Fig. 6 delay alternates 450/550 µs every 300 µs until 2 s, is then held at 550 µs, and steps to 650 µs at 2.1 s.",
   "source_figure": "Fig. 5, Fig. 6(a) and (b)",
   "amplifier_realization": "A loaded lossless LC stage driven by an averaged bipolar port realizes the source second-order amplifier transfer. L=2*zeta*RHUT/wn; C=1/(wn^2*L). Delays include the aggregate interface delay once. Independent rails ±15 pu.",
-  "measuring": "4% capacitor perturbation, zero forcing for the fixed-delay tests. Fit logs of positive measured current maxima in [15,95] ms. Dynamic pure 50 Hz voltage input; base amplitude and rails are independent choices."
+  "measuring": "4% capacitor perturbation, zero forcing for the fixed-delay tests. Fit logs of positive measured current maxima in [15,95] ms. Dynamic pure 50 Hz voltage input; base amplitude and rails are independent choices.",
+  "clock_families": {
+    "A": "Echoed 1 V digital transition; 1 MΩ observation load; no hardware power loop in this source case.",
+    "B": "Resistive HUT 15.87 Ω, virtual feeder 0.066 Ω, voltage-command averaged power stage and current sensor. Measured current returns to a DRTS-controlled current source.",
+    "common": "PI clock 200/3 µs, 200 reset clock phases in steps of 1/3 µs, DRTS clocks as Tables I/II. Isolated ±1 V transitions timestamped on the DRTS grid. PI computes in one (A) or two (B) periods. Threshold at half the nominal transition polarity. Per-study numeric tolerance is exactly zero.",
+    "fiber": "Equation convention 2 µs outbound + 2 µs inbound. Tabulated convention counts a single 2 µs when the handshaking term is positive. Both tested at selected clocks.",
+    "validation": "Digital arithmetic and electrical port solve on 1/3 and 1/6 µs grids. This reconstructs published clock distributions; the unknown original clock phases and measured raw hardware events remain open."
+  }
 }

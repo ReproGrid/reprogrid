@@ -1,0 +1,156 @@
+{
+  "id": "2022_topology_invariant_dc_sector",
+  "doi": "10.1109/TPWRS.2021.3110803",
+  "source": "https://arxiv.org/abs/2011.06707",
+  "source_targets": [
+    {
+      "metric": "集中式临界增益",
+      "source": {
+        "pdf_page": 7,
+        "location": "两节点稳定增益 / Eqs. (26)–(28)",
+        "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+      },
+      "source_value": 20.77,
+      "unit": "",
+      "tolerance_abs": 0.015
+    },
+    {
+      "metric": "扇形证书临界增益",
+      "source": {
+        "pdf_page": 7,
+        "location": "两节点稳定增益 / Eqs. (26)–(28)",
+        "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+      },
+      "source_value": 18.1,
+      "unit": "",
+      "tolerance_abs": 0.08
+    },
+    {
+      "metric": "证书边界占集中法比例",
+      "source": {
+        "pdf_page": 7,
+        "location": "两节点稳定增益 / Eqs. (26)–(28)",
+        "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+      },
+      "source_value": 0.871,
+      "unit": "",
+      "tolerance_abs": 0.002
+    },
+    {
+      "metric": "边界角频率",
+      "source": {
+        "pdf_page": 7,
+        "location": "两节点稳定增益 / Eqs. (26)–(28)",
+        "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+      },
+      "source_value": 7.59,
+      "unit": "rad/s",
+      "tolerance_abs": 0.1
+    }
+  ],
+  "conditions": "Fig. 4 and Eqs. (22)–(30): a stiff voltage supply, series R-L source and line, measured port voltage and the local PI-regulated dynamic load. The unpublished source/line resistances are independently set to 0.5 Ω each. A pulse excites both coupled and isolated load modes. The exponential envelopes and peak periods are fitted from 8 to 40 s. Separate Fig. 10/Table I mesh: two 30 V ideal sources, ten R-L links, six averaged buck stages with input capacitors, six 3 Ω loads and lead-lag compensators of Eq. (9). Gain scale α=10; bus 5 increases by 0.5 V. The Appendix A random line realization is independent.",
+  "published_scope_checks": [
+    {
+      "metric": "集中式临界增益",
+      "source": {
+        "pdf_page": 7,
+        "location": "两节点稳定增益 / Eqs. (26)–(28)",
+        "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+      },
+      "reference": 20.77,
+      "tolerance_abs": 0.015,
+      "unit": ""
+    },
+    {
+      "metric": "扇形证书临界增益",
+      "source": {
+        "pdf_page": 7,
+        "location": "两节点稳定增益 / Eqs. (26)–(28)",
+        "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+      },
+      "reference": 18.1,
+      "tolerance_abs": 0.08,
+      "unit": ""
+    },
+    {
+      "metric": "证书边界占集中法比例",
+      "source": {
+        "pdf_page": 7,
+        "location": "两节点稳定增益 / Eqs. (26)–(28)",
+        "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+      },
+      "reference": 0.871,
+      "tolerance_abs": 0.002,
+      "unit": ""
+    },
+    {
+      "metric": "边界角频率",
+      "source": {
+        "pdf_page": 7,
+        "location": "两节点稳定增益 / Eqs. (26)–(28)",
+        "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+      },
+      "reference": 7.59,
+      "tolerance_abs": 0.1,
+      "unit": "rad/s"
+    }
+  ],
+  "source_parameters_and_declared_assumptions": {
+    "two_bus": {
+      "natural_frequency_rad_s": 6.283185307179586,
+      "damping": 0.1,
+      "line_tau_s": 0.1,
+      "pi_tau_s": 0.25,
+      "total_series_assumption": 1,
+      "source_fraction": 0.5
+    },
+    "table_I": {
+      "vin": 30,
+      "rd_load": 3,
+      "c": 0.0005,
+      "l": 5e-05,
+      "d": 0.536,
+      "h": 0.3333333333333333,
+      "vm": 4,
+      "gain": 3.7,
+      "break_hz": [
+        500,
+        1700,
+        14500
+      ],
+      "cf": 0.0005,
+      "line_tau_s": 0.001
+    },
+    "assumptions": {
+      "two_bus_resistance_sweep": [
+        0.1,
+        0.5,
+        1,
+        1.5,
+        2
+      ],
+      "hil_scale": 100,
+      "converter_line_time_constants_s": [
+        0.001,
+        0.006,
+        0.01,
+        0.02
+      ],
+      "note": "The paper does not specify separate RS and RL for the two-node example. Use 0.5 each as a declared round reference, and sweep their sum independently. The Table I RTS components use the published 100-fold change in electrical and PI time scales."
+    }
+  },
+  "solver_steps": [
+    {
+      "case": "two-bus-thresholds",
+      "integration_s": 0.0005,
+      "half_step_s": 0.00025
+    },
+    {
+      "case": "mesh-six-bucks",
+      "integration_s": 1e-07,
+      "half_step_s": 5e-08
+    }
+  ],
+  "gaps_en": "The Fig. 4 source/line resistance split is unspecified and the quoted coupled threshold depends on their sum. The 7.59 rad/s readout is the component-sector loss in Fig. 6, while the coupled network crosses at 7.8265 rad/s. The exact random link lengths and original real-time project are unavailable. No switched/HIL waveform or arbitrary-topology experimental claim is made.",
+  "gaps_zh": "图 4 未列源与线路电阻各自的精确值，联网临界增益取决于两者之和。图 6 的 7.59 rad/s 属于局部扇形边界，联网临界振荡频率为 7.8265 rad/s。缺原始随机线路长度和实时仿真工程；开关波形、硬件以及任意拓扑的实验效果均待核实。"
+}

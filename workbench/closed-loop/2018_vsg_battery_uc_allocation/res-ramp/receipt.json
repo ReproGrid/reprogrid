@@ -1,0 +1,89 @@
+{
+  "project": "res-ramp.peproj.json",
+  "sha256": "4b39fadace86d258721d5ebfb301951b3d9e4d963b31e88c7550463e54c189a4",
+  "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+  "dt": 2.5e-05,
+  "half_dt": 1.25e-05,
+  "controller_sample_s": 0.0001,
+  "trace_sha256": "6c19d813b47e99eb286d2de78f92d11a5f4b8dcb798033e0a8b42eb20a413897",
+  "half_trace_sha256": "70111a5cc1c0d9e8d9f310ece0c5ac07bd948db83b1c734bfa7cc91b6404ade1",
+  "identical": true,
+  "samples": 48001,
+  "half_samples": 48001,
+  "parts": 33,
+  "wires": 74,
+  "signals": [
+    "LB.y",
+    "UC.y",
+    "VSET.y",
+    "PLL.y",
+    "FGEN.y",
+    "PGRID.y",
+    "PMECH.y",
+    "RES_DUTY.y",
+    "LFA.y",
+    "CA.y",
+    "LFB.y",
+    "CB.y",
+    "LFC.y",
+    "CC.y"
+  ],
+  "source_case": "Independent intermittent RES ramp following the Fig. 9 rate limit; original realization unavailable",
+  "load_step_pu": 0,
+  "kfv": 16.6,
+  "dc_outer_bandwidth_Hz": 25,
+  "observations": {
+    "primary": {
+      "pre_phase_rms_V": 110.000000575014,
+      "pre_frequency_Hz": 49.99965913687928,
+      "pre_output_W": 1000.0948976328251,
+      "pre_rail_V": 399.9547195104433,
+      "frequency_nadir_Hz": 49.83103133047692,
+      "voltage_nadir_V": 377.561138231586,
+      "frequency_nadir_time_from_step_s": 5.6795,
+      "voltage_nadir_time_from_step_s": 5.678,
+      "battery_power_increments_W": [
+        -0.10278638127231972,
+        -14.563692358141159,
+        -4.173249054547239
+      ],
+      "ultracap_power_increments_W": [
+        -10.870193954040426,
+        23.422010382365652,
+        -12.596722276409475
+      ],
+      "battery_sigma_W": 12.273495930387035,
+      "ultracap_sigma_W": 20.83722116572203,
+      "battery_max_abs_200ms_change_W": 6.630166779725187,
+      "rail_max_V": 415.5267164102426,
+      "energy_balance_residual_J": -2.0321042771205136,
+      "relative_residual_pct_transferred_energy": 0.009193543484544375
+    },
+    "fine": {
+      "pre_phase_rms_V": 110.00000057043854,
+      "pre_frequency_Hz": 49.999645776342916,
+      "pre_output_W": 1000.0986452644139,
+      "pre_rail_V": 399.9529412779197,
+      "frequency_nadir_Hz": 49.83101799099607,
+      "voltage_nadir_V": 377.55934283238156,
+      "frequency_nadir_time_from_step_s": 5.6795,
+      "voltage_nadir_time_from_step_s": 5.678,
+      "battery_power_increments_W": [
+        -0.10223633196527591,
+        -14.561236067260396,
+        -4.170998341781973
+      ],
+      "ultracap_power_increments_W": [
+        -10.87129532384472,
+        23.41994503973957,
+        -12.5990142850654
+      ],
+      "battery_sigma_W": 12.273457646218628,
+      "ultracap_sigma_W": 20.837267473477752,
+      "battery_max_abs_200ms_change_W": 6.646125380276317,
+      "rail_max_V": 415.5257274856933,
+      "energy_balance_residual_J": -2.0821281384071035,
+      "relative_residual_pct_transferred_energy": 0.009419863468497958
+    }
+  }
+}

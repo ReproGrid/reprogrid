@@ -1,0 +1,27 @@
+{
+  "id": "2026_ipmsm_pwm_material_loss_factors",
+  "doi": "10.1109/tte.2026.3677090",
+  "physical_power_circuit": true,
+  "feedback_controller": true,
+  "full_paper": false,
+  "conditions": "Table I 96 V, 8 poles, 3600 rpm and 53 N m, Fig. 13 m=0.6/0.7/0.8/0.9 and 5/10/15/20 kHz. The six-device VSI drives a physical salient machine with an independent dq current regulator. Eqs. (14)–(21) voltage moments are measured over four electrical periods per plateau.",
+  "scope_zh": "在 96 V、3600 rpm、53 N·m 指令下，四组载波均验证调制度从 0.6 到 0.9 时两项归一化电压积分下降。10 kHz 下涡流项从 2.129 降到 1.418，附加损耗项从 1.480 降到 1.208。半步长及第二组独立绕组参数同方向。",
+  "scope_en": "At 96 V, 3,600 rpm and 53 N·m command, the normalized voltage integrals decrease from m = 0.6 to 0.9 at all four carrier frequencies. At 10 kHz the eddy factor falls from 2.129 to 1.418 and the anomalous factor from 1.480 to 1.208. Half-step runs and a second independent winding model have the same direction.",
+  "gaps_zh": "图 13 测量的是总铁损 W，原样机绕组参数、数字材料系数、热阻、局部磁通与载波策略未公开。使用两组独立绕组构造原工况；这里只核实式 (14)–(21) 对应的归一化电压积分趋势。附加损耗按 |v|^1.5 积分后与式 (21) 系数有差异。未验证绝对瓦数、温升或完整多物理模型。",
+  "gaps_en": "Fig. 13 measures total core watts. Original winding values, digital material coefficients, thermal impedances, local flux and carrier implementation are unavailable. Two independently specified windings realize the operating points. Verification covers the normalized voltage-integral trend; the |v|^1.5 moment differs from the Eq. (21) multiplier. Absolute watts, temperatures and the complete multiphysics model remain open.",
+  "source": "https://opus.lib.uts.edu.au/bitstream/10453/196416/2/A%20Material-Informed%20Multiphysics%20Modeling%20Framework%20for%20Full%20Range%20Performance%20Estimation%20of%20PMSMs%20in%20Electric%20Vehicles.pdf",
+  "project_files": [
+    "5000Hz-nominal/5000Hz-nominal.peproj.json",
+    "10000Hz-nominal/10000Hz-nominal.peproj.json",
+    "15000Hz-nominal/15000Hz-nominal.peproj.json",
+    "20000Hz-nominal/20000Hz-nominal.peproj.json"
+  ],
+  "receipts": [
+    "5000Hz-nominal/receipt.json",
+    "10000Hz-nominal/receipt.json",
+    "15000Hz-nominal/receipt.json",
+    "20000Hz-nominal/receipt.json"
+  ],
+  "figure": "native.png",
+  "registered_pass": true
+}

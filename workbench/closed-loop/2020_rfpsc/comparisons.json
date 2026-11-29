@@ -1,0 +1,879 @@
+{
+  "original_gates": [
+    {
+      "source": "Sec. III and Fig. 6; strong grid. Prior catalog locator Fig. 7 corrected from the rendered source.",
+      "criterion": "shorter 10–90% rise time for RFPSC",
+      "native_switching": {
+        "pwm-steps_base": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "pwm-steps_fine": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "device-steps_base": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "device-steps_fine": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "passed": true
+    },
+    {
+      "source": "Fig. 3 and Eq. (19), frozen filter, zero current.",
+      "source_distance_per_s": 0,
+      "tolerance_per_s": 1e-05,
+      "value": 3.595212556388502e-14,
+      "passed": true,
+      "comparison_kind": "analytical small signal"
+    }
+  ],
+  "fig3": [
+    {
+      "id_pu": 0.0,
+      "iq_pu": 0.0,
+      "positive_frequency_pole_pu": [
+        -0.20000000000000004,
+        0.9797958971132713
+      ],
+      "positive_frequency_zero_pu": [
+        -0.20000000000000007,
+        0.9797958971132714
+      ],
+      "distance_per_s": 3.595212556388502e-14
+    },
+    {
+      "id_pu": 0.7,
+      "iq_pu": 0.7,
+      "positive_frequency_pole_pu": [
+        -0.20386433718357944,
+        0.9494298552398545
+      ],
+      "positive_frequency_zero_pu": [
+        -0.20958090166877477,
+        0.943503009441129
+      ],
+      "distance_per_s": 2.5869372291356036
+    },
+    {
+      "id_pu": -0.7,
+      "iq_pu": 0.7,
+      "positive_frequency_pole_pu": [
+        -0.20386433718357944,
+        0.9494298552398545
+      ],
+      "positive_frequency_zero_pu": [
+        -0.1921355584123115,
+        0.9467688325555723
+      ],
+      "distance_per_s": 3.778348610545048
+    },
+    {
+      "id_pu": -0.7,
+      "iq_pu": -0.7,
+      "positive_frequency_pole_pu": [
+        -0.20384790666752833,
+        1.0077612169343797
+      ],
+      "positive_frequency_zero_pu": [
+        -0.20458918790889008,
+        0.989416197659361
+      ],
+      "distance_per_s": 5.767960947122895
+    }
+  ],
+  "source_digitized": {
+    "L1-PSC": [
+      {
+        "step_s": 0.2,
+        "rise_ms": 40.83887108677845,
+        "overshoot_pct": 0.7927483094377408
+      },
+      {
+        "step_s": 0.4,
+        "rise_ms": 42.34375231009807,
+        "overshoot_pct": 2.3907836253264314
+      },
+      {
+        "step_s": 0.6,
+        "rise_ms": 62.93897537560811,
+        "overshoot_pct": -0.3718372217706434
+      },
+      {
+        "step_s": 0.8,
+        "rise_ms": 28.261596055850212,
+        "overshoot_pct": 0.6902768890195699
+      }
+    ],
+    "L1-RFPSC": [
+      {
+        "step_s": 0.2,
+        "rise_ms": 37.91890169076764,
+        "overshoot_pct": 3.0546851440115264
+      },
+      {
+        "step_s": 0.4,
+        "rise_ms": 44.00255147339727,
+        "overshoot_pct": 3.8089797647780976
+      },
+      {
+        "step_s": 0.6,
+        "rise_ms": 73.51136409678428,
+        "overshoot_pct": -2.4417160540398664
+      },
+      {
+        "step_s": 0.8,
+        "rise_ms": 61.99308003511328,
+        "overshoot_pct": -0.45321449378438183
+      }
+    ],
+    "L0.1-PSC": [
+      {
+        "step_s": 0.2,
+        "rise_ms": 8.907978852176285,
+        "overshoot_pct": 57.11852095259506
+      },
+      {
+        "step_s": 0.4,
+        "rise_ms": 7.477624679805839,
+        "overshoot_pct": 55.415420003113056
+      },
+      {
+        "step_s": 0.6,
+        "rise_ms": 10.259917920743543,
+        "overshoot_pct": 51.14923643658877
+      },
+      {
+        "step_s": 0.8,
+        "rise_ms": 14.446856264801799,
+        "overshoot_pct": 13.787162103733941
+      }
+    ],
+    "L0.1-RFPSC": [
+      {
+        "step_s": 0.2,
+        "rise_ms": 6.656146744105696,
+        "overshoot_pct": 11.009988445354303
+      },
+      {
+        "step_s": 0.4,
+        "rise_ms": 5.940090825178657,
+        "overshoot_pct": 8.224389273743494
+      },
+      {
+        "step_s": 0.6,
+        "rise_ms": 3.3879656977312544,
+        "overshoot_pct": 15.149664547774556
+      },
+      {
+        "step_s": 0.8,
+        "rise_ms": 5.238868670112584,
+        "overshoot_pct": 4.735891496580624
+      }
+    ]
+  },
+  "independent_native": {
+    "L0.1-PSC-actual-700V-measured-pwm": {
+      "solver_step_s": 1.953125e-06,
+      "pole_range_V": [
+        -0.00021021764270264234,
+        700.0002062254624
+      ],
+      "initial_mean_terminal_pu": 0.0007425458792101568,
+      "initial_rms_terminal_pu": 0.006520258078012871,
+      "steps_base": [
+        {
+          "start": 0.2,
+          "target": 0.4,
+          "rise_ms": null,
+          "steady_pu": -5.028966233923529,
+          "overshoot_percent": -80.10380788424982
+        },
+        {
+          "start": 0.4,
+          "target": 0.8,
+          "rise_ms": null,
+          "steady_pu": -4.68792054783199,
+          "overshoot_percent": -562.9081454464061
+        },
+        {
+          "start": 0.6,
+          "target": 1,
+          "rise_ms": null,
+          "steady_pu": -4.719081041655508,
+          "overshoot_percent": -1202.4449484558127
+        },
+        {
+          "start": 0.8,
+          "target": 0,
+          "rise_ms": 0,
+          "steady_pu": -4.697015534902091,
+          "overshoot_percent": 937.3947443671328
+        }
+      ],
+      "steps_fine": [
+        {
+          "start": 0.2,
+          "target": 0.4,
+          "rise_ms": null,
+          "steady_pu": -4.971731764518605,
+          "overshoot_percent": -80.84198406601526
+        },
+        {
+          "start": 0.4,
+          "target": 0.8,
+          "rise_ms": null,
+          "steady_pu": -4.727685883562693,
+          "overshoot_percent": -544.4266414728816
+        },
+        {
+          "start": 0.6,
+          "target": 1,
+          "rise_ms": null,
+          "steady_pu": -4.725296462587506,
+          "overshoot_percent": -1196.4895795236373
+        },
+        {
+          "start": 0.8,
+          "target": 0,
+          "rise_ms": 0,
+          "steady_pu": -4.629137629941904,
+          "overshoot_percent": 940.0859181814718
+        }
+      ]
+    },
+    "L0.1-PSC-normalized-700V-measured-device": {
+      "solver_step_s": 1.953125e-06,
+      "pole_range_V": [
+        -1.9635822572746355e-05,
+        700.0000254312195
+      ],
+      "initial_mean_terminal_pu": -0.0015137537939988528,
+      "initial_rms_terminal_pu": 0.008130539834825415,
+      "steps_base": [
+        {
+          "start": 0.2,
+          "target": 0.4,
+          "rise_ms": 11.036288882898148,
+          "steady_pu": 0.4012411217491295,
+          "overshoot_percent": 56.320519094901435
+        },
+        {
+          "start": 0.4,
+          "target": 0.8,
+          "rise_ms": 11.45372413474799,
+          "steady_pu": 0.7993727340935161,
+          "overshoot_percent": 67.75929939623452
+        },
+        {
+          "start": 0.6,
+          "target": 1,
+          "rise_ms": 9.368462451302296,
+          "steady_pu": 1.0011952961603718,
+          "overshoot_percent": 55.94538189250222
+        },
+        {
+          "start": 0.8,
+          "target": 0,
+          "rise_ms": 5.493374947916907,
+          "steady_pu": 0.0003312994370752446,
+          "overshoot_percent": 39.02026615945242
+        }
+      ],
+      "steps_fine": [
+        {
+          "start": 0.2,
+          "target": 0.4,
+          "rise_ms": 10.552474715073284,
+          "steady_pu": 0.3990598081846622,
+          "overshoot_percent": 59.74224294166519
+        },
+        {
+          "start": 0.4,
+          "target": 0.8,
+          "rise_ms": 11.308094780234146,
+          "steady_pu": 0.8008724488690516,
+          "overshoot_percent": 66.61688309168406
+        },
+        {
+          "start": 0.6,
+          "target": 1,
+          "rise_ms": 10.112193628763034,
+          "steady_pu": 1.00106055629087,
+          "overshoot_percent": 58.566057970736466
+        },
+        {
+          "start": 0.8,
+          "target": 0,
+          "rise_ms": 5.615259350279067,
+          "steady_pu": 0.002228672185230987,
+          "overshoot_percent": 37.55625537214284
+        }
+      ]
+    },
+    "L0.1-PSC-normalized-700V-measured-pwm": {
+      "solver_step_s": 1.953125e-06,
+      "pole_range_V": [
+        -3.927164080723205e-05,
+        700.0000508624506
+      ],
+      "initial_mean_terminal_pu": -0.001513751971156728,
+      "initial_rms_terminal_pu": 0.008130534255521932,
+      "steps_base": [
+        {
+          "start": 0.2,
+          "target": 0.4,
+          "rise_ms": 11.036290884388094,
+          "steady_pu": 0.40124111799483425,
+          "overshoot_percent": 56.32048285886415
+        },
+        {
+          "start": 0.4,
+          "target": 0.8,
+          "rise_ms": 11.453726692273293,
+          "steady_pu": 0.799372728387729,
+          "overshoot_percent": 67.75924894526054
+        },
+        {
+          "start": 0.6,
+          "target": 1,
+          "rise_ms": 9.368466771907169,
+          "steady_pu": 1.001195290038893,
+          "overshoot_percent": 55.94528542997126
+        },
+        {
+          "start": 0.8,
+          "target": 0,
+          "rise_ms": 5.493375563274783,
+          "steady_pu": 0.0003312960306003491,
+          "overshoot_percent": 39.02018084776453
+        }
+      ],
+      "steps_fine": [
+        {
+          "start": 0.2,
+          "target": 0.4,
+          "rise_ms": 10.55247791764899,
+          "steady_pu": 0.39905980642284267,
+          "overshoot_percent": 59.74221187838702
+        },
+        {
+          "start": 0.4,
+          "target": 0.8,
+          "rise_ms": 11.308098699162716,
+          "steady_pu": 0.800872445992163,
+          "overshoot_percent": 66.61684015943719
+        },
+        {
+          "start": 0.6,
+          "target": 1,
+          "rise_ms": 10.112207593963806,
+          "steady_pu": 1.001060552143603,
+          "overshoot_percent": 58.56608958233424
+        },
+        {
+          "start": 0.8,
+          "target": 0,
+          "rise_ms": 5.615258300304959,
+          "steady_pu": 0.0022286730579826534,
+          "overshoot_percent": 37.55616850951809
+        }
+      ]
+    },
+    "L0.1-RFPSC-actual-700V-measured-pwm": {
+      "solver_step_s": 1.953125e-06,
+      "pole_range_V": [
+        -2.6359316669491857e-05,
+        700.0000264869816
+      ],
+      "initial_mean_terminal_pu": -0.0011147948473231792,
+      "initial_rms_terminal_pu": 0.005640666015096295,
+      "steps_base": [
+        {
+          "start": 0.2,
+          "target": 0.4,
+          "rise_ms": 1.933432645289862,
+          "steady_pu": 0.3993264266026242,
+          "overshoot_percent": 4.148272420871435
+        },
+        {
+          "start": 0.4,
+          "target": 0.8,
+          "rise_ms": 1.8826602510713664,
+          "steady_pu": 0.7977836255283793,
+          "overshoot_percent": 5.442728479671977
+        },
+        {
+          "start": 0.6,
+          "target": 1,
+          "rise_ms": 1.1666921859572188,
+          "steady_pu": 1.0012763069123651,
+          "overshoot_percent": 9.943708613494252
+        },
+        {
+          "start": 0.8,
+          "target": 0,
+          "rise_ms": 2.051169123657992,
+          "steady_pu": 0.00031600512403342536,
+          "overshoot_percent": 3.0772169326782617
+        }
+      ],
+      "steps_fine": [
+        {
+          "start": 0.2,
+          "target": 0.4,
+          "rise_ms": 1.9871078257508723,
+          "steady_pu": 0.39943456446493064,
+          "overshoot_percent": 4.07813245904356
+        },
+        {
+          "start": 0.4,
+          "target": 0.8,
+          "rise_ms": 1.7694285559585743,
+          "steady_pu": 0.799606571217734,
+          "overshoot_percent": 3.969287822221168
+        },
+        {
+          "start": 0.6,
+          "target": 1,
+          "rise_ms": 1.4820347067898698,
+          "steady_pu": 0.9988808042002677,
+          "overshoot_percent": 6.077049613082419
+        },
+        {
+          "start": 0.8,
+          "target": 0,
+          "rise_ms": 2.1134666766973176,
+          "steady_pu": -0.0010021365586602503,
+          "overshoot_percent": 3.595843744485805
+        }
+      ]
+    },
+    "L0.1-RFPSC-normalized-700V-measured-device": {
+      "solver_step_s": 1.953125e-06,
+      "pole_range_V": [
+        -1.323647170451133e-05,
+        700.0000131298626
+      ],
+      "initial_mean_terminal_pu": -0.002262696887445327,
+      "initial_rms_terminal_pu": 0.00826762646382632,
+      "steps_base": [
+        {
+          "start": 0.2,
+          "target": 0.4,
+          "rise_ms": 2.9592057081455625,
+          "steady_pu": 0.4001807916478576,
+          "overshoot_percent": 5.4960487586506845
+        },
+        {
+          "start": 0.4,
+          "target": 0.8,
+          "rise_ms": 2.9808428436035594,
+          "steady_pu": 0.801938897447035,
+          "overshoot_percent": 7.72138869480965
+        },
+        {
+          "start": 0.6,
+          "target": 1,
+          "rise_ms": 2.4097004971513902,
+          "steady_pu": 1.00021731966999,
+          "overshoot_percent": 11.29436397612138
+        },
+        {
+          "start": 0.8,
+          "target": 0,
+          "rise_ms": 3.657563594297697,
+          "steady_pu": 0.0005548174453372623,
+          "overshoot_percent": 4.765217233441366
+        }
+      ],
+      "steps_fine": [
+        {
+          "start": 0.2,
+          "target": 0.4,
+          "rise_ms": 3.001657551942205,
+          "steady_pu": 0.39959420961971515,
+          "overshoot_percent": 5.469744910731289
+        },
+        {
+          "start": 0.4,
+          "target": 0.8,
+          "rise_ms": 3.0220909220002867,
+          "steady_pu": 0.8008724489517027,
+          "overshoot_percent": 5.565216890609781
+        },
+        {
+          "start": 0.6,
+          "target": 1,
+          "rise_ms": 3.384869781134725,
+          "steady_pu": 0.999941824893836,
+          "overshoot_percent": 7.3505733587471145
+        },
+        {
+          "start": 0.8,
+          "target": 0,
+          "rise_ms": 3.491269159622723,
+          "steady_pu": 0.00019119184970851916,
+          "overshoot_percent": 4.110121157790503
+        }
+      ]
+    },
+    "L0.1-RFPSC-normalized-700V-measured-pwm": {
+      "solver_step_s": 1.953125e-06,
+      "pole_range_V": [
+        -2.6472944603650013e-05,
+        700.0000262597254
+      ],
+      "initial_mean_terminal_pu": -0.0022627001726396798,
+      "initial_rms_terminal_pu": 0.008267625314345238,
+      "steps_base": [
+        {
+          "start": 0.2,
+          "target": 0.4,
+          "rise_ms": 2.9592060246468876,
+          "steady_pu": 0.4001807865398038,
+          "overshoot_percent": 5.496049475469755
+        },
+        {
+          "start": 0.4,
+          "target": 0.8,
+          "rise_ms": 2.9808428977800006,
+          "steady_pu": 0.8019388904303149,
+          "overshoot_percent": 7.721380245814946
+        },
+        {
+          "start": 0.6,
+          "target": 1,
+          "rise_ms": 2.409700575335294,
+          "steady_pu": 1.0002173133230423,
+          "overshoot_percent": 11.2943521274792
+        },
+        {
+          "start": 0.8,
+          "target": 0,
+          "rise_ms": 3.657563724616675,
+          "steady_pu": 0.0005548135687632894,
+          "overshoot_percent": 4.765210328958469
+        }
+      ],
+      "steps_fine": [
+        {
+          "start": 0.2,
+          "target": 0.4,
+          "rise_ms": 3.001657792148227,
+          "steady_pu": 0.39959420827444586,
+          "overshoot_percent": 5.469746429491207
+        },
+        {
+          "start": 0.4,
+          "target": 0.8,
+          "rise_ms": 3.0220912456809246,
+          "steady_pu": 0.8008724460854314,
+          "overshoot_percent": 5.565215948759561
+        },
+        {
+          "start": 0.6,
+          "target": 1,
+          "rise_ms": 3.384870130138884,
+          "steady_pu": 0.9999418215229051,
+          "overshoot_percent": 7.350572738640926
+        },
+        {
+          "start": 0.8,
+          "target": 0,
+          "rise_ms": 3.491269226049809,
+          "steady_pu": 0.00019119104755881353,
+          "overshoot_percent": 4.110115518828605
+        }
+      ]
+    },
+    "L1-PSC-actual-700V-measured-pwm": {
+      "solver_step_s": 1.953125e-06,
+      "pole_range_V": [
+        -3.139363229452356e-05,
+        700.0000314415319
+      ],
+      "initial_mean_terminal_pu": 0.00047883239772498765,
+      "initial_rms_terminal_pu": 0.0022240920536343496,
+      "steps_base": [
+        {
+          "start": 0.2,
+          "target": 0.4,
+          "rise_ms": 9.321012302466874,
+          "steady_pu": 0.3998064787369303,
+          "overshoot_percent": 6.230250496682355
+        },
+        {
+          "start": 0.4,
+          "target": 0.8,
+          "rise_ms": 21.20262490629532,
+          "steady_pu": 0.7991238125414399,
+          "overshoot_percent": 6.048877978227707
+        },
+        {
+          "start": 0.6,
+          "target": 1,
+          "rise_ms": 27.325794662296232,
+          "steady_pu": 0.9987206749761344,
+          "overshoot_percent": 5.838616865611268
+        },
+        {
+          "start": 0.8,
+          "target": 0,
+          "rise_ms": 5.01761010922408,
+          "steady_pu": 0.0015880869520794726,
+          "overshoot_percent": 77.02065777819618
+        }
+      ],
+      "steps_fine": [
+        {
+          "start": 0.2,
+          "target": 0.4,
+          "rise_ms": 9.252673486008334,
+          "steady_pu": 0.3997653779106081,
+          "overshoot_percent": 5.591092643908846
+        },
+        {
+          "start": 0.4,
+          "target": 0.8,
+          "rise_ms": 20.57797960616392,
+          "steady_pu": 0.7994719910244863,
+          "overshoot_percent": 4.251550536658244
+        },
+        {
+          "start": 0.6,
+          "target": 1,
+          "rise_ms": 27.054321429719643,
+          "steady_pu": 0.9989109346505188,
+          "overshoot_percent": 6.282388456537613
+        },
+        {
+          "start": 0.8,
+          "target": 0,
+          "rise_ms": 5.059038416751482,
+          "steady_pu": 0.0013032787171127296,
+          "overshoot_percent": 75.83924424219748
+        }
+      ]
+    },
+    "L1-PSC-normalized-700V-measured-pwm": {
+      "solver_step_s": 1.953125e-06,
+      "pole_range_V": [
+        -3.0598233381729856e-05,
+        700.0000305779591
+      ],
+      "initial_mean_terminal_pu": 0.00028763410680238095,
+      "initial_rms_terminal_pu": 0.0034755362766159385,
+      "steps_base": [
+        {
+          "start": 0.2,
+          "target": 0.4,
+          "rise_ms": 26.4080845549913,
+          "steady_pu": 0.3997217191308474,
+          "overshoot_percent": 2.653519679455796
+        },
+        {
+          "start": 0.4,
+          "target": 0.8,
+          "rise_ms": 28.177864466725044,
+          "steady_pu": 0.7992893926459623,
+          "overshoot_percent": 2.180556945215506
+        },
+        {
+          "start": 0.6,
+          "target": 1,
+          "rise_ms": 46.005960954869416,
+          "steady_pu": 0.9978475108369192,
+          "overshoot_percent": 3.8560928972659614
+        },
+        {
+          "start": 0.8,
+          "target": 0,
+          "rise_ms": 9.856984773274679,
+          "steady_pu": 0.0012185596641748379,
+          "overshoot_percent": 7.917161674156925
+        }
+      ],
+      "steps_fine": [
+        {
+          "start": 0.2,
+          "target": 0.4,
+          "rise_ms": 26.794753911642655,
+          "steady_pu": 0.39979784875598046,
+          "overshoot_percent": 2.0087847168128503
+        },
+        {
+          "start": 0.4,
+          "target": 0.8,
+          "rise_ms": 28.186400164524393,
+          "steady_pu": 0.799650703460894,
+          "overshoot_percent": 1.8602582176645344
+        },
+        {
+          "start": 0.6,
+          "target": 1,
+          "rise_ms": 47.50353360822768,
+          "steady_pu": 0.9982131126416401,
+          "overshoot_percent": 2.6570670137627816
+        },
+        {
+          "start": 0.8,
+          "target": 0,
+          "rise_ms": 10.207892817805764,
+          "steady_pu": 0.0009155953330014273,
+          "overshoot_percent": 7.769533314668764
+        }
+      ]
+    },
+    "L1-RFPSC-actual-700V-measured-pwm": {
+      "solver_step_s": 1.953125e-06,
+      "pole_range_V": [
+        -2.9440024194087522e-05,
+        700.0000292949976
+      ],
+      "initial_mean_terminal_pu": 0.00010846699716985556,
+      "initial_rms_terminal_pu": 0.002468238577119388,
+      "steps_base": [
+        {
+          "start": 0.2,
+          "target": 0.4,
+          "rise_ms": 17.79030923799657,
+          "steady_pu": 0.3997781172202449,
+          "overshoot_percent": 1.2679028791554803
+        },
+        {
+          "start": 0.4,
+          "target": 0.8,
+          "rise_ms": 21.965469703929262,
+          "steady_pu": 0.7993290868341612,
+          "overshoot_percent": 2.329166400234728
+        },
+        {
+          "start": 0.6,
+          "target": 1,
+          "rise_ms": 28.532891904312297,
+          "steady_pu": 0.9987248721364258,
+          "overshoot_percent": 5.346597757876159
+        },
+        {
+          "start": 0.8,
+          "target": 0,
+          "rise_ms": 26.048695697916347,
+          "steady_pu": 0.00030286233490547536,
+          "overshoot_percent": 0.2935551917865764
+        }
+      ],
+      "steps_fine": [
+        {
+          "start": 0.2,
+          "target": 0.4,
+          "rise_ms": 17.721161014592813,
+          "steady_pu": 0.39976744540335857,
+          "overshoot_percent": 0.6708156454538816
+        },
+        {
+          "start": 0.4,
+          "target": 0.8,
+          "rise_ms": 24.40101529850941,
+          "steady_pu": 0.7992993907964141,
+          "overshoot_percent": 1.031000751754374
+        },
+        {
+          "start": 0.6,
+          "target": 1,
+          "rise_ms": 31.583986489720274,
+          "steady_pu": 0.9992888003967211,
+          "overshoot_percent": 3.2731139267369036
+        },
+        {
+          "start": 0.8,
+          "target": 0,
+          "rise_ms": 26.435763619939713,
+          "steady_pu": 0.00027722507707446126,
+          "overshoot_percent": 0.03870519312172416
+        }
+      ]
+    },
+    "L1-RFPSC-normalized-700V-measured-pwm": {
+      "solver_step_s": 1.953125e-06,
+      "pole_range_V": [
+        -2.9792270642080844e-05,
+        700.0000298517766
+      ],
+      "initial_mean_terminal_pu": 0.0002445198613880591,
+      "initial_rms_terminal_pu": 0.0038342559439926756,
+      "steps_base": [
+        {
+          "start": 0.2,
+          "target": 0.4,
+          "rise_ms": 35.323117809822,
+          "steady_pu": 0.3998457703702679,
+          "overshoot_percent": 1.4876629738316494
+        },
+        {
+          "start": 0.4,
+          "target": 0.8,
+          "rise_ms": 41.666725217361034,
+          "steady_pu": 0.7987441377884703,
+          "overshoot_percent": 1.8998270564707154
+        },
+        {
+          "start": 0.6,
+          "target": 1,
+          "rise_ms": 54.52362525910037,
+          "steady_pu": 0.997800264463476,
+          "overshoot_percent": 5.222699701424527
+        },
+        {
+          "start": 0.8,
+          "target": 0,
+          "rise_ms": 45.93260693270862,
+          "steady_pu": 0.0006872268468535731,
+          "overshoot_percent": 0.37884148278477525
+        }
+      ],
+      "steps_fine": [
+        {
+          "start": 0.2,
+          "target": 0.4,
+          "rise_ms": 33.862006137318936,
+          "steady_pu": 0.3998688681147766,
+          "overshoot_percent": 0.7100306345354301
+        },
+        {
+          "start": 0.4,
+          "target": 0.8,
+          "rise_ms": 42.98986175208852,
+          "steady_pu": 0.7990931813706543,
+          "overshoot_percent": 1.407811021523897
+        },
+        {
+          "start": 0.6,
+          "target": 1,
+          "rise_ms": 67.33706131799167,
+          "steady_pu": 0.9973036894589657,
+          "overshoot_percent": 2.7603355494507653
+        },
+        {
+          "start": 0.8,
+          "target": 0,
+          "rise_ms": 44.594000658846,
+          "steady_pu": 0.0005467751982782194,
+          "overshoot_percent": 0.06558082406469268
+        }
+      ]
+    }
+  }
+}

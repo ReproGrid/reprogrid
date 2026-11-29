@@ -1,0 +1,1489 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "Fig. 4 · Source, series line and local PI-regulated load",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 55,
+      "y": 85,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "AMPP",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 50,
+      "y": 80,
+      "rotate": 90,
+      "params": {
+        "v": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "REFP",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 50,
+      "y": 165,
+      "rotate": 90,
+      "params": {
+        "v": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "STEPP",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 200,
+      "y": 80,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "TP",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 180,
+      "y": 180,
+      "rotate": 0,
+      "params": {
+        "ts": 0.0005,
+        "nin": 0,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=(t>=0.1 && t<0.18)?1:0;"
+    },
+    {
+      "id": "SRCZ0",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 190,
+      "y": 255,
+      "rotate": 0,
+      "params": {
+        "l": 0.05,
+        "r": 0.5,
+        "i0": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LINE0",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 355,
+      "y": 255,
+      "rotate": 0,
+      "params": {
+        "l": 0.05,
+        "r": 0.5,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "PORT0",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 480,
+      "y": 255,
+      "rotate": 0,
+      "params": {
+        "gm": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "I0",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 600,
+      "y": 255,
+      "rotate": 90,
+      "params": {
+        "c": 1,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "RATE0",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 800,
+      "y": 255,
+      "rotate": 90,
+      "params": {
+        "c": 1,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "INT0",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 980,
+      "y": 255,
+      "rotate": 90,
+      "params": {
+        "c": 1,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "FLOW0",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 600,
+      "y": 343,
+      "rotate": 0,
+      "params": {
+        "gm": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "ACCEL0",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 800,
+      "y": 340,
+      "rotate": 0,
+      "params": {
+        "gm": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DAMP0",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 930,
+      "y": 340,
+      "rotate": 0,
+      "params": {
+        "gm": 1.2566370614359172
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "REST0",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 1080,
+      "y": 325,
+      "rotate": 0,
+      "params": {
+        "gm": 39.47841760435743
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "PROP0",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 1110,
+      "y": 375,
+      "rotate": 0,
+      "params": {
+        "gm": 20.45
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "INTG0",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 875,
+      "y": 413,
+      "rotate": 0,
+      "params": {
+        "gm": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "IFB0",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 1070,
+      "y": 433,
+      "rotate": 0,
+      "params": {
+        "gm": 81.8
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "SRCZ1",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 190,
+      "y": 505,
+      "rotate": 0,
+      "params": {
+        "l": 0.05,
+        "r": 0.5,
+        "i0": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LINE1",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 355,
+      "y": 505,
+      "rotate": 0,
+      "params": {
+        "l": 0.05,
+        "r": 0.5,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "PORT1",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 480,
+      "y": 505,
+      "rotate": 0,
+      "params": {
+        "gm": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "I1",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 600,
+      "y": 505,
+      "rotate": 90,
+      "params": {
+        "c": 1,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "RATE1",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 800,
+      "y": 505,
+      "rotate": 90,
+      "params": {
+        "c": 1,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "INT1",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 980,
+      "y": 505,
+      "rotate": 90,
+      "params": {
+        "c": 1,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "FLOW1",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 600,
+      "y": 593,
+      "rotate": 0,
+      "params": {
+        "gm": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "ACCEL1",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 800,
+      "y": 590,
+      "rotate": 0,
+      "params": {
+        "gm": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DAMP1",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 930,
+      "y": 590,
+      "rotate": 0,
+      "params": {
+        "gm": 1.2566370614359172
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "REST1",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 1080,
+      "y": 575,
+      "rotate": 0,
+      "params": {
+        "gm": 39.47841760435743
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "PROP1",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 1110,
+      "y": 625,
+      "rotate": 0,
+      "params": {
+        "gm": 21.1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "INTG1",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 875,
+      "y": 663,
+      "rotate": 0,
+      "params": {
+        "gm": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "IFB1",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 1070,
+      "y": 683,
+      "rotate": 0,
+      "params": {
+        "gm": 84.4
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "PORT2",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 480,
+      "y": 755,
+      "rotate": 0,
+      "params": {
+        "gm": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "I2",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 600,
+      "y": 755,
+      "rotate": 90,
+      "params": {
+        "c": 1,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "RATE2",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 800,
+      "y": 755,
+      "rotate": 90,
+      "params": {
+        "c": 1,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "INT2",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 980,
+      "y": 755,
+      "rotate": 90,
+      "params": {
+        "c": 1,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "FLOW2",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 600,
+      "y": 843,
+      "rotate": 0,
+      "params": {
+        "gm": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "ACCEL2",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 800,
+      "y": 840,
+      "rotate": 0,
+      "params": {
+        "gm": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DAMP2",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 930,
+      "y": 840,
+      "rotate": 0,
+      "params": {
+        "gm": 1.2566370614359172
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "REST2",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 1080,
+      "y": 825,
+      "rotate": 0,
+      "params": {
+        "gm": 39.47841760435743
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "PROP2",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 1110,
+      "y": 875,
+      "rotate": 0,
+      "params": {
+        "gm": 17.8
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "INTG2",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 875,
+      "y": 913,
+      "rotate": 0,
+      "params": {
+        "gm": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "IFB2",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 1070,
+      "y": 933,
+      "rotate": 0,
+      "params": {
+        "gm": 71.2
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "PORT3",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 480,
+      "y": 1005,
+      "rotate": 0,
+      "params": {
+        "gm": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "I3",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 600,
+      "y": 1005,
+      "rotate": 90,
+      "params": {
+        "c": 1,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "RATE3",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 800,
+      "y": 1005,
+      "rotate": 90,
+      "params": {
+        "c": 1,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "INT3",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 980,
+      "y": 1005,
+      "rotate": 90,
+      "params": {
+        "c": 1,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "FLOW3",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 600,
+      "y": 1093,
+      "rotate": 0,
+      "params": {
+        "gm": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "ACCEL3",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 800,
+      "y": 1090,
+      "rotate": 0,
+      "params": {
+        "gm": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DAMP3",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 930,
+      "y": 1090,
+      "rotate": 0,
+      "params": {
+        "gm": 1.2566370614359172
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "REST3",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 1080,
+      "y": 1075,
+      "rotate": 0,
+      "params": {
+        "gm": 39.47841760435743
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "PROP3",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 1110,
+      "y": 1125,
+      "rotate": 0,
+      "params": {
+        "gm": 18.4
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "INTG3",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 875,
+      "y": 1163,
+      "rotate": 0,
+      "params": {
+        "gm": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "IFB3",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 1070,
+      "y": 1183,
+      "rotate": 0,
+      "params": {
+        "gm": 73.6
+      },
+      "record": false,
+      "unit": ""
+    }
+  ],
+  "wires": [
+    {
+      "a": "TP.y0",
+      "b": "STEPP.g",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "AMPP.n",
+      "via": []
+    },
+    {
+      "a": "AMPP.n",
+      "b": "REFP.n",
+      "via": []
+    },
+    {
+      "a": "REFP.n",
+      "b": "PORT0.cn",
+      "via": []
+    },
+    {
+      "a": "PORT0.cn",
+      "b": "PORT0.n",
+      "via": []
+    },
+    {
+      "a": "PORT0.n",
+      "b": "I0.n",
+      "via": []
+    },
+    {
+      "a": "I0.n",
+      "b": "FLOW0.p",
+      "via": []
+    },
+    {
+      "a": "I0.n",
+      "b": "FLOW0.cn",
+      "via": []
+    },
+    {
+      "a": "FLOW0.p",
+      "b": "ACCEL0.cn",
+      "via": []
+    },
+    {
+      "a": "ACCEL0.cn",
+      "b": "RATE0.n",
+      "via": []
+    },
+    {
+      "a": "RATE0.n",
+      "b": "ACCEL0.p",
+      "via": []
+    },
+    {
+      "a": "ACCEL0.p",
+      "b": "DAMP0.cn",
+      "via": []
+    },
+    {
+      "a": "DAMP0.cn",
+      "b": "INTG0.p",
+      "via": []
+    },
+    {
+      "a": "DAMP0.cn",
+      "b": "DAMP0.n",
+      "via": []
+    },
+    {
+      "a": "DAMP0.n",
+      "b": "INT0.n",
+      "via": []
+    },
+    {
+      "a": "DAMP0.n",
+      "b": "REST0.cn",
+      "via": []
+    },
+    {
+      "a": "REST0.cn",
+      "b": "REST0.n",
+      "via": []
+    },
+    {
+      "a": "REST0.cn",
+      "b": "PROP0.cn",
+      "via": []
+    },
+    {
+      "a": "REST0.n",
+      "b": "PROP0.n",
+      "via": []
+    },
+    {
+      "a": "PROP0.cn",
+      "b": "IFB0.cn",
+      "via": []
+    },
+    {
+      "a": "IFB0.cn",
+      "b": "IFB0.n",
+      "via": []
+    },
+    {
+      "a": "ACCEL0.p",
+      "b": "INTG0.cn",
+      "via": []
+    },
+    {
+      "a": "IFB0.cn",
+      "b": "INT1.n",
+      "via": []
+    },
+    {
+      "a": "INT1.n",
+      "b": "DAMP1.n",
+      "via": []
+    },
+    {
+      "a": "DAMP1.n",
+      "b": "DAMP1.cn",
+      "via": []
+    },
+    {
+      "a": "DAMP1.cn",
+      "b": "ACCEL1.p",
+      "via": []
+    },
+    {
+      "a": "ACCEL1.p",
+      "b": "RATE1.n",
+      "via": []
+    },
+    {
+      "a": "DAMP1.cn",
+      "b": "INTG1.p",
+      "via": []
+    },
+    {
+      "a": "DAMP1.n",
+      "b": "REST1.cn",
+      "via": []
+    },
+    {
+      "a": "REST1.cn",
+      "b": "REST1.n",
+      "via": []
+    },
+    {
+      "a": "REST1.cn",
+      "b": "PROP1.cn",
+      "via": []
+    },
+    {
+      "a": "REST1.n",
+      "b": "PROP1.n",
+      "via": []
+    },
+    {
+      "a": "RATE1.n",
+      "b": "ACCEL1.cn",
+      "via": []
+    },
+    {
+      "a": "PROP1.cn",
+      "b": "IFB1.cn",
+      "via": []
+    },
+    {
+      "a": "IFB1.cn",
+      "b": "IFB1.n",
+      "via": []
+    },
+    {
+      "a": "ACCEL1.p",
+      "b": "INTG1.cn",
+      "via": []
+    },
+    {
+      "a": "ACCEL1.cn",
+      "b": "FLOW1.p",
+      "via": []
+    },
+    {
+      "a": "FLOW1.p",
+      "b": "I1.n",
+      "via": []
+    },
+    {
+      "a": "I1.n",
+      "b": "FLOW1.cn",
+      "via": []
+    },
+    {
+      "a": "I1.n",
+      "b": "PORT1.n",
+      "via": []
+    },
+    {
+      "a": "PORT1.n",
+      "b": "PORT1.cn",
+      "via": []
+    },
+    {
+      "a": "IFB1.cn",
+      "b": "INT2.n",
+      "via": []
+    },
+    {
+      "a": "INT2.n",
+      "b": "DAMP2.n",
+      "via": []
+    },
+    {
+      "a": "DAMP2.n",
+      "b": "DAMP2.cn",
+      "via": []
+    },
+    {
+      "a": "DAMP2.cn",
+      "b": "ACCEL2.p",
+      "via": []
+    },
+    {
+      "a": "ACCEL2.p",
+      "b": "RATE2.n",
+      "via": []
+    },
+    {
+      "a": "DAMP2.cn",
+      "b": "INTG2.p",
+      "via": []
+    },
+    {
+      "a": "DAMP2.n",
+      "b": "REST2.cn",
+      "via": []
+    },
+    {
+      "a": "REST2.cn",
+      "b": "REST2.n",
+      "via": []
+    },
+    {
+      "a": "REST2.cn",
+      "b": "PROP2.cn",
+      "via": []
+    },
+    {
+      "a": "REST2.n",
+      "b": "PROP2.n",
+      "via": []
+    },
+    {
+      "a": "RATE2.n",
+      "b": "ACCEL2.cn",
+      "via": []
+    },
+    {
+      "a": "PROP2.cn",
+      "b": "IFB2.cn",
+      "via": []
+    },
+    {
+      "a": "IFB2.cn",
+      "b": "IFB2.n",
+      "via": []
+    },
+    {
+      "a": "ACCEL2.p",
+      "b": "INTG2.cn",
+      "via": []
+    },
+    {
+      "a": "ACCEL2.cn",
+      "b": "FLOW2.p",
+      "via": []
+    },
+    {
+      "a": "FLOW2.p",
+      "b": "I2.n",
+      "via": []
+    },
+    {
+      "a": "I2.n",
+      "b": "FLOW2.cn",
+      "via": []
+    },
+    {
+      "a": "I2.n",
+      "b": "PORT2.n",
+      "via": []
+    },
+    {
+      "a": "PORT2.n",
+      "b": "PORT2.cn",
+      "via": []
+    },
+    {
+      "a": "IFB2.cn",
+      "b": "INT3.n",
+      "via": []
+    },
+    {
+      "a": "INT3.n",
+      "b": "DAMP3.n",
+      "via": []
+    },
+    {
+      "a": "DAMP3.n",
+      "b": "DAMP3.cn",
+      "via": []
+    },
+    {
+      "a": "DAMP3.cn",
+      "b": "ACCEL3.p",
+      "via": []
+    },
+    {
+      "a": "ACCEL3.p",
+      "b": "RATE3.n",
+      "via": []
+    },
+    {
+      "a": "DAMP3.cn",
+      "b": "INTG3.p",
+      "via": []
+    },
+    {
+      "a": "DAMP3.n",
+      "b": "REST3.cn",
+      "via": []
+    },
+    {
+      "a": "REST3.cn",
+      "b": "REST3.n",
+      "via": []
+    },
+    {
+      "a": "REST3.cn",
+      "b": "PROP3.cn",
+      "via": []
+    },
+    {
+      "a": "REST3.n",
+      "b": "PROP3.n",
+      "via": []
+    },
+    {
+      "a": "RATE3.n",
+      "b": "ACCEL3.cn",
+      "via": []
+    },
+    {
+      "a": "PROP3.cn",
+      "b": "IFB3.cn",
+      "via": []
+    },
+    {
+      "a": "IFB3.cn",
+      "b": "IFB3.n",
+      "via": []
+    },
+    {
+      "a": "ACCEL3.p",
+      "b": "INTG3.cn",
+      "via": []
+    },
+    {
+      "a": "ACCEL3.cn",
+      "b": "FLOW3.p",
+      "via": []
+    },
+    {
+      "a": "FLOW3.p",
+      "b": "I3.n",
+      "via": []
+    },
+    {
+      "a": "I3.n",
+      "b": "FLOW3.cn",
+      "via": []
+    },
+    {
+      "a": "I3.n",
+      "b": "PORT3.n",
+      "via": []
+    },
+    {
+      "a": "PORT3.n",
+      "b": "PORT3.cn",
+      "via": []
+    },
+    {
+      "a": "AMPP.p",
+      "b": "STEPP.p",
+      "via": []
+    },
+    {
+      "a": "REFP.p",
+      "b": "STEPP.n",
+      "via": []
+    },
+    {
+      "a": "STEPP.n",
+      "b": "STEPP.b",
+      "via": []
+    },
+    {
+      "a": "STEPP.a",
+      "b": "SRCZ0.p",
+      "via": []
+    },
+    {
+      "a": "SRCZ0.p",
+      "b": "SRCZ1.p",
+      "via": []
+    },
+    {
+      "a": "SRCZ1.p",
+      "b": "PORT2.p",
+      "via": []
+    },
+    {
+      "a": "PORT2.p",
+      "b": "PORT3.p",
+      "via": []
+    },
+    {
+      "a": "PORT2.p",
+      "b": "ACCEL2.cp",
+      "via": []
+    },
+    {
+      "a": "ACCEL2.cp",
+      "b": "ACCEL3.cp",
+      "via": []
+    },
+    {
+      "a": "SRCZ0.n",
+      "b": "LINE0.p",
+      "via": []
+    },
+    {
+      "a": "LINE0.n",
+      "b": "PORT0.p",
+      "via": []
+    },
+    {
+      "a": "PORT0.p",
+      "b": "ACCEL0.cp",
+      "via": []
+    },
+    {
+      "a": "PORT0.cp",
+      "b": "I0.p",
+      "via": []
+    },
+    {
+      "a": "I0.p",
+      "b": "FLOW0.n",
+      "via": []
+    },
+    {
+      "a": "FLOW0.n",
+      "b": "INTG0.cp",
+      "via": []
+    },
+    {
+      "a": "INTG0.cp",
+      "b": "PROP0.cp",
+      "via": []
+    },
+    {
+      "a": "PROP0.cp",
+      "b": "REST0.cp",
+      "via": []
+    },
+    {
+      "a": "RATE0.p",
+      "b": "ACCEL0.n",
+      "via": []
+    },
+    {
+      "a": "ACCEL0.n",
+      "b": "DAMP0.cp",
+      "via": []
+    },
+    {
+      "a": "DAMP0.cp",
+      "b": "DAMP0.p",
+      "via": []
+    },
+    {
+      "a": "DAMP0.p",
+      "b": "REST0.p",
+      "via": []
+    },
+    {
+      "a": "REST0.p",
+      "b": "PROP0.p",
+      "via": []
+    },
+    {
+      "a": "PROP0.p",
+      "b": "IFB0.p",
+      "via": []
+    },
+    {
+      "a": "ACCEL0.n",
+      "b": "FLOW0.cp",
+      "via": []
+    },
+    {
+      "a": "INT0.p",
+      "b": "IFB0.cp",
+      "via": []
+    },
+    {
+      "a": "IFB0.cp",
+      "b": "INTG0.n",
+      "via": []
+    },
+    {
+      "a": "SRCZ1.n",
+      "b": "LINE1.p",
+      "via": []
+    },
+    {
+      "a": "LINE1.n",
+      "b": "PORT1.p",
+      "via": []
+    },
+    {
+      "a": "PORT1.p",
+      "b": "ACCEL1.cp",
+      "via": []
+    },
+    {
+      "a": "PORT1.cp",
+      "b": "I1.p",
+      "via": []
+    },
+    {
+      "a": "I1.p",
+      "b": "FLOW1.n",
+      "via": []
+    },
+    {
+      "a": "FLOW1.n",
+      "b": "INTG1.cp",
+      "via": []
+    },
+    {
+      "a": "INTG1.cp",
+      "b": "PROP1.cp",
+      "via": []
+    },
+    {
+      "a": "PROP1.cp",
+      "b": "REST1.cp",
+      "via": []
+    },
+    {
+      "a": "RATE1.p",
+      "b": "ACCEL1.n",
+      "via": []
+    },
+    {
+      "a": "ACCEL1.n",
+      "b": "DAMP1.cp",
+      "via": []
+    },
+    {
+      "a": "DAMP1.cp",
+      "b": "DAMP1.p",
+      "via": []
+    },
+    {
+      "a": "DAMP1.p",
+      "b": "REST1.p",
+      "via": []
+    },
+    {
+      "a": "REST1.p",
+      "b": "PROP1.p",
+      "via": []
+    },
+    {
+      "a": "PROP1.p",
+      "b": "IFB1.p",
+      "via": []
+    },
+    {
+      "a": "ACCEL1.n",
+      "b": "FLOW1.cp",
+      "via": []
+    },
+    {
+      "a": "INT1.p",
+      "b": "IFB1.cp",
+      "via": []
+    },
+    {
+      "a": "IFB1.cp",
+      "b": "INTG1.n",
+      "via": []
+    },
+    {
+      "a": "PORT2.cp",
+      "b": "I2.p",
+      "via": []
+    },
+    {
+      "a": "I2.p",
+      "b": "FLOW2.n",
+      "via": []
+    },
+    {
+      "a": "FLOW2.n",
+      "b": "INTG2.cp",
+      "via": []
+    },
+    {
+      "a": "INTG2.cp",
+      "b": "PROP2.cp",
+      "via": []
+    },
+    {
+      "a": "PROP2.cp",
+      "b": "REST2.cp",
+      "via": []
+    },
+    {
+      "a": "RATE2.p",
+      "b": "ACCEL2.n",
+      "via": []
+    },
+    {
+      "a": "ACCEL2.n",
+      "b": "DAMP2.cp",
+      "via": []
+    },
+    {
+      "a": "DAMP2.cp",
+      "b": "DAMP2.p",
+      "via": []
+    },
+    {
+      "a": "DAMP2.p",
+      "b": "REST2.p",
+      "via": []
+    },
+    {
+      "a": "REST2.p",
+      "b": "PROP2.p",
+      "via": []
+    },
+    {
+      "a": "PROP2.p",
+      "b": "IFB2.p",
+      "via": []
+    },
+    {
+      "a": "ACCEL2.n",
+      "b": "FLOW2.cp",
+      "via": []
+    },
+    {
+      "a": "INT2.p",
+      "b": "IFB2.cp",
+      "via": []
+    },
+    {
+      "a": "IFB2.cp",
+      "b": "INTG2.n",
+      "via": []
+    },
+    {
+      "a": "PORT3.cp",
+      "b": "I3.p",
+      "via": []
+    },
+    {
+      "a": "I3.p",
+      "b": "FLOW3.n",
+      "via": []
+    },
+    {
+      "a": "FLOW3.n",
+      "b": "INTG3.cp",
+      "via": []
+    },
+    {
+      "a": "INTG3.cp",
+      "b": "PROP3.cp",
+      "via": []
+    },
+    {
+      "a": "PROP3.cp",
+      "b": "REST3.cp",
+      "via": []
+    },
+    {
+      "a": "RATE3.p",
+      "b": "ACCEL3.n",
+      "via": []
+    },
+    {
+      "a": "ACCEL3.n",
+      "b": "DAMP3.cp",
+      "via": []
+    },
+    {
+      "a": "DAMP3.cp",
+      "b": "DAMP3.p",
+      "via": []
+    },
+    {
+      "a": "DAMP3.p",
+      "b": "REST3.p",
+      "via": []
+    },
+    {
+      "a": "REST3.p",
+      "b": "PROP3.p",
+      "via": []
+    },
+    {
+      "a": "PROP3.p",
+      "b": "IFB3.p",
+      "via": []
+    },
+    {
+      "a": "ACCEL3.n",
+      "b": "FLOW3.cp",
+      "via": []
+    },
+    {
+      "a": "INT3.p",
+      "b": "IFB3.cp",
+      "via": []
+    },
+    {
+      "a": "IFB3.cp",
+      "b": "INTG3.n",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 0.0005,
+    "stop": 45,
+    "stride": 2,
+    "method": "trap",
+    "align": false
+  },
+  "paper": null
+}

@@ -42,6 +42,14 @@ Six physical switch legs and two isolated winding stars couple to one induction 
 
 [Paper](https://doi.org/10.1109/tie.2017.2714126) · [Results and limitations](2018_six_phase_induction_virtual_mpc/README.md) · [Editable circuit and results](2018_six_phase_induction_virtual_mpc/native-projects.zip)
 
+## 2018 vsg battery uc allocation
+
+A 3% load step on the 1 kW island gives a 49.8376 Hz frequency nadir, a 378.43 V physical rail nadir and a 0.3008 s capacitor inertia constant. All three registered comparisons pass on both grids. The capacitor supplies 29.27 W in the first 50–170 ms and the battery supplies an additional 30.08 W at 15–16 s.
+
+在 1 kW 岛网中合上 3% 负荷，实接的双向电池支路、3.76 mF 超容、三相平均桥及反馈控制给出频率最低 49.8376 Hz、母线最低 378.43 V、超容惯量 0.3008 s，两步长均通过三个原登记对照。负荷切入后 50–170 ms 超容平均增供 29.27 W，15–16 s 电池增供 30.08 W。
+
+[Paper](https://doi.org/10.1109/tpel.2017.2759256) · [Results and limitations](2018_vsg_battery_uc_allocation/README.md) · [Editable circuit and results](2018_vsg_battery_uc_allocation/native-projects.zip)
+
 ## 2018 washout secondary equivalence
 
 Three average bridges, LCL filters and two feeders close the Table I PI and outer loops. In Fig. 11 the largest frequency offset among three DGs at 4 s is about 0.000112 Hz, within the original ±0.01 Hz gate. Independently implemented instantaneous local PI and generalized washout give closely matching traces with the Fig. 13 unequal loads. Feeder switching and load sensitivities are included.
@@ -106,6 +114,22 @@ At 700 rpm the original four-parameter RLS selects three-phase switch states. Un
 
 [Paper](https://doi.org/10.1109/tie.2019.2956407) · [Results and limitations](2020_pmarel_rls_switching_prediction/README.md) · [Editable circuit and results](2020_pmarel_rls_switching_prediction/native-projects.zip)
 
+## 2020 rc droop impedance shaping
+
+With the Fig. 5 terminal-current sensor, the measured peak of the conventional impedance is 1.94284 times Rd, within the registered Fig. 13 analytic-curve band of 1.9 ±0.12. Exact and simplified shaping reduce the peak ratios to 1.019 and 1.036 in the same native test. The two Fig. 12(a) operating points give the same peak to five decimals. Only the conventional peak has a registered numerical target.
+
+按图 5 的端口电流反馈，原生电路测得传统下垂阻抗峰值为 Rd 的 1.94284 倍，落在图 13 理论曲线的登记范围 1.9±0.12。精确与简化整形分别降到 1.019 和 1.036 倍。两个独立基线负荷的峰值在小数点后五位一致。仅传统下垂峰值计入登记数值对照。
+
+[Paper](https://doi.org/10.1109/TPEL.2019.2951729) · [Results and limitations](2020_rc_droop_impedance_shaping/README.md) · [Editable circuit and results](2020_rc_droop_impedance_shaping/native-projects.zip)
+
+## 2020 rfpsc
+
+At the Table I normalized active resistance, a three-phase switched bridge and the paper controllers reproduce the shorter strong-grid rise time of RFPSC on all four changes. The first rise is 2.96 ms versus 11.04 ms for PSC; direct readback of Fig. 6 gives 6.66 and 8.91 ms. Both numerical steps retain the ordering. The separate zero-current Eq. (19) pole-zero test also meets its original tolerance.
+
+按表 I 的标幺有源电阻，三相开关桥、线路电感和两套论文控制器在强网四次阶跃上均复现了 RFPSC 上升更快的结论。第一次阶跃为 2.96 ms，对照 PSC 的 11.04 ms；从原图 6 蓝色曲线读回为 6.66 和 8.91 ms。两种积分步长的排序一致。另对式 (19) 的零电流极零相消按原容差通过。
+
+[Paper](https://doi.org/10.1109/tpel.2020.2970991) · [Results and limitations](2020_rfpsc/README.md) · [Editable circuit and results](2020_rfpsc/native-projects.zip)
+
 ## 2020 two source cpl large signal
 
 Both native source regulators implement the measured-voltage feedback of Eq. (2). For a 20 s load insertion, 800 and 805 W settled at 30.00 and 29.02 V. At 810 and 825 W the bus crossed the 10 V model boundary. All four published stable/collapsing classifications agreed at 1 ms and 0.5 ms.
@@ -140,9 +164,9 @@ Fig. 13 torque reversal of the nine-phase PMSM at 1,500 rpm and 450 V. Nine swit
 
 ## 2021 phil clock quantization and stability
 
-A resistive simulated grid, current feedback, delayed amplifier and resistive HUT form one power loop. The measured free-current modes decay at 450 and 550 µs and grow at 650 µs on both integration grids, matching the three Fig. 5 classifications. At 550 µs the growth rates are −0.138 and −0.164 per second. Fig. 6 is separately replayed with both delay changes.
+A feedback amplifier and resistive load reproduce all three Fig. 5 stability classifications. Fig. 6 switches delay at 2 and 2.1 s. Two clock domains are also exercised at 200 initial phases per case. The measured returns match 54 of 57 tabulated theoretical timing fields exactly on both integration grids, yielding 57/60 registered comparisons overall.
 
-模拟侧电阻、实测电流反馈、延迟功放和被测电阻连成同一功率回路。使用两种积分步长时，450、550 µs 的自由电流衰减，650 µs 的自由电流增长，三项均与图 5 一致。550 µs 接近稳定边界，两步长实测增长率分别为 −0.138、−0.164 s⁻¹。另按图 6 的时刻复跑两次延迟切换。
+在工作台搭建带反馈的功放和电阻负载，图 5 的三种稳定性分类均通过。图 6 在 2 s、2.1 s 两次改变延迟。另将 DRTS 和功率接口的时钟接入回路，逐工况改变 200 次相位，在两种积分步长下，表 I、II 的 57 项理论延迟和变化步数中有 54 项精确相等，合计通过 57/60 项。
 
 [Paper](https://doi.org/10.1109/tie.2020.2972454) · [Results and limitations](2021_phil_clock_quantization_and_stability/README.md) · [Editable circuit and results](2021_phil_clock_quantization_and_stability/native-projects.zip)
 
@@ -153,6 +177,14 @@ An averaged three-phase bridge injects current through physical filter and grid 
 三相平均桥通过滤波电感与两条可切换的电网支路相连。2 s 跌落后，控制器从 PCC 电压测出负序并闭环调节电流。Case B 在 500 Hz 电流环下得到 0.14988 pu，半步长为 0.14978 pu，原图为 0.150 ± 0.006 pu。250 和 1000 Hz 两档也在原容差内。
 
 [Paper](https://doi.org/10.1109/tste.2022.3163074) · [Results and limitations](2022_optimal_inverter_voltage_unbalance_attenuation/README.md) · [Editable circuit and results](2022_optimal_inverter_voltage_unbalance_attenuation/native-projects.zip)
+
+## 2022 topology invariant dc sector
+
+Four registered checks pass in the Fig. 4 analytical example. Native terminal-current oscillations yield a coupled critical gain of 20.77636, a local certificate boundary of 18.08535, a fraction of 0.87048 and a boundary frequency of 7.58705 rad/s. The separate six-buck mesh returns all outputs to their own setpoints after the 0.5 V source step. Its node voltages document the independent line realization and carry no original-trace agreement count.
+
+图 4 两节点算例的四个登记点均通过。由原生端口电流振荡得到联网临界增益 20.77636、局部证书边界 18.08535、两者之比 0.87048，以及局部边界频率 7.58705 rad/s。另建的六路 Buck 网状系统在电源增加 0.5 V 后，各路输出回到自身参考。网状系统使用独立抽取的线路长度，其电压波形未计入与原图一致的数量。
+
+[Paper](https://doi.org/10.1109/TPWRS.2021.3110803) · [Results and limitations](2022_topology_invariant_dc_sector/README.md) · [Editable circuit and results](2022_topology_invariant_dc_sector/native-projects.zip)
 
 ## 2023 sparse dc secondary current sharing
 
@@ -209,6 +241,14 @@ A physical three-phase LC filter, cable and two 115-ohm banks implement the Fig.
 用实接三相 LC、电缆和双 115 Ω 负荷完成图 10 投切，并在图 8/9 的 250 W 指令与 −0.05 Hz 电网阶跃下比较传统、HPF、BPF 三种功率控制器。两种步长下，六个原登记惯性比值通过四个；200 ms 的 HPF、BPF 比值均在原容差内。
 
 [Paper](https://doi.org/10.1109/tie.2024.3481992) · [Results and limitations](2025_gfm_active_damping_inertia_preserved/README.md) · [Editable circuit and results](2025_gfm_active_damping_inertia_preserved/native-projects.zip)
+
+## 2026 ipmsm pwm material loss factors
+
+At 96 V, 3,600 rpm and 53 N·m command, the normalized voltage integrals decrease from m = 0.6 to 0.9 at all four carrier frequencies. At 10 kHz the eddy factor falls from 2.129 to 1.418 and the anomalous factor from 1.480 to 1.208. Half-step runs and a second independent winding model have the same direction.
+
+在 96 V、3600 rpm、53 N·m 指令下，四组载波均验证调制度从 0.6 到 0.9 时两项归一化电压积分下降。10 kHz 下涡流项从 2.129 降到 1.418，附加损耗项从 1.480 降到 1.208。半步长及第二组独立绕组参数同方向。
+
+[Paper](https://doi.org/10.1109/tte.2026.3677090) · [Results and limitations](2026_ipmsm_pwm_material_loss_factors/README.md) · [Editable circuit and results](2026_ipmsm_pwm_material_loss_factors/native-projects.zip)
 
 ## vcc dpc
 

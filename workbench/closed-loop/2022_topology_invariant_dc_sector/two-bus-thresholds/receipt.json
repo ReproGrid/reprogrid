@@ -1,0 +1,224 @@
+{
+  "id": "2022_topology_invariant_dc_sector",
+  "doi": "10.1109/TPWRS.2021.3110803",
+  "project": "two-bus-thresholds.peproj.json",
+  "sha256": "98504d63aad04c8b86f2d80afcb6e8f16a578ca8ed398fdd0aa6c35b8786427c",
+  "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+  "parts": 53,
+  "wires": 150,
+  "samples": 45001,
+  "signals": [
+    "LINE0.y",
+    "I0.y",
+    "RATE0.y",
+    "INT0.y",
+    "LINE1.y",
+    "I1.y",
+    "RATE1.y",
+    "INT1.y",
+    "I2.y",
+    "RATE2.y",
+    "INT2.y",
+    "I3.y",
+    "RATE3.y",
+    "INT3.y"
+  ],
+  "dt_s": 0.0005,
+  "identical": true,
+  "trace_sha256": "430646e5c1b17b5fbd521645256733248a678d4769cec92c4f75bb9a5ff2d63d",
+  "observations": {
+    "workpoint_valid": true,
+    "fit_window_s": [
+      8,
+      40
+    ],
+    "coupled_network_gain_bracket": [
+      20.45,
+      21.1
+    ],
+    "isolated_load_gain_bracket": [
+      17.8,
+      18.4
+    ],
+    "ringdown_modes": [
+      {
+        "peak_count": 40,
+        "growth_per_s": -0.006836575707923736,
+        "angular_frequency_rad_s": 7.804476526797219
+      },
+      {
+        "peak_count": 40,
+        "growth_per_s": 0.00677979241838837,
+        "angular_frequency_rad_s": 7.848362444712825
+      },
+      {
+        "peak_count": 38,
+        "growth_per_s": -0.006614386082610472,
+        "angular_frequency_rad_s": 7.567151953946115
+      },
+      {
+        "peak_count": 39,
+        "growth_per_s": 0.007293414795966047,
+        "angular_frequency_rad_s": 7.608992584891114
+      }
+    ],
+    "coupled_crossing_rad_s": 7.8265109927839305,
+    "component_crossing_rad_s": 7.587050864595357,
+    "comparisons": [
+      {
+        "metric": "集中式临界增益",
+        "source": {
+          "pdf_page": 7,
+          "location": "两节点稳定增益 / Eqs. (26)–(28)",
+          "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+        },
+        "reference": 20.77,
+        "measured": 20.77635532242723,
+        "error": 0.0063553224272290265,
+        "tolerance_abs": 0.015,
+        "unit": "",
+        "pass": true
+      },
+      {
+        "metric": "扇形证书临界增益",
+        "source": {
+          "pdf_page": 7,
+          "location": "两节点稳定增益 / Eqs. (26)–(28)",
+          "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+        },
+        "reference": 18.1,
+        "measured": 18.085352924176497,
+        "error": -0.014647075823503997,
+        "tolerance_abs": 0.08,
+        "unit": "",
+        "pass": true
+      },
+      {
+        "metric": "证书边界占集中法比例",
+        "source": {
+          "pdf_page": 7,
+          "location": "两节点稳定增益 / Eqs. (26)–(28)",
+          "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+        },
+        "reference": 0.871,
+        "measured": 0.8704776484378902,
+        "error": -0.0005223515621097796,
+        "tolerance_abs": 0.002,
+        "unit": "",
+        "pass": true
+      },
+      {
+        "metric": "边界角频率",
+        "source": {
+          "pdf_page": 7,
+          "location": "两节点稳定增益 / Eqs. (26)–(28)",
+          "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+        },
+        "reference": 7.59,
+        "measured": 7.587050864595357,
+        "error": -0.002949135404643144,
+        "tolerance_abs": 0.1,
+        "unit": "rad/s",
+        "pass": true
+      }
+    ]
+  },
+  "halfStep": {
+    "workpoint_valid": true,
+    "fit_window_s": [
+      8,
+      40
+    ],
+    "coupled_network_gain_bracket": [
+      20.45,
+      21.1
+    ],
+    "isolated_load_gain_bracket": [
+      17.8,
+      18.4
+    ],
+    "ringdown_modes": [
+      {
+        "peak_count": 40,
+        "growth_per_s": -0.006836595228071494,
+        "angular_frequency_rad_s": 7.804483954358718
+      },
+      {
+        "peak_count": 40,
+        "growth_per_s": 0.006779811993593353,
+        "angular_frequency_rad_s": 7.8483699988293845
+      },
+      {
+        "peak_count": 38,
+        "growth_per_s": -0.006614403836065116,
+        "angular_frequency_rad_s": 7.567158724333582
+      },
+      {
+        "peak_count": 39,
+        "growth_per_s": 0.0072934345892526654,
+        "angular_frequency_rad_s": 7.608999468570246
+      }
+    ],
+    "coupled_crossing_rad_s": 7.826518483535381,
+    "component_crossing_rad_s": 7.587057688552134,
+    "comparisons": [
+      {
+        "metric": "集中式临界增益",
+        "source": {
+          "pdf_page": 7,
+          "location": "两节点稳定增益 / Eqs. (26)–(28)",
+          "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+        },
+        "reference": 20.77,
+        "measured": 20.776355317221714,
+        "error": 0.006355317221714785,
+        "tolerance_abs": 0.015,
+        "unit": "",
+        "pass": true
+      },
+      {
+        "metric": "扇形证书临界增益",
+        "source": {
+          "pdf_page": 7,
+          "location": "两节点稳定增益 / Eqs. (26)–(28)",
+          "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+        },
+        "reference": 18.1,
+        "measured": 18.085352919718606,
+        "error": -0.01464708028139583,
+        "tolerance_abs": 0.08,
+        "unit": "",
+        "pass": true
+      },
+      {
+        "metric": "证书边界占集中法比例",
+        "source": {
+          "pdf_page": 7,
+          "location": "两节点稳定增益 / Eqs. (26)–(28)",
+          "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+        },
+        "reference": 0.871,
+        "measured": 0.8704776484414226,
+        "error": -0.000522351558577383,
+        "tolerance_abs": 0.002,
+        "unit": "",
+        "pass": true
+      },
+      {
+        "metric": "边界角频率",
+        "source": {
+          "pdf_page": 7,
+          "location": "两节点稳定增益 / Eqs. (26)–(28)",
+          "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+        },
+        "reference": 7.59,
+        "measured": 7.587057688552134,
+        "error": -0.0029423114478657197,
+        "tolerance_abs": 0.1,
+        "unit": "rad/s",
+        "pass": true
+      }
+    ]
+  },
+  "half_trace_sha256": "f9583ba06dc9190f50d7eb03e99f8948477a48a9e3b9c47d02f808d986698575"
+}
