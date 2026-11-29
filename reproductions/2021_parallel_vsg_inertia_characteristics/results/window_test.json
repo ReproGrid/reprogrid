@@ -1,0 +1,35 @@
+{
+  "original_check": {
+    "quantity": "initial frequency slope magnitude",
+    "figure": "Fig. 15(a), manuscript p. 9; panel (b) shows active power",
+    "printed_text_value": 0.16,
+    "printed_unit": "Hz",
+    "frozen_rate_interpretation": "Hz/s",
+    "frozen_absolute_tolerance": 0.03,
+    "model": 2.0833333333333335,
+    "passes": false
+  },
+  "model": {
+    "half_step_load_per_unit": 0.25,
+    "time_constant_s": 0.06,
+    "steady_frequency_change_Hz": -0.125
+  },
+  "measurement_test": {
+    "estimator": "pre-event frequency to endpoint secant, 2 ms centered averaging of the endpoint",
+    "window_range_s": [
+      0.02,
+      0.99
+    ],
+    "window_step_s": 0.001,
+    "VSG_compatible_window_extrema_s": [
+      0.66,
+      0.964
+    ],
+    "droop_range_on_same_windows_Hz_per_s": [
+      0.1299370942722006,
+      0.18919044859485304
+    ],
+    "additional_droop_value_in_text_Hz_per_s": 1.1,
+    "common_window_can_reach_the_quoted_droop_value": false
+  }
+}
