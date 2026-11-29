@@ -1,0 +1,47 @@
+{
+  "reference": "Accepted manuscript p. 8, Fig. 10, Fig. 11 and discussion.",
+  "conditions": {
+    "no_load_V": 400,
+    "voltage_drop_V": 20.0,
+    "rated_current_A": 25.0,
+    "remote_R_ohm": 0.2
+  },
+  "rows": [
+    {
+      "law": "Linear",
+      "source_pu": 1.76,
+      "recomputed_at_0p2_ohm_pu": 1.8,
+      "tolerance_pu": 0.025,
+      "within": false,
+      "inferred_R_for_central_label_ohm": 0.2526315789473547,
+      "compatible_R_ohm": [
+        0.21910828025477394,
+        0.2884353741496144
+      ],
+      "at_20m_one_way_ohm": 0.104,
+      "one_way_result_pu": 1.8849557522123894,
+      "at_20m_return_loop_ohm": 0.208,
+      "loop_result_pu": 1.7936507936507935
+    },
+    {
+      "law": "Elliptic",
+      "source_pu": 1.96,
+      "recomputed_at_0p2_ohm_pu": 1.9701425001453319,
+      "tolerance_pu": 0.025,
+      "within": true,
+      "inferred_R_for_central_label_ohm": 0.23333333333333162,
+      "compatible_R_ohm": [
+        0.14014565625762623,
+        0.3034418930704779
+      ],
+      "at_20m_one_way_ohm": 0.104,
+      "one_way_result_pu": 1.9916556173432378,
+      "at_20m_return_loop_ohm": 0.208,
+      "loop_result_pu": 1.9678225067882722
+    }
+  ],
+  "joint_inferred_ohm": [
+    0.21910828025477394,
+    0.2884353741496144
+  ]
+}
