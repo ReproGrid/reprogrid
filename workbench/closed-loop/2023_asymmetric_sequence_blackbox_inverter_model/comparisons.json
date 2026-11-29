@@ -1,0 +1,2190 @@
+{
+  "registered_qualitative": [
+    {
+      "original": "Sustained nonzero negative-sequence d current during test 3",
+      "source_Fig10_measured_step_A": -0.6532891529008779,
+      "source_baseline_span_A": 0.08230794306318918,
+      "baseline_range_A": [
+        0.46990274689181954,
+        0.5361144005975642
+      ],
+      "event_range_A": [
+        -3.1696915505161796,
+        -3.139978732989684
+      ],
+      "native_step_A": -3.661606036731305,
+      "half_step_A": -3.6728328667502996,
+      "passed": true
+    },
+    {
+      "original": "Sustained nonzero negative-sequence q current during test 3",
+      "source_Fig10_measured_step_A": -2.0107472720913657,
+      "source_baseline_span_A": 0.07456711068292107,
+      "baseline_range_A": [
+        -2.113585974713167,
+        -2.055642131053046
+      ],
+      "event_range_A": [
+        -13.523621332999534,
+        -13.49349292336811
+      ],
+      "native_step_A": -11.423394011945827,
+      "half_step_A": -11.419871070885865,
+      "passed": true
+    }
+  ],
+  "original_figure10": {
+    "measured_d": {
+      "baseline_A": -0.006836905071643061,
+      "step_A": -0.6532891529008779,
+      "min_event_A": -1.2468582337841203,
+      "baseline_span_A": 0.08230794306318918,
+      "vector_segments": 1694
+    },
+    "identified_d": {
+      "baseline_A": -0.003822128972798173,
+      "step_A": -0.6542477815462542,
+      "min_event_A": -1.2511051376621984,
+      "baseline_span_A": 0.03399978911658956,
+      "vector_segments": 1546
+    },
+    "measured_q": {
+      "baseline_A": 0.0011699176477865377,
+      "step_A": -2.0107472720913657,
+      "min_event_A": -2.1042599669710973,
+      "baseline_span_A": 0.07456711068292107,
+      "vector_segments": 2213
+    },
+    "identified_q": {
+      "baseline_A": 0.003768369864194789,
+      "step_A": -1.9808623466122663,
+      "min_event_A": -2.1178950975399653,
+      "baseline_span_A": 0.04262777160732746,
+      "vector_segments": 2035
+    }
+  },
+  "windows_s": [
+    [
+      0.105,
+      0.14
+    ],
+    [
+      0.27,
+      0.31
+    ]
+  ],
+  "cases": {
+    "test3-baseline-50-1.41-300-13.6-450-sine": {
+      "parameters": {
+        "event": "test3",
+        "branch": "baseline",
+        "f": 50,
+        "k": 1.4142135623730951,
+        "bw": 300,
+        "plateau": 13.6,
+        "vdc": 450,
+        "modulation": "sine"
+      },
+      "full": {
+        "VDMIN": {
+          "baseline": 1.810054612237028,
+          "event": 13.675968122088095,
+          "step": 11.865913509851067
+        },
+        "VQMIN": {
+          "baseline": 1.1061444836214827,
+          "event": 1.10614448046701,
+          "step": -3.1544726830645686e-09
+        },
+        "IDMIN": {
+          "baseline": 0.5068216019650089,
+          "event": -3.154784434766296,
+          "step": -3.661606036731305
+        },
+        "IQMIN": {
+          "baseline": -2.0852650103206782,
+          "event": -13.508659022266505,
+          "step": -11.423394011945827
+        },
+        "MODELID": {
+          "baseline": -0.001563095678985893,
+          "event": -0.6586188083129143,
+          "step": -0.6570557126339284
+        },
+        "MODELIQ": {
+          "baseline": -0.0008901421574173316,
+          "event": -1.9872128033545948,
+          "step": -1.9863226611971776
+        },
+        "nominal_power_W": 2103.416100879107,
+        "nominal_dc_A": 4.733363856816298,
+        "event_DC_second_harmonic_peak_A": 8.89037444165151,
+        "nominal_peak_modulation_request": 0.8605980255388576,
+        "maximum_current_A": 65.73966882885207,
+        "three_wire_residual_A": 2.1648372818816597e-06
+      },
+      "half": {
+        "VDMIN": {
+          "baseline": 1.810054612237028,
+          "event": 13.675968122088095,
+          "step": 11.865913509851067
+        },
+        "VQMIN": {
+          "baseline": 1.1061444836214827,
+          "event": 1.10614448046701,
+          "step": -3.1544726830645686e-09
+        },
+        "IDMIN": {
+          "baseline": 0.504785392727056,
+          "event": -3.1680474740232434,
+          "step": -3.6728328667502996
+        },
+        "IQMIN": {
+          "baseline": -2.0857167665201994,
+          "event": -13.505587837406065,
+          "step": -11.419871070885865
+        },
+        "MODELID": {
+          "baseline": -0.001563095678985893,
+          "event": -0.6586188083129143,
+          "step": -0.6570557126339284
+        },
+        "MODELIQ": {
+          "baseline": -0.0008901421574173316,
+          "event": -1.9872128033545948,
+          "step": -1.9863226611971776
+        },
+        "nominal_power_W": 2103.3139021698807,
+        "nominal_dc_A": 4.733298111842406,
+        "event_DC_second_harmonic_peak_A": 8.890700833614424,
+        "nominal_peak_modulation_request": 0.8605798269845307,
+        "maximum_current_A": 65.66446280322181,
+        "three_wire_residual_A": 2.054244970128849e-06
+      }
+    },
+    "test3-large-50-1.41-300-13.6-450-sine": {
+      "parameters": {
+        "event": "test3",
+        "branch": "large",
+        "f": 50,
+        "k": 1.4142135623730951,
+        "bw": 300,
+        "plateau": 13.6,
+        "vdc": 450,
+        "modulation": "sine"
+      },
+      "full": {
+        "VDMIN": {
+          "baseline": 1.810054612237028,
+          "event": 13.675968122088095,
+          "step": 11.865913509851067
+        },
+        "VQMIN": {
+          "baseline": 1.1061444836214827,
+          "event": 1.10614448046701,
+          "step": -3.1544726830645686e-09
+        },
+        "IDMIN": {
+          "baseline": 0.18208306278758243,
+          "event": -0.4628002844015065,
+          "step": -0.6448833471890889
+        },
+        "IQMIN": {
+          "baseline": -0.5194664571650844,
+          "event": -3.5300022544820226,
+          "step": -3.010535797316938
+        },
+        "MODELID": {
+          "baseline": -0.001563095678985893,
+          "event": -0.6586188083129143,
+          "step": -0.6570557126339284
+        },
+        "MODELIQ": {
+          "baseline": -0.0008901421574173316,
+          "event": -1.9872128033545948,
+          "step": -1.9863226611971776
+        },
+        "nominal_power_W": 2100.8040024404577,
+        "nominal_dc_A": 4.814088103194411,
+        "event_DC_second_harmonic_peak_A": 2.346670740738395,
+        "nominal_peak_modulation_request": 0.8841821163164981,
+        "maximum_current_A": 13.79342708258941,
+        "three_wire_residual_A": 1.9059457012637893e-06
+      },
+      "half": {
+        "VDMIN": {
+          "baseline": 1.810054612237028,
+          "event": 13.675968122088095,
+          "step": 11.865913509851067
+        },
+        "VQMIN": {
+          "baseline": 1.1061444836214827,
+          "event": 1.10614448046701,
+          "step": -3.1544726830645686e-09
+        },
+        "IDMIN": {
+          "baseline": 0.1815779501559629,
+          "event": -0.4662659697540035,
+          "step": -0.6478439199099664
+        },
+        "IQMIN": {
+          "baseline": -0.5196438290615243,
+          "event": -3.529554716229798,
+          "step": -3.009910887168274
+        },
+        "MODELID": {
+          "baseline": -0.001563095678985893,
+          "event": -0.6586188083129143,
+          "step": -0.6570557126339284
+        },
+        "MODELIQ": {
+          "baseline": -0.0008901421574173316,
+          "event": -1.9872128033545948,
+          "step": -1.9863226611971776
+        },
+        "nominal_power_W": 2100.824095734215,
+        "nominal_dc_A": 4.814795674165929,
+        "event_DC_second_harmonic_peak_A": 2.3469836576255814,
+        "nominal_peak_modulation_request": 0.8842931972009493,
+        "maximum_current_A": 13.75556002939507,
+        "three_wire_residual_A": 2.110998853943613e-06
+      }
+    },
+    "test3-dc-fit-50-1.41-300-13.6-450-sine": {
+      "parameters": {
+        "event": "test3",
+        "branch": "dc-fit",
+        "f": 50,
+        "k": 1.4142135623730951,
+        "bw": 300,
+        "plateau": 13.6,
+        "vdc": 450,
+        "modulation": "sine"
+      },
+      "full": {
+        "VDMIN": {
+          "baseline": 1.810054612237028,
+          "event": 13.675968122088095,
+          "step": 11.865913509851067
+        },
+        "VQMIN": {
+          "baseline": 1.1061444836214827,
+          "event": 1.10614448046701,
+          "step": -3.1544726830645686e-09
+        },
+        "IDMIN": {
+          "baseline": 0.084060777170758,
+          "event": -0.5783309119619777,
+          "step": -0.6623916891327357
+        },
+        "IQMIN": {
+          "baseline": -0.364516825153469,
+          "event": -2.3485772160293727,
+          "step": -1.9840603908759038
+        },
+        "MODELID": {
+          "baseline": -0.001563095678985893,
+          "event": -0.6586188083129143,
+          "step": -0.6570557126339284
+        },
+        "MODELIQ": {
+          "baseline": -0.0008901421574173316,
+          "event": -1.9872128033545948,
+          "step": -1.9863226611971776
+        },
+        "nominal_power_W": 2100.614629609255,
+        "nominal_dc_A": 4.990814369694458,
+        "event_DC_second_harmonic_peak_A": 1.6672162343809191,
+        "nominal_peak_modulation_request": 0.9250719296630127,
+        "maximum_current_A": 11.886645134469038,
+        "three_wire_residual_A": 1.8845475135975676e-06
+      },
+      "half": {
+        "VDMIN": {
+          "baseline": 1.810054612237028,
+          "event": 13.675968122088095,
+          "step": 11.865913509851067
+        },
+        "VQMIN": {
+          "baseline": 1.1061444836214827,
+          "event": 1.10614448046701,
+          "step": -3.1544726830645686e-09
+        },
+        "IDMIN": {
+          "baseline": 0.08370092786240065,
+          "event": -0.5806367624147327,
+          "step": -0.6643376902771334
+        },
+        "IQMIN": {
+          "baseline": -0.3645939120803481,
+          "event": -2.3480139238024105,
+          "step": -1.9834200117220624
+        },
+        "MODELID": {
+          "baseline": -0.001563095678985893,
+          "event": -0.6586188083129143,
+          "step": -0.6570557126339284
+        },
+        "MODELIQ": {
+          "baseline": -0.0008901421574173316,
+          "event": -1.9872128033545948,
+          "step": -1.9863226611971776
+        },
+        "nominal_power_W": 2100.5835784786614,
+        "nominal_dc_A": 4.991679437833542,
+        "event_DC_second_harmonic_peak_A": 1.667503685004317,
+        "nominal_peak_modulation_request": 0.9251899099778618,
+        "maximum_current_A": 11.869399046165592,
+        "three_wire_residual_A": 2.17274871339157e-06
+      }
+    },
+    "sag0.2-baseline-50-1.41-300-13.6-450-sine": {
+      "parameters": {
+        "event": "sag0.2",
+        "branch": "baseline",
+        "f": 50,
+        "k": 1.4142135623730951,
+        "bw": 300,
+        "plateau": 13.6,
+        "vdc": 450,
+        "modulation": "sine"
+      },
+      "full": {
+        "VDMIN": {
+          "baseline": 1.810054612237028,
+          "event": -10.994405759023559,
+          "step": -12.804460371260587
+        },
+        "VQMIN": {
+          "baseline": 1.1061444836214827,
+          "event": 1.1061444818471384,
+          "step": -1.77434422710121e-09
+        },
+        "IDMIN": {
+          "baseline": 0.5068216019650089,
+          "event": 4.4574195303292505,
+          "step": 3.9505979283642416
+        },
+        "IQMIN": {
+          "baseline": -2.0852650103206782,
+          "event": 10.244207232429822,
+          "step": 12.329472242750501
+        },
+        "MODELID": {
+          "baseline": -0.001563095678985893,
+          "event": 0.7095850580117729,
+          "step": 0.7111481536907588
+        },
+        "MODELIQ": {
+          "baseline": -0.0008901421574173316,
+          "event": 2.1409093689434116,
+          "step": 2.141799511100829
+        },
+        "nominal_power_W": 2103.416100879107,
+        "nominal_dc_A": 4.733363856816298,
+        "event_DC_second_harmonic_peak_A": 6.695341266271829,
+        "nominal_peak_modulation_request": 0.8605980255388576,
+        "maximum_current_A": 65.73966882885207,
+        "three_wire_residual_A": 2.223775076970469e-06
+      },
+      "half": {
+        "VDMIN": {
+          "baseline": 1.810054612237028,
+          "event": -10.994405759023559,
+          "step": -12.804460371260587
+        },
+        "VQMIN": {
+          "baseline": 1.1061444836214827,
+          "event": 1.1061444818471384,
+          "step": -1.77434422710121e-09
+        },
+        "IDMIN": {
+          "baseline": 0.504785392727056,
+          "event": 4.46748006770532,
+          "step": 3.9626946749782634
+        },
+        "IQMIN": {
+          "baseline": -2.0857167665201994,
+          "event": 10.239852401491587,
+          "step": 12.325569168011787
+        },
+        "MODELID": {
+          "baseline": -0.001563095678985893,
+          "event": 0.7095850580117729,
+          "step": 0.7111481536907588
+        },
+        "MODELIQ": {
+          "baseline": -0.0008901421574173316,
+          "event": 2.1409093689434116,
+          "step": 2.141799511100829
+        },
+        "nominal_power_W": 2103.3139021698807,
+        "nominal_dc_A": 4.733298111842406,
+        "event_DC_second_harmonic_peak_A": 6.695618886904379,
+        "nominal_peak_modulation_request": 0.8605798269845307,
+        "maximum_current_A": 65.66446280322181,
+        "three_wire_residual_A": 2.1537018017880882e-06
+      }
+    },
+    "sag0.2-large-50-1.41-300-13.6-450-sine": {
+      "parameters": {
+        "event": "sag0.2",
+        "branch": "large",
+        "f": 50,
+        "k": 1.4142135623730951,
+        "bw": 300,
+        "plateau": 13.6,
+        "vdc": 450,
+        "modulation": "sine"
+      },
+      "full": {
+        "VDMIN": {
+          "baseline": 1.810054612237028,
+          "event": -10.994405759023559,
+          "step": -12.804460371260587
+        },
+        "VQMIN": {
+          "baseline": 1.1061444836214827,
+          "event": 1.1061444818471384,
+          "step": -1.77434422710121e-09
+        },
+        "IDMIN": {
+          "baseline": 0.18208306278758243,
+          "event": 0.8783282514390934,
+          "step": 0.696245188651511
+        },
+        "IQMIN": {
+          "baseline": -0.5194664571650844,
+          "event": 2.7293663796598797,
+          "step": 3.248832836824964
+        },
+        "MODELID": {
+          "baseline": -0.001563095678985893,
+          "event": 0.7095850580117729,
+          "step": 0.7111481536907588
+        },
+        "MODELIQ": {
+          "baseline": -0.0008901421574173316,
+          "event": 2.1409093689434116,
+          "step": 2.141799511100829
+        },
+        "nominal_power_W": 2100.8040024404577,
+        "nominal_dc_A": 4.814088103194411,
+        "event_DC_second_harmonic_peak_A": 1.776936562596704,
+        "nominal_peak_modulation_request": 0.8841821163164981,
+        "maximum_current_A": 13.79342708258941,
+        "three_wire_residual_A": 1.9842958671745237e-06
+      },
+      "half": {
+        "VDMIN": {
+          "baseline": 1.810054612237028,
+          "event": -10.994405759023559,
+          "step": -12.804460371260587
+        },
+        "VQMIN": {
+          "baseline": 1.1061444836214827,
+          "event": 1.1061444818471384,
+          "step": -1.77434422710121e-09
+        },
+        "IDMIN": {
+          "baseline": 0.1815779501559629,
+          "event": 0.8810089617470301,
+          "step": 0.6994310115910672
+        },
+        "IQMIN": {
+          "baseline": -0.5196438290615243,
+          "event": 2.728509581263357,
+          "step": 3.248153410324881
+        },
+        "MODELID": {
+          "baseline": -0.001563095678985893,
+          "event": 0.7095850580117729,
+          "step": 0.7111481536907588
+        },
+        "MODELIQ": {
+          "baseline": -0.0008901421574173316,
+          "event": 2.1409093689434116,
+          "step": 2.141799511100829
+        },
+        "nominal_power_W": 2100.824095734215,
+        "nominal_dc_A": 4.814795674165929,
+        "event_DC_second_harmonic_peak_A": 1.7772049644517864,
+        "nominal_peak_modulation_request": 0.8842931972009493,
+        "maximum_current_A": 13.75556002939507,
+        "three_wire_residual_A": 2.1406566412807138e-06
+      }
+    },
+    "sag0.2-dc-fit-50-1.41-300-13.6-450-sine": {
+      "parameters": {
+        "event": "sag0.2",
+        "branch": "dc-fit",
+        "f": 50,
+        "k": 1.4142135623730951,
+        "bw": 300,
+        "plateau": 13.6,
+        "vdc": 450,
+        "modulation": "sine"
+      },
+      "full": {
+        "VDMIN": {
+          "baseline": 1.810054612237028,
+          "event": -10.994405759023559,
+          "step": -12.804460371260587
+        },
+        "VQMIN": {
+          "baseline": 1.1061444836214827,
+          "event": 1.1061444818471384,
+          "step": -1.77434422710121e-09
+        },
+        "IDMIN": {
+          "baseline": 0.084060777170758,
+          "event": 0.7985997615738808,
+          "step": 0.7145389844031228
+        },
+        "IQMIN": {
+          "baseline": -0.364516825153469,
+          "event": 1.7767022592238424,
+          "step": 2.1412190843773113
+        },
+        "MODELID": {
+          "baseline": -0.001563095678985893,
+          "event": 0.7095850580117729,
+          "step": 0.7111481536907588
+        },
+        "MODELIQ": {
+          "baseline": -0.0008901421574173316,
+          "event": 2.1409093689434116,
+          "step": 2.141799511100829
+        },
+        "nominal_power_W": 2100.614629609255,
+        "nominal_dc_A": 4.990814369694458,
+        "event_DC_second_harmonic_peak_A": 1.2718098440748358,
+        "nominal_peak_modulation_request": 0.9250719296630127,
+        "maximum_current_A": 11.886645134469038,
+        "three_wire_residual_A": 1.9353845663871994e-06
+      },
+      "half": {
+        "VDMIN": {
+          "baseline": 1.810054612237028,
+          "event": -10.994405759023559,
+          "step": -12.804460371260587
+        },
+        "VQMIN": {
+          "baseline": 1.1061444836214827,
+          "event": 1.1061444818471384,
+          "step": -1.77434422710121e-09
+        },
+        "IDMIN": {
+          "baseline": 0.08370092786240065,
+          "event": 0.8003446123668364,
+          "step": 0.7166436845044357
+        },
+        "IQMIN": {
+          "baseline": -0.3645939120803481,
+          "event": 1.7759218825270926,
+          "step": 2.140515794607441
+        },
+        "MODELID": {
+          "baseline": -0.001563095678985893,
+          "event": 0.7095850580117729,
+          "step": 0.7111481536907588
+        },
+        "MODELIQ": {
+          "baseline": -0.0008901421574173316,
+          "event": 2.1409093689434116,
+          "step": 2.141799511100829
+        },
+        "nominal_power_W": 2100.5835784786614,
+        "nominal_dc_A": 4.991679437833542,
+        "event_DC_second_harmonic_peak_A": 1.2720537601679893,
+        "nominal_peak_modulation_request": 0.9251899099778618,
+        "maximum_current_A": 11.869399046165592,
+        "three_wire_residual_A": 2.212128721090778e-06
+      }
+    },
+    "sag0.7-baseline-50-1.41-300-13.6-450-sine": {
+      "parameters": {
+        "event": "sag0.7",
+        "branch": "baseline",
+        "f": 50,
+        "k": 1.4142135623730951,
+        "bw": 300,
+        "plateau": 13.6,
+        "vdc": 450,
+        "modulation": "sine"
+      },
+      "full": {
+        "VDMIN": {
+          "baseline": 1.810054612237028,
+          "event": -43.00555329287168,
+          "step": -44.815607905108706
+        },
+        "VQMIN": {
+          "baseline": 1.1061444836214827,
+          "event": 1.1061443948815572,
+          "step": -8.87399254079213e-08
+        },
+        "IDMIN": {
+          "baseline": 0.5068216019650089,
+          "event": 14.334699991116834,
+          "step": 13.827878389151824
+        },
+        "IQMIN": {
+          "baseline": -2.0852650103206782,
+          "event": 41.06483065306273,
+          "step": 43.150095663383404
+        },
+        "MODELID": {
+          "baseline": -0.001563095678985893,
+          "event": 2.484946237842278,
+          "step": 2.4865093335212642
+        },
+        "MODELIQ": {
+          "baseline": -0.0008901421574173316,
+          "event": 7.497393065064871,
+          "step": 7.498283207222288
+        },
+        "nominal_power_W": 2103.416100879107,
+        "nominal_dc_A": 4.733363856816298,
+        "event_DC_second_harmonic_peak_A": 21.568193539582985,
+        "nominal_peak_modulation_request": 0.8605980255388576,
+        "maximum_current_A": 65.73966882885207,
+        "three_wire_residual_A": 2.5420991534019777e-06
+      },
+      "half": {
+        "VDMIN": {
+          "baseline": 1.810054612237028,
+          "event": -43.00555329287168,
+          "step": -44.815607905108706
+        },
+        "VQMIN": {
+          "baseline": 1.1061444836214827,
+          "event": 1.1061443948815572,
+          "step": -8.87399254079213e-08
+        },
+        "IDMIN": {
+          "baseline": 0.504785392727056,
+          "event": 14.375022868684237,
+          "step": 13.87023747595718
+        },
+        "IQMIN": {
+          "baseline": -2.0857167665201994,
+          "event": 41.05084110060197,
+          "step": 43.13655786712217
+        },
+        "MODELID": {
+          "baseline": -0.001563095678985893,
+          "event": 2.484946237842278,
+          "step": 2.4865093335212642
+        },
+        "MODELIQ": {
+          "baseline": -0.0008901421574173316,
+          "event": 7.497393065064871,
+          "step": 7.498283207222288
+        },
+        "nominal_power_W": 2103.3139021698807,
+        "nominal_dc_A": 4.733298111842406,
+        "event_DC_second_harmonic_peak_A": 21.56947405339382,
+        "nominal_peak_modulation_request": 0.8605798269845307,
+        "maximum_current_A": 65.66446280322181,
+        "three_wire_residual_A": 2.4720263382960184e-06
+      }
+    },
+    "sag0.7-large-50-1.41-300-13.6-450-sine": {
+      "parameters": {
+        "event": "sag0.7",
+        "branch": "large",
+        "f": 50,
+        "k": 1.4142135623730951,
+        "bw": 300,
+        "plateau": 13.6,
+        "vdc": 450,
+        "modulation": "sine"
+      },
+      "full": {
+        "VDMIN": {
+          "baseline": 1.810054612237028,
+          "event": -43.00555329287168,
+          "step": -44.815607905108706
+        },
+        "VQMIN": {
+          "baseline": 1.1061444836214827,
+          "event": 1.1061443948815572,
+          "step": -8.87399254079213e-08
+        },
+        "IDMIN": {
+          "baseline": 0.18208306278758243,
+          "event": 2.6185123438087965,
+          "step": 2.4364292810212143
+        },
+        "IQMIN": {
+          "baseline": -0.5194664571650844,
+          "event": 10.851231681278788,
+          "step": 11.370698138443872
+        },
+        "MODELID": {
+          "baseline": -0.001563095678985893,
+          "event": 2.484946237842278,
+          "step": 2.4865093335212642
+        },
+        "MODELIQ": {
+          "baseline": -0.0008901421574173316,
+          "event": 7.497393065064871,
+          "step": 7.498283207222288
+        },
+        "nominal_power_W": 2100.8040024404577,
+        "nominal_dc_A": 4.814088103194411,
+        "event_DC_second_harmonic_peak_A": 5.857646648175878,
+        "nominal_peak_modulation_request": 0.8841821163164981,
+        "maximum_current_A": 19.44592626831151,
+        "three_wire_residual_A": 2.302612593041431e-06
+      },
+      "half": {
+        "VDMIN": {
+          "baseline": 1.810054612237028,
+          "event": -43.00555329287168,
+          "step": -44.815607905108706
+        },
+        "VQMIN": {
+          "baseline": 1.1061444836214827,
+          "event": 1.1061443948815572,
+          "step": -8.87399254079213e-08
+        },
+        "IDMIN": {
+          "baseline": 0.1815779501559629,
+          "event": 2.6291684434979627,
+          "step": 2.447590493342
+        },
+        "IQMIN": {
+          "baseline": -0.5196438290615243,
+          "event": 10.848682525898521,
+          "step": 11.368326354960045
+        },
+        "MODELID": {
+          "baseline": -0.001563095678985893,
+          "event": 2.484946237842278,
+          "step": 2.4865093335212642
+        },
+        "MODELIQ": {
+          "baseline": -0.0008901421574173316,
+          "event": 7.497393065064871,
+          "step": 7.498283207222288
+        },
+        "nominal_power_W": 2100.824095734215,
+        "nominal_dc_A": 4.814795674165929,
+        "event_DC_second_harmonic_peak_A": 5.858870629691106,
+        "nominal_peak_modulation_request": 0.8842931972009493,
+        "maximum_current_A": 19.436544281988937,
+        "three_wire_residual_A": 2.4589186953249964e-06
+      }
+    },
+    "sag0.7-dc-fit-50-1.41-300-13.6-450-sine": {
+      "parameters": {
+        "event": "sag0.7",
+        "branch": "dc-fit",
+        "f": 50,
+        "k": 1.4142135623730951,
+        "bw": 300,
+        "plateau": 13.6,
+        "vdc": 450,
+        "modulation": "sine"
+      },
+      "full": {
+        "VDMIN": {
+          "baseline": 1.810054612237028,
+          "event": -43.00555329287168,
+          "step": -44.815607905108706
+        },
+        "VQMIN": {
+          "baseline": 1.1061444836214827,
+          "event": 1.1061443948815572,
+          "step": -8.87399254079213e-08
+        },
+        "IDMIN": {
+          "baseline": 0.084060777170758,
+          "event": 2.5852438853205335,
+          "step": 2.5011831081497755
+        },
+        "IQMIN": {
+          "baseline": -0.364516825153469,
+          "event": 7.129474210098713,
+          "step": 7.493991035252182
+        },
+        "MODELID": {
+          "baseline": -0.001563095678985893,
+          "event": 2.484946237842278,
+          "step": 2.4865093335212642
+        },
+        "MODELIQ": {
+          "baseline": -0.0008901421574173316,
+          "event": 7.497393065064871,
+          "step": 7.498283207222288
+        },
+        "nominal_power_W": 2100.614629609255,
+        "nominal_dc_A": 4.990814369694458,
+        "event_DC_second_harmonic_peak_A": 4.3114683535263065,
+        "nominal_peak_modulation_request": 0.9250719296630127,
+        "maximum_current_A": 15.918593694924937,
+        "three_wire_residual_A": 2.253677767072304e-06
+      },
+      "half": {
+        "VDMIN": {
+          "baseline": 1.810054612237028,
+          "event": -43.00555329287168,
+          "step": -44.815607905108706
+        },
+        "VQMIN": {
+          "baseline": 1.1061444836214827,
+          "event": 1.1061443948815572,
+          "step": -8.87399254079213e-08
+        },
+        "IDMIN": {
+          "baseline": 0.08370092786240065,
+          "event": 2.5922446130731958,
+          "step": 2.508543685210795
+        },
+        "IQMIN": {
+          "baseline": -0.3645939120803481,
+          "event": 7.126950499835415,
+          "step": 7.491544411915763
+        },
+        "MODELID": {
+          "baseline": -0.001563095678985893,
+          "event": 2.484946237842278,
+          "step": 2.4865093335212642
+        },
+        "MODELIQ": {
+          "baseline": -0.0008901421574173316,
+          "event": 7.497393065064871,
+          "step": 7.498283207222288
+        },
+        "nominal_power_W": 2100.5835784786614,
+        "nominal_dc_A": 4.991679437833542,
+        "event_DC_second_harmonic_peak_A": 4.312555194720172,
+        "nominal_peak_modulation_request": 0.9251899099778618,
+        "maximum_current_A": 15.913160204045285,
+        "three_wire_residual_A": 2.530392816169069e-06
+      }
+    },
+    "test3-baseline-53-1.41-300-13.6-450-sine": {
+      "parameters": {
+        "event": "test3",
+        "branch": "baseline",
+        "f": 53,
+        "k": 1.4142135623730951,
+        "bw": 300,
+        "plateau": 13.6,
+        "vdc": 450,
+        "modulation": "sine"
+      },
+      "full": {
+        "VDMIN": {
+          "baseline": 1.8103323304531118,
+          "event": 13.680251379773688,
+          "step": 11.869919049320576
+        },
+        "VQMIN": {
+          "baseline": 1.1063251350763301,
+          "event": 1.106286427388231,
+          "step": -3.870768809921543e-05
+        },
+        "IDMIN": {
+          "baseline": 0.5176464174247645,
+          "event": -2.745499832971136,
+          "step": -3.263146250395901
+        },
+        "IQMIN": {
+          "baseline": -1.966472964072771,
+          "event": -12.857479009850485,
+          "step": -10.891006045777713
+        },
+        "MODELID": {
+          "baseline": -0.0017557135918031823,
+          "event": -0.6588244078508388,
+          "step": -0.6570686942590357
+        },
+        "MODELIQ": {
+          "baseline": -0.0013832311920251195,
+          "event": -1.9879247629555996,
+          "step": -1.9865415317635744
+        },
+        "nominal_power_W": 2128.180205577448,
+        "nominal_dc_A": 4.731003036565838,
+        "event_DC_second_harmonic_peak_A": 8.42636449145127,
+        "nominal_peak_modulation_request": 0.8604569236209457,
+        "maximum_current_A": 64.31461054617542,
+        "three_wire_residual_A": 2.1582715987733536e-06
+      },
+      "half": {
+        "VDMIN": {
+          "baseline": 1.8103323304531118,
+          "event": 13.680251379773688,
+          "step": 11.869919049320576
+        },
+        "VQMIN": {
+          "baseline": 1.1063251350763301,
+          "event": 1.106286427388231,
+          "step": -3.870768809921543e-05
+        },
+        "IDMIN": {
+          "baseline": 0.5156183294476058,
+          "event": -2.758873872862944,
+          "step": -3.27449220231055
+        },
+        "IQMIN": {
+          "baseline": -1.9669866223598151,
+          "event": -12.854670484866157,
+          "step": -10.887683862506341
+        },
+        "MODELID": {
+          "baseline": -0.0017557135918031823,
+          "event": -0.6588244078508388,
+          "step": -0.6570686942590357
+        },
+        "MODELIQ": {
+          "baseline": -0.0013832311920251195,
+          "event": -1.9879247629555996,
+          "step": -1.9865415317635744
+        },
+        "nominal_power_W": 2128.0621406280206,
+        "nominal_dc_A": 4.730771882671399,
+        "event_DC_second_harmonic_peak_A": 8.426739676362365,
+        "nominal_peak_modulation_request": 0.8604530484420341,
+        "maximum_current_A": 64.23549058095755,
+        "three_wire_residual_A": 2.054244967908403e-06
+      }
+    },
+    "test3-baseline-50-0.50-300-13.6-450-sine": {
+      "parameters": {
+        "event": "test3",
+        "branch": "baseline",
+        "f": 50,
+        "k": 0.5,
+        "bw": 300,
+        "plateau": 13.6,
+        "vdc": 450,
+        "modulation": "sine"
+      },
+      "full": {
+        "VDMIN": {
+          "baseline": 1.8259874546954415,
+          "event": 13.816939309424095,
+          "step": 11.990951854728653
+        },
+        "VQMIN": {
+          "baseline": 1.11881971465914,
+          "event": 1.1172296832110762,
+          "step": -0.001590031448063911
+        },
+        "IDMIN": {
+          "baseline": 0.513046088300598,
+          "event": -3.187921552531684,
+          "step": -3.7009676408322822
+        },
+        "IQMIN": {
+          "baseline": -2.101290971344805,
+          "event": -13.64789379749418,
+          "step": -11.546602826149375
+        },
+        "MODELID": {
+          "baseline": -0.001417354384972712,
+          "event": -0.6668882092168176,
+          "step": -0.6654708548318449
+        },
+        "MODELIQ": {
+          "baseline": -0.0036372146647492233,
+          "event": -2.0108912268879497,
+          "step": -2.0072540122232003
+        },
+        "nominal_power_W": 2103.416100879107,
+        "nominal_dc_A": 4.733363856816298,
+        "event_DC_second_harmonic_peak_A": 8.89037444165151,
+        "nominal_peak_modulation_request": 0.8605980255388576,
+        "maximum_current_A": 65.73966882885207,
+        "three_wire_residual_A": 2.1648372818816597e-06
+      },
+      "half": {
+        "VDMIN": {
+          "baseline": 1.8259874546954415,
+          "event": 13.816939309424095,
+          "step": 11.990951854728653
+        },
+        "VQMIN": {
+          "baseline": 1.11881971465914,
+          "event": 1.1172296832110762,
+          "step": -0.001590031448063911
+        },
+        "IDMIN": {
+          "baseline": 0.5110008383954593,
+          "event": -3.201321483560817,
+          "step": -3.712322321956276
+        },
+        "IQMIN": {
+          "baseline": -2.1017801319558607,
+          "event": -13.64479020042831,
+          "step": -11.54301006847245
+        },
+        "MODELID": {
+          "baseline": -0.001417354384972712,
+          "event": -0.6668882092168176,
+          "step": -0.6654708548318449
+        },
+        "MODELIQ": {
+          "baseline": -0.0036372146647492233,
+          "event": -2.0108912268879497,
+          "step": -2.0072540122232003
+        },
+        "nominal_power_W": 2103.3139021698807,
+        "nominal_dc_A": 4.733298111842406,
+        "event_DC_second_harmonic_peak_A": 8.890700833614424,
+        "nominal_peak_modulation_request": 0.8605798269845307,
+        "maximum_current_A": 65.66446280322181,
+        "three_wire_residual_A": 2.054244970128849e-06
+      }
+    },
+    "test3-baseline-47-1.41-300-13.6-450-sine": {
+      "parameters": {
+        "event": "test3",
+        "branch": "baseline",
+        "f": 47,
+        "k": 1.4142135623730951,
+        "bw": 300,
+        "plateau": 13.6,
+        "vdc": 450,
+        "modulation": "sine"
+      },
+      "full": {
+        "VDMIN": {
+          "baseline": 1.8098148154833242,
+          "event": 13.67171767564734,
+          "step": 11.861902860164015
+        },
+        "VQMIN": {
+          "baseline": 1.1055244118525522,
+          "event": 1.105481974561547,
+          "step": -4.243729100528171e-05
+        },
+        "IDMIN": {
+          "baseline": 0.4996558611552732,
+          "event": -3.5671774651144643,
+          "step": -4.066833326269737
+        },
+        "IQMIN": {
+          "baseline": -2.2121187650780243,
+          "event": -14.21470881419489,
+          "step": -12.002590049116865
+        },
+        "MODELID": {
+          "baseline": -0.0011293603267366584,
+          "event": -0.6584318216592221,
+          "step": -0.6573024613324855
+        },
+        "MODELIQ": {
+          "baseline": -0.00025201716234313974,
+          "event": -1.9865150414899606,
+          "step": -1.9862630243276174
+        },
+        "nominal_power_W": 2139.0861158281887,
+        "nominal_dc_A": 4.719197597344323,
+        "event_DC_second_harmonic_peak_A": 9.387574048090622,
+        "nominal_peak_modulation_request": 0.8611074451651679,
+        "maximum_current_A": 67.1052977797754,
+        "three_wire_residual_A": 2.173591832743682e-06
+      },
+      "half": {
+        "VDMIN": {
+          "baseline": 1.8098148154833242,
+          "event": 13.67171767564734,
+          "step": 11.861902860164015
+        },
+        "VQMIN": {
+          "baseline": 1.1055244118525522,
+          "event": 1.105481974561547,
+          "step": -4.243729100528171e-05
+        },
+        "IDMIN": {
+          "baseline": 0.49761984025141714,
+          "event": -3.5802915994193945,
+          "step": -4.077911439670812
+        },
+        "IQMIN": {
+          "baseline": -2.212508182332598,
+          "event": -14.211455289452672,
+          "step": -11.998947107120074
+        },
+        "MODELID": {
+          "baseline": -0.0011293603267366584,
+          "event": -0.6584318216592221,
+          "step": -0.6573024613324855
+        },
+        "MODELIQ": {
+          "baseline": -0.00025201716234313974,
+          "event": -1.9865150414899606,
+          "step": -1.9862630243276174
+        },
+        "nominal_power_W": 2139.108365849285,
+        "nominal_dc_A": 4.719850099752276,
+        "event_DC_second_harmonic_peak_A": 9.38787578775565,
+        "nominal_peak_modulation_request": 0.8610851414237667,
+        "maximum_current_A": 67.03556376434551,
+        "three_wire_residual_A": 2.054244970572938e-06
+      }
+    },
+    "test3-baseline-50-1.00-300-13.6-450-sine": {
+      "parameters": {
+        "event": "test3",
+        "branch": "baseline",
+        "f": 50,
+        "k": 1,
+        "bw": 300,
+        "plateau": 13.6,
+        "vdc": 450,
+        "modulation": "sine"
+      },
+      "full": {
+        "VDMIN": {
+          "baseline": 1.8142525617736325,
+          "event": 13.70767697045045,
+          "step": 11.893424408676818
+        },
+        "VQMIN": {
+          "baseline": 1.1087090289480008,
+          "event": 1.108709179793204,
+          "step": 1.508452032172869e-07
+        },
+        "IDMIN": {
+          "baseline": 0.5077164908707166,
+          "event": -3.1620974940931297,
+          "step": -3.669813984963846
+        },
+        "IQMIN": {
+          "baseline": -2.089860812026544,
+          "event": -13.539979542964705,
+          "step": -11.450118730938161
+        },
+        "MODELID": {
+          "baseline": -0.0009552163682781592,
+          "event": -0.660487693821146,
+          "step": -0.6595324774528679
+        },
+        "MODELIQ": {
+          "baseline": -0.0014005549737621337,
+          "event": -1.9925869544232762,
+          "step": -1.991186399449514
+        },
+        "nominal_power_W": 2103.416100879107,
+        "nominal_dc_A": 4.733363856816298,
+        "event_DC_second_harmonic_peak_A": 8.89037444165151,
+        "nominal_peak_modulation_request": 0.8605980255388576,
+        "maximum_current_A": 65.73966882885207,
+        "three_wire_residual_A": 2.1648372818816597e-06
+      },
+      "half": {
+        "VDMIN": {
+          "baseline": 1.8142525617736325,
+          "event": 13.70767697045045,
+          "step": 11.893424408676818
+        },
+        "VQMIN": {
+          "baseline": 1.1087090289480008,
+          "event": 1.108709179793204,
+          "step": 1.508452032172869e-07
+        },
+        "IDMIN": {
+          "baseline": 0.5056827949212679,
+          "event": -3.1753913679370043,
+          "step": -3.6810741628582724
+        },
+        "IQMIN": {
+          "baseline": -2.090323781210737,
+          "event": -13.536901277058833,
+          "step": -11.446577495848096
+        },
+        "MODELID": {
+          "baseline": -0.0009552163682781592,
+          "event": -0.660487693821146,
+          "step": -0.6595324774528679
+        },
+        "MODELIQ": {
+          "baseline": -0.0014005549737621337,
+          "event": -1.9925869544232762,
+          "step": -1.991186399449514
+        },
+        "nominal_power_W": 2103.3139021698807,
+        "nominal_dc_A": 4.733298111842406,
+        "event_DC_second_harmonic_peak_A": 8.890700833614424,
+        "nominal_peak_modulation_request": 0.8605798269845307,
+        "maximum_current_A": 65.66446280322181,
+        "three_wire_residual_A": 2.054244970128849e-06
+      }
+    },
+    "test3-baseline-50-1.41-100-13.6-450-sine": {
+      "parameters": {
+        "event": "test3",
+        "branch": "baseline",
+        "f": 50,
+        "k": 1.41421356237,
+        "bw": 100,
+        "plateau": 13.6,
+        "vdc": 450,
+        "modulation": "sine"
+      },
+      "full": {
+        "VDMIN": {
+          "baseline": 1.8100546122370917,
+          "event": 13.675968122088225,
+          "step": 11.865913509851133
+        },
+        "VQMIN": {
+          "baseline": 1.106144483621493,
+          "event": 1.1061444804669802,
+          "step": -3.15451287313806e-09
+        },
+        "IDMIN": {
+          "baseline": 0.49974071903072115,
+          "event": -3.1547695446180732,
+          "step": -3.6545102636487945
+        },
+        "IQMIN": {
+          "baseline": -2.0784519380078605,
+          "event": -13.508688482267935,
+          "step": -11.430236544260074
+        },
+        "MODELID": {
+          "baseline": -0.001563095678983235,
+          "event": -0.658618808312921,
+          "step": -0.6570557126339377
+        },
+        "MODELIQ": {
+          "baseline": -0.0008901421574276398,
+          "event": -1.9872128033546188,
+          "step": -1.9863226611971911
+        },
+        "nominal_power_W": 2034.9152566260707,
+        "nominal_dc_A": 4.576843643414045,
+        "event_DC_second_harmonic_peak_A": 8.890605467373785,
+        "nominal_peak_modulation_request": 0.8614540034226339,
+        "maximum_current_A": 96.61779862089656,
+        "three_wire_residual_A": 2.1264095906303737e-06
+      },
+      "half": {
+        "VDMIN": {
+          "baseline": 1.8100546122370917,
+          "event": 13.675968122088225,
+          "step": 11.865913509851133
+        },
+        "VQMIN": {
+          "baseline": 1.106144483621493,
+          "event": 1.1061444804669802,
+          "step": -3.15451287313806e-09
+        },
+        "IDMIN": {
+          "baseline": 0.4978078778773423,
+          "event": -3.1680327423541614,
+          "step": -3.6658406202315037
+        },
+        "IQMIN": {
+          "baseline": -2.079132411893543,
+          "event": -13.505616500837109,
+          "step": -11.426484088943566
+        },
+        "MODELID": {
+          "baseline": -0.001563095678983235,
+          "event": -0.658618808312921,
+          "step": -0.6570557126339377
+        },
+        "MODELIQ": {
+          "baseline": -0.0008901421574276398,
+          "event": -1.9872128033546188,
+          "step": -1.9863226611971911
+        },
+        "nominal_power_W": 2036.6513973543056,
+        "nominal_dc_A": 4.580980996251816,
+        "event_DC_second_harmonic_peak_A": 8.890923770243086,
+        "nominal_peak_modulation_request": 0.8614287993477175,
+        "maximum_current_A": 96.51719215263228,
+        "three_wire_residual_A": 2.0542449674643137e-06
+      }
+    },
+    "test3-baseline-50-2.00-300-13.6-450-sine": {
+      "parameters": {
+        "event": "test3",
+        "branch": "baseline",
+        "f": 50,
+        "k": 2,
+        "bw": 300,
+        "plateau": 13.6,
+        "vdc": 450,
+        "modulation": "sine"
+      },
+      "full": {
+        "VDMIN": {
+          "baseline": 1.8070987549616846,
+          "event": 13.653634971898523,
+          "step": 11.846536216936839
+        },
+        "VQMIN": {
+          "baseline": 1.1043381280338977,
+          "event": 1.104338122727052,
+          "step": -5.3068458516492e-09
+        },
+        "IDMIN": {
+          "baseline": 0.5063327307813529,
+          "event": -3.1496337074713376,
+          "step": -3.6559664382526904
+        },
+        "IQMIN": {
+          "baseline": -2.081914830267159,
+          "event": -13.486601027565726,
+          "step": -11.404686197298567
+        },
+        "MODELID": {
+          "baseline": -0.002064172777798636,
+          "event": -0.657338640314883,
+          "step": -0.6552744675370843
+        },
+        "MODELIQ": {
+          "baseline": -0.0006886742973552534,
+          "event": -1.9834281470134416,
+          "step": -1.9827394727160863
+        },
+        "nominal_power_W": 2103.416100879107,
+        "nominal_dc_A": 4.733363856816298,
+        "event_DC_second_harmonic_peak_A": 8.89037444165151,
+        "nominal_peak_modulation_request": 0.8605980255388576,
+        "maximum_current_A": 65.73966882885207,
+        "three_wire_residual_A": 2.1648372818816597e-06
+      },
+      "half": {
+        "VDMIN": {
+          "baseline": 1.8070987549616846,
+          "event": 13.653634971898523,
+          "step": 11.846536216936839
+        },
+        "VQMIN": {
+          "baseline": 1.1043381280338977,
+          "event": 1.104338122727052,
+          "step": -5.3068458516492e-09
+        },
+        "IDMIN": {
+          "baseline": 0.5042900858691021,
+          "event": -3.162875036240596,
+          "step": -3.667165122109698
+        },
+        "IQMIN": {
+          "baseline": -2.082360270269417,
+          "event": -13.483534789654033,
+          "step": -11.401174519384616
+        },
+        "MODELID": {
+          "baseline": -0.002064172777798636,
+          "event": -0.657338640314883,
+          "step": -0.6552744675370843
+        },
+        "MODELIQ": {
+          "baseline": -0.0006886742973552534,
+          "event": -1.9834281470134416,
+          "step": -1.9827394727160863
+        },
+        "nominal_power_W": 2103.3139021698807,
+        "nominal_dc_A": 4.733298111842406,
+        "event_DC_second_harmonic_peak_A": 8.890700833614424,
+        "nominal_peak_modulation_request": 0.8605798269845307,
+        "maximum_current_A": 65.66446280322181,
+        "three_wire_residual_A": 2.054244970128849e-06
+      }
+    },
+    "test3-baseline-50-1.41-600-13.6-450-sine": {
+      "parameters": {
+        "event": "test3",
+        "branch": "baseline",
+        "f": 50,
+        "k": 1.41421356237,
+        "bw": 600,
+        "plateau": 13.6,
+        "vdc": 450,
+        "modulation": "sine"
+      },
+      "full": {
+        "VDMIN": {
+          "baseline": 1.8100546122370917,
+          "event": 13.675968122088225,
+          "step": 11.865913509851133
+        },
+        "VQMIN": {
+          "baseline": 1.106144483621493,
+          "event": 1.1061444804669802,
+          "step": -3.15451287313806e-09
+        },
+        "IDMIN": {
+          "baseline": 0.5021314555126876,
+          "event": -3.154201164698249,
+          "step": -3.6563326202109363
+        },
+        "IQMIN": {
+          "baseline": -2.0791874786889544,
+          "event": -13.508590570144385,
+          "step": -11.42940309145543
+        },
+        "MODELID": {
+          "baseline": -0.001563095678983235,
+          "event": -0.658618808312921,
+          "step": -0.6570557126339377
+        },
+        "MODELIQ": {
+          "baseline": -0.0008901421574276398,
+          "event": -1.9872128033546188,
+          "step": -1.9863226611971911
+        },
+        "nominal_power_W": 2094.2442525756974,
+        "nominal_dc_A": 4.712409375296559,
+        "event_DC_second_harmonic_peak_A": 8.890168093715173,
+        "nominal_peak_modulation_request": 0.860237612909127,
+        "maximum_current_A": 45.029618015966086,
+        "three_wire_residual_A": 2.1664248812669484e-06
+      },
+      "half": {
+        "VDMIN": {
+          "baseline": 1.8100546122370917,
+          "event": 13.675968122088225,
+          "step": 11.865913509851133
+        },
+        "VQMIN": {
+          "baseline": 1.106144483621493,
+          "event": 1.1061444804669802,
+          "step": -3.15451287313806e-09
+        },
+        "IDMIN": {
+          "baseline": 0.5001061696328969,
+          "event": -3.167467652160957,
+          "step": -3.667573821793854
+        },
+        "IQMIN": {
+          "baseline": -2.079728995472392,
+          "event": -13.50552191263132,
+          "step": -11.425792917158928
+        },
+        "MODELID": {
+          "baseline": -0.001563095678983235,
+          "event": -0.658618808312921,
+          "step": -0.6570557126339377
+        },
+        "MODELIQ": {
+          "baseline": -0.0008901421574276398,
+          "event": -1.9872128033546188,
+          "step": -1.9863226611971911
+        },
+        "nominal_power_W": 2094.3608702107203,
+        "nominal_dc_A": 4.712855891186999,
+        "event_DC_second_harmonic_peak_A": 8.890498399828132,
+        "nominal_peak_modulation_request": 0.8602335451147683,
+        "maximum_current_A": 44.9767194826345,
+        "three_wire_residual_A": 2.054244970572938e-06
+      }
+    },
+    "test3-baseline-50-1.41-300-13-450-sine": {
+      "parameters": {
+        "event": "test3",
+        "branch": "baseline",
+        "f": 50,
+        "k": 1.41421356237,
+        "bw": 300,
+        "plateau": 13,
+        "vdc": 450,
+        "modulation": "sine"
+      },
+      "full": {
+        "VDMIN": {
+          "baseline": 1.8100546122370917,
+          "event": 13.072616592802497,
+          "step": 11.262561980565405
+        },
+        "VQMIN": {
+          "baseline": 1.106144483621493,
+          "event": 1.106144480933236,
+          "step": -2.6882571724229365e-09
+        },
+        "IDMIN": {
+          "baseline": 0.5068216019650125,
+          "event": -2.9686171439939786,
+          "step": -3.475438745958991
+        },
+        "IQMIN": {
+          "baseline": -2.0852650103207035,
+          "event": -12.927746391329519,
+          "step": -10.842481381008815
+        },
+        "MODELID": {
+          "baseline": -0.001563095678983235,
+          "event": -0.6251580773384938,
+          "step": -0.6235949816595105
+        },
+        "MODELIQ": {
+          "baseline": -0.0008901421574276398,
+          "event": -1.8862536154531508,
+          "step": -1.8853634732957232
+        },
+        "nominal_power_W": 2103.416100879107,
+        "nominal_dc_A": 4.733363856816298,
+        "event_DC_second_harmonic_peak_A": 8.50075905817734,
+        "nominal_peak_modulation_request": 0.8605980255388576,
+        "maximum_current_A": 65.73966882885207,
+        "three_wire_residual_A": 2.1648372818816597e-06
+      },
+      "half": {
+        "VDMIN": {
+          "baseline": 1.8100546122370917,
+          "event": 13.072616592802497,
+          "step": 11.262561980565405
+        },
+        "VQMIN": {
+          "baseline": 1.106144483621493,
+          "event": 1.106144480933236,
+          "step": -2.6882571724229365e-09
+        },
+        "IDMIN": {
+          "baseline": 0.5047853927270638,
+          "event": -2.9813097425852764,
+          "step": -3.48609513531234
+        },
+        "IQMIN": {
+          "baseline": -2.0857167665202216,
+          "event": -12.924856839511772,
+          "step": -10.839140072991551
+        },
+        "MODELID": {
+          "baseline": -0.001563095678983235,
+          "event": -0.6251580773384938,
+          "step": -0.6235949816595105
+        },
+        "MODELIQ": {
+          "baseline": -0.0008901421574276398,
+          "event": -1.8862536154531508,
+          "step": -1.8853634732957232
+        },
+        "nominal_power_W": 2103.3139021698807,
+        "nominal_dc_A": 4.733298111842406,
+        "event_DC_second_harmonic_peak_A": 8.50107115498829,
+        "nominal_peak_modulation_request": 0.8605798269845307,
+        "maximum_current_A": 65.66446280322181,
+        "three_wire_residual_A": 2.054244967908403e-06
+      }
+    },
+    "test3-baseline-50-1.41-300-14-450-sine": {
+      "parameters": {
+        "event": "test3",
+        "branch": "baseline",
+        "f": 50,
+        "k": 1.41421356237,
+        "bw": 300,
+        "plateau": 14,
+        "vdc": 450,
+        "modulation": "sine"
+      },
+      "full": {
+        "VDMIN": {
+          "baseline": 1.8100546122370917,
+          "event": 14.078202474513995,
+          "step": 12.268147862276903
+        },
+        "VQMIN": {
+          "baseline": 1.106144483621493,
+          "event": 1.1061444801445042,
+          "step": -3.476988919004498e-09
+        },
+        "IDMIN": {
+          "baseline": 0.5068216019650125,
+          "event": -3.278895961940919,
+          "step": -3.7857175639059313
+        },
+        "IQMIN": {
+          "baseline": -2.0852650103207035,
+          "event": -13.895934109327825,
+          "step": -11.810669099007121
+        },
+        "MODELID": {
+          "baseline": -0.001563095678983235,
+          "event": -0.6809259628330699,
+          "step": -0.6793628671540867
+        },
+        "MODELIQ": {
+          "baseline": -0.0008901421574276398,
+          "event": -2.054518929547302,
+          "step": -2.0536287873898744
+        },
+        "nominal_power_W": 2103.416100879107,
+        "nominal_dc_A": 4.733363856816298,
+        "event_DC_second_harmonic_peak_A": 9.150181120305621,
+        "nominal_peak_modulation_request": 0.8605980255388576,
+        "maximum_current_A": 65.73966882885207,
+        "three_wire_residual_A": 2.1648372818816597e-06
+      },
+      "half": {
+        "VDMIN": {
+          "baseline": 1.8100546122370917,
+          "event": 14.078202474513995,
+          "step": 12.268147862276903
+        },
+        "VQMIN": {
+          "baseline": 1.106144483621493,
+          "event": 1.1061444801445042,
+          "step": -3.476988919004498e-09
+        },
+        "IDMIN": {
+          "baseline": 0.5047853927270638,
+          "event": -3.2925392949667356,
+          "step": -3.7973246876937994
+        },
+        "IQMIN": {
+          "baseline": -2.0857167665202216,
+          "event": -13.8927418357664,
+          "step": -11.807025069246178
+        },
+        "MODELID": {
+          "baseline": -0.001563095678983235,
+          "event": -0.6809259628330699,
+          "step": -0.6793628671540867
+        },
+        "MODELIQ": {
+          "baseline": -0.0008901421574276398,
+          "event": -2.054518929547302,
+          "step": -2.0536287873898744
+        },
+        "nominal_power_W": 2103.3139021698807,
+        "nominal_dc_A": 4.733298111842406,
+        "event_DC_second_harmonic_peak_A": 9.150517044611258,
+        "nominal_peak_modulation_request": 0.8605798269845307,
+        "maximum_current_A": 65.66446280322181,
+        "three_wire_residual_A": 2.054244970128849e-06
+      }
+    },
+    "test3-baseline-50-1.41-300-13.6-400-sine": {
+      "parameters": {
+        "event": "test3",
+        "branch": "baseline",
+        "f": 50,
+        "k": 1.41421356237,
+        "bw": 300,
+        "plateau": 13.6,
+        "vdc": 400,
+        "modulation": "sine"
+      },
+      "full": {
+        "VDMIN": {
+          "baseline": 1.8100546122370917,
+          "event": 13.675968122088225,
+          "step": 11.865913509851133
+        },
+        "VQMIN": {
+          "baseline": 1.106144483621493,
+          "event": 1.1061444804669802,
+          "step": -3.15451287313806e-09
+        },
+        "IDMIN": {
+          "baseline": 0.5056172694835732,
+          "event": -3.1547843684561236,
+          "step": -3.660401637939697
+        },
+        "IQMIN": {
+          "baseline": -2.0846455338766896,
+          "event": -13.508658969135631,
+          "step": -11.424013435258942
+        },
+        "MODELID": {
+          "baseline": -0.001563095678983235,
+          "event": -0.658618808312921,
+          "step": -0.6570557126339377
+        },
+        "MODELIQ": {
+          "baseline": -0.0008901421574276398,
+          "event": -1.9872128033546188,
+          "step": -1.9863226611971911
+        },
+        "nominal_power_W": 2095.678381729475,
+        "nominal_dc_A": 5.305484332887899,
+        "event_DC_second_harmonic_peak_A": 10.001670169453199,
+        "nominal_peak_modulation_request": 0.9676703580324519,
+        "maximum_current_A": 65.7396687516836,
+        "three_wire_residual_A": 2.035412713041751e-06
+      },
+      "half": {
+        "VDMIN": {
+          "baseline": 1.8100546122370917,
+          "event": 13.675968122088225,
+          "step": 11.865913509851133
+        },
+        "VQMIN": {
+          "baseline": 1.106144483621493,
+          "event": 1.1061444804669802,
+          "step": -3.15451287313806e-09
+        },
+        "IDMIN": {
+          "baseline": 0.5036103760392082,
+          "event": -3.1680474156201894,
+          "step": -3.6716577916593978
+        },
+        "IQMIN": {
+          "baseline": -2.085136299004637,
+          "event": -13.505587786551633,
+          "step": -11.420451487546996
+        },
+        "MODELID": {
+          "baseline": -0.001563095678983235,
+          "event": -0.658618808312921,
+          "step": -0.6570557126339377
+        },
+        "MODELIQ": {
+          "baseline": -0.0008901421574276398,
+          "event": -1.9872128033546188,
+          "step": -1.9863226611971911
+        },
+        "nominal_power_W": 2095.857209942862,
+        "nominal_dc_A": 5.306126689033671,
+        "event_DC_second_harmonic_peak_A": 10.002037447916967,
+        "nominal_peak_modulation_request": 0.9676759417666199,
+        "maximum_current_A": 65.66446273132394,
+        "three_wire_residual_A": 1.9097564898373776e-06
+      }
+    },
+    "test3-baseline-50-1.41-300-13.6-500-sine": {
+      "parameters": {
+        "event": "test3",
+        "branch": "baseline",
+        "f": 50,
+        "k": 1.41421356237,
+        "bw": 300,
+        "plateau": 13.6,
+        "vdc": 500,
+        "modulation": "sine"
+      },
+      "full": {
+        "VDMIN": {
+          "baseline": 1.8100546122370917,
+          "event": 13.675968122088225,
+          "step": 11.865913509851133
+        },
+        "VQMIN": {
+          "baseline": 1.106144483621493,
+          "event": 1.1061444804669802,
+          "step": -3.15451287313806e-09
+        },
+        "IDMIN": {
+          "baseline": 0.5070325764011488,
+          "event": -3.154784437433649,
+          "step": -3.661817013834798
+        },
+        "IQMIN": {
+          "baseline": -2.0852301942059697,
+          "event": -13.508659036449632,
+          "step": -11.423428842243663
+        },
+        "MODELID": {
+          "baseline": -0.001563095678983235,
+          "event": -0.658618808312921,
+          "step": -0.6570557126339377
+        },
+        "MODELIQ": {
+          "baseline": -0.0008901421574276398,
+          "event": -1.9872128033546188,
+          "step": -1.9863226611971911
+        },
+        "nominal_power_W": 2104.4440045519245,
+        "nominal_dc_A": 4.262059696835843,
+        "event_DC_second_harmonic_peak_A": 8.001337131123854,
+        "nominal_peak_modulation_request": 0.7745297223159548,
+        "maximum_current_A": 65.73966890602064,
+        "three_wire_residual_A": 2.334968506101376e-06
+      },
+      "half": {
+        "VDMIN": {
+          "baseline": 1.8100546122370917,
+          "event": 13.675968122088225,
+          "step": 11.865913509851133
+        },
+        "VQMIN": {
+          "baseline": 1.106144483621493,
+          "event": 1.1061444804669802,
+          "step": -3.15451287313806e-09
+        },
+        "IDMIN": {
+          "baseline": 0.5049853877826709,
+          "event": -3.1680474758647534,
+          "step": -3.6730328636474243
+        },
+        "IQMIN": {
+          "baseline": -2.085680081270377,
+          "event": -13.505587850281179,
+          "step": -11.419907769010802
+        },
+        "MODELID": {
+          "baseline": -0.001563095678983235,
+          "event": -0.658618808312921,
+          "step": -0.6570557126339377
+        },
+        "MODELIQ": {
+          "baseline": -0.0008901421574276398,
+          "event": -1.9872128033546188,
+          "step": -1.9863226611971911
+        },
+        "nominal_power_W": 2104.278131653422,
+        "nominal_dc_A": 4.2618731202919555,
+        "event_DC_second_harmonic_peak_A": 8.001630867777896,
+        "nominal_peak_modulation_request": 0.7745099941725833,
+        "maximum_current_A": 65.66446287511997,
+        "three_wire_residual_A": 2.282494408145652e-06
+      }
+    },
+    "test3-baseline-50-1.41-300-13.6-372-sv": {
+      "parameters": {
+        "event": "test3",
+        "branch": "baseline",
+        "f": 50,
+        "k": 1.41421356237,
+        "bw": 300,
+        "plateau": 13.6,
+        "vdc": 372,
+        "modulation": "sv"
+      },
+      "full": {
+        "VDMIN": {
+          "baseline": 1.8100546122370917,
+          "event": 13.675968122088225,
+          "step": 11.865913509851133
+        },
+        "VQMIN": {
+          "baseline": 1.106144483621493,
+          "event": 1.1061444804669802,
+          "step": -3.15451287313806e-09
+        },
+        "IDMIN": {
+          "baseline": 0.5058451013331469,
+          "event": -3.1547843983322075,
+          "step": -3.6606294996653546
+        },
+        "IQMIN": {
+          "baseline": -2.0850544135896256,
+          "event": -13.508658973343751,
+          "step": -11.423604559754125
+        },
+        "MODELID": {
+          "baseline": -0.001563095678983235,
+          "event": -0.658618808312921,
+          "step": -0.6570557126339377
+        },
+        "MODELIQ": {
+          "baseline": -0.0008901421574276398,
+          "event": -1.9872128033546188,
+          "step": -1.9863226611971911
+        },
+        "nominal_power_W": 2097.962399008023,
+        "nominal_dc_A": 5.711128800221312,
+        "event_DC_second_harmonic_peak_A": 10.754484357317,
+        "nominal_peak_modulation_request": 0.9013643103501456,
+        "maximum_current_A": 65.73966878154204,
+        "three_wire_residual_A": 2.342592285486944e-06
+      },
+      "half": {
+        "VDMIN": {
+          "baseline": 1.8100546122370917,
+          "event": 13.675968122088225,
+          "step": 11.865913509851133
+        },
+        "VQMIN": {
+          "baseline": 1.106144483621493,
+          "event": 1.1061444804669802,
+          "step": -3.15451287313806e-09
+        },
+        "IDMIN": {
+          "baseline": 0.5038410425198482,
+          "event": -3.1680474428187546,
+          "step": -3.6718884853386027
+        },
+        "IQMIN": {
+          "baseline": -2.085527933235267,
+          "event": -13.505587791664915,
+          "step": -11.420059858429648
+        },
+        "MODELID": {
+          "baseline": -0.001563095678983235,
+          "event": -0.658618808312921,
+          "step": -0.6570557126339377
+        },
+        "MODELIQ": {
+          "baseline": -0.0008901421574276398,
+          "event": -1.9872128033546188,
+          "step": -1.9863226611971911
+        },
+        "nominal_power_W": 2098.100652296081,
+        "nominal_dc_A": 5.711703411846291,
+        "event_DC_second_harmonic_peak_A": 10.754879267073962,
+        "nominal_peak_modulation_request": 0.9013628236862067,
+        "maximum_current_A": 65.6644627640097,
+        "three_wire_residual_A": 2.2261730112660416e-06
+      }
+    },
+    "test3-baseline-50-1.41-300-13.6-380-sv": {
+      "parameters": {
+        "event": "test3",
+        "branch": "baseline",
+        "f": 50,
+        "k": 1.41421356237,
+        "bw": 300,
+        "plateau": 13.6,
+        "vdc": 380,
+        "modulation": "sv"
+      },
+      "full": {
+        "VDMIN": {
+          "baseline": 1.8100546122370917,
+          "event": 13.675968122088225,
+          "step": 11.865913509851133
+        },
+        "VQMIN": {
+          "baseline": 1.106144483621493,
+          "event": 1.1061444804669802,
+          "step": -3.15451287313806e-09
+        },
+        "IDMIN": {
+          "baseline": 0.5062653064787243,
+          "event": -3.1547844183298692,
+          "step": -3.6610497248085934
+        },
+        "IQMIN": {
+          "baseline": -2.0852082903920626,
+          "event": -13.508658992085554,
+          "step": -11.423450701693492
+        },
+        "MODELID": {
+          "baseline": -0.001563095678983235,
+          "event": -0.658618808312921,
+          "step": -0.6570557126339377
+        },
+        "MODELIQ": {
+          "baseline": -0.0008901421574276398,
+          "event": -1.9872128033546188,
+          "step": -1.9863226611971911
+        },
+        "nominal_power_W": 2100.4721907064995,
+        "nominal_dc_A": 5.597554972294928,
+        "event_DC_second_harmonic_peak_A": 10.528074531704444,
+        "nominal_peak_modulation_request": 0.8824740960851756,
+        "maximum_current_A": 65.73966879388911,
+        "three_wire_residual_A": 2.366770887718417e-06
+      },
+      "half": {
+        "VDMIN": {
+          "baseline": 1.8100546122370917,
+          "event": 13.675968122088225,
+          "step": 11.865913509851133
+        },
+        "VQMIN": {
+          "baseline": 1.106144483621493,
+          "event": 1.1061444804669802,
+          "step": -3.15451287313806e-09
+        },
+        "IDMIN": {
+          "baseline": 0.5042506634969944,
+          "event": -3.1680474603454214,
+          "step": -3.672298123842416
+        },
+        "IQMIN": {
+          "baseline": -2.085670742298166,
+          "event": -13.505587809482051,
+          "step": -11.419917067183885
+        },
+        "MODELID": {
+          "baseline": -0.001563095678983235,
+          "event": -0.658618808312921,
+          "step": -0.6570557126339377
+        },
+        "MODELIQ": {
+          "baseline": -0.0008901421574276398,
+          "event": -1.9872128033546188,
+          "step": -1.9863226611971911
+        },
+        "nominal_power_W": 2100.517909677391,
+        "nominal_dc_A": 5.597869824848103,
+        "event_DC_second_harmonic_peak_A": 10.52846109644462,
+        "nominal_peak_modulation_request": 0.8824634795922609,
+        "maximum_current_A": 65.66446277551351,
+        "three_wire_residual_A": 2.2467734055453548e-06
+      }
+    },
+    "test3-baseline-50-1.41-300-13.6-392-sv": {
+      "parameters": {
+        "event": "test3",
+        "branch": "baseline",
+        "f": 50,
+        "k": 1.41421356237,
+        "bw": 300,
+        "plateau": 13.6,
+        "vdc": 392,
+        "modulation": "sv"
+      },
+      "full": {
+        "VDMIN": {
+          "baseline": 1.8100546122370917,
+          "event": 13.675968122088225,
+          "step": 11.865913509851133
+        },
+        "VQMIN": {
+          "baseline": 1.106144483621493,
+          "event": 1.1061444804669802,
+          "step": -3.15451287313806e-09
+        },
+        "IDMIN": {
+          "baseline": 0.5067262840988764,
+          "event": -3.1547844337651902,
+          "step": -3.6615107178640667
+        },
+        "IQMIN": {
+          "baseline": -2.085283955281911,
+          "event": -13.508659015891508,
+          "step": -11.423375060609597
+        },
+        "MODELID": {
+          "baseline": -0.001563095678983235,
+          "event": -0.658618808312921,
+          "step": -0.6570557126339377
+        },
+        "MODELIQ": {
+          "baseline": -0.0008901421574276398,
+          "event": -1.9872128033546188,
+          "step": -1.9863226611971911
+        },
+        "nominal_power_W": 2102.9598310602582,
+        "nominal_dc_A": 5.432558963787004,
+        "event_DC_second_harmonic_peak_A": 10.205786911573352,
+        "nominal_peak_modulation_request": 0.8556995249562732,
+        "maximum_current_A": 65.73966881240948,
+        "three_wire_residual_A": 2.4344960838362795e-06
+      },
+      "half": {
+        "VDMIN": {
+          "baseline": 1.8100546122370917,
+          "event": 13.675968122088225,
+          "step": 11.865913509851133
+        },
+        "VQMIN": {
+          "baseline": 1.106144483621493,
+          "event": 1.1061444804669802,
+          "step": -3.15451287313806e-09
+        },
+        "IDMIN": {
+          "baseline": 0.5046951851975604,
+          "event": -3.168047473345496,
+          "step": -3.6727426585430565
+        },
+        "IQMIN": {
+          "baseline": -2.085736057285855,
+          "event": -13.50558783165203,
+          "step": -11.419851774366174
+        },
+        "MODELID": {
+          "baseline": -0.001563095678983235,
+          "event": -0.658618808312921,
+          "step": -0.6570557126339377
+        },
+        "MODELIQ": {
+          "baseline": -0.0008901421574276398,
+          "event": -1.9872128033546188,
+          "step": -1.9863226611971911
+        },
+        "nominal_power_W": 2102.8855845076278,
+        "nominal_dc_A": 5.432554512213174,
+        "event_DC_second_harmonic_peak_A": 10.206161605324434,
+        "nominal_peak_modulation_request": 0.8556888671889169,
+        "maximum_current_A": 65.66446279276903,
+        "three_wire_residual_A": 2.312034125040441e-06
+      }
+    },
+    "test3-baseline-50-1.41-300-13.6-450-sv": {
+      "parameters": {
+        "event": "test3",
+        "branch": "baseline",
+        "f": 50,
+        "k": 1.41421356237,
+        "bw": 300,
+        "plateau": 13.6,
+        "vdc": 450,
+        "modulation": "sv"
+      },
+      "full": {
+        "VDMIN": {
+          "baseline": 1.8100546122370917,
+          "event": 13.675968122088225,
+          "step": 11.865913509851133
+        },
+        "VQMIN": {
+          "baseline": 1.106144483621493,
+          "event": 1.1061444804669802,
+          "step": -3.15451287313806e-09
+        },
+        "IDMIN": {
+          "baseline": 0.5070325764011493,
+          "event": -3.1547844374336464,
+          "step": -3.6618170138347956
+        },
+        "IQMIN": {
+          "baseline": -2.085230194205971,
+          "event": -13.50865903644963,
+          "step": -11.42342884224366
+        },
+        "MODELID": {
+          "baseline": -0.001563095678983235,
+          "event": -0.658618808312921,
+          "step": -0.6570557126339377
+        },
+        "MODELIQ": {
+          "baseline": -0.0008901421574276398,
+          "event": -1.9872128033546188,
+          "step": -1.9863226611971911
+        },
+        "nominal_power_W": 2104.444004551925,
+        "nominal_dc_A": 4.735621658376472,
+        "event_DC_second_harmonic_peak_A": 8.890374590119059,
+        "nominal_peak_modulation_request": 0.7454892327956981,
+        "maximum_current_A": 65.73966890192499,
+        "three_wire_residual_A": 2.680124580933807e-06
+      },
+      "half": {
+        "VDMIN": {
+          "baseline": 1.8100546122370917,
+          "event": 13.675968122088225,
+          "step": 11.865913509851133
+        },
+        "VQMIN": {
+          "baseline": 1.106144483621493,
+          "event": 1.1061444804669802,
+          "step": -3.15451287313806e-09
+        },
+        "IDMIN": {
+          "baseline": 0.5049853877826691,
+          "event": -3.168047475864747,
+          "step": -3.6730328636474163
+        },
+        "IQMIN": {
+          "baseline": -2.0856800812703735,
+          "event": -13.505587850281179,
+          "step": -11.419907769010806
+        },
+        "MODELID": {
+          "baseline": -0.001563095678983235,
+          "event": -0.658618808312921,
+          "step": -0.6570557126339377
+        },
+        "MODELIQ": {
+          "baseline": -0.0008901421574276398,
+          "event": -1.9872128033546188,
+          "step": -1.9863226611971911
+        },
+        "nominal_power_W": 2104.2781316534224,
+        "nominal_dc_A": 4.735414364345391,
+        "event_DC_second_harmonic_peak_A": 8.890700964063216,
+        "nominal_peak_modulation_request": 0.7454713149930191,
+        "maximum_current_A": 65.66446287617077,
+        "three_wire_residual_A": 2.539340945517665e-06
+      }
+    }
+  }
+}

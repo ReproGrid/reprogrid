@@ -1,0 +1,457 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "Three-switch three-phase inverter · Fig. 1 power circuit and predictive switch selection",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 30,
+      "y": 20,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "INPUT",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 60,
+      "y": 180,
+      "rotate": 90,
+      "params": {
+        "v": 100
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "QX",
+      "kind": "mos",
+      "model": "mos@1.0.0",
+      "x": 170,
+      "y": 90,
+      "rotate": 0,
+      "params": {
+        "ron": 0.02,
+        "roff": 1000000000,
+        "vf": 0.7
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Q1",
+      "kind": "mos",
+      "model": "mos@1.0.0",
+      "x": 400,
+      "y": 400,
+      "rotate": 0,
+      "params": {
+        "ron": 0.02,
+        "roff": 1000000000,
+        "vf": 0.7
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Q2",
+      "kind": "mos",
+      "model": "mos@1.0.0",
+      "x": 400,
+      "y": 170,
+      "rotate": 0,
+      "params": {
+        "ron": 0.02,
+        "roff": 1000000000,
+        "vf": 0.7
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LX",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 235,
+      "y": 265,
+      "rotate": 0,
+      "params": {
+        "l": 0.0036,
+        "r": 0.01,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "C2",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 330,
+      "y": 130,
+      "rotate": 90,
+      "params": {
+        "c": 0.00003,
+        "esr": 0.01,
+        "v0": 100
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "L1",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 575,
+      "y": 130,
+      "rotate": 0,
+      "params": {
+        "l": 0.0012,
+        "r": 0.01,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "C4",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 720,
+      "y": 130,
+      "rotate": 90,
+      "params": {
+        "c": 0.000001,
+        "esr": 0.01,
+        "v0": 100
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "C1",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 330,
+      "y": 355,
+      "rotate": 90,
+      "params": {
+        "c": 0.00003,
+        "esr": 0.01,
+        "v0": 100
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "L2",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 575,
+      "y": 355,
+      "rotate": 0,
+      "params": {
+        "l": 0.0012,
+        "r": 0.01,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "C3",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 720,
+      "y": 355,
+      "rotate": 90,
+      "params": {
+        "c": 0.000001,
+        "esr": 0.01,
+        "v0": 100
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "RA",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 910,
+      "y": 60,
+      "rotate": 90,
+      "params": {
+        "r": 50
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "RB",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 910,
+      "y": 180,
+      "rotate": 90,
+      "params": {
+        "r": 50
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "RC",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 910,
+      "y": 300,
+      "rotate": 90,
+      "params": {
+        "r": 50
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "AB",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 1090,
+      "y": 70,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "BC",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 1090,
+      "y": 180,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "CA",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 1090,
+      "y": 290,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "G0",
+      "kind": "constant",
+      "model": "constant@1.0.0",
+      "x": 165,
+      "y": 555,
+      "rotate": 0,
+      "params": {
+        "v": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "G1",
+      "kind": "constant",
+      "model": "constant@1.0.0",
+      "x": 165,
+      "y": 630,
+      "rotate": 0,
+      "params": {
+        "v": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "G2",
+      "kind": "constant",
+      "model": "constant@1.0.0",
+      "x": 165,
+      "y": 705,
+      "rotate": 0,
+      "params": {
+        "v": 1
+      },
+      "record": false,
+      "unit": ""
+    }
+  ],
+  "wires": [
+    {
+      "a": "G0.y",
+      "b": "QX.g",
+      "via": []
+    },
+    {
+      "a": "G1.y",
+      "b": "Q1.g",
+      "via": []
+    },
+    {
+      "a": "G2.y",
+      "b": "Q2.g",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "INPUT.n",
+      "via": []
+    },
+    {
+      "a": "INPUT.n",
+      "b": "LX.n",
+      "via": []
+    },
+    {
+      "a": "LX.n",
+      "b": "Q2.n",
+      "via": []
+    },
+    {
+      "a": "Q2.n",
+      "b": "Q1.n",
+      "via": []
+    },
+    {
+      "a": "Q2.n",
+      "b": "C4.n",
+      "via": []
+    },
+    {
+      "a": "C4.n",
+      "b": "C3.n",
+      "via": []
+    },
+    {
+      "a": "C4.n",
+      "b": "RB.n",
+      "via": []
+    },
+    {
+      "a": "RB.n",
+      "b": "RA.n",
+      "via": []
+    },
+    {
+      "a": "RB.n",
+      "b": "RC.n",
+      "via": []
+    },
+    {
+      "a": "INPUT.p",
+      "b": "QX.p",
+      "via": []
+    },
+    {
+      "a": "QX.p",
+      "b": "RA.p",
+      "via": []
+    },
+    {
+      "a": "RA.p",
+      "b": "AB.p",
+      "via": []
+    },
+    {
+      "a": "AB.p",
+      "b": "CA.n",
+      "via": []
+    },
+    {
+      "a": "QX.n",
+      "b": "LX.p",
+      "via": []
+    },
+    {
+      "a": "QX.n",
+      "b": "C2.n",
+      "via": []
+    },
+    {
+      "a": "C2.n",
+      "b": "C1.n",
+      "via": []
+    },
+    {
+      "a": "Q1.p",
+      "b": "C1.p",
+      "via": []
+    },
+    {
+      "a": "Q1.p",
+      "b": "L2.p",
+      "via": []
+    },
+    {
+      "a": "Q2.p",
+      "b": "C2.p",
+      "via": []
+    },
+    {
+      "a": "Q2.p",
+      "b": "L1.p",
+      "via": []
+    },
+    {
+      "a": "L1.n",
+      "b": "C4.p",
+      "via": []
+    },
+    {
+      "a": "C4.p",
+      "b": "RB.p",
+      "via": []
+    },
+    {
+      "a": "RB.p",
+      "b": "BC.p",
+      "via": []
+    },
+    {
+      "a": "BC.p",
+      "b": "AB.n",
+      "via": []
+    },
+    {
+      "a": "L2.n",
+      "b": "C3.p",
+      "via": []
+    },
+    {
+      "a": "C3.p",
+      "b": "RC.p",
+      "via": []
+    },
+    {
+      "a": "RC.p",
+      "b": "CA.p",
+      "via": []
+    },
+    {
+      "a": "CA.p",
+      "b": "BC.n",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 4.8828125e-8,
+    "stop": 0.00005,
+    "stride": 2,
+    "method": "be",
+    "align": false
+  },
+  "paper": null
+}

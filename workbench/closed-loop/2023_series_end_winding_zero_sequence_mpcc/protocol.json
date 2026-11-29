@@ -1,0 +1,344 @@
+{
+  "id": "2023_series_end_winding_zero_sequence_mpcc",
+  "doi": "10.1109/tte.2022.3220591",
+  "source": "https://scholars.cityu.edu.hk/ws/portalfiles/portal/164380202/123032304.pdf",
+  "source_targets": [
+    {
+      "metric": "I A 相电流 THD",
+      "source": {
+        "pdf_page": 11,
+        "location": "Table V / 100 rpm 0.4 Nm",
+        "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+      },
+      "source_value": 38.7,
+      "unit": "%",
+      "tolerance_abs": 2.5
+    },
+    {
+      "metric": "II A 相电流 THD",
+      "source": {
+        "pdf_page": 11,
+        "location": "Table V / 100 rpm 0.4 Nm",
+        "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+      },
+      "source_value": 53.9,
+      "unit": "%",
+      "tolerance_abs": 2.5
+    },
+    {
+      "metric": "III A 相电流 THD",
+      "source": {
+        "pdf_page": 11,
+        "location": "Table V / 100 rpm 0.4 Nm",
+        "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+      },
+      "source_value": 6.57,
+      "unit": "%",
+      "tolerance_abs": 2.5
+    },
+    {
+      "metric": "IV A 相电流 THD",
+      "source": {
+        "pdf_page": 11,
+        "location": "Table V / 100 rpm 0.4 Nm",
+        "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+      },
+      "source_value": 6.1,
+      "unit": "%",
+      "tolerance_abs": 2.5
+    }
+  ],
+  "paper_parameters": {
+    "doi": "10.1109/TTE.2022.3220591",
+    "pub": {
+      "Vdc_V": 48,
+      "sample_rate_Hz": 20000,
+      "pole_pairs": 5,
+      "R_ohm": 0.9,
+      "Ld_H": 0.0037,
+      "Lq_H": 0.005,
+      "L0_H": 0.004,
+      "flux_Wb": 0.08,
+      "third_flux_Wb": 0.002,
+      "rated_rpm": 1000,
+      "rated_T_Nm": 2,
+      "weight_MPCCI": 10,
+      "operating_points_rpm_Nm": [
+        [
+          100,
+          0.4
+        ],
+        [
+          500,
+          0.8
+        ],
+        [
+          700,
+          1.4
+        ],
+        [
+          1000,
+          2
+        ],
+        [
+          1000,
+          2.3
+        ]
+      ],
+      "zero_seq_ripple_original_A": [
+        [
+          0.84,
+          0.85,
+          0.36,
+          0.2
+        ],
+        [
+          1.03,
+          1.11,
+          0.53,
+          0.39
+        ],
+        [
+          1.23,
+          1.38,
+          1.45,
+          1.26
+        ]
+      ],
+      "original_tableV_phase_THD_pct": [
+        [
+          38.7,
+          53.9,
+          6.57,
+          6.1
+        ],
+        [
+          13.9,
+          20.2,
+          5.5,
+          5.05
+        ],
+        [
+          8.2,
+          8.47,
+          7.2,
+          6.58
+        ]
+      ]
+    },
+    "study": {
+      "analysis_cycles": 4,
+      "warm_up_s": 0.05,
+      "control_Ts_delay_fraction": 0,
+      "inductance_multipliers": [
+        0.5,
+        1,
+        2
+      ],
+      "Vdc_sweep_V": [
+        40,
+        48,
+        56
+      ],
+      "resolution_mid_CoM": [
+        0,
+        0.025,
+        0.05
+      ]
+    },
+    "assumptions": {
+      "electrical": "Use the original four-leg series-connected winding with phase terminal voltages Sa-Sb, Sb-Sc, Sc-Sd. Use all 16 physical states and original DQ0 equations with magnet harmonic and saliency. Rotor speed is held by the original dynamometer/inertial premise. Zero mechanical friction and perfect switching are declared for these steady-state cases.",
+      "control": "Recreate all four original candidate families and original lambda0=10. MV projection uses the original 6 radial segments and 6 edge segments, radial resizing and six-step behavior when overmodulated. Zero-axis duty fractions use Eq. (16)–(18) and conservative Eq. (20) room, with a separate sweep of the actual feasible duty. Intra-sample switches use centered pulses as in Fig. 10. Inverter nonlinearities, DSP delays and exact firmware coefficients were unavailable.",
+      "outputs": "Quantify sample-domain synthetic fundamental fit and ripple, plus physical leg current. Table V laboratory THD remains a separate readback. Lq mismatch and actual DC-bus variation are swept without choosing gains to match a table."
+    },
+    "source_verification": {
+      "pages": 15,
+      "page_checks": [
+        {
+          "page": 1,
+          "contains": [
+            "Multi-Vector-Based Model Predictive",
+            "10.1109/TTE.2022.3220591"
+          ]
+        },
+        {
+          "page": 4,
+          "contains": [
+            "Topology of the TPSW-PMSM drive",
+            "third harmonic"
+          ]
+        },
+        {
+          "page": 5,
+          "contains": [
+            "FEATURE COMPARISON",
+            "outer hexagon",
+            "four"
+          ]
+        },
+        {
+          "page": 6,
+          "contains": [
+            "set to 10",
+            "(4)",
+            "six active voltage vectors"
+          ]
+        },
+        {
+          "page": 7,
+          "contains": [
+            "Feasible region",
+            "(9)",
+            "(10)"
+          ]
+        },
+        {
+          "page": 9,
+          "contains": [
+            "(16)",
+            "(17)",
+            "(18)",
+            "symmetrical switching sequence"
+          ]
+        },
+        {
+          "page": 10,
+          "contains": [
+            "(20)",
+            "48V",
+            "20kHz"
+          ]
+        },
+        {
+          "page": 11,
+          "contains": [
+            "TABLE III",
+            "0.002",
+            "3.7",
+            "0.20A",
+            "6.10%"
+          ]
+        }
+      ],
+      "readback": {
+        "original_Vdc_V": 48,
+        "original_sample_Hz": 20000,
+        "original_motor_rated_rpm": 1000,
+        "original_zero_flux_Wb": 0.002,
+        "paper_TableV_THD_at_100rpm_percent": [
+          38.7,
+          53.9,
+          6.57,
+          6.1
+        ],
+        "original_700_rpm_load_Nm": 1.4
+      },
+      "notes": "CityU accepted version with cover. Eq. (1)–(20), Tables I–V and Figs. 1–2, 6–11, 13–17."
+    },
+    "figures": [
+      {
+        "name": "series_winding_pmsm_duty_and_zero_sequence.png",
+        "layout": [
+          2,
+          2
+        ],
+        "panels": [
+          {
+            "axes": {
+              "xlabel": "Time (ms)",
+              "ylabel": "Zero-sequence current (A)",
+              "xlim": [
+                75,
+                112
+              ]
+            },
+            "series": [
+              {
+                "trace": "700_II",
+                "x": 0,
+                "y": 3,
+                "label": "MPCC-II"
+              },
+              {
+                "trace": "700_IV",
+                "x": 0,
+                "y": 3,
+                "label": "MPCC-IV"
+              }
+            ]
+          },
+          {
+            "axes": {
+              "xlabel": "Time (ms)",
+              "ylabel": "Phase A current (A)",
+              "xlim": [
+                75,
+                112
+              ]
+            },
+            "series": [
+              {
+                "trace": "700_I",
+                "x": 0,
+                "y": 4,
+                "label": "MPCC-I"
+              },
+              {
+                "trace": "700_IV",
+                "x": 0,
+                "y": 4,
+                "label": "MPCC-IV"
+              }
+            ]
+          },
+          {
+            "axes": {
+              "xlabel": "Time (ms)",
+              "ylabel": "Torque (N m)",
+              "xlim": [
+                75,
+                112
+              ]
+            },
+            "series": [
+              {
+                "trace": "1000_II",
+                "x": 0,
+                "y": 5,
+                "label": "MPCC-II"
+              },
+              {
+                "trace": "1000_IV",
+                "x": 0,
+                "y": 5,
+                "label": "MPCC-IV"
+              }
+            ]
+          },
+          {
+            "axes": {
+              "xlabel": "Alpha voltage (V)",
+              "ylabel": "Beta voltage (V)"
+            },
+            "series": [
+              {
+                "trace": "outer_vectors",
+                "x": 0,
+                "y": 1,
+                "label": "Six registered outer vectors"
+              },
+              {
+                "trace": "all_vectors",
+                "x": 0,
+                "y": 1,
+                "label": "All 16 switching states",
+                "style": "o"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "locations": "Manuscript p. 4 Fig. 1 and Eq. (1); p. 6 Eqs. (3)–(8); pp. 7–10, Eqs. (9)–(20), Figs. 6–11; p. 11, experimental Tables III–V."
+}

@@ -1,0 +1,54 @@
+{
+  "doi": "10.1109/tsg.2018.2797127",
+  "source": "https://vbn.aau.dk/ws/files/306356569/Intelligent_Power_Sharing_of_DC_Isolated_Microgrid_Based_on_Fuzzy_Sliding_Mode_Droop_Control.pdf",
+  "source_version": "Aalborg University public accepted manuscript",
+  "primary_sha256": "889f9cfaaa986f6273ddea9cf9c53c5715f5e11614ca7aaead1fc16a7a47e127",
+  "reviewed": [
+    "Section III-B: A1 and A2, definitions, Eqs. (24)–(28) and (34)–(38), Theorem 2.",
+    "Figures 3, 4, 5 and Table I; Case 1 and Table III."
+  ],
+  "proof_protocol": "fuzzy_integral_sliding_reachability",
+  "established_before_native_replay": "Evaluate integral surface (25) under controller (36). The universal finite-time claim fails if at least one admissible solution starting off the surface never reaches it.",
+  "case1_inputs": [
+    {
+      "load_w": 10000,
+      "r": [
+        0.3,
+        0.4,
+        0.5
+      ],
+      "dg": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "load_w": 8000,
+      "r": [
+        0.3,
+        0.4,
+        0.5
+      ],
+      "dg": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "load_w": 8000,
+      "r": [
+        0.3,
+        0.4,
+        0.5
+      ],
+      "dg": [
+        1,
+        2
+      ]
+    }
+  ],
+  "baseline": "Physical averaged boost ports with measured terminal power. Section IV load step at 0.5 s and opening DG1 at 1 s. Positive conventional slope magnitudes (-0.004/-0.008/-0.012 printed in Table III, applied as downward slopes). Nonlinear Eq. (12) at 420 V, Pr=0, Kd=-0.6/-1.2/-1.8. Independent 200 or 250 V source, 2–8 mH, 1–4 mF, 0.12 ohm winding, 100 Hz measurement filter, continuous constant-power load. Source PI numbers treated in voltage/current units with voltage/current feedforward. These are assumptions, not recovered PSIM settings.",
+  "missing": "Only three of sixteen DG1 sliding rows and three sets of closed-loop poles are tabulated. The full 16-rule switching surfaces, feedback gains, disturbance realization, electrical converter settings and exact PSIM data are missing. Theorem witnesses use their own normalized physical plant."
+}

@@ -1,6 +1,6 @@
 # Power circuits and controllers · 功率电路与控制器
 
-Each download contains the editable circuit, controller code, comparison scope, replay receipts and results figure. 每个下载包均含可编辑电路、控制代码、原文对照范围、复跑记录和结果图。
+Open a study for the editable power circuit, original comparison conditions, replay records and result figure. Studies with feedback include the implemented controller. 每项研究均提供可编辑功率电路、原文对照工况、复跑记录和结果图。涉及反馈控制的论文另附控制器实现。
 
 ## 2017 four dgu sliding mode voltage
 
@@ -74,6 +74,14 @@ For a constant 500 h exposure, the published lifetime and nonlinear-damage laws 
 
 [Paper](https://doi.org/10.1109/TPEL.2018.2863701) · [Results and limitations](2019_asd_unbalance_dc_capacitor_damage/README.md) · [Editable circuit and results](2019_asd_unbalance_dc_capacitor_damage/native-projects.zip)
 
+## 2019 dc fuzzy sliding droop
+
+The printed conditions of Theorem 2 in the accepted manuscript do not guarantee finite-time reaching. Even with CB=+1, the paper’s gains 13 and 1.3, bound D=1 and constant disturbance −1, the nonzero surface −7/130 is invariant. With an allowed negative orientation the surface grows away from zero. Two independently executable exact checks and six native RL feedback runs are provided.
+
+经原文接受稿式 (25)、(36) 核对，定理 2 所列条件不足以保证有限时间到达。即使 CB=+1，采用论文增益 13 和 1.3、扰动界 D=1 和恒定扰动 −1，非零滑模变量 −7/130 可恒定不变。另一个 CB=−1 的允许例子沿远离滑模面的方向增长。两个有理数证明均可独立运行，六组原生 RL 闭环工程验证了数值轨迹。
+
+[Paper](https://doi.org/10.1109/tsg.2018.2797127) · [Results and limitations](2019_dc_fuzzy_sliding_droop/README.md) · [Editable circuit and results](2019_dc_fuzzy_sliding_droop/native-projects.zip)
+
 ## 2019 dc pnp cluster
 
 Eight averaged converters and four R–L links connect four microgrids. Local voltage/current feedback and integral states use the original gains. The four Fig. 6 current-reference steps produced a maximum node-voltage excursion of 0.05738 V at both steps, within the registered 0.05 ±0.02 V. Final current setpoints were 2.5, 3.5, 1.5 and 5.5 A.
@@ -106,6 +114,14 @@ Two voltage-sensing controlled source ports implement the elliptic droop law wit
 
 [Paper](https://doi.org/10.1109/tpel.2019.2893686) · [Results and limitations](2019_nonlinear_dc_droop_load_sharing/README.md) · [Editable circuit and results](2019_nonlinear_dc_droop_load_sharing/native-projects.zip)
 
+## 2019 pmsg 36slot winding force orders
+
+The five original 36-slot dual-layer layouts are wired tooth by tooth. The 40-pole generator’s three measured winding EMFs give 0.9452136366 at both solver steps, within 0.945214 ± 0.0000005. The other four layouts are reported separately. Table III frequencies correspond to 32.032 electrical Hz, or 192.192 rpm for the 20-pole generator; the separate 150 rpm rating implies 25 Hz.
+
+原图五套 36 槽双层绕组已逐槽搭建。40 极机从三相端口感应电势得到绕组系数 0.9452136366，正常与半步长均达到 0.945214 ± 0.0000005；另四种极数也逐项列出。表 III 的频率对应 32.032 Hz 电频，即 20 极机 192.192 rpm；额定 150 rpm 对应 25 Hz。
+
+[Paper](https://doi.org/10.1109/tte.2018.2886429) · [Results and limitations](2019_pmsg_36slot_winding_force_orders/README.md) · [Editable circuit and results](2019_pmsg_36slot_winding_force_orders/native-projects.zip)
+
 ## 2019 remote hil delay observers
 
 The accepted manuscript labels the upper blue ideal trace in Fig. 7 as current and the lower trace as voltage. We replayed all 30 Fig. 6 steps in the uncut Table I circuit and solved each step analytically. With the printed assignments the 60 s RMS distances are 5.2825 and 5.2820 in plot-axis units. Assigning voltage to the upper trace and current to the lower gives 0.0025 V and 0.0016 A. Both workbench integration grids favor this assignment.
@@ -113,6 +129,14 @@ The accepted manuscript labels the upper blue ideal trace in Fig. 7 as current a
 在作者接受稿的图 7 中，蓝色理想响应的上图标作电流，下图标作电压。按表 I 搭建未分割电路，并用独立解析解逐段计算图 6 的 30 个输入阶梯。按所印标签比对，60 s 的两路均方根差分别为 5.2825 和 5.2820 个纵轴单位。上图对应电压、下图对应电流时，均方根差分别为 0.0025 V 和 0.0016 A。两种工作台步长都支持后一种对应。
 
 [Paper](https://doi.org/10.1109/tie.2018.2821618) · [Results and limitations](2019_remote_hil_delay_observers/README.md) · [Editable circuit and results](2019_remote_hil_delay_observers/native-projects.zip)
+
+## 2019 three switch inverter zoh prediction
+
+Mode 1 of Fig. 1 must give identical current derivatives in identical output branches at a symmetric initial state. Row 5, column 2 of Eq. (12) in the public author manuscript is zero. At 100 V and zero parasitics the two printed slopes are 83,333 and 166,667 A/s. An independent nodal calculation gives equal slopes in all 18 finite-resistance and load cases. Native circuits verify symmetry, all eight switching states and measured-state closed-loop prediction.
+
+图 1 的两条相同输出支路在 Mode 1 和对称初值下必须有相同的电流导数。作者公开稿式 (12) 第 5 行第 2 列取零，使 100 V、零寄生时预测的两支路斜率分别为 83,333 和 166,667 A/s。独立节点法在 18 组正寄生及负载条件下均得到两支路相等。原生三开关电路验证了这一对称性，另附八种开关状态及实测状态闭环预测控制工程。
+
+[Paper](https://doi.org/10.1109/tie.2018.2829680) · [Results and limitations](2019_three_switch_inverter_zoh_prediction/README.md) · [Editable circuit and results](2019_three_switch_inverter_zoh_prediction/native-projects.zip)
 
 ## 2019 tpfs ipmsm current sampling
 
@@ -218,6 +242,14 @@ An averaged three-phase bridge, DC-link capacitor, filter and weak grid close th
 
 [Paper](https://doi.org/10.1109/tpwrs.2020.3040360) · [Results and limitations](2021_dq_admittance_event_era/README.md) · [Editable circuit and results](2021_dq_admittance_event_era/native-projects.zip)
 
+## 2021 ladrc pll admittance weak grid
+
+The physical DC link, three bridge legs, damped LC filters, network and both PLLs reproduce all eight Table II cases on both integration grids. PI-PLL becomes unstable at SCR 1.2; LADRC-PLL still decays. Both 2×2 admittances are measured at 34 frequencies. Following a 5° phase drop at SCR 2, the rail enters a ±2 V band after 29.7 ms with LADRC and 214.2 ms with PI.
+
+真实直流电容、三相桥、阻尼 LC、电网及两套锁相控制在 SCR=3、2、1.5、1.2 复跑。两步长均通过表 II 八项，PI-PLL 在 SCR=1.2 增长，LADRC-PLL 仍衰减。34 个频率点重测 2×2 导纳。SCR=2 相位跌落 5° 后，母线进入 ±2 V 带分别用时 29.7 ms、214.2 ms。
+
+[Paper](https://doi.org/10.1109/tie.2020.3044789) · [Results and limitations](2021_ladrc_pll_admittance_weak_grid/README.md) · [Editable circuit and results](2021_ladrc_pll_admittance_weak_grid/native-projects.zip)
+
 ## 2021 llc parallel hidden mode
 
 The criterion following Eq. (20) predicts circulating-current instability from the zeros of the two individual port-plus-cable impedances. At κv=2 each impedance has two right-half-plane zeros. Kirchhoff’s current law gives a different denominator for the interconnected current response. Its degree-23 polynomial and both standalone reference denominators have zero right-half-plane roots. Exact outward rational intervals certify all five Routh counts. The result concerns unequal ports in the printed small-signal model.
@@ -265,6 +297,22 @@ Four registered checks pass in the Fig. 4 analytical example. Native terminal-cu
 图 4 两节点算例的四个登记点均通过。由原生端口电流振荡得到联网临界增益 20.77636、局部证书边界 18.08535、两者之比 0.87048，以及局部边界频率 7.58705 rad/s。另建的六路 Buck 网状系统在电源增加 0.5 V 后，各路输出回到自身参考。网状系统使用独立抽取的线路长度，其电压波形未计入与原图一致的数量。
 
 [Paper](https://doi.org/10.1109/TPWRS.2021.3110803) · [Results and limitations](2022_topology_invariant_dc_sector/README.md) · [Editable circuit and results](2022_topology_invariant_dc_sector/native-projects.zip)
+
+## 2023 asymmetric sequence blackbox inverter model
+
+A three-wire bridge implements the paper’s decoupled current control and quarter-cycle sequence detector. The two published blackbox transfer functions independently observe the same port. Digitized Fig. 10 measured current steps are −0.653 A (negative d) and −2.011 A (negative q). The identified channels yield −0.657 and −1.986 A. Both physical current components show a sustained response, meeting the two registered qualitative comparisons.
+
+按论文的解耦电流控制和四分之一周波延迟搭建三线并网桥，并在同一端口运行论文公布的两条黑箱传递函数。图 10 实测负序 d、q 电流阶跃为 −0.653、−2.011 A；两条原文传递函数在工作台给出 −0.657、−1.986 A。独立功率级两条电流均出现持续响应，满足两项登记的定性对照。
+
+[Paper](https://doi.org/10.1109/tpel.2023.3296786) · [Results and limitations](2023_asymmetric_sequence_blackbox_inverter_model/README.md) · [Editable circuit and results](2023_asymmetric_sequence_blackbox_inverter_model/native-projects.zip)
+
+## 2023 series end winding zero sequence mpcc
+
+Four native switch legs feed series-end windings, with measured phase currents closing all four predictive controllers. At 100 rpm and 0.4 N·m, refined scheme II gives phase-A THD of 54.67% and 55.08% against 53.9 ± 2.5 percentage points. Per-method results and all five speed/load cases are retained.
+
+按图 1 建立四桥臂串联端绕组，三相端电流驱动四种预测控制器。100 rpm、0.4 N·m 的方案 II 细化两步长 A 相 THD 为 54.67% 和 55.08%，对照 53.9 ± 2.5 个百分点。各方法单列，五个工况均含相电流与零序电流。
+
+[Paper](https://doi.org/10.1109/tte.2022.3220591) · [Results and limitations](2023_series_end_winding_zero_sequence_mpcc/README.md) · [Editable circuit and results](2023_series_end_winding_zero_sequence_mpcc/native-projects.zip)
 
 ## 2023 sparse dc secondary current sharing
 
@@ -345,6 +393,14 @@ At 96 V, 3,600 rpm and 53 N·m command, the normalized voltage integrals decreas
 在 96 V、3600 rpm、53 N·m 指令下，四组载波均验证调制度从 0.6 到 0.9 时两项归一化电压积分下降。10 kHz 下涡流项从 2.129 降到 1.418，附加损耗项从 1.480 降到 1.208。半步长及第二组独立绕组参数同方向。
 
 [Paper](https://doi.org/10.1109/tte.2026.3677090) · [Results and limitations](2026_ipmsm_pwm_material_loss_factors/README.md) · [Editable circuit and results](2026_ipmsm_pwm_material_loss_factors/native-projects.zip)
+
+## 2026 passivity relative degree wall
+
+The physical three-phase averaged bridge uses the authors’ published parameters. All four ordinary-passivity classifications and both registered grid-strength stability directions match Fig. 2. The oscillation decays at SCR 3 and grows at SCR 10. The dominant real parts from the independent continuous model are −0.783 and +0.0173 per second. Independent linearizations of the device and grid ports reproduce the selected Fig. 2(c) ordinates to within 0.00184 in signed-log plot units.
+
+用作者公开参数在三相平均桥上重建图 2。四种相对阶数的普通被动性判定和两种电网强度的稳定性方向共六项均符合登记结果。SCR=3 时扰动衰减；SCR=10 时振荡增长，独立连续模型的主导极点实部分别为 −0.783 和 +0.0173 s⁻¹。图 2(c) 从物理端口分别建立设备与电网的二输入二输出小信号模型，所选频点与原曲线的最大纵轴差为 0.00184。
+
+[Paper](https://doi.org/10.1109/tpwrs.2026.3731445) · [Results and limitations](2026_passivity_relative_degree_wall/README.md) · [Editable circuit and results](2026_passivity_relative_degree_wall/native-projects.zip)
 
 ## vcc dpc
 

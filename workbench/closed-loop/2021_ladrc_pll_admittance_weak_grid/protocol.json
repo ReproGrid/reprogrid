@@ -1,0 +1,49 @@
+{
+  "doi": "10.1109/TIE.2020.3044789",
+  "source": "https://doi.org/10.1109/TIE.2020.3044789",
+  "published": {
+    "Table_I": {
+      "Lf_H": 0.00015,
+      "Cf_F": 0.0005,
+      "series_damping_ohm": 0.02,
+      "Cdc_F": 0.01,
+      "Idc_A": 1153.85,
+      "Vdc_ref_V": 1300,
+      "Vac_peak_V": 563.38,
+      "nominal_Hz": 50,
+      "carrier_frequency_Hz": 4500,
+      "current_PI": [
+        0.000308,
+        0.55
+      ],
+      "voltage_PI": [
+        5.21,
+        719.99
+      ],
+      "Kd": 7.25e-05,
+      "Kpwm": 0.5,
+      "b0": -563,
+      "wc_rad_s": 120,
+      "wo_rad_s": 180,
+      "PI_PLL": [
+        0.089,
+        33.28
+      ]
+    },
+    "Table_II_SCR": [
+      3,
+      2,
+      1.5,
+      1.2
+    ],
+    "events": "At 4 s Figs. 14/15 apply an 8% voltage fall or a 5-degree phase change; Figs. 19/20 apply these events at SCR 2. Figs. 16/17 show active operation moving from 0.8 to 1 pu. Fig. 18 shows the six outer controller parameter endpoints. Baseline and intermediate settings from Fig. 12 are included."
+  },
+  "implementation": {
+    "plant": "Three bidirectional averaged legs, antiparallel freewheel paths, real DC capacitor and source, all three physical filter inductors, series-damped capacitors and grid inductances. PI current feedback uses converter-side currents; PLL uses actual PCC voltages. The LESO estimates the q-axis voltage and its disturbance as in source Fig. 5 and Eqs. (6)–(9). DC source current charges the physical link. Base currents and grid emf vector are solved for each nominal 563.38-V PCC; the source does not specify a common remote source voltage or grid R/X. Nominal R/X=0 with separate 0.05 and 0.20 cases. Compare zero-order hold at 18 kHz vs 4.5 kHz, integration 5.556/2.778 µs. The source does not disclose all DSP delays or protection. Antiparallel paths use independent 0.7 V threshold, 1 milliohm on-resistance.",
+    "Table_II_test": "At 0.2 s apply a 10 ms, 0.001 rad remote-source phase pulse, and measure PLL free-response RMS over 0.23–0.34 and 0.57–0.68 s. Lower RMS in the second window is the sign-of-decay test for each original stable/unstable gate. In the native nonlinear trajectories analysis stops at first departure past 80–120% DC voltage or 2.5 times rated peak current.",
+    "power_ramp": "The independent DC current trajectory ramps from 0.8 to 1 pu during 0.4–0.8 s. The exact author ramp record is unavailable. Grid voltage stays fixed at the calculated rated-load remote value throughout.",
+    "sag_variants": "Explicitly distinguish a remote 8% voltage step from a step sized by the post-event load flow to produce an 8% steady PCC sag. At SCR 2 the latter requires a 4.284% reduction of the remote amplitude.",
+    "ports": "Freeze the physical network at SCR=3. For each positive sequence probe frequency f, inject a balanced, 0.5 V peak vector in two separate simulations, at f and at 100−f; negative frequency denotes reverse phase sequence. The f=50 case uses a quadrature probe; f=100 uses a static three-phase offset for the mirror. Sample 1–2 s after matched baseline subtraction and solve Y=I V^-1 using measured capacitor-terminal voltage and inverter inductor current. Figure 8 compares 14 selected original curve readings per channel; these do not have pre-registered magnitude tolerances."
+  },
+  "analysis": "Set REBUILDIEEE_EMT_STUDIO, run python analyze_release.py with NumPy. Repeat physical port trials with python analyze_release.py --ports LADRC 10 1000 and then --ports PI 10 1000."
+}

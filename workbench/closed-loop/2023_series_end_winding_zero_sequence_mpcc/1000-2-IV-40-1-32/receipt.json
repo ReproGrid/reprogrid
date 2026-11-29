@@ -1,0 +1,75 @@
+{
+  "project": "1000-2-IV-40-1-32.peproj.json",
+  "sha256": "9575c0792a8f7cd96ab1703295204c94cbc796427ce0a0bce445f68f37e62e2b",
+  "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+  "samples": 8241,
+  "signals": [
+    "Ia.y",
+    "Ib.y",
+    "Ic.y",
+    "LZERO.y",
+    "D.y",
+    "Q.y",
+    "ZERO.y",
+    "ANGLE.y",
+    "TORQUE.y"
+  ],
+  "observations": {
+    "rpm": 1000,
+    "load": 2,
+    "mode": "IV",
+    "dc": 40,
+    "lscale": 1,
+    "dead": 0,
+    "div": 32,
+    "sampled_every_T": {
+      "phase_A_residual_THD_percent": 64.6443846556269,
+      "zero_current_pp_A": 0.9900270879583757,
+      "mean_torque_Nm": 0.7067079758886596,
+      "torque_pp_Nm": 0.543876989970524
+    },
+    "four_samples_per_T": {
+      "phase_A_residual_THD_percent": 64.52740876165842,
+      "zero_current_pp_A": 0.9900270879583757,
+      "mean_torque_Nm": 0.7088121050611992,
+      "torque_pp_Nm": 0.5453651038016991
+    },
+    "Table_V_value": 6.58,
+    "registered_tolerance_pp": null,
+    "at_registered_target": null
+  },
+  "halfStep": {
+    "rpm": 1000,
+    "load": 2,
+    "mode": "IV",
+    "dc": 40,
+    "lscale": 1,
+    "dead": 0,
+    "div": 32,
+    "sampled_every_T": {
+      "phase_A_residual_THD_percent": 52.564196757806585,
+      "zero_current_pp_A": 0.990142754400894,
+      "mean_torque_Nm": 0.8489042355211035,
+      "torque_pp_Nm": 0.5037213707351055
+    },
+    "four_samples_per_T": {
+      "phase_A_residual_THD_percent": 52.566311475159395,
+      "zero_current_pp_A": 0.990142754400894,
+      "mean_torque_Nm": 0.849948506358012,
+      "torque_pp_Nm": 0.5060981599611144
+    },
+    "Table_V_value": 6.58,
+    "registered_tolerance_pp": null,
+    "at_registered_target": null
+  },
+  "identical": true,
+  "trace_sha256": "284a2de379e88705884cd0eaebe7d3a319f11103a768bcc63f853541ae93e9e9",
+  "half_trace_sha256": "f5cb678929cf66c38b8288578735fb75359dfcc40a2c32fa53eac72e2bb6c8e1",
+  "half_samples": 8241,
+  "parts": 52,
+  "wires": 140,
+  "classification": "Three native four-terminal leg differences feed open-ended coils. A lossless spatial-transform network couples them to the salient shaft machine and separate R-L third-harmonic circuit; measured phase currents close all four paper MPC loops.",
+  "references": [
+    "Fig. 1, Eq. (1) and Eqs. (3)–(20), Fig. 10 and Tables III–V"
+  ]
+}

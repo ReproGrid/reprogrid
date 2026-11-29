@@ -1,0 +1,28 @@
+{
+  "conditions": "Fig. 2(a–d). 50 Hz, P=1 pu before a 0.05 pu power-reference step at 1 s, Rg=0.01 pu, Lg=1/(SCR ω₀), M=5, D=10. Cascaded voltage and current regulators, physical L-C filter, grid RL branch and averaged three-phase voltage source converter. Author MATLAB settings are pinned in the protocol.",
+  "software": "https://github.com/lingo01/Passivity_Limitation/tree/d8f570440d54fc31a05878866edd00bd59d73bcc/Source_Code_Passivity_Limitation",
+  "upstream_license": "MIT, see UPSTREAM-LICENSE.txt",
+  "source_defaults": {
+    "main_transient_SCR": [
+      2,
+      10
+    ],
+    "figure_2d_legend_SCR": [
+      3,
+      10
+    ]
+  },
+  "source_file_digests": {
+    "calc_device_tf_polar.m": "75fd863045ff46f392909958eca117907503629c2da37dc419464a3f2143e077",
+    "calc_dynamics.m": "d6669c1462328329bb8ebe62c0801b604b3cb2eea4f1d54e002d8e8e2a25dff3",
+    "calc_equilibrium.m": "265bc2e8790f051abe0faaf724e51a7f202461a3bad7ff7ef747b06884e1fb2f",
+    "calc_network_H.m": "17837baf92f4c884122875197e095f6911b09ec31094c750caa9a0276b2e5238",
+    "calc_power.m": "403b46d7a7372342f69a02db64efab94d4b9976a4234ae5fb72d083a10ee2499",
+    "func_numerical_Jacobi.m": "6e745aadb953b4e0072d42448ea25dcc8070bc4217f78ac4d23980675b422a88",
+    "main_Nyquist.m": "ad56de13346bef75c3c2db05fdd884beb405f776a7a73a48f3eccf7123179be2",
+    "main_tf_polar_scr.m": "2f925fa04e5a99c5ae78d3977a22a882bcdbfbad4a35419c6c0d6e82c46ffcb5",
+    "main_transient.m": "06ae44c49c865167f6dc43cc0b5256b671e58e868382f14b0687b2e424d18019",
+    "setting_params.m": "080c0bbcab9f29655cdfa27937efb47a480605daed8556e6b4dd060542f60076"
+  },
+  "native_assumptions": "Held and linearly extrapolated modulation, 12.5, 25 or 50 µs measurement clocks. The power circuit is a three-phase real-valued realization of the published normalized grid and converter equations. No switching-hardware validation."
+}

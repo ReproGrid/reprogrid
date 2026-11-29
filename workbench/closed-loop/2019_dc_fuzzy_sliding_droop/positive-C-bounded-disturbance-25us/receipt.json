@@ -1,0 +1,46 @@
+{
+  "project": "positive-C-bounded-disturbance-25us.peproj.json",
+  "sha256": "8ab3dae88f04c3c35c99f54eb4fed5d96e1d17188ef5e7f952c0784720773efe",
+  "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+  "samples": 2401,
+  "signals": [
+    "WIND.y",
+    "TERM.y",
+    "SURFACE.y",
+    "CMD.y"
+  ],
+  "observations": {
+    "orientation": 1,
+    "bound": 1,
+    "constant_disturbance": -1,
+    "initial_surface": -0.05384615384615385,
+    "last_surface": -0.05384878145305236,
+    "last_exact": -0.05384615384615385,
+    "max_error_after_startup": 1.126587608563101e-05,
+    "max_command_V": 1.0001464563891131,
+    "actuator_saturation": false,
+    "source": "Conditional one-rule specialization of Eqs. (24), (25), (36)."
+  },
+  "halfStep": {
+    "orientation": 1,
+    "bound": 1,
+    "constant_disturbance": -1,
+    "initial_surface": -0.05384615384615385,
+    "last_surface": -0.053847467675475325,
+    "last_exact": -0.05384615384615385,
+    "max_error_after_startup": 5.6327152762811195e-06,
+    "max_command_V": 1.0000732252985918,
+    "actuator_saturation": false,
+    "source": "Conditional one-rule specialization of Eqs. (24), (25), (36)."
+  },
+  "identical": true,
+  "trace_sha256": "ae778eec6022cf3d27809c1d89ba4aa321964174259808237df467b6ed213e56",
+  "half_trace_sha256": "214d918876151539a7ec01922ff138eba552d8fa8c350df9c0284e7fdfb3f9e0",
+  "half_samples": 2401,
+  "parts": 10,
+  "wires": 14,
+  "classification": "General theorem witness; normalized physical RL plant and averaged bipolar power bridge, measured-current feedback.",
+  "references": [
+    "Equations (24), (25), (36) and Theorem 2."
+  ]
+}

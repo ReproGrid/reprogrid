@@ -1,0 +1,46 @@
+{
+  "source_anchors": "Figs. 2, 5, 7, 9 and 10, Sec. III, Table I. The timing and transfer coefficients are from the author manuscript.",
+  "primary_sha256": "1c2bdf685cbb88379826c678c01eb9de352fc1af8dee8f1fc4b328f212426efc",
+  "source_parameters": {
+    "P_ref_W": 2100,
+    "v_pos_d_V": 191,
+    "v_neg_d_V": 1.8,
+    "v_neg_q_V": 1.1,
+    "i_pos_d_A": 7.4,
+    "i_dc_A": 5.7,
+    "neg_d_to_d_num": [
+      -18.03,
+      -583.7
+    ],
+    "neg_d_to_d_den": [
+      1,
+      122.2,
+      10520
+    ],
+    "neg_d_to_q_num": [
+      -1.6,
+      -2115
+    ],
+    "neg_d_to_q_den": [
+      1,
+      133.8,
+      12640
+    ],
+    "test3_on_s": 0.15,
+    "test3_off_s": 0.35,
+    "sag_on_s": 0.15,
+    "sag_off_s": 0.33,
+    "asymmetric_sag_depth": [
+      0.2,
+      0.7
+    ]
+  },
+  "independent": {
+    "line_filter": "0.3 Ω / 3 mH and 0.8 Ω / 12 mH. Fitted branch from zero-frequency negative-sequence gains only.",
+    "fitted_R_ohm": 1.7854239621518009,
+    "fitted_L_H_at_50Hz": 0.017138816569735326,
+    "sensing": "Quarter-cycle positive sequence for the inverter controller, separate dual SOGIs for blackbox identification and comparison.",
+    "DC_bus": "450 V default. Table I fixes Vdc times efficiency only (about 372 V). The 372–392 V SVPWM cases examine 95–100% effective conversion efficiency. The bridge itself is lossless; real series-filter losses are measured.",
+    "additional_inputs": "Physical-bridge responses to 20% and 70% single-phase sags are independent sensitivity runs. The two identified outputs during these sags represent only the available negative-d contribution."
+  }
+}

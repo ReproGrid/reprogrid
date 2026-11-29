@@ -1,0 +1,590 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "GFM passivity and grid strength · scr3-fast",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 65,
+      "y": 630,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DC",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 100,
+      "y": 155,
+      "rotate": 90,
+      "params": {
+        "v": 4
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "NEUTRAL",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 960,
+      "y": 625,
+      "rotate": 90,
+      "params": {
+        "r": 100000000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "GFM",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 540,
+      "y": 790,
+      "rotate": 0,
+      "params": {
+        "ts": 0.0000125,
+        "nin": 6,
+        "nout": 8
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=314.1592653589793*t+state[1];\nstate[2]=cos(state[0]+(0));\nstate[5]=sin(state[0]+(0));\nstate[3]=cos(state[0]+(-2.0943951023931953));\nstate[6]=sin(state[0]+(-2.0943951023931953));\nstate[4]=cos(state[0]+(2.0943951023931953));\nstate[7]=sin(state[0]+(2.0943951023931953));\nstate[8]=(2/3)*(in[0]*(state[2]-state[4])+in[1]*(state[3]-state[4]));\nstate[9]=-(2/3)*(in[0]*(state[5]-state[7])+in[1]*(state[6]-state[7]));\nstate[10]=(2/3)*(in[2]*(state[2]-state[4])+in[3]*(state[3]-state[4]));\nstate[11]=-(2/3)*(in[2]*(state[5]-state[7])+in[3]*(state[6]-state[7]));\nstate[12]=(2/3)*(in[4]*(state[2]-state[4])+in[5]*(state[3]-state[4]));\nstate[13]=-(2/3)*(in[4]*(state[5]-state[7])+in[5]*(state[6]-state[7]));\nstate[8]=(t<Ts/2)?(0.9844887110852318):state[8];\nstate[9]=(t<Ts/2)?(0):state[9];\nstate[10]=(t<Ts/2)?(0.6771704532109665):state[10];\nstate[11]=(t<Ts/2)?(0.032813716743450405):state[11];\nstate[12]=(t<Ts/2)?(0.6771704532109665):state[12];\nstate[13]=(t<Ts/2)?(-0.010503786544299797):state[13];\nstate[14]=1.5*(state[8]*state[12]+state[9]*state[13]);\nstate[15]=1.5*(state[9]*state[12]-state[8]*state[13]);\nstate[16]=1-state[15]-state[8];\nstate[17]=-state[9];\nstate[18]=clamp(.1*(state[16]+state[24])-.044*state[9]+state[12],-1.5,1.5)-state[10];\nstate[19]=clamp(.1*(state[17]+state[25])+.044*state[8]+state[13],-1.5,1.5)-state[11];\nstate[20]=clamp(.3*state[18]+0.0006771704532109665+7.854*state[26]+state[8]-.012*state[11],-1.2,1.2);\nstate[21]=clamp(.3*state[19]+(0.000032813716743450404)+7.854*state[27]+state[9]+.012*state[10],-1.2,1.2);\nout[0]=state[20];\nout[1]=state[21];\nout[2]=state[1];\nout[3]=state[14];\nout[4]=state[15];\nout[5]=state[23];\nout[6]=sqrt(state[8]*state[8]+state[9]*state[9]);\nout[7]=state[1];\nstate[1]=state[1]+Ts*314.1592653589793*state[23];\nstate[23]=state[23]+Ts*((t>=1?1.05:1)-state[14]-10*state[23])/5;\nstate[24]=state[24]+Ts*state[16];\nstate[25]=state[25]+Ts*state[17];\nstate[26]=state[26]+Ts*state[18];\nstate[27]=state[27]+Ts*state[19];"
+    },
+    {
+      "id": "MOD",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 770,
+      "y": 780,
+      "rotate": 0,
+      "params": {
+        "ts": 1e-7,
+        "nin": 3,
+        "nout": 3
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=(314.1592653589793)*(t+(t-state[1]))+in[2];\nstate[1]=t;\nout[0]=.5+.25*(in[0]*cos(state[0]+(0))-in[1]*sin(state[0]+(0)));\nout[1]=.5+.25*(in[0]*cos(state[0]+(-2.0943951023931953))-in[1]*sin(state[0]+(-2.0943951023931953)));\nout[2]=.5+.25*(in[0]*cos(state[0]+(2.0943951023931953))-in[1]*sin(state[0]+(2.0943951023931953)));"
+    },
+    {
+      "id": "BRA",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 225,
+      "y": 150,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LFA",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 365,
+      "y": 150,
+      "rotate": 0,
+      "params": {
+        "l": 0.00003819718634205488,
+        "r": 0.001,
+        "i0": 0.6771704532109665
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "CA",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 495,
+      "y": 205,
+      "rotate": 90,
+      "params": {
+        "c": 0.0001400563499208679,
+        "esr": 0,
+        "v0": 0.9844887110852318
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "LGA",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 630,
+      "y": 150,
+      "rotate": 0,
+      "params": {
+        "l": 0.001061032953945969,
+        "r": 0.01,
+        "i0": 0.6771704532109665
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "GRIDA",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 775,
+      "y": 150,
+      "rotate": 90,
+      "params": {
+        "amp": 1,
+        "f": 50,
+        "phase": 76.96075230113945
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BRB",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 225,
+      "y": 290,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LFB",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 365,
+      "y": 290,
+      "rotate": 0,
+      "params": {
+        "l": 0.00003819718634205488,
+        "r": 0.001,
+        "i0": -0.3101677143130682
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "CB",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 495,
+      "y": 345,
+      "rotate": 90,
+      "params": {
+        "c": 0.0001400563499208679,
+        "esr": 0,
+        "v0": -0.4922443555426157
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "LGB",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 630,
+      "y": 290,
+      "rotate": 0,
+      "params": {
+        "l": 0.001061032953945969,
+        "r": 0.01,
+        "i0": -0.34768177258877586
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "GRIDB",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 775,
+      "y": 290,
+      "rotate": 90,
+      "params": {
+        "amp": 1,
+        "f": 50,
+        "phase": -43.03924769886055
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BRC",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 225,
+      "y": 430,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LFC",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 365,
+      "y": 430,
+      "rotate": 0,
+      "params": {
+        "l": 0.00003819718634205488,
+        "r": 0.001,
+        "i0": -0.3670027388978979
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "CC",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 495,
+      "y": 485,
+      "rotate": 90,
+      "params": {
+        "c": 0.0001400563499208679,
+        "esr": 0,
+        "v0": -0.4922443555426157
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "LGC",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 630,
+      "y": 430,
+      "rotate": 0,
+      "params": {
+        "l": 0.001061032953945969,
+        "r": 0.01,
+        "i0": -0.3294886806221903
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "GRIDC",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 775,
+      "y": 430,
+      "rotate": 90,
+      "params": {
+        "amp": 1,
+        "f": 50,
+        "phase": 196.96075230113945
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "P",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 330,
+      "y": 920,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "Q",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 440,
+      "y": 920,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "DF",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 550,
+      "y": 920,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "V",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 660,
+      "y": 920,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "ANG",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 770,
+      "y": 920,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "rad"
+    }
+  ],
+  "wires": [
+    {
+      "a": "GFM.y0",
+      "b": "MOD.u0",
+      "via": []
+    },
+    {
+      "a": "GFM.y1",
+      "b": "MOD.u1",
+      "via": []
+    },
+    {
+      "a": "GFM.y2",
+      "b": "MOD.u2",
+      "via": []
+    },
+    {
+      "a": "MOD.y0",
+      "b": "BRA.g",
+      "via": []
+    },
+    {
+      "a": "CA.y",
+      "b": "GFM.u0",
+      "via": []
+    },
+    {
+      "a": "LFA.y",
+      "b": "GFM.u2",
+      "via": []
+    },
+    {
+      "a": "LGA.y",
+      "b": "GFM.u4",
+      "via": []
+    },
+    {
+      "a": "MOD.y1",
+      "b": "BRB.g",
+      "via": []
+    },
+    {
+      "a": "CB.y",
+      "b": "GFM.u1",
+      "via": []
+    },
+    {
+      "a": "LFB.y",
+      "b": "GFM.u3",
+      "via": []
+    },
+    {
+      "a": "LGB.y",
+      "b": "GFM.u5",
+      "via": []
+    },
+    {
+      "a": "MOD.y2",
+      "b": "BRC.g",
+      "via": []
+    },
+    {
+      "a": "GFM.y3",
+      "b": "P.u",
+      "via": []
+    },
+    {
+      "a": "GFM.y4",
+      "b": "Q.u",
+      "via": []
+    },
+    {
+      "a": "GFM.y5",
+      "b": "DF.u",
+      "via": []
+    },
+    {
+      "a": "GFM.y6",
+      "b": "V.u",
+      "via": []
+    },
+    {
+      "a": "GFM.y7",
+      "b": "ANG.u",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "BRC.n",
+      "via": []
+    },
+    {
+      "a": "BRC.n",
+      "b": "BRC.b",
+      "via": []
+    },
+    {
+      "a": "BRC.b",
+      "b": "BRB.n",
+      "via": []
+    },
+    {
+      "a": "BRB.n",
+      "b": "BRB.b",
+      "via": []
+    },
+    {
+      "a": "BRB.b",
+      "b": "BRA.n",
+      "via": []
+    },
+    {
+      "a": "BRA.n",
+      "b": "BRA.b",
+      "via": []
+    },
+    {
+      "a": "BRA.n",
+      "b": "DC.n",
+      "via": []
+    },
+    {
+      "a": "BRC.n",
+      "b": "NEUTRAL.n",
+      "via": []
+    },
+    {
+      "a": "DC.p",
+      "b": "BRA.p",
+      "via": []
+    },
+    {
+      "a": "BRA.p",
+      "b": "BRB.p",
+      "via": []
+    },
+    {
+      "a": "BRB.p",
+      "b": "BRC.p",
+      "via": []
+    },
+    {
+      "a": "NEUTRAL.p",
+      "b": "GRIDC.n",
+      "via": []
+    },
+    {
+      "a": "GRIDC.n",
+      "b": "GRIDB.n",
+      "via": []
+    },
+    {
+      "a": "GRIDB.n",
+      "b": "GRIDA.n",
+      "via": []
+    },
+    {
+      "a": "GRIDC.n",
+      "b": "CC.n",
+      "via": []
+    },
+    {
+      "a": "CC.n",
+      "b": "CB.n",
+      "via": []
+    },
+    {
+      "a": "CB.n",
+      "b": "CA.n",
+      "via": []
+    },
+    {
+      "a": "BRA.a",
+      "b": "LFA.p",
+      "via": []
+    },
+    {
+      "a": "LFA.n",
+      "b": "CA.p",
+      "via": []
+    },
+    {
+      "a": "CA.p",
+      "b": "LGA.p",
+      "via": []
+    },
+    {
+      "a": "LGA.n",
+      "b": "GRIDA.p",
+      "via": []
+    },
+    {
+      "a": "BRB.a",
+      "b": "LFB.p",
+      "via": []
+    },
+    {
+      "a": "LFB.n",
+      "b": "CB.p",
+      "via": []
+    },
+    {
+      "a": "CB.p",
+      "b": "LGB.p",
+      "via": []
+    },
+    {
+      "a": "LGB.n",
+      "b": "GRIDB.p",
+      "via": []
+    },
+    {
+      "a": "BRC.a",
+      "b": "LFC.p",
+      "via": []
+    },
+    {
+      "a": "LFC.n",
+      "b": "CC.p",
+      "via": []
+    },
+    {
+      "a": "CC.p",
+      "b": "LGC.p",
+      "via": []
+    },
+    {
+      "a": "LGC.n",
+      "b": "GRIDC.p",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 0.0000062499999999999995,
+    "stop": 5.999999999999999,
+    "stride": 80,
+    "method": "trap",
+    "align": false
+  },
+  "paper": null
+}

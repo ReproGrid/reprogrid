@@ -1,0 +1,125 @@
+{
+  "project": "MPC-printed-0.1-star.peproj.json",
+  "sha256": "fccf7e3325eddd4123d1ca36162c2069be69da13683a6fa966475e15a81baa47",
+  "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+  "samples": 3201,
+  "signals": [
+    "LX.y",
+    "C2.y",
+    "L1.y",
+    "C4.y",
+    "C1.y",
+    "L2.y",
+    "C3.y",
+    "AB.y",
+    "BC.y",
+    "CA.y",
+    "MODE.y"
+  ],
+  "observations": {
+    "matrix": "printed",
+    "weight": 0.1,
+    "star": true,
+    "loss": 0.01,
+    "modelLoss": 0.001,
+    "terminal": 100,
+    "coupling": 100,
+    "last_two_cycles": [
+      {
+        "signal": "AB",
+        "fundamental_peak_V": 23.003682718535742,
+        "utilization": 0.23003682718535742,
+        "residual_over_fundamental": 2.3548002284858023,
+        "mean_V": 86.55321835382078
+      },
+      {
+        "signal": "BC",
+        "fundamental_peak_V": 25.06605243289167,
+        "utilization": 0.2506605243289167,
+        "residual_over_fundamental": 3.0040355943414694,
+        "mean_V": -4.906600177374497
+      },
+      {
+        "signal": "CA",
+        "fundamental_peak_V": 33.01424663217514,
+        "utilization": 0.33014246632175137,
+        "residual_over_fundamental": 2.100872463115744,
+        "mean_V": -81.64661817644631
+      }
+    ],
+    "mode_counts": {
+      "1": 55,
+      "2": 120,
+      "3": 140,
+      "4": 28,
+      "5": 1044,
+      "6": 129,
+      "7": 58,
+      "8": 26
+    },
+    "peak_measured_current_A": [
+      104.90301086079157,
+      17.073111429860816,
+      17.05095700889637
+    ],
+    "source": "Independent circuit, 25 µs measured feedback, repeated-mode two-step MPC of Fig. 4(b), native measured terminal fundamental."
+  },
+  "halfStep": {
+    "matrix": "printed",
+    "weight": 0.1,
+    "star": true,
+    "loss": 0.01,
+    "modelLoss": 0.001,
+    "terminal": 100,
+    "coupling": 100,
+    "last_two_cycles": [
+      {
+        "signal": "AB",
+        "fundamental_peak_V": 36.24611285420215,
+        "utilization": 0.3624611285420215,
+        "residual_over_fundamental": 4.2247293837677224,
+        "mean_V": 61.73172733550433
+      },
+      {
+        "signal": "BC",
+        "fundamental_peak_V": 46.64827581322197,
+        "utilization": 0.46648275813221973,
+        "residual_over_fundamental": 2.8016533755855524,
+        "mean_V": -14.998626550450545
+      },
+      {
+        "signal": "CA",
+        "fundamental_peak_V": 75.42833285496933,
+        "utilization": 0.7542833285496933,
+        "residual_over_fundamental": 2.153845634745788,
+        "mean_V": -46.733100785053814
+      }
+    ],
+    "mode_counts": {
+      "1": 153,
+      "2": 119,
+      "3": 161,
+      "4": 16,
+      "5": 820,
+      "6": 142,
+      "7": 97,
+      "8": 92
+    },
+    "peak_measured_current_A": [
+      114.63676544577179,
+      19.97873358224228,
+      19.97917264589152
+    ],
+    "source": "Independent circuit, 25 µs measured feedback, repeated-mode two-step MPC of Fig. 4(b), native measured terminal fundamental."
+  },
+  "identical": true,
+  "trace_sha256": "a5d722d831564c999200c519a9167ab431158ba8bba677e579c2873d25385584",
+  "half_trace_sha256": "e3ada8b47453fb4ac9be6dd9581dbbbe08c4a338b16b4ce931b8190b98a0090c",
+  "half_samples": 3201,
+  "parts": 28,
+  "wires": 95,
+  "classification": "Measured seven-state feedback chooses among eight native switch vectors, through the physical three-MOSFET power stage.",
+  "references": [
+    "Figures 1, 3 and 4(b), Eqs. (11)–(18), Table II."
+  ]
+}

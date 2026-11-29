@@ -1,0 +1,36 @@
+{
+  "proof_protocol": "fuzzy_integral_sliding_reachability",
+  "source": "Public accepted manuscript, Section III-B, Eqs. (24)–(28), (34)–(38), Theorem 2, pp. 5–6.",
+  "assumptions": "One rule with weight one (or identical rules with weights summing to one). A=-1, B=1, K=0; controllable plant, stable A-BK, CB nonsingular, bounded scalar uncertainty. Both reaching gains are positive.",
+  "negative_CB": {
+    "C": "-1",
+    "B": "1",
+    "A": "-1",
+    "K": "0",
+    "h": "1",
+    "D": "0",
+    "f": "0",
+    "initial_current": "-1/10",
+    "initial_surface": "1/10",
+    "command": "-13/5",
+    "surface_rate": "13/5",
+    "s_times_sdot": "13/50"
+  },
+  "positive_CB": {
+    "C": "1",
+    "B": "1",
+    "A": "-1",
+    "K": "0",
+    "h": "1",
+    "D": "1",
+    "f": "-1",
+    "initial_current": "-7/130",
+    "initial_surface": "-7/130",
+    "command": "1",
+    "surface_rate": "0",
+    "s_times_sdot": "0"
+  },
+  "trajectory_negative_CB": "For s>0, ds/dt=13s+13/10. Thus s(t)=(s(0)+1/10) exp(13t)-1/10 increases for every t>=0.",
+  "trajectory_positive_CB": "For s<0, ds/dt=-(13s+7/10). The nonzero surface s=-7/130 is invariant and never reaches zero.",
+  "scope": "The two examples disprove the general reaching implication under the printed assumptions. They do not diagnose the particular three-source PSIM case, whose full gains and plant are unavailable."
+}

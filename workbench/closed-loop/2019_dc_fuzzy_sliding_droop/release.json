@@ -1,0 +1,52 @@
+{
+  "id": "2019_dc_fuzzy_sliding_droop",
+  "doi": "10.1109/tsg.2018.2797127",
+  "physical_power_circuit": true,
+  "feedback_controller": true,
+  "full_paper": false,
+  "conditions": "Exact scalar specializations of Eqs. (24), (25) and (36). Separate three-boost baseline uses Fig. 5 network, original Case 1 switch schedule and Table I ±5 W protocol.",
+  "scope_zh": "经原文接受稿式 (25)、(36) 核对，定理 2 所列条件不足以保证有限时间到达。即使 CB=+1，采用论文增益 13 和 1.3、扰动界 D=1 和恒定扰动 −1，非零滑模变量 −7/130 可恒定不变。另一个 CB=−1 的允许例子沿远离滑模面的方向增长。两个有理数证明均可独立运行，六组原生 RL 闭环工程验证了数值轨迹。",
+  "scope_en": "The printed conditions of Theorem 2 in the accepted manuscript do not guarantee finite-time reaching. Even with CB=+1, the paper’s gains 13 and 1.3, bound D=1 and constant disturbance −1, the nonzero surface −7/130 is invariant. With an allowed negative orientation the surface grows away from zero. Two independently executable exact checks and six native RL feedback runs are provided.",
+  "gaps_zh": "另搭建了三台实际平均升压功率级，按原时刻执行 10→8 kW 和 DG1 断开。表 I 活跃支路的功率未在各工况均达到 ±5 W。原文未公开完整 16 组模糊滑模反馈矩阵、功率级元件值及 PSIM 文件；定理反例不能推定其特定三机算例失败。",
+  "gaps_en": "A separate three-boost model exercises the 10-to-8 kW load change and DG1 opening at the original times. Active-branch powers do not consistently meet the registered ±5 W in Table I. The full sixteen-rule gain set, power-stage component values and PSIM file are unavailable. These theorem counterexamples do not establish failure of the reported three-converter experiment.",
+  "source": "https://vbn.aau.dk/ws/files/306356569/Intelligent_Power_Sharing_of_DC_Isolated_Microgrid_Based_on_Fuzzy_Sliding_Mode_Droop_Control.pdf",
+  "project_files": [
+    "case1-linear-200V-4mH/case1-linear-200V-4mH.peproj.json",
+    "case1-linear-200V-8mH/case1-linear-200V-8mH.peproj.json",
+    "case1-linear-250V-2mH/case1-linear-250V-2mH.peproj.json",
+    "case1-quadratic-200V-4mH/case1-quadratic-200V-4mH.peproj.json",
+    "case1-quadratic-200V-8mH/case1-quadratic-200V-8mH.peproj.json",
+    "case1-quadratic-250V-2mH/case1-quadratic-250V-2mH.peproj.json",
+    "negative-C-no-disturbance-100us/negative-C-no-disturbance-100us.peproj.json",
+    "negative-C-no-disturbance-25us/negative-C-no-disturbance-25us.peproj.json",
+    "positive-C-bounded-disturbance-100us/positive-C-bounded-disturbance-100us.peproj.json",
+    "positive-C-bounded-disturbance-25us/positive-C-bounded-disturbance-25us.peproj.json",
+    "positive-C-clean-comparison-100us/positive-C-clean-comparison-100us.peproj.json",
+    "positive-C-clean-comparison-25us/positive-C-clean-comparison-25us.peproj.json"
+  ],
+  "receipts": [
+    "case1-linear-200V-4mH/receipt.json",
+    "case1-linear-200V-8mH/receipt.json",
+    "case1-linear-250V-2mH/receipt.json",
+    "case1-quadratic-200V-4mH/receipt.json",
+    "case1-quadratic-200V-8mH/receipt.json",
+    "case1-quadratic-250V-2mH/receipt.json",
+    "negative-C-no-disturbance-100us/receipt.json",
+    "negative-C-no-disturbance-25us/receipt.json",
+    "positive-C-bounded-disturbance-100us/receipt.json",
+    "positive-C-bounded-disturbance-25us/receipt.json",
+    "positive-C-clean-comparison-100us/receipt.json",
+    "positive-C-clean-comparison-25us/receipt.json"
+  ],
+  "figure": "native.png",
+  "registered_pass": false,
+  "method_verified": true,
+  "verification_kind": "method_counterexample",
+  "proof_protocol": "fuzzy_integral_sliding_reachability",
+  "anomaly_evidence": {
+    "type": "method_counterexample",
+    "source": "Author manuscript pp. 5–6, Eqs. (24), (25), (36), Theorem 2",
+    "finding": "CB=1, D=1, f=-1 and s=-7/130 give ds/dt=0 off the switching surface.",
+    "misconduct_inference": false
+  }
+}

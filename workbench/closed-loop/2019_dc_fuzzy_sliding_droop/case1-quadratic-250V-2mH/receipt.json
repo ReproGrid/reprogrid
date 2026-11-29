@@ -1,0 +1,211 @@
+{
+  "project": "case1-quadratic-250V-2mH.peproj.json",
+  "sha256": "bd9ffaba687b70dd61856e9d2d673ee5aa178b1c1faf68a8f062e2172bf22651",
+  "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+  "samples": 7501,
+  "signals": [
+    "BUS.y",
+    "IL0.y",
+    "V0.y",
+    "IO0.y",
+    "P0.y",
+    "IL1.y",
+    "V1.y",
+    "IO1.y",
+    "P1.y",
+    "IL2.y",
+    "V2.y",
+    "IO2.y",
+    "P2.y"
+  ],
+  "observations": {
+    "assumed_Vin": 250,
+    "assumed_L_H": 0.002,
+    "assumed_C_F": 0.001,
+    "mode": "quadratic",
+    "plateaus": [
+      {
+        "window_s": [
+          0.39,
+          0.49
+        ],
+        "V_bus": 408.6273823822257,
+        "measured_W": [
+          2324.065263510391,
+          3609.053462774285,
+          4157.694949151591
+        ],
+        "table_I_W": [
+          2350,
+          3770,
+          4420
+        ],
+        "error_W": [
+          -25.934736489608895,
+          -160.94653722571502,
+          -262.30505084840934
+        ],
+        "within_registered_5W": [
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "window_s": [
+          0.89,
+          0.99
+        ],
+        "V_bus": 411.0792633969646,
+        "measured_W": [
+          1843.1951518513504,
+          2882.1683932867218,
+          3332.251193486558
+        ],
+        "table_I_W": [
+          1900,
+          3045,
+          3565
+        ],
+        "error_W": [
+          -56.804848148649626,
+          -162.83160671327823,
+          -232.7488065134421
+        ],
+        "within_registered_5W": [
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "window_s": [
+          1.39,
+          1.49
+        ],
+        "V_bus": 408.17086498536594,
+        "measured_W": [
+          4.982336324923811e-05,
+          3757.0689537640906,
+          4331.104336732078
+        ],
+        "table_I_W": [
+          0,
+          3880,
+          4550
+        ],
+        "error_W": [
+          4.982336324923811e-05,
+          -122.93104623590943,
+          -218.89566326792192
+        ],
+        "within_registered_5W": [
+          true,
+          false,
+          false
+        ]
+      }
+    ],
+    "source": "Table I and Case 1. Power filtered from converter terminal voltage times measured line current. Classify switched-out branch zero separately."
+  },
+  "halfStep": {
+    "assumed_Vin": 250,
+    "assumed_L_H": 0.002,
+    "assumed_C_F": 0.001,
+    "mode": "quadratic",
+    "plateaus": [
+      {
+        "window_s": [
+          0.39,
+          0.49
+        ],
+        "V_bus": 408.6273710943373,
+        "measured_W": [
+          2324.0674832678237,
+          3609.054860553005,
+          4157.691290570994
+        ],
+        "table_I_W": [
+          2350,
+          3770,
+          4420
+        ],
+        "error_W": [
+          -25.932516732176282,
+          -160.9451394469952,
+          -262.30870942900583
+        ],
+        "within_registered_5W": [
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "window_s": [
+          0.89,
+          0.99
+        ],
+        "V_bus": 411.07924650951026,
+        "measured_W": [
+          1843.196911672437,
+          2882.1698048347366,
+          3332.247995807212
+        ],
+        "table_I_W": [
+          1900,
+          3045,
+          3565
+        ],
+        "error_W": [
+          -56.803088327563046,
+          -162.83019516526338,
+          -232.7520041927878
+        ],
+        "within_registered_5W": [
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "window_s": [
+          1.39,
+          1.49
+        ],
+        "V_bus": 408.17084728146585,
+        "measured_W": [
+          4.9823330023235445e-05,
+          3757.0710229540514,
+          4331.10225938682
+        ],
+        "table_I_W": [
+          0,
+          3880,
+          4550
+        ],
+        "error_W": [
+          4.9823330023235445e-05,
+          -122.92897704594861,
+          -218.89774061317985
+        ],
+        "within_registered_5W": [
+          true,
+          false,
+          false
+        ]
+      }
+    ],
+    "source": "Table I and Case 1. Power filtered from converter terminal voltage times measured line current. Classify switched-out branch zero separately."
+  },
+  "identical": true,
+  "trace_sha256": "cf151bd9764ecdc5a868e82b4815187ec653bded920ed4cb9b88870e1ad8903a",
+  "half_trace_sha256": "72209d904e122d62a54f748d34e1a8ab3a85f2de1e63633ab638fa43be5ea36d",
+  "half_samples": 7501,
+  "parts": 36,
+  "wires": 62,
+  "classification": "Three independent averaged boost converters and measured-terminal droop comparison, with source bus events and assumed electrical component values.",
+  "references": [
+    "Figures 3 and 5, Table I, Appendix III; Section IV Case 1."
+  ]
+}
