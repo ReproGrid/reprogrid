@@ -1,0 +1,54 @@
+{
+  "source": "Fig. 7(b), PDF p. 5, vector centerlines. Use only the two endpoints of each listed 60 ms interval.",
+  "calibration_points_pdf_coordinates": {
+    "x0_at_0_s": 77.814,
+    "x1_at_3_5_s": 292.095,
+    "y0_at_312_rad_s": 698.365,
+    "y1_at_315_rad_s": 631.908
+  },
+  "rule": "Compare the 60 ms secant at the annotated event and the most negative 60 ms secant starting between event \u2212 0.09 s and event + 0.18 s. For piecewise linear paths the latter occurs at a curve knot or at a knot minus 60 ms. Interpolate linearly in page coordinates.",
+  "cases": [
+    {
+      "mode": "without RFF",
+      "label_rad_s2": -7.66,
+      "event_time_s": 0.5,
+      "fixed_event_endpoint_omega_rad_s": [
+        314.1520125713552,
+        313.7009918140626
+      ],
+      "max_window_start_s": 0.5023753716348036,
+      "max_window_endpoint_omega_rad_s": [
+        314.1424586868671,
+        313.68555781506865
+      ]
+    },
+    {
+      "mode": "RFF1",
+      "label_rad_s2": -7.68,
+      "event_time_s": 1.0,
+      "fixed_event_endpoint_omega_rad_s": [
+        314.15595969819844,
+        313.7000543101612
+      ],
+      "max_window_start_s": 0.9993419781179195,
+      "max_window_endpoint_omega_rad_s": [
+        314.16085822822936,
+        313.7044642501036
+      ]
+    },
+    {
+      "mode": "RFF2",
+      "label_rad_s2": -7.69,
+      "event_time_s": 1.5,
+      "fixed_event_endpoint_omega_rad_s": [
+        314.1528939513398,
+        313.69802497572215
+      ],
+      "max_window_start_s": 1.5009021864333878,
+      "max_window_endpoint_omega_rad_s": [
+        314.15094760374893,
+        313.69196616225656
+      ]
+    }
+  ]
+}

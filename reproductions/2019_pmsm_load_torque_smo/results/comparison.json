@@ -1,0 +1,60 @@
+{
+  "reference": "Accepted manuscript p. 10, Fig. 10(a–d), Tables II–III.",
+  "conditions": {
+    "J_kg_m2": 0.01482,
+    "pole_pairs": 4,
+    "injection_gain": 500,
+    "boundary_width_electrical_rad_s": 20,
+    "feedback": 5,
+    "assumed_filter_Hz": 20,
+    "assumed_friction_per_s": 0.5
+  },
+  "registered": [
+    {
+      "quantity": "500 rpm, 3 Nm steady estimate",
+      "source": 2.98,
+      "recomputed": 2.9900332225913626,
+      "tolerance_Nm": 0.04,
+      "within": true
+    },
+    {
+      "quantity": "500 rpm, 3 Nm proposed response time",
+      "source": 0.57,
+      "recomputed_ideal_step_s": 0.0405,
+      "replay_at_70ms_ramp_s": 0.0907,
+      "tolerance_s": 0.08,
+      "within": false
+    }
+  ],
+  "all_source_readings_and_ramp_tests": [
+    {
+      "speed_rpm": 500,
+      "load_Nm": 3.0,
+      "proposed_response_TableIII_s": 0.57,
+      "load_edge_duration_Fig10_s": 0.07,
+      "assumed_linear_ramp_recovery_s": 0.0907
+    },
+    {
+      "speed_rpm": 500,
+      "load_Nm": 6.0,
+      "proposed_response_TableIII_s": 0.63,
+      "load_edge_duration_Fig10_s": 0.13,
+      "assumed_linear_ramp_recovery_s": 0.1351
+    },
+    {
+      "speed_rpm": 2000,
+      "load_Nm": 3.0,
+      "proposed_response_TableIII_s": 0.16,
+      "load_edge_duration_Fig10_s": 0.12,
+      "assumed_linear_ramp_recovery_s": 0.1254
+    },
+    {
+      "speed_rpm": 2000,
+      "load_Nm": 6.0,
+      "proposed_response_TableIII_s": 0.2,
+      "load_edge_duration_Fig10_s": 0.17,
+      "assumed_linear_ramp_recovery_s": 0.17420000000000002
+    }
+  ],
+  "metric_definition": "The model uses final entry into ±2% of true torque. The source describes response to the indicated average load torque and does not separately specify a 2% criterion."
+}
