@@ -1,0 +1,259 @@
+{
+  "id": "2018_six_phase_induction_virtual_mpc",
+  "doi": "10.1109/tie.2017.2714126",
+  "source": "https://idus.us.es/server/api/core/bitstreams/5067f4f1-3082-4245-8775-ed30bc177e9e/content",
+  "paper_parameters": {
+    "doi": "10.1109/TIE.2017.2714126",
+    "pub": {
+      "vdc": 200,
+      "Rs": 4.2,
+      "Rr": 2,
+      "Lm": 0.42,
+      "Lls": 0.0015,
+      "Llr": 0.055,
+      "power_W": 800,
+      "nominal_rpm": 1000,
+      "deadtime_sec": 4e-06,
+      "id": 0.8,
+      "steady_rpm": 300,
+      "ts": [
+        0.0001,
+        0.0002
+      ],
+      "weights_xy": [
+        0.001,
+        0.0075
+      ],
+      "duty_printed": 0.73,
+      "reference_switch_freq": [
+        3840,
+        5140,
+        2515
+      ]
+    },
+    "study": {
+      "pole_pairs": [
+        2,
+        3
+      ],
+      "iq_graph": [
+        2.5,
+        3,
+        3.5
+      ],
+      "duration": 1.2,
+      "steady_from": 0.2,
+      "deadtime": [
+        0,
+        4e-06
+      ]
+    },
+    "assumptions": {
+      "mechanical": "Original 300 rpm inner-current test (Fig. 8). Hold shaft speed and use 3 A iq from rough reading of Fig.8 with 2.5–3.5 A sweep. Pole pairs and precise shaft load inertia/PI not given, sweep 2–3. Initialize symmetric rotor flux from measured or exact model. VSD Eq.(2) applied directly to two isolated neutrals.",
+      "predictor": "Use exactly the source one-step first-order predictor with known estimated rotor state. The cited C1a implementation and measurement latency not reproduced. Plant applied switching vectors follow independent exact ZOH integration. Virtual modes include large then medium vector, approximate 0.73/0.27 as printed, plus exact volt-second ratio.",
+      "inverter": "Nominal ideal switches, optional dead-time average loss modeled per changed leg and current sign. Weight settings are original reported 0.001/0.0075. No lab FFT amplitude matching or torque knob fitting."
+    },
+    "source_verification": {
+      "pages": 11,
+      "page_checks": [
+        {
+          "page": 1,
+          "contains": [
+            "10.1109/TIE.2017.2714126"
+          ]
+        },
+        {
+          "page": 3,
+          "contains": [
+            "64",
+            "Clarke"
+          ]
+        },
+        {
+          "page": 5,
+          "contains": [
+            "0.73",
+            "virtual"
+          ]
+        },
+        {
+          "page": 6,
+          "contains": [
+            "420",
+            "200",
+            "0.8A"
+          ]
+        },
+        {
+          "page": 8,
+          "contains": [
+            "300 rpm",
+            "200"
+          ]
+        }
+      ],
+      "readback": {
+        "vdc": 200,
+        "Rs": 4.2,
+        "Rr": 2,
+        "M_coefficient": 3,
+        "Lls_H": 0.0015,
+        "id_A": 0.8
+      },
+      "notes": "Universidad de Sevilla author accepted version, Eqs. (1)–(12), Figs. 4/7/8 and Table I."
+    },
+    "figures": [
+      {
+        "name": "six_phase_virtual_current_mpc.png",
+        "layout": [
+          2,
+          2
+        ],
+        "panels": [
+          {
+            "axes": {
+              "xlabel": "Time (s)",
+              "ylabel": "x-y current magnitude (A)"
+            },
+            "series": [
+              {
+                "trace": "current",
+                "x": 0,
+                "y": 1,
+                "label": "FCS 100 µs"
+              },
+              {
+                "trace": "current",
+                "x": 0,
+                "y": 2,
+                "label": "VV 100 µs"
+              },
+              {
+                "trace": "current",
+                "x": 0,
+                "y": 3,
+                "label": "VV 200 µs"
+              }
+            ]
+          },
+          {
+            "axes": {
+              "xlabel": "Time (s)",
+              "ylabel": "Ph. A1 current (A)"
+            },
+            "series": [
+              {
+                "trace": "current",
+                "x": 0,
+                "y": 4,
+                "label": "FCS 100 µs"
+              },
+              {
+                "trace": "current",
+                "x": 0,
+                "y": 5,
+                "label": "VV 100 µs"
+              },
+              {
+                "trace": "current",
+                "x": 0,
+                "y": 6,
+                "label": "VV 200 µs"
+              }
+            ]
+          },
+          {
+            "axes": {
+              "xlabel": "Alpha voltage (V)",
+              "ylabel": "Beta voltage (V)"
+            },
+            "series": [
+              {
+                "trace": "raw_geometry",
+                "x": 0,
+                "y": 1,
+                "label": "All switch states"
+              },
+              {
+                "trace": "virtual_geometry",
+                "x": 0,
+                "y": 1,
+                "label": "Virtual vectors"
+              }
+            ]
+          },
+          {
+            "axes": {
+              "xlabel": "Q reference (A)",
+              "ylabel": "x-y RMS current (A)"
+            },
+            "series": [
+              {
+                "trace": "sweep",
+                "x": 0,
+                "y": 1,
+                "label": "FCS 100 µs"
+              },
+              {
+                "trace": "sweep",
+                "x": 0,
+                "y": 2,
+                "label": "VV 100 µs"
+              },
+              {
+                "trace": "sweep",
+                "x": 0,
+                "y": 3,
+                "label": "VV 200 µs"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "source_targets": [
+    {
+      "metric": "大电压矢量的占空比例",
+      "source": {
+        "pdf_page": 5,
+        "location": "Fig. 4 / Sec. IV",
+        "readout": "正文给出 0.73，复算对 x-y 平面伏秒求零"
+      },
+      "source_value": 0.73,
+      "unit": "",
+      "tolerance_abs": 0.005
+    },
+    {
+      "metric": "虚拟矢量基波幅值降低",
+      "source": {
+        "pdf_page": 5,
+        "location": "Fig. 4 / Sec. IV",
+        "readout": "正文比例和独立重构的开关矢量比值"
+      },
+      "source_value": 7.2,
+      "unit": "%",
+      "tolerance_abs": 0.05
+    },
+    {
+      "metric": "100 μs VV-MPC 台架开关频率",
+      "source": {
+        "pdf_page": 7,
+        "location": "Fig. 8 文字"
+      },
+      "source_value": 5140,
+      "unit": "Hz",
+      "tolerance_abs": null
+    },
+    {
+      "metric": "200 μs VV-MPC 台架开关频率",
+      "source": {
+        "pdf_page": 7,
+        "location": "Fig. 8 文字"
+      },
+      "source_value": 2756,
+      "unit": "Hz",
+      "tolerance_abs": null
+    }
+  ]
+}

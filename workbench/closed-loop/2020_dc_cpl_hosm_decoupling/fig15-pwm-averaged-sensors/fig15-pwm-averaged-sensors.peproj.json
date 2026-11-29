@@ -1,0 +1,975 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "Three boost stages with high-order sliding-mode disturbance observers · Fig. 15",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 55,
+      "y": 85,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DC",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 100,
+      "y": 95,
+      "rotate": 90,
+      "params": {
+        "v": 100
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CONTROL",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 868,
+      "y": 90,
+      "rotate": 90,
+      "params": {
+        "v": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "MID",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 1060,
+      "y": 90,
+      "rotate": 90,
+      "params": {
+        "v": 0.5
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "TIE",
+      "kind": "switch",
+      "model": "switch@1.0.0",
+      "x": 895,
+      "y": 230,
+      "rotate": 0,
+      "params": {
+        "ron": 0.001,
+        "roff": 1000000000000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CLOSE",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 1000,
+      "y": 320,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00005,
+        "nin": 0,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=(t>=0.3)?1:0;"
+    },
+    {
+      "id": "VB0",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 810,
+      "y": 390,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "HL0",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 1020,
+      "y": 415,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "GL0",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 1165,
+      "y": 415,
+      "rotate": 0,
+      "params": {
+        "gm": 100
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CPL0",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 1110,
+      "y": 520,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00005,
+        "nin": 1,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=0.5+((t>=0.2 && t<0.4)?1000:750)/(100*(in[0]>100?in[0]:165));"
+    },
+    {
+      "id": "VB1",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 810,
+      "y": 610,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "HL1",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 1020,
+      "y": 635,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "GL1",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 1165,
+      "y": 635,
+      "rotate": 0,
+      "params": {
+        "gm": 100
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CPL1",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 1110,
+      "y": 740,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00005,
+        "nin": 1,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=0.5+200/(100*(in[0]>100?in[0]:165));"
+    },
+    {
+      "id": "ILL0",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 220,
+      "y": 255,
+      "rotate": 0,
+      "params": {
+        "l": 0.002,
+        "r": 0,
+        "i0": 4.5
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "BOOST0",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 400,
+      "y": 255,
+      "rotate": 0,
+      "params": {
+        "average": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CAP0",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 540,
+      "y": 315,
+      "rotate": 90,
+      "params": {
+        "c": 0.00047,
+        "esr": 0,
+        "v0": 165.5
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "PORT0",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 680,
+      "y": 255,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "POWER0",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 825,
+      "y": 355,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "W"
+    },
+    {
+      "id": "WATT0",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 780,
+      "y": 400,
+      "rotate": 0,
+      "params": {
+        "ts": 5e-7,
+        "nin": 2,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=floor(t*20000+0.00001);\nstate[1]=(state[0]>state[2] && state[4]>0)?state[3]/state[4]:state[1];\nstate[3]=((state[0]>state[2])?0:state[3])+in[0]*in[1];\nstate[4]=((state[0]>state[2])?0:state[4])+1;\nstate[2]=state[0];\nout[0]=state[1];"
+    },
+    {
+      "id": "PWM0",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 350,
+      "y": 305,
+      "rotate": 0,
+      "params": {
+        "ts": 5e-7,
+        "nin": 1,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=((20000*t-floor(20000*t))<in[0])?1:0;"
+    },
+    {
+      "id": "ADC0",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 425,
+      "y": 330,
+      "rotate": 0,
+      "params": {
+        "ts": 5e-7,
+        "nin": 2,
+        "nout": 2
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=floor(t*20000+0.00001);\nstate[1]=(state[0]>state[6] && state[5]>0)?state[3]/state[5]:((t<Ts/2)?4.5:state[1]);\nstate[2]=(state[0]>state[6] && state[5]>0)?state[4]/state[5]:((t<Ts/2)?165.5:state[2]);\nstate[3]=((state[0]>state[6])?0:state[3])+in[0];\nstate[4]=((state[0]>state[6])?0:state[4])+in[1];\nstate[5]=((state[0]>state[6])?0:state[5])+1;\nstate[6]=state[0];\nout[0]=state[1];\nout[1]=state[2];"
+    },
+    {
+      "id": "HOSM0",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 490,
+      "y": 375,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00005,
+        "nin": 2,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=(t<Ts/2)?6.456958749999999:state[0];\nstate[1]=(t<Ts/2)?-450:state[1];\nstate[4]=(t<Ts/2)?450:state[4];\nstate[7]=(t<Ts/2)?6.456958749999999:0.001*in[0]*in[0]+0.000235*in[1]*in[1];\nstate[8]=(t<Ts/2)?450:100*in[0];\nstate[9]=170+0.01*state[1];\nstate[10]=1e-7*state[1]*state[1]+0.000235*state[9]*state[9];\nstate[11]=2e-7*state[1]+0.00047*0.01*state[9];\nstate[12]=state[11]*state[2]-state[1];\nstate[13]=2.47e-7*state[2]*state[2]+state[11]*state[3]-state[2]-state[5];\nstate[14]=-10000*(30*(state[7]-state[10])+20*(state[8]-state[12])/100)+state[13];\nstate[15]=(t<Ts/2)?0.6042296072507553:clamp((10000-0.002*state[14])/(100*clamp(in[1],50,500)),0,1);\nout[0]=state[15];\nstate[29]=state[0]-state[7];\nstate[30]=fabs(state[29]);\nstate[31]=sqrt(sqrt(state[30]));\nstate[31]=state[31]*state[31]*state[31];\nstate[20]=(state[29]>0)?state[31]:((state[29]<0)?-state[31]:0);\nstate[21]=state[1]-889.1397050194614*state[20];\nstate[29]=state[1]-state[21];\nstate[30]=fabs(state[29]);\nstate[31]=1;\nstate[31]=sqrt(sqrt(fmax(1e-60,state[30])*state[31]));\nstate[31]=sqrt(sqrt(fmax(1e-60,state[30])*state[31]));\nstate[31]=sqrt(sqrt(fmax(1e-60,state[30])*state[31]));\nstate[31]=sqrt(sqrt(fmax(1e-60,state[30])*state[31]));\nstate[31]=sqrt(sqrt(fmax(1e-60,state[30])*state[31]));\nstate[31]=sqrt(sqrt(fmax(1e-60,state[30])*state[31]));\nstate[31]=sqrt(sqrt(fmax(1e-60,state[30])*state[31]));\nstate[31]=(2*state[31]+state[30]/(state[31]*state[31]))/3;\nstate[31]=(2*state[31]+state[30]/(state[31]*state[31]))/3;\nstate[31]=(2*state[31]+state[30]/(state[31]*state[31]))/3;\nstate[31]=state[31]*state[31];\nstate[20]=(state[29]>0)?state[31]:((state[29]<0)?-state[31]:0);\nstate[22]=state[2]-3999.9999999999986*state[20];\nstate[29]=state[2]-state[22];\nstate[30]=fabs(state[29]);\nstate[31]=sqrt(state[30]);\nstate[20]=(state[29]>0)?state[31]:((state[29]<0)?-state[31]:0);\nstate[23]=state[3]-63245.553203367585*state[20];\nstate[29]=state[3]-state[23];\nstate[30]=fabs(state[29]);\nstate[31]=1;\nstate[20]=(state[29]>0)?state[31]:((state[29]<0)?-state[31]:0);\nstate[24]=-1e9*state[20];\nstate[29]=state[4]-state[8];\nstate[30]=fabs(state[29]);\nstate[31]=1;\nstate[31]=sqrt(sqrt(fmax(1e-60,state[30])*state[31]));\nstate[31]=sqrt(sqrt(fmax(1e-60,state[30])*state[31]));\nstate[31]=sqrt(sqrt(fmax(1e-60,state[30])*state[31]));\nstate[31]=sqrt(sqrt(fmax(1e-60,state[30])*state[31]));\nstate[31]=sqrt(sqrt(fmax(1e-60,state[30])*state[31]));\nstate[31]=sqrt(sqrt(fmax(1e-60,state[30])*state[31]));\nstate[31]=sqrt(sqrt(fmax(1e-60,state[30])*state[31]));\nstate[31]=(2*state[31]+state[30]/(state[31]*state[31]))/3;\nstate[31]=(2*state[31]+state[30]/(state[31]*state[31]))/3;\nstate[31]=(2*state[31]+state[30]/(state[31]*state[31]))/3;\nstate[31]=state[31]*state[31];\nstate[20]=(state[29]>0)?state[31]:((state[29]<0)?-state[31]:0);\nstate[25]=state[5]-3999.9999999999986*state[20];\nstate[29]=state[5]-state[25];\nstate[30]=fabs(state[29]);\nstate[31]=sqrt(state[30]);\nstate[20]=(state[29]>0)?state[31]:((state[29]<0)?-state[31]:0);\nstate[26]=state[6]-63245.553203367585*state[20];\nstate[29]=state[6]-state[26];\nstate[30]=fabs(state[29]);\nstate[31]=1;\nstate[20]=(state[29]>0)?state[31]:((state[29]<0)?-state[31]:0);\nstate[27]=-1e9*state[20];\nstate[0]=state[0]+Ts*(state[8]+state[21]);\nstate[1]=state[1]+Ts*state[22];\nstate[2]=state[2]+Ts*state[23];\nstate[3]=state[3]+Ts*state[24];\nstate[4]=state[4]+Ts*(state[25]+100*(100-state[15]*((t<Ts/2)?165.5:in[1]))/0.002);\nstate[5]=state[5]+Ts*state[26];\nstate[6]=state[6]+Ts*state[27];"
+    },
+    {
+      "id": "ILL1",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 220,
+      "y": 515,
+      "rotate": 0,
+      "params": {
+        "l": 0.002,
+        "r": 0,
+        "i0": 2
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "BOOST1",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 400,
+      "y": 515,
+      "rotate": 0,
+      "params": {
+        "average": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CAP1",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 540,
+      "y": 575,
+      "rotate": 90,
+      "params": {
+        "c": 0.00047,
+        "esr": 0,
+        "v0": 166
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "PORT1",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 680,
+      "y": 515,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "POWER1",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 825,
+      "y": 615,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "W"
+    },
+    {
+      "id": "WATT1",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 780,
+      "y": 660,
+      "rotate": 0,
+      "params": {
+        "ts": 5e-7,
+        "nin": 2,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=floor(t*20000+0.00001);\nstate[1]=(state[0]>state[2] && state[4]>0)?state[3]/state[4]:state[1];\nstate[3]=((state[0]>state[2])?0:state[3])+in[0]*in[1];\nstate[4]=((state[0]>state[2])?0:state[4])+1;\nstate[2]=state[0];\nout[0]=state[1];"
+    },
+    {
+      "id": "PWM1",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 350,
+      "y": 565,
+      "rotate": 0,
+      "params": {
+        "ts": 5e-7,
+        "nin": 1,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=((20000*t-floor(20000*t))<in[0])?1:0;"
+    },
+    {
+      "id": "ADC1",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 425,
+      "y": 590,
+      "rotate": 0,
+      "params": {
+        "ts": 5e-7,
+        "nin": 2,
+        "nout": 2
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=floor(t*20000+0.00001);\nstate[1]=(state[0]>state[6] && state[5]>0)?state[3]/state[5]:((t<Ts/2)?2:state[1]);\nstate[2]=(state[0]>state[6] && state[5]>0)?state[4]/state[5]:((t<Ts/2)?166:state[2]);\nstate[3]=((state[0]>state[6])?0:state[3])+in[0];\nstate[4]=((state[0]>state[6])?0:state[4])+in[1];\nstate[5]=((state[0]>state[6])?0:state[5])+1;\nstate[6]=state[0];\nout[0]=state[1];\nout[1]=state[2];"
+    },
+    {
+      "id": "HOSM1",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 490,
+      "y": 635,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00005,
+        "nin": 2,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=(t<Ts/2)?6.479659999999999:state[0];\nstate[1]=(t<Ts/2)?-200:state[1];\nstate[4]=(t<Ts/2)?200:state[4];\nstate[7]=(t<Ts/2)?6.479659999999999:0.001*in[0]*in[0]+0.000235*in[1]*in[1];\nstate[8]=(t<Ts/2)?200:100*in[0];\nstate[9]=170+0.02*state[1];\nstate[10]=1e-7*state[1]*state[1]+0.000235*state[9]*state[9];\nstate[11]=2e-7*state[1]+0.00047*0.02*state[9];\nstate[12]=state[11]*state[2]-state[1];\nstate[13]=3.88e-7*state[2]*state[2]+state[11]*state[3]-state[2]-state[5];\nstate[14]=-10000*(30*(state[7]-state[10])+20*(state[8]-state[12])/100)+state[13];\nstate[15]=(t<Ts/2)?0.6024096385542169:clamp((10000-0.002*state[14])/(100*clamp(in[1],50,500)),0,1);\nout[0]=state[15];\nstate[29]=state[0]-state[7];\nstate[30]=fabs(state[29]);\nstate[31]=sqrt(sqrt(state[30]));\nstate[31]=state[31]*state[31]*state[31];\nstate[20]=(state[29]>0)?state[31]:((state[29]<0)?-state[31]:0);\nstate[21]=state[1]-889.1397050194614*state[20];\nstate[29]=state[1]-state[21];\nstate[30]=fabs(state[29]);\nstate[31]=1;\nstate[31]=sqrt(sqrt(fmax(1e-60,state[30])*state[31]));\nstate[31]=sqrt(sqrt(fmax(1e-60,state[30])*state[31]));\nstate[31]=sqrt(sqrt(fmax(1e-60,state[30])*state[31]));\nstate[31]=sqrt(sqrt(fmax(1e-60,state[30])*state[31]));\nstate[31]=sqrt(sqrt(fmax(1e-60,state[30])*state[31]));\nstate[31]=sqrt(sqrt(fmax(1e-60,state[30])*state[31]));\nstate[31]=sqrt(sqrt(fmax(1e-60,state[30])*state[31]));\nstate[31]=(2*state[31]+state[30]/(state[31]*state[31]))/3;\nstate[31]=(2*state[31]+state[30]/(state[31]*state[31]))/3;\nstate[31]=(2*state[31]+state[30]/(state[31]*state[31]))/3;\nstate[31]=state[31]*state[31];\nstate[20]=(state[29]>0)?state[31]:((state[29]<0)?-state[31]:0);\nstate[22]=state[2]-3999.9999999999986*state[20];\nstate[29]=state[2]-state[22];\nstate[30]=fabs(state[29]);\nstate[31]=sqrt(state[30]);\nstate[20]=(state[29]>0)?state[31]:((state[29]<0)?-state[31]:0);\nstate[23]=state[3]-63245.553203367585*state[20];\nstate[29]=state[3]-state[23];\nstate[30]=fabs(state[29]);\nstate[31]=1;\nstate[20]=(state[29]>0)?state[31]:((state[29]<0)?-state[31]:0);\nstate[24]=-1e9*state[20];\nstate[29]=state[4]-state[8];\nstate[30]=fabs(state[29]);\nstate[31]=1;\nstate[31]=sqrt(sqrt(fmax(1e-60,state[30])*state[31]));\nstate[31]=sqrt(sqrt(fmax(1e-60,state[30])*state[31]));\nstate[31]=sqrt(sqrt(fmax(1e-60,state[30])*state[31]));\nstate[31]=sqrt(sqrt(fmax(1e-60,state[30])*state[31]));\nstate[31]=sqrt(sqrt(fmax(1e-60,state[30])*state[31]));\nstate[31]=sqrt(sqrt(fmax(1e-60,state[30])*state[31]));\nstate[31]=sqrt(sqrt(fmax(1e-60,state[30])*state[31]));\nstate[31]=(2*state[31]+state[30]/(state[31]*state[31]))/3;\nstate[31]=(2*state[31]+state[30]/(state[31]*state[31]))/3;\nstate[31]=(2*state[31]+state[30]/(state[31]*state[31]))/3;\nstate[31]=state[31]*state[31];\nstate[20]=(state[29]>0)?state[31]:((state[29]<0)?-state[31]:0);\nstate[25]=state[5]-3999.9999999999986*state[20];\nstate[29]=state[5]-state[25];\nstate[30]=fabs(state[29]);\nstate[31]=sqrt(state[30]);\nstate[20]=(state[29]>0)?state[31]:((state[29]<0)?-state[31]:0);\nstate[26]=state[6]-63245.553203367585*state[20];\nstate[29]=state[6]-state[26];\nstate[30]=fabs(state[29]);\nstate[31]=1;\nstate[20]=(state[29]>0)?state[31]:((state[29]<0)?-state[31]:0);\nstate[27]=-1e9*state[20];\nstate[0]=state[0]+Ts*(state[8]+state[21]);\nstate[1]=state[1]+Ts*state[22];\nstate[2]=state[2]+Ts*state[23];\nstate[3]=state[3]+Ts*state[24];\nstate[4]=state[4]+Ts*(state[25]+100*(100-state[15]*((t<Ts/2)?166:in[1]))/0.002);\nstate[5]=state[5]+Ts*state[26];\nstate[6]=state[6]+Ts*state[27];"
+    },
+    {
+      "id": "ILL2",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 220,
+      "y": 775,
+      "rotate": 0,
+      "params": {
+        "l": 0.002,
+        "r": 0,
+        "i0": 3
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "BOOST2",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 400,
+      "y": 775,
+      "rotate": 0,
+      "params": {
+        "average": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CAP2",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 540,
+      "y": 835,
+      "rotate": 90,
+      "params": {
+        "c": 0.00047,
+        "esr": 0,
+        "v0": 165.5
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "PORT2",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 680,
+      "y": 775,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "POWER2",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 825,
+      "y": 875,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "W"
+    },
+    {
+      "id": "WATT2",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 780,
+      "y": 920,
+      "rotate": 0,
+      "params": {
+        "ts": 5e-7,
+        "nin": 2,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=floor(t*20000+0.00001);\nstate[1]=(state[0]>state[2] && state[4]>0)?state[3]/state[4]:state[1];\nstate[3]=((state[0]>state[2])?0:state[3])+in[0]*in[1];\nstate[4]=((state[0]>state[2])?0:state[4])+1;\nstate[2]=state[0];\nout[0]=state[1];"
+    },
+    {
+      "id": "PWM2",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 350,
+      "y": 825,
+      "rotate": 0,
+      "params": {
+        "ts": 5e-7,
+        "nin": 1,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=((20000*t-floor(20000*t))<in[0])?1:0;"
+    },
+    {
+      "id": "ADC2",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 425,
+      "y": 850,
+      "rotate": 0,
+      "params": {
+        "ts": 5e-7,
+        "nin": 2,
+        "nout": 2
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=floor(t*20000+0.00001);\nstate[1]=(state[0]>state[6] && state[5]>0)?state[3]/state[5]:((t<Ts/2)?3:state[1]);\nstate[2]=(state[0]>state[6] && state[5]>0)?state[4]/state[5]:((t<Ts/2)?165.5:state[2]);\nstate[3]=((state[0]>state[6])?0:state[3])+in[0];\nstate[4]=((state[0]>state[6])?0:state[4])+in[1];\nstate[5]=((state[0]>state[6])?0:state[5])+1;\nstate[6]=state[0];\nout[0]=state[1];\nout[1]=state[2];"
+    },
+    {
+      "id": "HOSM2",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 490,
+      "y": 895,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00005,
+        "nin": 2,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=(t<Ts/2)?6.44570875:state[0];\nstate[1]=(t<Ts/2)?-300:state[1];\nstate[4]=(t<Ts/2)?300:state[4];\nstate[7]=(t<Ts/2)?6.44570875:0.001*in[0]*in[0]+0.000235*in[1]*in[1];\nstate[8]=(t<Ts/2)?300:100*in[0];\nstate[9]=170+0.015*state[1];\nstate[10]=1e-7*state[1]*state[1]+0.000235*state[9]*state[9];\nstate[11]=2e-7*state[1]+0.00047*0.015*state[9];\nstate[12]=state[11]*state[2]-state[1];\nstate[13]=3.0575e-7*state[2]*state[2]+state[11]*state[3]-state[2]-state[5];\nstate[14]=-10000*(30*(state[7]-state[10])+20*(state[8]-state[12])/100)+state[13];\nstate[15]=(t<Ts/2)?0.6042296072507553:clamp((10000-0.002*state[14])/(100*clamp(in[1],50,500)),0,1);\nout[0]=state[15];\nstate[29]=state[0]-state[7];\nstate[30]=fabs(state[29]);\nstate[31]=sqrt(sqrt(state[30]));\nstate[31]=state[31]*state[31]*state[31];\nstate[20]=(state[29]>0)?state[31]:((state[29]<0)?-state[31]:0);\nstate[21]=state[1]-889.1397050194614*state[20];\nstate[29]=state[1]-state[21];\nstate[30]=fabs(state[29]);\nstate[31]=1;\nstate[31]=sqrt(sqrt(fmax(1e-60,state[30])*state[31]));\nstate[31]=sqrt(sqrt(fmax(1e-60,state[30])*state[31]));\nstate[31]=sqrt(sqrt(fmax(1e-60,state[30])*state[31]));\nstate[31]=sqrt(sqrt(fmax(1e-60,state[30])*state[31]));\nstate[31]=sqrt(sqrt(fmax(1e-60,state[30])*state[31]));\nstate[31]=sqrt(sqrt(fmax(1e-60,state[30])*state[31]));\nstate[31]=sqrt(sqrt(fmax(1e-60,state[30])*state[31]));\nstate[31]=(2*state[31]+state[30]/(state[31]*state[31]))/3;\nstate[31]=(2*state[31]+state[30]/(state[31]*state[31]))/3;\nstate[31]=(2*state[31]+state[30]/(state[31]*state[31]))/3;\nstate[31]=state[31]*state[31];\nstate[20]=(state[29]>0)?state[31]:((state[29]<0)?-state[31]:0);\nstate[22]=state[2]-3999.9999999999986*state[20];\nstate[29]=state[2]-state[22];\nstate[30]=fabs(state[29]);\nstate[31]=sqrt(state[30]);\nstate[20]=(state[29]>0)?state[31]:((state[29]<0)?-state[31]:0);\nstate[23]=state[3]-63245.553203367585*state[20];\nstate[29]=state[3]-state[23];\nstate[30]=fabs(state[29]);\nstate[31]=1;\nstate[20]=(state[29]>0)?state[31]:((state[29]<0)?-state[31]:0);\nstate[24]=-1e9*state[20];\nstate[29]=state[4]-state[8];\nstate[30]=fabs(state[29]);\nstate[31]=1;\nstate[31]=sqrt(sqrt(fmax(1e-60,state[30])*state[31]));\nstate[31]=sqrt(sqrt(fmax(1e-60,state[30])*state[31]));\nstate[31]=sqrt(sqrt(fmax(1e-60,state[30])*state[31]));\nstate[31]=sqrt(sqrt(fmax(1e-60,state[30])*state[31]));\nstate[31]=sqrt(sqrt(fmax(1e-60,state[30])*state[31]));\nstate[31]=sqrt(sqrt(fmax(1e-60,state[30])*state[31]));\nstate[31]=sqrt(sqrt(fmax(1e-60,state[30])*state[31]));\nstate[31]=(2*state[31]+state[30]/(state[31]*state[31]))/3;\nstate[31]=(2*state[31]+state[30]/(state[31]*state[31]))/3;\nstate[31]=(2*state[31]+state[30]/(state[31]*state[31]))/3;\nstate[31]=state[31]*state[31];\nstate[20]=(state[29]>0)?state[31]:((state[29]<0)?-state[31]:0);\nstate[25]=state[5]-3999.9999999999986*state[20];\nstate[29]=state[5]-state[25];\nstate[30]=fabs(state[29]);\nstate[31]=sqrt(state[30]);\nstate[20]=(state[29]>0)?state[31]:((state[29]<0)?-state[31]:0);\nstate[26]=state[6]-63245.553203367585*state[20];\nstate[29]=state[6]-state[26];\nstate[30]=fabs(state[29]);\nstate[31]=1;\nstate[20]=(state[29]>0)?state[31]:((state[29]<0)?-state[31]:0);\nstate[27]=-1e9*state[20];\nstate[0]=state[0]+Ts*(state[8]+state[21]);\nstate[1]=state[1]+Ts*state[22];\nstate[2]=state[2]+Ts*state[23];\nstate[3]=state[3]+Ts*state[24];\nstate[4]=state[4]+Ts*(state[25]+100*(100-state[15]*((t<Ts/2)?165.5:in[1]))/0.002);\nstate[5]=state[5]+Ts*state[26];\nstate[6]=state[6]+Ts*state[27];"
+    }
+  ],
+  "wires": [
+    {
+      "a": "CLOSE.y0",
+      "b": "TIE.g",
+      "via": []
+    },
+    {
+      "a": "VB0.y",
+      "b": "CPL0.u0",
+      "via": []
+    },
+    {
+      "a": "CPL0.y0",
+      "b": "HL0.g",
+      "via": []
+    },
+    {
+      "a": "VB1.y",
+      "b": "CPL1.u0",
+      "via": []
+    },
+    {
+      "a": "CPL1.y0",
+      "b": "HL1.g",
+      "via": []
+    },
+    {
+      "a": "CAP0.y",
+      "b": "WATT0.u0",
+      "via": []
+    },
+    {
+      "a": "PORT0.y",
+      "b": "WATT0.u1",
+      "via": []
+    },
+    {
+      "a": "WATT0.y0",
+      "b": "POWER0.u",
+      "via": []
+    },
+    {
+      "a": "PWM0.y0",
+      "b": "BOOST0.g",
+      "via": []
+    },
+    {
+      "a": "ILL0.y",
+      "b": "ADC0.u0",
+      "via": []
+    },
+    {
+      "a": "CAP0.y",
+      "b": "ADC0.u1",
+      "via": []
+    },
+    {
+      "a": "ADC0.y0",
+      "b": "HOSM0.u0",
+      "via": []
+    },
+    {
+      "a": "ADC0.y1",
+      "b": "HOSM0.u1",
+      "via": []
+    },
+    {
+      "a": "HOSM0.y0",
+      "b": "PWM0.u0",
+      "via": []
+    },
+    {
+      "a": "CAP1.y",
+      "b": "WATT1.u0",
+      "via": []
+    },
+    {
+      "a": "PORT1.y",
+      "b": "WATT1.u1",
+      "via": []
+    },
+    {
+      "a": "WATT1.y0",
+      "b": "POWER1.u",
+      "via": []
+    },
+    {
+      "a": "PWM1.y0",
+      "b": "BOOST1.g",
+      "via": []
+    },
+    {
+      "a": "ILL1.y",
+      "b": "ADC1.u0",
+      "via": []
+    },
+    {
+      "a": "CAP1.y",
+      "b": "ADC1.u1",
+      "via": []
+    },
+    {
+      "a": "ADC1.y0",
+      "b": "HOSM1.u0",
+      "via": []
+    },
+    {
+      "a": "ADC1.y1",
+      "b": "HOSM1.u1",
+      "via": []
+    },
+    {
+      "a": "HOSM1.y0",
+      "b": "PWM1.u0",
+      "via": []
+    },
+    {
+      "a": "CAP2.y",
+      "b": "WATT2.u0",
+      "via": []
+    },
+    {
+      "a": "PORT2.y",
+      "b": "WATT2.u1",
+      "via": []
+    },
+    {
+      "a": "WATT2.y0",
+      "b": "POWER2.u",
+      "via": []
+    },
+    {
+      "a": "PWM2.y0",
+      "b": "BOOST2.g",
+      "via": []
+    },
+    {
+      "a": "ILL2.y",
+      "b": "ADC2.u0",
+      "via": []
+    },
+    {
+      "a": "CAP2.y",
+      "b": "ADC2.u1",
+      "via": []
+    },
+    {
+      "a": "ADC2.y0",
+      "b": "HOSM2.u0",
+      "via": []
+    },
+    {
+      "a": "ADC2.y1",
+      "b": "HOSM2.u1",
+      "via": []
+    },
+    {
+      "a": "HOSM2.y0",
+      "b": "PWM2.u0",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "DC.n",
+      "via": []
+    },
+    {
+      "a": "DC.n",
+      "b": "BOOST0.b",
+      "via": []
+    },
+    {
+      "a": "BOOST0.b",
+      "b": "BOOST0.n",
+      "via": []
+    },
+    {
+      "a": "BOOST0.n",
+      "b": "CAP0.n",
+      "via": []
+    },
+    {
+      "a": "BOOST0.n",
+      "b": "BOOST1.b",
+      "via": []
+    },
+    {
+      "a": "BOOST1.b",
+      "b": "BOOST1.n",
+      "via": []
+    },
+    {
+      "a": "BOOST1.n",
+      "b": "CAP1.n",
+      "via": []
+    },
+    {
+      "a": "BOOST1.n",
+      "b": "BOOST2.b",
+      "via": []
+    },
+    {
+      "a": "BOOST2.b",
+      "b": "BOOST2.n",
+      "via": []
+    },
+    {
+      "a": "BOOST2.n",
+      "b": "CAP2.n",
+      "via": []
+    },
+    {
+      "a": "CAP1.n",
+      "b": "VB1.n",
+      "via": []
+    },
+    {
+      "a": "VB1.n",
+      "b": "HL1.b",
+      "via": []
+    },
+    {
+      "a": "HL1.b",
+      "b": "HL1.n",
+      "via": []
+    },
+    {
+      "a": "HL1.n",
+      "b": "GL1.n",
+      "via": []
+    },
+    {
+      "a": "HL1.b",
+      "b": "HL0.n",
+      "via": []
+    },
+    {
+      "a": "HL0.n",
+      "b": "HL0.b",
+      "via": []
+    },
+    {
+      "a": "HL0.n",
+      "b": "GL0.n",
+      "via": []
+    },
+    {
+      "a": "HL0.b",
+      "b": "VB0.n",
+      "via": []
+    },
+    {
+      "a": "HL0.b",
+      "b": "MID.n",
+      "via": []
+    },
+    {
+      "a": "MID.n",
+      "b": "CONTROL.n",
+      "via": []
+    },
+    {
+      "a": "DC.p",
+      "b": "ILL0.p",
+      "via": []
+    },
+    {
+      "a": "ILL0.p",
+      "b": "ILL1.p",
+      "via": []
+    },
+    {
+      "a": "ILL1.p",
+      "b": "ILL2.p",
+      "via": []
+    },
+    {
+      "a": "CONTROL.p",
+      "b": "HL0.p",
+      "via": []
+    },
+    {
+      "a": "HL0.p",
+      "b": "HL1.p",
+      "via": []
+    },
+    {
+      "a": "MID.p",
+      "b": "GL0.cn",
+      "via": []
+    },
+    {
+      "a": "GL0.cn",
+      "b": "GL1.cn",
+      "via": []
+    },
+    {
+      "a": "TIE.p",
+      "b": "PORT0.n",
+      "via": []
+    },
+    {
+      "a": "PORT0.n",
+      "b": "VB0.p",
+      "via": []
+    },
+    {
+      "a": "VB0.p",
+      "b": "PORT2.n",
+      "via": []
+    },
+    {
+      "a": "VB0.p",
+      "b": "GL0.p",
+      "via": []
+    },
+    {
+      "a": "TIE.n",
+      "b": "PORT1.n",
+      "via": []
+    },
+    {
+      "a": "PORT1.n",
+      "b": "VB1.p",
+      "via": []
+    },
+    {
+      "a": "VB1.p",
+      "b": "GL1.p",
+      "via": []
+    },
+    {
+      "a": "HL0.a",
+      "b": "GL0.cp",
+      "via": []
+    },
+    {
+      "a": "HL1.a",
+      "b": "GL1.cp",
+      "via": []
+    },
+    {
+      "a": "ILL0.n",
+      "b": "BOOST0.a",
+      "via": []
+    },
+    {
+      "a": "BOOST0.p",
+      "b": "CAP0.p",
+      "via": []
+    },
+    {
+      "a": "CAP0.p",
+      "b": "PORT0.p",
+      "via": []
+    },
+    {
+      "a": "ILL1.n",
+      "b": "BOOST1.a",
+      "via": []
+    },
+    {
+      "a": "BOOST1.p",
+      "b": "CAP1.p",
+      "via": []
+    },
+    {
+      "a": "CAP1.p",
+      "b": "PORT1.p",
+      "via": []
+    },
+    {
+      "a": "ILL2.n",
+      "b": "BOOST2.a",
+      "via": []
+    },
+    {
+      "a": "BOOST2.p",
+      "b": "CAP2.p",
+      "via": []
+    },
+    {
+      "a": "CAP2.p",
+      "b": "PORT2.p",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 5e-7,
+    "stop": 0.49,
+    "stride": 10,
+    "method": "trap",
+    "align": false
+  },
+  "paper": null
+}

@@ -1,0 +1,116 @@
+{
+  "source": "https://trepo.tuni.fi/bitstream/handle/10024/214320/CHROME_TIE.pdf?isAllowed=y&sequence=1",
+  "locator": "Eq. (1) p. 2; Eq. (2) and Fig. 3 p. 3; setup and Expt. 1 pp. 4–6; Figs. 10–12 p. 6; Figs. 13–15 p. 7.",
+  "source_conditions": {
+    "physical_inductor_H": 0.002,
+    "source_amplifier_bandwidth_Hz": 5000,
+    "link_update_s": 4e-06,
+    "binary_rate_Hz": 5000,
+    "record_Hz": 20000,
+    "experiment_1": {
+      "bits": 11,
+      "period_chips": 2047,
+      "periods": 5,
+      "injection": "PLL angle/error loop point",
+      "reference": [
+        20,
+        65
+      ]
+    },
+    "experiment_2": {
+      "where": "physical grid-side q voltage",
+      "ternary_chips": 2042,
+      "MLBS_chips": 2047,
+      "amp_pu": 0.001,
+      "periods": 5
+    },
+    "experiment_3": {
+      "where": "converter d/q current-controller outputs",
+      "N_d": 4095,
+      "N_q": 8190,
+      "d_periods": 10,
+      "q_periods": 5,
+      "amp_pu_approx": 0.02
+    }
+  },
+  "native_assumptions": {
+    "base_frequency_Hz": 50,
+    "phase_peak_V": 100,
+    "DC_span_V": 300,
+    "current_order_A_dq": [
+      5,
+      0
+    ],
+    "coil_R_ohm": 0.1,
+    "PLL": "Unit-amplitude SRF angle loop. Continuous PI parameters solve the original 20 Hz / 65-degree design equations; sampled at 20 kHz. Inject ±0.001 rad at the angle hand-off shown in Fig. 10. Source does not specify perturbation amplitude or exact firmware.",
+    "current_controller": "Independent SRF PI, Kp=L*2π*400, Ki=R*2π*400; nominal voltage feedforward and cross-decoupling. Matched nominal sinusoidal carrier with assumed first-order 5 kHz command-side dynamics. Original pre/post shaping coefficients and exact power-amplifier dynamics are unavailable. The original source sign-normalized measurement uses -left/right at the loop break.",
+    "sequence": "Maximal-length LFSRs are explicitly generated at the chip clock. The 2042-chip ternary uses differences of two taps of a 10-bit register in its first 1021 chip positions, then exactly reverses sign; the proprietary prs realization is unavailable. The second orthogonal code is the 4095-chip MLBS repeated twice, multiplied by alternating chip signs.",
+    "numerics": "Two grids, 10 µs and 5 µs, with 20 kHz software controllers and waveform records. The physical 4 µs lab data-link schedule and hardware noise are outside this native implementation.",
+    "capture": "Five complete windows after a 0.1 s uninjected settling period. Each of the 2047/2042/8190 chips occupies four digital samples. To fit the workbench record limit for the 8.19 s case, two consecutive 20 kHz observations are held in each 10 kHz record. The two held slots are native samples; the balanced C-phase supplementary voltage/current is reconstructed from A/B.",
+    "phase": "The continuous complex-log average unwraps each period across frequency, aligns the initial branches, then averages logarithmic magnitudes and phases. The principal fifth-root branch is shown separately. This tests two implementations of Eq. (1), not the undisclosed source software.",
+    "impedance": "Fixed nominal synchronous frame, -Vq/Iq. The native tests quantify code spectra and conditional closed-circuit impedance. The claimed hardware distortion suppression cannot be inferred from these noise-free independent measurements."
+  },
+  "capture_self_test": [
+    {
+      "dt_s": 1e-05,
+      "full_rate_Hz": 20000,
+      "paired_output_Hz": 10000,
+      "compared_s": 0.37,
+      "names": [
+        "S0",
+        "S1",
+        "X0",
+        "X1",
+        "X2",
+        "X3",
+        "M0",
+        "M1",
+        "M2",
+        "M3"
+      ],
+      "max_abs_errors": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "dt_s": 5e-06,
+      "full_rate_Hz": 20000,
+      "paired_output_Hz": 10000,
+      "compared_s": 0.37,
+      "names": [
+        "S0",
+        "S1",
+        "X0",
+        "X1",
+        "X2",
+        "X3",
+        "M0",
+        "M1",
+        "M2",
+        "M3"
+      ],
+      "max_abs_errors": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "reanalysis": "With NumPy and Node, set REBUILDIEEE_EMT_STUDIO and run python analyze_release.py."
+}

@@ -34,6 +34,22 @@ A switched three-phase bridge, shaft-coupled PMSM and predictive sliding-mode to
 
 [Paper](https://doi.org/10.1109/tie.2017.2745469) · [Results and limitations](2018_pmsm_fixed_period_smc/README.md) · [Editable circuit and results](2018_pmsm_fixed_period_smc/native-projects.zip)
 
+## 2018 six phase induction virtual mpc
+
+Six physical switch legs and two isolated winding stars couple to one induction rotor. At 100/200 µs the large-vector fraction from gate-command clocks is 0.73202/0.73196, yielding ideal command-vector magnitude reductions of 7.1804%/7.1822%. Both satisfy the Fig. 4 tolerances of 0.73 ± 0.005 and 7.2 ± 0.05 percentage points. Terminal voltage projections including 4 µs dead time fall by 11.34%/9.59%.
+
+六条真实开关桥臂和两个独立星点通过相绕组耦合到共同感应转子。100/200 µs 时实测数字门控大矢量时间占比为 0.73202/0.73196，按该时间积分的理想指令幅值降低 7.1804%/7.1822%；均在图 4 登记的 0.73 ± 0.005 和 7.2 ± 0.05 个百分点内。4 µs 死区下端子实际电压投影分别降低 11.34%/9.59%。
+
+[Paper](https://doi.org/10.1109/tie.2017.2714126) · [Results and limitations](2018_six_phase_induction_virtual_mpc/README.md) · [Editable circuit and results](2018_six_phase_induction_virtual_mpc/native-projects.zip)
+
+## 2018 washout secondary equivalence
+
+Three average bridges, LCL filters and two feeders close the Table I PI and outer loops. In Fig. 11 the largest frequency offset among three DGs at 4 s is about 0.000112 Hz, within the original ±0.01 Hz gate. Independently implemented instantaneous local PI and generalized washout give closely matching traces with the Fig. 13 unequal loads. Feeder switching and load sensitivities are included.
+
+三台原生平均桥、LCL 和双馈线接入表 I 内外环。图 11 加载后 4 s 三机最大频偏约 0.000112 Hz，在登记的 ±0.01 Hz 内。图 13 不等负荷下，独立实现的即时本地 PI 与广义洗出控制给出接近相同的三机波形。另提供馈线分合和电感敏感性工程。
+
+[Paper](https://doi.org/10.1109/tsg.2017.2647958) · [Results and limitations](2018_washout_secondary_equivalence/README.md) · [Editable circuit and results](2018_washout_secondary_equivalence/native-projects.zip)
+
 ## 2019 dc pnp cluster
 
 Eight averaged converters and four R–L links connect four microgrids. Local voltage/current feedback and integral states use the original gains. The four Fig. 6 current-reference steps produced a maximum node-voltage excursion of 0.05738 V at both steps, within the registered 0.05 ±0.02 V. Final current setpoints were 2.5, 3.5, 1.5 and 5.5 A.
@@ -50,6 +66,14 @@ Four isolated bidirectional switching ports, 500 µH chokes and 10 kHz PWM imple
 
 [Paper](https://doi.org/10.1109/TPEL.2018.2828538) · [Results and limitations](2019_four_dc_nanogrid_adaptive_droop/README.md) · [Editable circuit and results](2019_four_dc_nanogrid_adaptive_droop/native-projects.zip)
 
+## 2019 hil broadband frequency measurement
+
+Three original injection protocols excite a physical three-phase 2 mH network and closed controls. The measured PLL crosses at 19.682 Hz with 65.495° phase margin; five of six registered checks pass on both grids. At 19.541 Hz the five-period continuous phase is −114.65°, whereas the principal fifth root gives +29.35°, a 144° branch difference.
+
+依图 10 在一组三相、2 mH 的原生闭环电路进行 PLL、端口和正交电流环三类注入。两种步长下 PLL 交越为 19.682 Hz、相位裕量 65.495°，六项预登记对照通过五项。实测五周期在 19.541 Hz 的连续相位为 −114.65°；对复数乘积直接取主五次根得到 +29.35°，相差 144°。
+
+[Paper](https://doi.org/10.1109/tie.2018.2860543) · [Results and limitations](2019_hil_broadband_frequency_measurement/README.md) · [Editable circuit and results](2019_hil_broadband_frequency_measurement/native-projects.zip)
+
 ## 2019 nonlinear dc droop load sharing
 
 Two voltage-sensing controlled source ports implement the elliptic droop law with an explicit feeder. The 380 V crossing gives summed output utilization 1.9718 pu, within the published 1.96 ±0.025 pu at both steps. Scope is the Fig. 11 elliptic characteristic.
@@ -57,6 +81,14 @@ Two voltage-sensing controlled source ports implement the elliptic droop law wit
 按图 10 搭建两路感测端电压的受控功率端口与实际馈线电阻。图 11 的椭圆下垂在母线降至 380 V 时得到总利用率 1.9718 pu，两个步长均满足原登记值 1.96 ±0.025 pu。
 
 [Paper](https://doi.org/10.1109/tpel.2019.2893686) · [Results and limitations](2019_nonlinear_dc_droop_load_sharing/README.md) · [Editable circuit and results](2019_nonlinear_dc_droop_load_sharing/native-projects.zip)
+
+## 2020 dc cpl hosm decoupling
+
+Three 20 kHz boost stages, independent inductors and capacitors, two higher-order sliding-mode observers per unit and the Fig. 2 energy controller run together. At 1,000 and 950 W, the switched model gave 600.75/399.64 W and 438.11/219.52/292.62 W. All five plateau readings met ±2 W at both steps and in the averaged model.
+
+三个 20 kHz 升压桥、各自的电感和电容、两组高阶滑模观测器与能量坐标控制按图 2 搭建。对 1 kW、950 W 两个平台，开关模型五个端口功率分别为 600.75、399.64 W 和 438.11、219.52、292.62 W。主步长、半步长及平均模型均满足原容差 ±2 W。
+
+[Paper](https://doi.org/10.1109/TSG.2019.2923536) · [Results and limitations](2020_dc_cpl_hosm_decoupling/README.md) · [Editable circuit and results](2020_dc_cpl_hosm_decoupling/native-projects.zip)
 
 ## 2020 dc secondary virtual drop
 
@@ -106,6 +138,14 @@ Fig. 13 torque reversal of the nine-phase PMSM at 1,500 rpm and 450 V. Nine swit
 
 [Paper](https://doi.org/10.1109/tie.2020.3026271) · [Results and limitations](2021_modular_nine_phase_pmsm/README.md) · [Editable circuit and results](2021_modular_nine_phase_pmsm/native-projects.zip)
 
+## 2021 phil clock quantization and stability
+
+A resistive simulated grid, current feedback, delayed amplifier and resistive HUT form one power loop. The measured free-current modes decay at 450 and 550 µs and grow at 650 µs on both integration grids, matching the three Fig. 5 classifications. At 550 µs the growth rates are −0.138 and −0.164 per second. Fig. 6 is separately replayed with both delay changes.
+
+模拟侧电阻、实测电流反馈、延迟功放和被测电阻连成同一功率回路。使用两种积分步长时，450、550 µs 的自由电流衰减，650 µs 的自由电流增长，三项均与图 5 一致。550 µs 接近稳定边界，两步长实测增长率分别为 −0.138、−0.164 s⁻¹。另按图 6 的时刻复跑两次延迟切换。
+
+[Paper](https://doi.org/10.1109/tie.2020.2972454) · [Results and limitations](2021_phil_clock_quantization_and_stability/README.md) · [Editable circuit and results](2021_phil_clock_quantization_and_stability/native-projects.zip)
+
 ## 2022 optimal inverter voltage unbalance attenuation
 
 An averaged three-phase bridge injects current through physical filter and grid inductors. Following the 2 s sag, the controller measures the negative sequence at the PCC and closes the current loop. Case B gives 0.14988 pu with a 500 Hz loop and 0.14978 pu at half time step against the original 0.150 ± 0.006 pu. The 250 and 1,000 Hz cases also meet that tolerance.
@@ -138,6 +178,14 @@ Three single-phase averaged bridges feed a common bus through individual LCL fil
 
 [Paper](https://doi.org/10.1109/tie.2022.3167141) · [Results and limitations](2023_three_inverter_reactive_impedance_rls/README.md) · [Editable circuit and results](2023_three_inverter_reactive_impedance_rls/native-projects.zip)
 
+## 2023 virtual inertia dc cpl capacitance
+
+Native equilibria give 715.515 and 357.758 rad/s at 46 kW, and a critical capacitance of 20.63193 mF at 30 kW and 125 rad/s. All three original comparisons passed. Small 20 W pulses gave growing voltage oscillations at 20.60 mF and decaying oscillations at 20.66 mF, bracketing the boundary at both steps.
+
+原生电路复算单源工作点，46 kW 时得到 715.515、357.758 rad/s，30 kW、125 rad/s 时电容临界值为 20.63193 mF，三项均在原容差内。另用 20 W 小脉冲测得 20.60 mF 的电压振荡包络增长、20.66 mF 的包络衰减，两个步长均把临界值夹在其间。
+
+[Paper](https://doi.org/10.1109/TPEL.2023.3243138) · [Results and limitations](2023_virtual_inertia_dc_cpl_capacitance/README.md) · [Editable circuit and results](2023_virtual_inertia_dc_cpl_capacitance/native-projects.zip)
+
 ## 2024 gain phase gfl small system
 
 Example 2 closes the original LCL, average bridge, PQ loops, current loop and PLL. The 0.20 and 0.25 pu finite reactor steps decay. Interpreting the pre-event 1.0135 pu source-plot voltage as the filter voltage puts the small-disturbance boundary near 0.292 and 0.293 pu on the two grids, within the registered 0.295 ± 0.005 pu.
@@ -145,6 +193,14 @@ Example 2 closes the original LCL, average bridge, PQ loops, current loop and PL
 例 2 的三相 LCL、平均桥、P/Q 外环、电流环和 PLL 完成原图 17 的三次电抗切换，0.20、0.25 pu 两档均衰减。将原图事件前 1.0135 pu 读作滤波端电压时，两步长的小扰动临界值约为 0.292、0.293 pu，落入原登记 0.295 ± 0.005 pu。
 
 [Paper](https://doi.org/10.1109/tpwrs.2024.3380528) · [Results and limitations](2024_gain_phase_gfl_small_system/README.md) · [Editable circuit and results](2024_gain_phase_gfl_small_system/native-projects.zip)
+
+## 2024 pmsm prescribed performance barrier motion
+
+The shaft-mounted PMSM runs the disturbance observer and constrained QP under all three load histories. Peak q-axis commands are 4.451, 10.000 and 3.712 A, respecting the published ±10 A reference limit. In Case II measured winding q current reaches 10.161 A (10.148 at half step); the reference limit does not bound instantaneous winding current.
+
+按原三组扰动搭建带转轴和电流反馈的永磁机，运行非线性扰动观测器和约束二次规划。三组 q 轴指令峰值分别 4.451、10.000、3.712 A，均满足原文对参考电流的 ±10 A 限制。Case II 实际绕组电流可达 10.161 A（半步长 10.148 A），不能把参考限幅解释为瞬时绕组限流。
+
+[Paper](https://doi.org/10.1109/tie.2024.3384527) · [Results and limitations](2024_pmsm_prescribed_performance_barrier_motion/README.md) · [Editable circuit and results](2024_pmsm_prescribed_performance_barrier_motion/native-projects.zip)
 
 ## 2025 gfm active damping inertia preserved
 

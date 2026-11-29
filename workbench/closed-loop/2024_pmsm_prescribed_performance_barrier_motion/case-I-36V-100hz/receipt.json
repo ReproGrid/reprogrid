@@ -1,0 +1,63 @@
+{
+  "project": "case-I-36V-100hz.peproj.json",
+  "sha256": "1f9b500c8f51c4df62f2dddcf73099f55a72956ce119bb687c31b4c3ac7094ce",
+  "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+  "samples": 24001,
+  "signals": [
+    "Ia.y",
+    "Ib.y",
+    "Ic.y",
+    "IQREF.y",
+    "ERR.y",
+    "OK.y",
+    "LOW.y",
+    "HIGH.y",
+    "MECH.y",
+    "IQMEAS.y",
+    "ELANGLE.y"
+  ],
+  "observations": {
+    "test": "I",
+    "R": 0.25,
+    "L": 0.0004,
+    "dc": 36,
+    "bw": 100,
+    "sw": false,
+    "measured": true,
+    "source_value": true,
+    "absolute_tolerance": null,
+    "peak_command_A": 4.451439270332492,
+    "peak_motor_current_q_A": 3.4570169216265576,
+    "violating_observation_fraction": 0,
+    "infeasible_observation_fraction": 0,
+    "last_envelope_violation_s": null,
+    "pass": true
+  },
+  "halfStep": {
+    "test": "I",
+    "R": 0.25,
+    "L": 0.0004,
+    "dc": 36,
+    "bw": 100,
+    "sw": false,
+    "measured": true,
+    "source_value": true,
+    "absolute_tolerance": null,
+    "peak_command_A": 4.465709865807273,
+    "peak_motor_current_q_A": 3.470352634705864,
+    "violating_observation_fraction": 0,
+    "infeasible_observation_fraction": 0,
+    "last_envelope_violation_s": null,
+    "pass": true
+  },
+  "identical": true,
+  "trace_sha256": "b1364c25bf356ca19a50a0bcdbbcdbf10f5879958c6bfdf80bc22930da3913cb",
+  "half_trace_sha256": "2ae66dce7e4850372716eb57cec5c6bc95f423836182107d05393bb14f91d2c8",
+  "half_samples": 24001,
+  "parts": 23,
+  "wires": 40,
+  "classification": "constrained sampled position loop, disturbance observer and physical PMSM with a separate current regulator",
+  "references": [
+    "Eqs. (8), (11), (15)–(22), (30), Figs. 3–5"
+  ]
+}

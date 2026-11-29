@@ -1,0 +1,188 @@
+{
+  "id": "2023_virtual_inertia_dc_cpl_capacitance",
+  "doi": "10.1109/TPEL.2023.3243138",
+  "source": "https://doi.org/10.1109/TPEL.2023.3243138",
+  "source_targets": [
+    {
+      "metric": "最优滤波带宽",
+      "source": {
+        "pdf_page": 4,
+        "location": "Table II / Fig. 7",
+        "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+      },
+      "source_value": 715.0,
+      "unit": "rad/s",
+      "tolerance_abs": 1.0
+    },
+    {
+      "metric": "最大惯性对应带宽",
+      "source": {
+        "pdf_page": 4,
+        "location": "Table II / Fig. 7",
+        "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+      },
+      "source_value": 357.0,
+      "unit": "rad/s",
+      "tolerance_abs": 1.0
+    },
+    {
+      "metric": "125 rad/s 条件下的电容下界",
+      "source": {
+        "pdf_page": 4,
+        "location": "Table II / Fig. 7",
+        "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+      },
+      "source_value": 20.6,
+      "unit": "mF",
+      "tolerance_abs": 0.07
+    }
+  ],
+  "conditions": "Single-source model of Fig. 1 and Tables I–II, with a 200 V setpoint, 0.2 Ω filtered droop, 1 mH line, physical bus capacitor and controlled constant-power load. The 43→45 kW test uses the Fig. 7(b) 715 rad/s setting.",
+  "published_scope_checks": [
+    {
+      "metric": "最优滤波带宽",
+      "source": {
+        "pdf_page": 4,
+        "location": "Table II / Fig. 7",
+        "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+      },
+      "reference": 715,
+      "tolerance_abs": 1,
+      "unit": "rad/s"
+    },
+    {
+      "metric": "最大惯性对应带宽",
+      "source": {
+        "pdf_page": 4,
+        "location": "Table II / Fig. 7",
+        "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+      },
+      "reference": 357,
+      "tolerance_abs": 1,
+      "unit": "rad/s"
+    },
+    {
+      "metric": "125 rad/s 条件下的电容下界",
+      "source": {
+        "pdf_page": 4,
+        "location": "Table II / Fig. 7",
+        "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+      },
+      "reference": 20.6,
+      "tolerance_abs": 0.07,
+      "unit": "mF"
+    }
+  ],
+  "source_parameters_and_declared_assumptions": {
+    "source": {
+      "Vn_V": 200,
+      "single_K_ohm": 0.2,
+      "single_L_H": 0.001,
+      "single_C_F": 0.014,
+      "single_P_W": 46000,
+      "single_P_step_W": [
+        43000,
+        45000
+      ],
+      "single_W_rad_s": [
+        0,
+        715,
+        404,
+        125
+      ],
+      "large_inertia_P_step_W": [
+        13000,
+        15000
+      ],
+      "design_C_F": [
+        0.014,
+        0.027
+      ],
+      "design_P_W": 30000,
+      "design_step_W": [
+        28000,
+        30000
+      ],
+      "design_heavy_step_W": [
+        34000,
+        36000
+      ],
+      "design_alpha": 1.3,
+      "triple_L_H": [
+        0.004,
+        0.004,
+        0.002
+      ],
+      "triple_K_ohm": [
+        1,
+        1,
+        0.5
+      ],
+      "triple_C_F": 0.008,
+      "triple_P_W": 36000,
+      "triple_W_rad_s": [
+        0,
+        1047,
+        591,
+        251
+      ],
+      "triple_P_step_W": [
+        34000,
+        36000
+      ],
+      "triple_large_inertia_P_step_W": [
+        16000,
+        18000
+      ]
+    },
+    "study": {
+      "line_resistance_ohm": [
+        0,
+        0.002,
+        0.01
+      ],
+      "triple_filter_bandwidth_scales": [
+        0.8,
+        1,
+        1.2
+      ],
+      "transient_s": 0.8,
+      "roa_horizon_s": 0.8,
+      "roa_step_s": 0.00016
+    },
+    "assumptions": {
+      "models": "Article Eq.(4), Fig. 1 and Fig. 9 model ideal instantaneous regulated voltage sources downstream of outer droop filtering. Unpublished HIL current/voltage loops, sample/hold and PWM are outside these models. Baseline uses algebraic droop. Sweep series resistance only as declared.",
+      "steps": "Use printed load values with centered displayed event time t=0. Integration stops if the CPL bus voltage hits the declared 15 V guard, outside intended operation. Finite-window attraction grid uses fixed initial reference displacement zero and absolute 1 A/1 V convergence at 0.8 s.",
+      "bands": "Use published test bandwidths (715, 404, 125, 1047, 591 and 251 rad/s) and independently check Eq.(26)–(27) at the stated steady-state powers. Do not choose a frequency to align a graph."
+    }
+  },
+  "solver_steps": [
+    {
+      "case": "rated-14000uF",
+      "integration_s": 1e-06,
+      "half_step_s": 5e-07
+    },
+    {
+      "case": "design-27000uF",
+      "integration_s": 1e-06,
+      "half_step_s": 5e-07
+    },
+    {
+      "case": "paper-step-14000uF",
+      "integration_s": 1e-06,
+      "half_step_s": 5e-07
+    },
+    {
+      "case": "boundary-20600uF",
+      "integration_s": 1e-06,
+      "half_step_s": 5e-07
+    },
+    {
+      "case": "boundary-20660uF",
+      "integration_s": 1e-06,
+      "half_step_s": 5e-07
+    }
+  ],
+  "gaps_en": "The Fig. 1 regulated-source approximation uses an averaged buck modulator, independently assumed 250 V supply and explicit L/C network. The HIL source inner loops, load converter and losses are unspecified. The three-source system and HIL stability margin remain open.",
+  "gaps_zh": "按图 1 的受控电压端口模型连接真实 L/C 和负载，采用理想平均降压调制及独立设定的 250 V 供电。HIL 变换器内环参数、负载输入级和损耗未报告。三电源系统和 HIL 临界状态尚待验证。"
+}

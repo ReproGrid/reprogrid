@@ -1,0 +1,338 @@
+{
+  "id": "2024_pmsm_prescribed_performance_barrier_motion",
+  "doi": "10.1109/tie.2024.3384527",
+  "source": "https://discovery.ucl.ac.uk/id/eprint/10189713/1/Prescribed%20Performance%20Motion%20Control%20A%20Control%20Barrier%20Function%20Approach.pdf",
+  "paper_parameters": {
+    "doi": "10.1109/TIE.2024.3384527",
+    "pub": {
+      "J_kg_m2": 3.2e-05,
+      "B_Nms": 0.0013,
+      "pole_pairs": 5,
+      "psi_f_Wb": 0.012,
+      "Iq_limit_A": 10,
+      "sample_hz": 1000,
+      "pwm_hz": 20000,
+      "desired_amp_rad": 4.71238898038469,
+      "desired_omega_rad_s": 1.5707963267948966,
+      "baseline": [
+        1600,
+        80
+      ],
+      "PP_CBF": [
+        2000,
+        50
+      ],
+      "PPC": [
+        65,
+        65
+      ],
+      "observer_L": 1200,
+      "bound_rate": 6,
+      "bound_floor": 0.1,
+      "cases": [
+        {
+          "name": "I",
+          "duration_s": 3,
+          "envelope_amplitude_rad": [
+            6.283185307179586,
+            1.2566370614359172
+          ]
+        },
+        {
+          "name": "II",
+          "duration_s": 3,
+          "envelope_amplitude_rad": [
+            1.2566370614359172,
+            1.2566370614359172
+          ]
+        },
+        {
+          "name": "III",
+          "duration_s": 11,
+          "envelope_amplitude_rad": [
+            6.283185307179586,
+            1.2566370614359172
+          ]
+        }
+      ]
+    },
+    "study": {
+      "nominal_J_jitter": 0.9,
+      "assumed_inertia_factors": [
+        0.8,
+        0.9,
+        1,
+        1.1
+      ],
+      "assumed_disturbance_bound_multipliers": [
+        0.5,
+        1,
+        2
+      ],
+      "assumed_computation_hz": [
+        1000,
+        2000,
+        4000
+      ],
+      "internal_integrator_substeps": 3
+    },
+    "assumptions": {
+      "plant": "Use the original single PMSM motion dynamics Eq. (30) with ideal q current tracking and the coupled load motor as signed external torque. The source specifies 10% reduced inertia and sets id=0. Claim scope excludes the electrical current regulator, which was also idealized by the article.",
+      "initial": "Start the shaft at rest and 0 rad, as in source transient plots. The desired initial 1.5π rad places Case II outside the stricter region. Eq. (31) is only evaluated within its log domain. Current is clamped at the original ±10 A.",
+      "controller": "Use the exact scalar projection of the original QP when the current-limit interval and CBF inequalities intersect. In an infeasible sample, minimize the maximum linear inequality violation within ±10 A and record every such sample. Original QP only states the unbounded-input theoretical inequalities, so their feasibility in bounded hardware is verified separately.",
+      "observer": "z observer uses the original L=1200 and exact one-step integration with held sampled RHS excluding z. The source leaves numerical delta0 and delta1 unspecified. Declare load-only bounds from maximum prescribed load and its smooth derivative, multiply them per sensitivity, and audit actual observer error including inertia mismatch. A declared 2000/4000 Hz comparison retains the same control gains.",
+      "disturbance": "Case III includes the specified hard torque switch at t=10s, so the derivative bound assumption does not apply there. Do not re-tune either controller or motion envelope."
+    },
+    "source_verification": {
+      "pages": 10,
+      "page_checks": [
+        {
+          "page": 1,
+          "contains": [
+            "Prescribed Performance Motion Control"
+          ]
+        },
+        {
+          "page": 3,
+          "contains": [
+            "disturbance observer",
+            "tracking error"
+          ]
+        },
+        {
+          "page": 4,
+          "contains": [
+            "Theorem 1.",
+            "PPMC",
+            "(22)"
+          ]
+        },
+        {
+          "page": 5,
+          "contains": [
+            "Mathematical model of PMSM",
+            "(30)"
+          ]
+        },
+        {
+          "page": 6,
+          "contains": [
+            "20 kHz",
+            "2000",
+            "1200"
+          ]
+        },
+        {
+          "page": 7,
+          "contains": [
+            "Case II",
+            "Case III",
+            "10s"
+          ]
+        }
+      ],
+      "readback": {
+        "sample_hz": 1000,
+        "pwm_hz": 20000,
+        "caseIII_abrupt_load_s": 10,
+        "current_limit_A": 10,
+        "paper_case_II_allows_initial_outside": true
+      },
+      "notes": "UCL public author manuscript, Eqs. (8), (11), (15)–(31), Section IV, Figs. 3–5. Independent motor and load parameters are read from the experimental section."
+    },
+    "figures": [
+      {
+        "name": "pmsm_prescribed_performance_bounded_current.png",
+        "layout": [
+          2,
+          2
+        ],
+        "panels": [
+          {
+            "axes": {
+              "xlabel": "Time (s)",
+              "ylabel": "Case I position error (rad)",
+              "xlim": [
+                0,
+                0.32
+              ]
+            },
+            "series": [
+              {
+                "trace": "I_CBF",
+                "x": 0,
+                "y": 3,
+                "label": "CBF"
+              },
+              {
+                "trace": "I_baseline",
+                "x": 0,
+                "y": 3,
+                "label": "Baseline"
+              },
+              {
+                "trace": "I_PPC",
+                "x": 0,
+                "y": 3,
+                "label": "PPC"
+              },
+              {
+                "trace": "I_CBF",
+                "x": 0,
+                "y": 5,
+                "label": "Lower envelope",
+                "style": "--"
+              },
+              {
+                "trace": "I_CBF",
+                "x": 0,
+                "y": 6,
+                "label": "Upper envelope",
+                "style": "--"
+              }
+            ]
+          },
+          {
+            "axes": {
+              "xlabel": "Time (s)",
+              "ylabel": "Case II position error (rad)",
+              "xlim": [
+                0,
+                0.32
+              ]
+            },
+            "series": [
+              {
+                "trace": "II_CBF",
+                "x": 0,
+                "y": 3,
+                "label": "CBF outside initial envelope"
+              },
+              {
+                "trace": "II_baseline",
+                "x": 0,
+                "y": 3,
+                "label": "Baseline"
+              },
+              {
+                "trace": "II_CBF",
+                "x": 0,
+                "y": 5,
+                "label": "Lower envelope",
+                "style": "--"
+              },
+              {
+                "trace": "II_CBF",
+                "x": 0,
+                "y": 6,
+                "label": "Upper envelope",
+                "style": "--"
+              }
+            ]
+          },
+          {
+            "axes": {
+              "xlabel": "Time (s)",
+              "ylabel": "Case III error (rad)",
+              "xlim": [
+                9.6,
+                10.7
+              ]
+            },
+            "series": [
+              {
+                "trace": "III_CBF",
+                "x": 0,
+                "y": 3,
+                "label": "CBF"
+              },
+              {
+                "trace": "III_baseline",
+                "x": 0,
+                "y": 3,
+                "label": "Baseline"
+              },
+              {
+                "trace": "III_CBF",
+                "x": 0,
+                "y": 5,
+                "label": "Lower envelope",
+                "style": "--"
+              },
+              {
+                "trace": "III_CBF",
+                "x": 0,
+                "y": 6,
+                "label": "Upper envelope",
+                "style": "--"
+              }
+            ]
+          },
+          {
+            "axes": {
+              "xlabel": "Time (s)",
+              "ylabel": "Case II q current (A)",
+              "xlim": [
+                0,
+                0.2
+              ]
+            },
+            "series": [
+              {
+                "trace": "II_CBF",
+                "x": 0,
+                "y": 4,
+                "label": "CBF"
+              },
+              {
+                "trace": "II_baseline",
+                "x": 0,
+                "y": 4,
+                "label": "Baseline"
+              }
+            ],
+            "horizontal": [
+              -10,
+              10
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "source_targets": [
+    {
+      "metric": "Case I CBF 峰值不超限",
+      "source": {
+        "pdf_page": 6,
+        "location": "原 10 A 电流约束",
+        "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+      },
+      "source_value": true,
+      "unit": "",
+      "tolerance_abs": null
+    },
+    {
+      "metric": "Case II CBF 峰值不超限",
+      "source": {
+        "pdf_page": 6,
+        "location": "原 10 A 电流约束",
+        "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+      },
+      "source_value": true,
+      "unit": "",
+      "tolerance_abs": null
+    },
+    {
+      "metric": "Case III CBF 峰值不超限",
+      "source": {
+        "pdf_page": 6,
+        "location": "原 10 A 电流约束",
+        "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+      },
+      "source_value": true,
+      "unit": "",
+      "tolerance_abs": null
+    }
+  ]
+}

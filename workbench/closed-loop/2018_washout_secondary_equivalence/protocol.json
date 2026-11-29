@@ -1,0 +1,50 @@
+{
+  "plant": {
+    "three_DG": "Each has an isolated 650 V DC source, three energy-conserving averaged legs and two physical chokes plus capacitor per phase. Two three-phase R-L feeders and three switched RL loads connect at distinct PCCs. Capacitor and PCC voltages, both choke currents, local power and commanded angle/frequency are available inside the editable projects. Average legs use centered common-mode injection, which is an implementation assumption.",
+    "parameters": "All R/L/C, PI gains and droop gains follow the cited Table I in references.json. Angular droop gain = 0.001 rad/s per internal d-q power unit. Voltage droop gain = 0.001 V per internal d-q reactive-power unit.",
+    "additional_assumptions": "Balanced star loads and neutrals, phase-peak normalization, amplitude-invariant Park transform; unit dq power factor follows the products printed in Eq. (12), and physical three-phase power is 1.5 times the internal value. A separate diagnostic tests the 1.5 internal multiplier. Ideal switches include numerical Ron/Roff. No PWM ripple, HIL capture, communication latency or scaled two-inverter bench."
+  },
+  "controller": {
+    "voltage_PI": [
+      0.175,
+      200
+    ],
+    "current_PI": [
+      1.8,
+      131
+    ],
+    "local_power_LPF_rad_s": 31.41592653589793,
+    "generalized_f_P_I": [
+      0.005,
+      4
+    ],
+    "generalized_E_P_I": [
+      0.001,
+      0.6
+    ],
+    "simple_washout_f_and_E_cutoff_rad_s": [
+      2,
+      2
+    ],
+    "assumed_current_feedforward_factors": [
+      0.55,
+      0.625,
+      0.7
+    ],
+    "factor_selection": "Appendix A.4 leaves F unspecified. A connected-circuit scan of F and dq power scaling revealed a stability-sensitive range. F=0.625 was used as a conditional middle case; F=0.55/0.70 repeat the restoration check. Full current feedforward and some alternate power scalings destabilized the independent circuit. None establish the authors’ inner-loop setting.",
+    "initialization": "No-load cases start at a balanced capacitor voltage of 325.26 V; filter current initially supplies capacitor reactive current. DC/signal PI equilibrium biases are explicit. For the feeder case, all loads are connected from the start and the 0.85–0.97 s pre-event window is measured."
+  },
+  "numerics": {
+    "dt_s": [
+      1e-05,
+      5e-06
+    ],
+    "control_Ts_s": 0.0001,
+    "record_s": 0.0005,
+    "events": "Fig. 7, Fig. 11 and Fig. 13 keep their own distinct times. In Fig. 11 the second event is at 3 s, not 2 s.",
+    "reference_window_s": 4.0,
+    "registered_tol": "Two Fig. 7 drops ±0.015 Hz each; Fig. 11 frequency recovery at 4 s ±0.01 Hz. Scope-specific measured differences have no additional source tolerance.",
+    "sensitivity": "0.1× and 0.01× printed inductance. Two other inductances are independently reverse-solved from balanced three-node AC equilibria and explicitly tested in the native circuit. Each is a diagnostic alternative only.",
+    "physical_gain_note": "The intentionally alternative 1.5 internal-power run shows no common frequency; its reported window averages do not define a settled equilibrium."
+  }
+}

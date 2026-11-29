@@ -1,0 +1,284 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "Single-source DC grid with filtered output impedance · paper-step",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 55,
+      "y": 85,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "SOURCE",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 85,
+      "y": 160,
+      "rotate": 90,
+      "params": {
+        "v": 250
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CONTROL",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 580,
+      "y": 85,
+      "rotate": 90,
+      "params": {
+        "v": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "MID",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 785,
+      "y": 85,
+      "rotate": 90,
+      "params": {
+        "v": 0.5
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BUCK",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 280,
+      "y": 260,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LINE",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 475,
+      "y": 260,
+      "rotate": 0,
+      "params": {
+        "l": 0.001,
+        "r": 0,
+        "i0": 312.9171306613029
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "VB",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 665,
+      "y": 320,
+      "rotate": 90,
+      "params": {
+        "c": 0.014,
+        "esr": 0,
+        "v0": 137.41657386773943
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "VREG",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 295,
+      "y": 605,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "DROOP",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 335,
+      "y": 460,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000001,
+        "nin": 1,
+        "nout": 2
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=(t<Ts/2)?137.41657386773943:state[0]+Ts*715*(200-state[0]-0.2*in[0]);\nout[0]=clamp(state[0]/250,0,1);\nout[1]=state[0];"
+    },
+    {
+      "id": "HCPL",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 805,
+      "y": 300,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "GCPL",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 950,
+      "y": 300,
+      "rotate": 0,
+      "params": {
+        "gm": 1200
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "POL",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 850,
+      "y": 480,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000001,
+        "nin": 1,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=(t<0.06?43000:45000);\nout[0]=0.5+state[0]/(1200*(in[0]>75?in[0]:137.41657386773943));"
+    }
+  ],
+  "wires": [
+    {
+      "a": "LINE.y",
+      "b": "DROOP.u0",
+      "via": []
+    },
+    {
+      "a": "DROOP.y0",
+      "b": "BUCK.g",
+      "via": []
+    },
+    {
+      "a": "DROOP.y1",
+      "b": "VREG.u",
+      "via": []
+    },
+    {
+      "a": "VB.y",
+      "b": "POL.u0",
+      "via": []
+    },
+    {
+      "a": "POL.y0",
+      "b": "HCPL.g",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "SOURCE.n",
+      "via": []
+    },
+    {
+      "a": "SOURCE.n",
+      "b": "BUCK.b",
+      "via": []
+    },
+    {
+      "a": "BUCK.b",
+      "b": "BUCK.n",
+      "via": []
+    },
+    {
+      "a": "BUCK.b",
+      "b": "CONTROL.n",
+      "via": []
+    },
+    {
+      "a": "CONTROL.n",
+      "b": "MID.n",
+      "via": []
+    },
+    {
+      "a": "MID.n",
+      "b": "HCPL.b",
+      "via": []
+    },
+    {
+      "a": "HCPL.b",
+      "b": "HCPL.n",
+      "via": []
+    },
+    {
+      "a": "HCPL.n",
+      "b": "GCPL.n",
+      "via": []
+    },
+    {
+      "a": "HCPL.n",
+      "b": "VB.n",
+      "via": []
+    },
+    {
+      "a": "SOURCE.p",
+      "b": "BUCK.p",
+      "via": []
+    },
+    {
+      "a": "CONTROL.p",
+      "b": "HCPL.p",
+      "via": []
+    },
+    {
+      "a": "MID.p",
+      "b": "GCPL.cn",
+      "via": []
+    },
+    {
+      "a": "BUCK.a",
+      "b": "LINE.p",
+      "via": []
+    },
+    {
+      "a": "LINE.n",
+      "b": "VB.p",
+      "via": []
+    },
+    {
+      "a": "VB.p",
+      "b": "GCPL.p",
+      "via": []
+    },
+    {
+      "a": "HCPL.a",
+      "b": "GCPL.cp",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 0.000001,
+    "stop": 0.7999999999999999,
+    "stride": 100,
+    "method": "trap",
+    "align": false
+  },
+  "paper": null
+}
