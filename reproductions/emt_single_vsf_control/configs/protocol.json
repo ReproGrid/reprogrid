@@ -1,0 +1,181 @@
+{
+  "key": "single_vsf_control",
+  "doi": "10.1109/tpel.2020.3008573",
+  "source_pages": [
+    2,
+    3,
+    4,
+    8,
+    9
+  ],
+  "frozen_inputs": {
+    "cases": [
+      {
+        "id": "input_rail",
+        "bits": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "pole": 400
+      },
+      {
+        "id": "storage_positive",
+        "bits": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "pole": 340
+      },
+      {
+        "id": "storage_complement",
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "pole": 60
+      },
+      {
+        "id": "zero_rail",
+        "bits": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "pole": 0
+      }
+    ],
+    "Vg": 400.0,
+    "Vs": 340.0,
+    "C": 9e-05,
+    "L": 8e-05,
+    "fline": 60.0,
+    "Pac": 1000.0,
+    "load_probe_V": 200.0,
+    "i0_A": 3.0,
+    "dt": 1e-08,
+    "probe_s": 3e-06,
+    "slope_atol": 0.035,
+    "pole_atol_V": 1.0
+  },
+  "source_checks": [
+    {
+      "id": "input_rail",
+      "atol": 0.025,
+      "locator": "Fig. 1 and slope definitions in Figs. 3–5",
+      "basis": "Ideal pole terminal and L slope at held AC terminal",
+      "unit": "V and A/µs",
+      "source": [
+        400,
+        2.5
+      ],
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "storage_positive",
+      "atol": 0.025,
+      "locator": "Fig. 1 and slope definitions in Figs. 3–5",
+      "basis": "Ideal pole terminal and L slope at held AC terminal",
+      "unit": "V and A/µs",
+      "source": [
+        340,
+        1.75
+      ],
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "storage_complement",
+      "atol": 0.025,
+      "locator": "Fig. 1 and slope definitions in Figs. 3–5",
+      "basis": "Ideal pole terminal and L slope at held AC terminal",
+      "unit": "V and A/µs",
+      "source": [
+        60,
+        -1.75
+      ],
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "zero_rail",
+      "atol": 0.025,
+      "locator": "Fig. 1 and slope definitions in Figs. 3–5",
+      "basis": "Ideal pole terminal and L slope at held AC terminal",
+      "unit": "V and A/µs",
+      "source": [
+        0,
+        -2.5
+      ],
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "capacitor_envelope_V",
+      "atol": 8.0,
+      "locator": "Fig. 2(b), digitized approximately",
+      "basis": "60 Hz active power decoupling envelope for 90 µF",
+      "unit": "V",
+      "source": [
+        293.0,
+        380.0
+      ],
+      "comparison_scope": "reported output or trend at the listed conditions"
+    }
+  ],
+  "assumptions": [
+    "The two-level q leg is clamped low in the selected positive-side interval. The four native switch-state probes characterize the plant slopes for the paper's inversion. The positive 200 V AC port and 3 A initial current are declared local test conditions.",
+    "The cycle envelope is calculated from 1 kW and 340 V initial energy midpoint from Fig. 2. It tests the buffer-energy mechanism; the complete nineteen-mode optimizer and experimental GaN switching-loss curves are not assumed."
+  ],
+  "frozen_utc": "2026-11-28T03:44:32.700939+00:00",
+  "columns": {
+    "input_rail": [
+      "time_s",
+      "i_A",
+      "pole_V"
+    ],
+    "storage_positive": [
+      "time_s",
+      "i_A",
+      "pole_V"
+    ],
+    "storage_complement": [
+      "time_s",
+      "i_A",
+      "pole_V"
+    ],
+    "zero_rail": [
+      "time_s",
+      "i_A",
+      "pole_V"
+    ],
+    "energy": [
+      "time_s",
+      "storage_V"
+    ]
+  },
+  "view": {
+    "xlabel": "Time (ms)",
+    "x_scale": 1000,
+    "panels": [
+      [
+        "Storage capacitor voltage (V)",
+        [
+          [
+            "energy",
+            1,
+            "power balance"
+          ]
+        ],
+        1.0
+      ]
+    ],
+    "log_x": false,
+    "spectrum": false,
+    "discrete": false,
+    "title": "Control Design of a Single-Phase Inverter Operating With Multiple Modulation Strategies and Variable Switching Frequency"
+  }
+}

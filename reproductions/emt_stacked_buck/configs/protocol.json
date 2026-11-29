@@ -1,0 +1,181 @@
+{
+  "key": "stacked_buck",
+  "doi": "10.1109/TPEL.2021.3131215",
+  "source_pages": [
+    2,
+    3,
+    4,
+    7,
+    8,
+    9
+  ],
+  "frozen_inputs": {
+    "upper_V": 30.0,
+    "lower_V": 15.0,
+    "load_ohm": 10.0,
+    "switch_Hz": 8000000.0,
+    "filter_L1_H": 8.55e-07,
+    "filter_C1_F": 8.8e-09,
+    "filter_L2_H": 7.58e-07,
+    "filter_C2_F": 3.4e-09,
+    "published_filter_cutoff_Hz": 3000000.0,
+    "steady_nominal_tests_V": [
+      7.5,
+      22.5
+    ],
+    "start_V": 8.0,
+    "command_high_V": 23.0,
+    "sine_mean_V": 15.0,
+    "sine_peak_V_assumed": 10.0,
+    "sine_Hz": 660000.0,
+    "trace_duration_s": 2.2e-05
+  },
+  "source_checks": [
+    {
+      "id": "low_high_rails_V",
+      "locator": "Fig. 6 and Fig. 18, PDF p.4,9",
+      "source": [
+        0.0,
+        15.0,
+        15.0,
+        30.0
+      ],
+      "atol": 0.15,
+      "basis": "V, rail minima and maxima for low/high operation",
+      "comparison_scope": "imposed condition, tracking or synthetic recovery"
+    },
+    {
+      "id": "quarter_power_boundary_W",
+      "locator": "Eqs. (4)–(5) and Fig. 15, PDF p.8",
+      "source": 22.5,
+      "atol": 0.01,
+      "basis": "W at 15 V across published 10 Ω",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "maximum_output_power_W",
+      "locator": "Eq. (5) and Fig. 15, PDF p.8",
+      "source": 90.0,
+      "atol": 0.01,
+      "basis": "W at 30 V into published 10 Ω, theoretical ceiling",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "filter_cutoff_MHz",
+      "locator": "Fig. 14, PDF p.7",
+      "source": 3.0,
+      "atol": 0.3,
+      "basis": "MHz, first −3 dB frequency of hardware component values",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "half_rail_peak_power_W",
+      "locator": "Fig. 15 and Eq. (4), PDF p.8",
+      "source": 22.5,
+      "atol": 0.35,
+      "basis": "W, maximum numerical average half-rail supply power in quasi-steady analytical branch",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    }
+  ],
+  "assumptions": [
+    "Fig. 5 and 6 stacked states are applied to the fourth-order Fig. 14 output network. Three discrete switch-node levels and power-supply currents are exposed.",
+    "Both DC supplies are stiff with no losses. Scope excludes the efficiency measurement, MOSFET capacitance and 64-QAM envelope source file. The Fig. 20 single-tone offset and frequency are published; 10 V amplitude is approximate."
+  ],
+  "frozen_utc": "2026-11-27T15:26:36.565911+00:00",
+  "columns": {
+    "low": [
+      "t_s",
+      "i_L1_A",
+      "v_C1_V",
+      "i_L2_A",
+      "v_output_V",
+      "requested_V",
+      "switch_node_V",
+      "rail_low_V",
+      "rail_high_V",
+      "upper_input_A",
+      "mid_input_A"
+    ],
+    "high": [
+      "t_s",
+      "i_L1_A",
+      "v_C1_V",
+      "i_L2_A",
+      "v_output_V",
+      "requested_V",
+      "switch_node_V",
+      "rail_low_V",
+      "rail_high_V",
+      "upper_input_A",
+      "mid_input_A"
+    ],
+    "step": [
+      "t_s",
+      "i_L1_A",
+      "v_C1_V",
+      "i_L2_A",
+      "v_output_V",
+      "requested_V",
+      "switch_node_V",
+      "rail_low_V",
+      "rail_high_V",
+      "upper_input_A",
+      "mid_input_A"
+    ],
+    "sine": [
+      "t_s",
+      "i_L1_A",
+      "v_C1_V",
+      "i_L2_A",
+      "v_output_V",
+      "requested_V",
+      "switch_node_V",
+      "rail_low_V",
+      "rail_high_V",
+      "upper_input_A",
+      "mid_input_A"
+    ],
+    "filter": [
+      "frequency_Hz",
+      "gain",
+      "phase_rad"
+    ],
+    "static_power": [
+      "vout_V",
+      "output_W",
+      "upper_rail_W",
+      "half_rail_W"
+    ]
+  },
+  "view": {
+    "xlabel": "Time (µs)",
+    "x_scale": 1000000.0,
+    "panels": [
+      [
+        "Switch node and output (V)",
+        [
+          [
+            "sine",
+            4,
+            "output"
+          ],
+          [
+            "sine",
+            5,
+            "requested"
+          ],
+          [
+            "sine",
+            6,
+            "switch node"
+          ]
+        ],
+        1.0
+      ]
+    ],
+    "log_x": false,
+    "spectrum": false,
+    "discrete": false,
+    "title": "Pulsewidth Modulated Three-Level Buck Converter Based on Stacking Switch-Cells for High Power Envelope Tracking Applications"
+  }
+}

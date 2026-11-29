@@ -1,0 +1,173 @@
+{
+  "doi": "10.1109/TPEL.2019.2962838",
+  "key": "dab_tps_mpc",
+  "source_pages": [
+    3,
+    4,
+    5,
+    10,
+    11
+  ],
+  "frozen_inputs": {
+    "f_sw_hz": 20000,
+    "L_H": 0.0003,
+    "R_ohm": 0.05,
+    "C1_F": 0.00038,
+    "C2_F": 0.00038,
+    "Lmag_H": 0.003,
+    "turns": 1.0,
+    "deadtime_s": 1.6e-06,
+    "V1": 300.0,
+    "rated_W": 1000.0,
+    "controlled_rated_V": 300.0
+  },
+  "source_checks": [
+    {
+      "id": "tps_tableII_mode_I",
+      "locator": "Fig. 2 and Tables I–II, PDF p.3–4",
+      "atol": 0.015,
+      "basis": "A, Table II direct formula vs ideal event integral",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "tps_tableII_mode_II",
+      "locator": "Fig. 2 and Tables I–II, PDF p.3–4",
+      "atol": 0.015,
+      "basis": "A, includes literal Table I branch and gate-definition branch",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "tps_tableII_mode_III",
+      "locator": "Fig. 2 and Tables I–II, PDF p.3–4",
+      "atol": 0.015,
+      "basis": "A, ideal switching event integration",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "tps_tableII_mode_IV",
+      "locator": "Fig. 2 and Tables I–II, PDF p.3–4",
+      "atol": 0.015,
+      "basis": "A, ideal switching event integration",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    }
+  ],
+  "assumptions": [
+    "Public Table IV hardware L/R/C and turns. Keep both DC capacitors and implement differential transformer leakage with current sign from input to output. Paper Table II assumes ideal switching and neglects resistance for its analytic current.",
+    "Finite deadtime effects use an explicitly labeled local voltage-direction branch; diode, IGBT switching and sensor dynamics are only available as data-sheet types. Closed-loop experimental traces with compensation need additional timing and current measurements."
+  ],
+  "mode_probes": [
+    [
+      0.8,
+      0.04
+    ],
+    [
+      0.8,
+      0.12
+    ],
+    [
+      1.2,
+      0.03
+    ],
+    [
+      1.2,
+      0.12
+    ],
+    [
+      0.8,
+      0.05
+    ],
+    [
+      0.8,
+      0.25
+    ],
+    [
+      1.2,
+      0.04166666666666666
+    ],
+    [
+      1.2,
+      0.25
+    ]
+  ],
+  "frozen_utc": "2026-11-27T15:12:33.140687+00:00",
+  "columns": {
+    "mode_I": [
+      "interval_start_s",
+      "interval_end_s",
+      "primary_bridge_pu",
+      "secondary_bridge_pu",
+      "i_start_A",
+      "i_end_A"
+    ],
+    "mode_II": [
+      "interval_start_s",
+      "interval_end_s",
+      "primary_bridge_pu",
+      "secondary_bridge_pu",
+      "i_start_A",
+      "i_end_A"
+    ],
+    "mode_III": [
+      "interval_start_s",
+      "interval_end_s",
+      "primary_bridge_pu",
+      "secondary_bridge_pu",
+      "i_start_A",
+      "i_end_A"
+    ],
+    "mode_IV": [
+      "interval_start_s",
+      "interval_end_s",
+      "primary_bridge_pu",
+      "secondary_bridge_pu",
+      "i_start_A",
+      "i_end_A"
+    ],
+    "two_capacitor_port_harness": [
+      "t_s",
+      "leakage_A",
+      "input_V",
+      "output_V",
+      "stored_energy_J",
+      "primary_bridge_pu",
+      "secondary_bridge_pu"
+    ]
+  },
+  "view": {
+    "xlabel": "Time (ms)",
+    "x_scale": 1000,
+    "panels": [
+      [
+        "DC-link voltage (V)",
+        [
+          [
+            "two_capacitor_port_harness",
+            2,
+            "input"
+          ],
+          [
+            "two_capacitor_port_harness",
+            3,
+            "output"
+          ]
+        ],
+        1
+      ],
+      [
+        "Leakage current (A)",
+        [
+          [
+            "two_capacitor_port_harness",
+            1,
+            "event endpoints"
+          ]
+        ],
+        1
+      ]
+    ],
+    "log_x": false,
+    "spectrum": false,
+    "discrete": false,
+    "title": "Moving Discretized Control Set–Model Predictive Control for Dual-Active Bridge With the Triple Phase Shift"
+  }
+}

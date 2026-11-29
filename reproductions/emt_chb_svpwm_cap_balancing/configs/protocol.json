@@ -1,0 +1,301 @@
+{
+  "key": "chb_svpwm_cap_balancing",
+  "doi": "10.1109/tie.2022.3158005",
+  "source_pages": [
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "frozen_inputs": {
+    "C_F": 0.0024,
+    "L_H": 0.001,
+    "R_ohm": 0.1,
+    "fs_Hz": 3333.0,
+    "Vtarget": 160.0,
+    "cell_initial_V": [
+      [
+        210.0,
+        200.0,
+        190.0
+      ],
+      [
+        215.0,
+        197.0,
+        185.0
+      ],
+      [
+        205.0,
+        198.0,
+        180.0
+      ]
+    ],
+    "instantaneous_currents_A": [
+      120.0,
+      -70.0,
+      -50.0
+    ],
+    "reference_angle_deg": [
+      20.0,
+      40.0
+    ],
+    "imbalance_scales": [
+      0.5,
+      1.0,
+      2.0
+    ],
+    "steps": 2000,
+    "state_atol_V": 0.18,
+    "native_charge_refine_V": 0.12,
+    "held_case_error_V": 15.0,
+    "selection_order": [
+      "zeroB",
+      "fullA",
+      "fullC"
+    ]
+  },
+  "source_checks": [
+    {
+      "id": "selected_voltage_vector_error",
+      "source": 0.0,
+      "atol": 1e-08,
+      "locator": "Eqs. (5)–(16), Figures 3–5",
+      "basis": "held-voltage space vector reconstruction",
+      "unit": "V",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "minimum_source_imbalance_regret",
+      "source": 0.0,
+      "atol": 1e-09,
+      "locator": "Eqs. (17)–(20)",
+      "basis": "selected imbalance cost relative to feasible candidates",
+      "unit": "V²",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    }
+  ],
+  "assumptions": [
+    "Build Fig. 1's seven-level three-phase CHB and Table I's 2.4 mF per cell with the published 0.1 ohm and 1 mH load from the Fig. 10 study.",
+    "Use the source's 160 V reference magnitude and the angles from Fig. 3. The individual starting capacitor voltages and current samples are declared tests for one carrier, with scaled initial imbalance.",
+    "Implement Fig. 4's three scenarios in the first three-level group. A negative solution duty switches to the lower voltage cell and opposite polarity. Evaluate charge based on current into the capacitor, opposite to the AC power exported by the bridge.",
+    "Over this single carrier, omit the unprinted front-end charging impedance and hold rectifiers disconnected. This confirms local vector selection and capacitor-voltage effect. It does not cover repeated multi-group scheduling or the coupled DAB experiment in Fig. 11."
+  ],
+  "frozen_utc": "2026-11-27T18:15:37.266721+00:00",
+  "columns": {
+    "angle20_u0.5_zeroB": [
+      "time_s",
+      "IA_A",
+      "IB_A",
+      "IC_A",
+      "Va_cap_V",
+      "Vb_cap_V",
+      "Vc_cap_V"
+    ],
+    "angle20_u0.5_fullA": [
+      "time_s",
+      "IA_A",
+      "IB_A",
+      "IC_A",
+      "Va_cap_V",
+      "Vb_cap_V",
+      "Vc_cap_V"
+    ],
+    "angle20_u0.5_fullC": [
+      "time_s",
+      "IA_A",
+      "IB_A",
+      "IC_A",
+      "Va_cap_V",
+      "Vb_cap_V",
+      "Vc_cap_V"
+    ],
+    "angle20_u1_zeroB": [
+      "time_s",
+      "IA_A",
+      "IB_A",
+      "IC_A",
+      "Va_cap_V",
+      "Vb_cap_V",
+      "Vc_cap_V"
+    ],
+    "angle20_u1_fullA": [
+      "time_s",
+      "IA_A",
+      "IB_A",
+      "IC_A",
+      "Va_cap_V",
+      "Vb_cap_V",
+      "Vc_cap_V"
+    ],
+    "angle20_u1_fullC": [
+      "time_s",
+      "IA_A",
+      "IB_A",
+      "IC_A",
+      "Va_cap_V",
+      "Vb_cap_V",
+      "Vc_cap_V"
+    ],
+    "angle20_u2_zeroB": [
+      "time_s",
+      "IA_A",
+      "IB_A",
+      "IC_A",
+      "Va_cap_V",
+      "Vb_cap_V",
+      "Vc_cap_V"
+    ],
+    "angle20_u2_fullA": [
+      "time_s",
+      "IA_A",
+      "IB_A",
+      "IC_A",
+      "Va_cap_V",
+      "Vb_cap_V",
+      "Vc_cap_V"
+    ],
+    "angle20_u2_fullC": [
+      "time_s",
+      "IA_A",
+      "IB_A",
+      "IC_A",
+      "Va_cap_V",
+      "Vb_cap_V",
+      "Vc_cap_V"
+    ],
+    "angle40_u0.5_zeroB": [
+      "time_s",
+      "IA_A",
+      "IB_A",
+      "IC_A",
+      "Va_cap_V",
+      "Vb_cap_V",
+      "Vc_cap_V"
+    ],
+    "angle40_u0.5_fullA": [
+      "time_s",
+      "IA_A",
+      "IB_A",
+      "IC_A",
+      "Va_cap_V",
+      "Vb_cap_V",
+      "Vc_cap_V"
+    ],
+    "angle40_u0.5_fullC": [
+      "time_s",
+      "IA_A",
+      "IB_A",
+      "IC_A",
+      "Va_cap_V",
+      "Vb_cap_V",
+      "Vc_cap_V"
+    ],
+    "angle40_u1_zeroB": [
+      "time_s",
+      "IA_A",
+      "IB_A",
+      "IC_A",
+      "Va_cap_V",
+      "Vb_cap_V",
+      "Vc_cap_V"
+    ],
+    "angle40_u1_fullA": [
+      "time_s",
+      "IA_A",
+      "IB_A",
+      "IC_A",
+      "Va_cap_V",
+      "Vb_cap_V",
+      "Vc_cap_V"
+    ],
+    "angle40_u1_fullC": [
+      "time_s",
+      "IA_A",
+      "IB_A",
+      "IC_A",
+      "Va_cap_V",
+      "Vb_cap_V",
+      "Vc_cap_V"
+    ],
+    "angle40_u2_zeroB": [
+      "time_s",
+      "IA_A",
+      "IB_A",
+      "IC_A",
+      "Va_cap_V",
+      "Vb_cap_V",
+      "Vc_cap_V"
+    ],
+    "angle40_u2_fullA": [
+      "time_s",
+      "IA_A",
+      "IB_A",
+      "IC_A",
+      "Va_cap_V",
+      "Vb_cap_V",
+      "Vc_cap_V"
+    ],
+    "angle40_u2_fullC": [
+      "time_s",
+      "IA_A",
+      "IB_A",
+      "IC_A",
+      "Va_cap_V",
+      "Vb_cap_V",
+      "Vc_cap_V"
+    ]
+  },
+  "view": {
+    "xlabel": "Time (µs)",
+    "x_scale": 1000000.0,
+    "panels": [
+      [
+        "Phase A current (A)",
+        [
+          [
+            "angle20_u1_zeroB",
+            1,
+            "zeroB"
+          ],
+          [
+            "angle20_u1_fullA",
+            1,
+            "fullA"
+          ],
+          [
+            "angle20_u1_fullC",
+            1,
+            "fullC"
+          ]
+        ],
+        1
+      ],
+      [
+        "Selected A-cell voltage (V)",
+        [
+          [
+            "angle20_u1_zeroB",
+            4,
+            "zeroB"
+          ],
+          [
+            "angle20_u1_fullA",
+            4,
+            "fullA"
+          ],
+          [
+            "angle20_u1_fullC",
+            4,
+            "fullC"
+          ]
+        ],
+        1
+      ]
+    ],
+    "log_x": false,
+    "spectrum": false,
+    "discrete": false,
+    "title": "Space Vector Pulsewidth Modulation Strategy for Multilevel Cascaded H-Bridge Inverter With DC-Link Voltage Balancing Ability"
+  }
+}

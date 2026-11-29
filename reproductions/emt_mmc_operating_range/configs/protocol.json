@@ -1,0 +1,193 @@
+{
+  "key": "mmc_operating_range",
+  "doi": "10.1109/tpwrd.2019.2908695",
+  "source_pages": [
+    2,
+    3,
+    4,
+    6,
+    7,
+    9
+  ],
+  "frozen_inputs": {
+    "Vgrid_rms_V": 335000.0,
+    "Vrail_V": 525000.0,
+    "Sbase_VA": 525000000.0,
+    "Narm": 589,
+    "Csm_F": 0.0092,
+    "Larm_H": 0.1021,
+    "Lgrid_H": 0.068,
+    "Rarm_ohm": 0.85,
+    "Rgrid_ohm": 0.85,
+    "cell_V": 1810,
+    "cell_peak_V": 2010,
+    "f_Hz": 50,
+    "native_dt_s": 5e-06,
+    "native_periods": 3,
+    "cases": [
+      {
+        "id": "rated_unity_pf",
+        "P_pu": 1,
+        "Q_pu": 0
+      },
+      {
+        "id": "half_reactive",
+        "P_pu": 0,
+        "Q_pu": 0.5
+      },
+      {
+        "id": "negative_active",
+        "P_pu": -0.8,
+        "Q_pu": 0
+      }
+    ],
+    "reactive_axis_pu": [
+      -1,
+      -0.5,
+      0,
+      0.5,
+      1
+    ],
+    "native_trajectory_atol": [
+      8,
+      8,
+      1400,
+      1400
+    ],
+    "native_kcl_atol_A": 1e-06
+  },
+  "source_checks": [
+    {
+      "id": "TableI_arm_energy",
+      "atol": 0.02,
+      "locator": "Table I and Eq. (21)",
+      "basis": "Rated balanced stack energy",
+      "unit": "MJ",
+      "source": 8.87,
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "TableII_cell_energy",
+      "atol": 0.02,
+      "locator": "Table II",
+      "basis": "From Table I Csm and nominal Vsm",
+      "unit": "kJ",
+      "source": 15.07,
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "TableI_voltage_ratio",
+      "atol": 0.015,
+      "locator": "Table I",
+      "basis": "Rail voltage divided by AC peak voltage",
+      "unit": "pu",
+      "source": 1.1,
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "TableI_stack_limit",
+      "atol": 0.01,
+      "locator": "Table I",
+      "basis": "589 times peak cell voltage",
+      "unit": "MV",
+      "source": 1.18,
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    }
+  ],
+  "assumptions": [
+    "Use the published per-arm equivalent of the 589 series capacitors. The physical inductor and resistance of each arm are separate. 335 kV is RMS because its peak reproduces the stated DC-to-AC ratio.",
+    "Solve the physical loop at 50 Hz as in the 20 ms traces of Fig. 4. AC circulating harmonics are zero in this reproducible conventional baseline. The numerical arm insertion uses measured equivalent capacitor voltage with the published bounds.",
+    "Use charge and physical loop equations at their original power levels. The horizon optimization and prescribed internal PLL/current-controller settings are outside the particular Fig. 1 bench."
+  ],
+  "frozen_utc": "2026-11-28T02:52:45.087484+00:00",
+  "columns": {
+    "rated_unity_pf": [
+      "time_s",
+      "grid_A",
+      "upper_A",
+      "lower_A",
+      "upper_inserted_V",
+      "lower_inserted_V",
+      "upper_stack_V",
+      "lower_stack_V",
+      "upper_insertion",
+      "lower_insertion"
+    ],
+    "half_reactive": [
+      "time_s",
+      "grid_A",
+      "upper_A",
+      "lower_A",
+      "upper_inserted_V",
+      "lower_inserted_V",
+      "upper_stack_V",
+      "lower_stack_V",
+      "upper_insertion",
+      "lower_insertion"
+    ],
+    "negative_active": [
+      "time_s",
+      "grid_A",
+      "upper_A",
+      "lower_A",
+      "upper_inserted_V",
+      "lower_inserted_V",
+      "upper_stack_V",
+      "lower_stack_V",
+      "upper_insertion",
+      "lower_insertion"
+    ]
+  },
+  "view": {
+    "xlabel": "Time (ms)",
+    "x_scale": 1000,
+    "panels": [
+      [
+        "Upper arm current (kA)",
+        [
+          [
+            "rated_unity_pf",
+            2,
+            "rated unity pf"
+          ],
+          [
+            "half_reactive",
+            2,
+            "half reactive"
+          ],
+          [
+            "negative_active",
+            2,
+            "negative active"
+          ]
+        ],
+        0.001
+      ],
+      [
+        "Upper stack voltage (kV)",
+        [
+          [
+            "rated_unity_pf",
+            6,
+            "rated unity pf"
+          ],
+          [
+            "half_reactive",
+            6,
+            "half reactive"
+          ],
+          [
+            "negative_active",
+            6,
+            "negative active"
+          ]
+        ],
+        0.001
+      ]
+    ],
+    "log_x": false,
+    "spectrum": false,
+    "discrete": false,
+    "title": "Operating Region Extension of a Modular Multilevel Converter Using Model Predictive Control: A Single Phase Analysis"
+  }
+}

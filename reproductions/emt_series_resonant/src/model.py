@@ -1,0 +1,1 @@
+from studies_small_topologies import series_study as study

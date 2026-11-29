@@ -1,0 +1,130 @@
+{
+  "key": "dab_current_ringing",
+  "doi": "10.1109/tie.2020.3040681",
+  "source_pages": [
+    4,
+    5,
+    6,
+    8,
+    9
+  ],
+  "frozen_inputs": {
+    "n": 3.5,
+    "CH": 7.7e-11,
+    "CL": 2.53e-10,
+    "CHL": 1.06e-10,
+    "CinH": 5.5e-12,
+    "CinL": 2.2e-11,
+    "Llk": 8e-06,
+    "Lh": 3.75e-05,
+    "Ll": 3.5e-06,
+    "Rth": 0.023,
+    "Rtf": 8500.0,
+    "Rh": 0.009,
+    "Rl": 0.0009,
+    "Rfh": 6500.0,
+    "Rfl": 800.0,
+    "cases": [
+      {
+        "id": "hv_peak",
+        "mode": "HV",
+        "f": 2000000.0
+      },
+      {
+        "id": "hv_valley",
+        "mode": "HV",
+        "f": 5000000.0
+      },
+      {
+        "id": "lv_peak",
+        "mode": "LV",
+        "f": 20000000.0
+      },
+      {
+        "id": "hv_reference",
+        "mode": "HV",
+        "f": 100000.0
+      },
+      {
+        "id": "lv_reference",
+        "mode": "LV",
+        "f": 100000.0
+      }
+    ],
+    "periods": 28,
+    "steps": 480,
+    "relative_atol": 0.006
+  },
+  "source_checks": [
+    {
+      "id": "hv_peak_Hz",
+      "atol": 650000.0,
+      "locator": "Fig. 12 and Sec. IV",
+      "basis": "First impedance peak, high-side external inductor",
+      "unit": "Hz",
+      "source": 2000000.0,
+      "comparison_scope": "reported output or trend at the listed conditions"
+    },
+    {
+      "id": "hv_valley_Hz",
+      "atol": 1300000.0,
+      "locator": "Fig. 12 and Sec. IV",
+      "basis": "First impedance valley, high-side external inductor",
+      "unit": "Hz",
+      "source": 5000000.0,
+      "comparison_scope": "reported output or trend at the listed conditions"
+    },
+    {
+      "id": "lv_peak_Hz",
+      "atol": 3000000.0,
+      "locator": "Fig. 12 and Sec. IV",
+      "basis": "First impedance peak, low-side external inductor",
+      "unit": "Hz",
+      "source": 20000000.0,
+      "comparison_scope": "reported output or trend at the listed conditions"
+    }
+  ],
+  "assumptions": [
+    "This is the source's two Table I reduced magnetic tank networks as measured from the LV port. Rated converter voltage is unnecessary for small-signal impedance. Switch slew, gate resistance and common-mode paths are distinct and out of scope.",
+    "The displayed resonance markers are approximate labels. Capacitor tolerance is scanned without altering the native comparison."
+  ],
+  "frozen_utc": "2026-11-28T03:29:52.576516+00:00",
+  "columns": {
+    "HV": [
+      "frequency_Hz",
+      "Z_mag_ohm",
+      "phase_deg"
+    ],
+    "LV": [
+      "frequency_Hz",
+      "Z_mag_ohm",
+      "phase_deg"
+    ]
+  },
+  "view": {
+    "xlabel": "Frequency (MHz)",
+    "x_scale": 1e-06,
+    "panels": [
+      [
+        "Tank impedance (ohm)",
+        [
+          [
+            "HV",
+            1,
+            "HV inductor"
+          ],
+          [
+            "LV",
+            1,
+            "LV inductor"
+          ]
+        ],
+        1.0
+      ]
+    ],
+    "log_x": true,
+    "spectrum": false,
+    "discrete": false,
+    "title": "Transformer Current Ringing in Dual Active Bridge Converters"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "doi": "10.1109/TIE.2017.2652406",
+  "source_claims": [
+    {
+      "id": "balanced_half_angles_deg",
+      "locator": "Eq. (17), Fig. 5(a), PDF p.4,6",
+      "source": [
+        60.0,
+        120.0
+      ],
+      "atol": 0.25,
+      "basis": "physical degrees",
+      "comparison_scope": "published model, equation, switching state or table-derived check",
+      "computed": [
+        60.0,
+        120.0
+      ],
+      "status": "within_tolerance"
+    },
+    {
+      "id": "frozen_phase_residual",
+      "locator": "Eqs. (18)–(19), PDF p.5",
+      "source": 0.0,
+      "atol": 1e-08,
+      "basis": "V, samplewise phase vector cancellation",
+      "source_kind": "printed_equation_invariant",
+      "comparison_scope": "published model, equation, switching state or table-derived check",
+      "computed": 1.7763568394002505e-14,
+      "status": "within_tolerance"
+    },
+    {
+      "id": "fixed_peak_sideband_pct",
+      "locator": "Figs. 6–7 and Section V, PDF p.6–8",
+      "source": 4.0,
+      "atol": 1.0,
+      "basis": "percentage points, tallest bar near 2 kHz",
+      "comparison_scope": "reported output or trend at the listed conditions",
+      "computed": 4.432688119007444,
+      "status": "within_tolerance"
+    },
+    {
+      "id": "variable_peak_sideband_pct",
+      "locator": "Figs. 6–7 and Section V, PDF p.6–8",
+      "source": 1.0,
+      "atol": 0.65,
+      "basis": "percentage points, tallest bar near 2 kHz",
+      "comparison_scope": "reported output or trend at the listed conditions",
+      "computed": 1.5469804982099544,
+      "status": "within_tolerance"
+    },
+    {
+      "id": "thd_variable_pct",
+      "locator": "Fig. 7(b), PDF p.7",
+      "source": [
+        1.65,
+        2.04,
+        2.51
+      ],
+      "atol": 0.9,
+      "basis": "percentage points, THD30, THD40, THD50",
+      "comparison_scope": "reported output or trend at the listed conditions",
+      "computed": [
+        0.9924592978830986,
+        2.066341736835104,
+        2.629799284957656
+      ],
+      "status": "within_tolerance"
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "key": "three_port_ripple",
+  "doi": "10.1109/tpel.2020.3007959",
+  "source_pages": [
+    3,
+    4,
+    5,
+    8,
+    9
+  ],
+  "frozen_inputs": {
+    "cases": [
+      {
+        "id": "stage1",
+        "D": 0.7,
+        "n_s": 4.0,
+        "n_t": 1.0,
+        "Cf": 0.00022,
+        "i_port0": 10.38,
+        "i_mag_mean": 13.66
+      },
+      {
+        "id": "stage2",
+        "D": 0.6,
+        "n_s": 3.0,
+        "n_t": 1.0,
+        "Cf": 0.0001,
+        "i_port0": 6.3,
+        "i_mag_mean": 6.3
+      },
+      {
+        "id": "aux_mismatch",
+        "D": 0.7,
+        "n_s": 4.0,
+        "n_t": 0.98,
+        "Cf": 0.00022,
+        "i_port0": 10.38,
+        "i_mag_mean": 13.66
+      }
+    ],
+    "Vi": 24.0,
+    "Lm": 0.00015,
+    "Lk": 1e-05,
+    "fs": 50000.0,
+    "steps": 1600,
+    "ripple_atol_A": 0.22,
+    "exact_tol_A": 0.015
+  },
+  "source_checks": [
+    {
+      "id": "gain_values_V",
+      "atol": 0.015,
+      "locator": "Eq. (4), (13)–(14), and Table IV",
+      "basis": "Ideal two high-port conversion voltages with the Table III duty ratios",
+      "unit": "V",
+      "source": [
+        304.0,
+        240.0
+      ],
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "switch_stress_V",
+      "atol": 0.015,
+      "locator": "Eq. (6), (17), and Table IV",
+      "basis": "Input switches blocking voltages",
+      "unit": "V",
+      "source": [
+        80.0,
+        60.0
+      ],
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "stage1",
+      "atol": 0.22,
+      "locator": "Eqs. (24)–(26), Fig. 10(b)",
+      "basis": "Nominal near-zero low-port current change over original on window",
+      "unit": "A",
+      "source": 0.0,
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "stage2",
+      "atol": 0.22,
+      "locator": "Eqs. (30)–(34), Fig. 11(b)",
+      "basis": "Nominal near-zero low-port current change over original on window",
+      "unit": "A",
+      "source": 0.0,
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    }
+  ],
+  "assumptions": [
+    "The study verifies the tertiary cancellation condition in the conducting on window, with the secondary winding open according to the original mode. Note the linear frequency-local quasi-static treatment of the two auxiliary capacitors in the source derivation.",
+    "The original switching frequency, on-times, magnetic turns, leakage and actual finite 220/100 µF capacitor values are preserved. The 2% turns perturbation is a separate control condition.",
+    "The original common source and the other power paths run outside the on-state window. Published full buck, boost and cross-stage regulation and efficiency are outside this submodel."
+  ],
+  "frozen_utc": "2026-11-28T03:53:47.961926+00:00",
+  "columns": {
+    "stage1": [
+      "time_s",
+      "i_source_A",
+      "i_m_A",
+      "v_C_F_V"
+    ],
+    "stage2": [
+      "time_s",
+      "i_source_A",
+      "i_m_A",
+      "v_C_F_V"
+    ],
+    "aux_mismatch": [
+      "time_s",
+      "i_source_A",
+      "i_m_A",
+      "v_C_F_V"
+    ]
+  },
+  "view": {
+    "xlabel": "Time (ms)",
+    "x_scale": 1000,
+    "panels": [
+      [
+        "Low-port current (A)",
+        [
+          [
+            "stage1",
+            1,
+            "stage1"
+          ],
+          [
+            "stage2",
+            1,
+            "stage2"
+          ],
+          [
+            "aux_mismatch",
+            1,
+            "aux_mismatch"
+          ]
+        ],
+        1.0
+      ]
+    ],
+    "log_x": false,
+    "spectrum": false,
+    "discrete": false,
+    "title": "Three-Port High Step-Up and High Step-Down DC-DC Converter With Zero Input Current Ripple"
+  }
+}

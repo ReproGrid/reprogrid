@@ -1,0 +1,221 @@
+{
+  "key": "fivephase_extended_pwm",
+  "doi": "10.1109/tpel.2020.3034170",
+  "source_pages": [
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "frozen_inputs": {
+    "Vdc_V": 100.0,
+    "Cdc_F": 0.0011,
+    "fc_Hz": 5000.0,
+    "R_fixture_ohm": 1.7,
+    "L_fixture_H": 0.411,
+    "MI": [
+      0.5,
+      0.57,
+      0.61
+    ],
+    "angles_deg": [
+      0.0,
+      18.0
+    ],
+    "steps": 1600,
+    "native_complex_atol_pu": 0.002,
+    "native_refinement_atol_pu": 0.001
+  },
+  "source_checks": [
+    {
+      "id": "linear_radius",
+      "source": 0.526,
+      "atol": 0.0005,
+      "locator": "Eq. (8)",
+      "basis": "5-phase fundamental disk without third subspace",
+      "unit": "pu",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "extended_radius",
+      "source": 0.616,
+      "atol": 0.0005,
+      "locator": "Eq. (29)",
+      "basis": "fundamental disk with third subspace compensation",
+      "unit": "pu",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "extended_fundamental_error",
+      "source": 0.0,
+      "atol": 1e-12,
+      "locator": "Eqs. (4), (9), (15)–(25)",
+      "basis": "maximum complex m1 error in declared test cases",
+      "unit": "pu",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    }
+  ],
+  "assumptions": [
+    "Keep Table III's 100 V, 5 kHz, five half bridges and 1100 uF capacitor. Use the Table II primary subspace stator resistance and inductance as a held electrical load fixture for the one-carrier voltage geometry.",
+    "Use the closest feasible m3 by solving all pairwise leg inequalities in Eq. (9). This is the geometric minimum-norm problem underlying the paper's closed form. Optimize m3 only, then calculate the common offset from Eq. (32).",
+    "Use the same voltage command with m3 set to zero and duty saturation for comparison. The carrier fixture excludes 1.6 microsecond device deadtime, motor state coupling and the experimental optical acquisition chain."
+  ],
+  "frozen_utc": "2026-11-27T18:29:41.687728+00:00",
+  "columns": {
+    "extended_0.5_0": [
+      "time_s",
+      "pole_A_V",
+      "pole_B_V",
+      "pole_C_V",
+      "pole_D_V",
+      "pole_E_V"
+    ],
+    "undistorted_clip_0.5_0": [
+      "time_s",
+      "pole_A_V",
+      "pole_B_V",
+      "pole_C_V",
+      "pole_D_V",
+      "pole_E_V"
+    ],
+    "extended_0.5_18": [
+      "time_s",
+      "pole_A_V",
+      "pole_B_V",
+      "pole_C_V",
+      "pole_D_V",
+      "pole_E_V"
+    ],
+    "undistorted_clip_0.5_18": [
+      "time_s",
+      "pole_A_V",
+      "pole_B_V",
+      "pole_C_V",
+      "pole_D_V",
+      "pole_E_V"
+    ],
+    "extended_0.57_0": [
+      "time_s",
+      "pole_A_V",
+      "pole_B_V",
+      "pole_C_V",
+      "pole_D_V",
+      "pole_E_V"
+    ],
+    "undistorted_clip_0.57_0": [
+      "time_s",
+      "pole_A_V",
+      "pole_B_V",
+      "pole_C_V",
+      "pole_D_V",
+      "pole_E_V"
+    ],
+    "extended_0.57_18": [
+      "time_s",
+      "pole_A_V",
+      "pole_B_V",
+      "pole_C_V",
+      "pole_D_V",
+      "pole_E_V"
+    ],
+    "undistorted_clip_0.57_18": [
+      "time_s",
+      "pole_A_V",
+      "pole_B_V",
+      "pole_C_V",
+      "pole_D_V",
+      "pole_E_V"
+    ],
+    "extended_0.61_0": [
+      "time_s",
+      "pole_A_V",
+      "pole_B_V",
+      "pole_C_V",
+      "pole_D_V",
+      "pole_E_V"
+    ],
+    "undistorted_clip_0.61_0": [
+      "time_s",
+      "pole_A_V",
+      "pole_B_V",
+      "pole_C_V",
+      "pole_D_V",
+      "pole_E_V"
+    ],
+    "extended_0.61_18": [
+      "time_s",
+      "pole_A_V",
+      "pole_B_V",
+      "pole_C_V",
+      "pole_D_V",
+      "pole_E_V"
+    ],
+    "undistorted_clip_0.61_18": [
+      "time_s",
+      "pole_A_V",
+      "pole_B_V",
+      "pole_C_V",
+      "pole_D_V",
+      "pole_E_V"
+    ]
+  },
+  "view": {
+    "xlabel": "Time (µs)",
+    "x_scale": 1000000.0,
+    "panels": [
+      [
+        "Pole A (V)",
+        [
+          [
+            "extended_0.61_18",
+            1,
+            "extended_0.61_18"
+          ],
+          [
+            "undistorted_clip_0.61_18",
+            1,
+            "undistorted_clip_0.61_18"
+          ]
+        ],
+        1
+      ],
+      [
+        "Pole B (V)",
+        [
+          [
+            "extended_0.61_18",
+            2,
+            "extended_0.61_18"
+          ],
+          [
+            "undistorted_clip_0.61_18",
+            2,
+            "undistorted_clip_0.61_18"
+          ]
+        ],
+        1
+      ],
+      [
+        "Pole C (V)",
+        [
+          [
+            "extended_0.61_18",
+            3,
+            "extended_0.61_18"
+          ],
+          [
+            "undistorted_clip_0.61_18",
+            3,
+            "undistorted_clip_0.61_18"
+          ]
+        ],
+        1
+      ]
+    ],
+    "log_x": false,
+    "spectrum": false,
+    "discrete": false,
+    "title": "Carrier-Based PWM Overmodulation Strategies for Five-Phase Inverters"
+  }
+}

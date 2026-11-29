@@ -1,0 +1,79 @@
+{
+  "key": "vsc_unified_ss",
+  "doi": "10.1109/tpel.2020.2965941",
+  "source_pages": [
+    10,
+    11,
+    12,
+    13
+  ],
+  "frozen_inputs": {
+    "Vdc": 600.0,
+    "V_ll": 126.0,
+    "f1": 50.0,
+    "L1": 0.001,
+    "L2": 0.011,
+    "R1": 0.0003,
+    "R2": 0.0033,
+    "C": 2e-05,
+    "Rc": 0.0005,
+    "Cdc": 0.0015,
+    "dt": 1e-06,
+    "duration": 0.105,
+    "step_V": 1.0,
+    "frequency_atol": 8.0
+  },
+  "source_checks": [
+    {
+      "id": "modal_shift_Hz",
+      "atol": 1e-06,
+      "locator": "Eq. (73a)",
+      "basis": "Imaginary frequency offset under positive rotating-frame translation",
+      "unit": "Hz",
+      "source": 50.0,
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "filter_mode_Hz",
+      "atol": 1e-06,
+      "locator": "Table I and Eqs. (73)–(74) at passive port boundary",
+      "basis": "Physical LCL mode at open control-loop ports, eigensystem vs time domain",
+      "unit": "Hz",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    }
+  ],
+  "assumptions": [
+    "The small-signal AC port fixture uses the original converter and weak-grid filter values. The converter and infinitesimal grid voltage are imposed boundary conditions. The DC capacitor and PLL/outer control contributions do not enter this passive boundary.",
+    "The native waveform verifies modal extraction and frequency translation. Published 37 Hz closed-loop instability and multi-loop damping figures require the complete active state-space implementation and are outside this circuit's scope."
+  ],
+  "frozen_utc": "2026-11-28T03:37:07.372727+00:00",
+  "columns": {
+    "open_port": [
+      "time_s",
+      "i1_A",
+      "vC_V",
+      "i2_A"
+    ]
+  },
+  "view": {
+    "xlabel": "Time (ms)",
+    "x_scale": 1000,
+    "panels": [
+      [
+        "Filter capacitor (V)",
+        [
+          [
+            "open_port",
+            2,
+            "physical resonance"
+          ]
+        ],
+        1.0
+      ]
+    ],
+    "log_x": false,
+    "spectrum": false,
+    "discrete": false,
+    "title": "Unified Modular State-Space Modeling of Grid-Connected Voltage-Source Converters"
+  }
+}

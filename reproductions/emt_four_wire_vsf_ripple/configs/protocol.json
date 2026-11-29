@@ -1,0 +1,132 @@
+{
+  "key": "four_wire_vsf_ripple",
+  "doi": "10.1109/tpel.2021.3089610",
+  "source_pages": [
+    2,
+    4,
+    5,
+    6,
+    7,
+    10
+  ],
+  "frozen_inputs": {
+    "Vdc_V": 100.0,
+    "Cdc_F": 0.002,
+    "R_ohm": 0.727,
+    "L_H": 0.00173,
+    "R_parallel_ohm": 6.6,
+    "C_parallel_F": 4.5e-05,
+    "f0_Hz": 50.0,
+    "fsw_Hz": 5100.0,
+    "floor_Hz": 1600.0,
+    "m_phase": [
+      0.3,
+      0.4,
+      0.5
+    ],
+    "stop_s": 0.04,
+    "dt_s": 5e-07,
+    "stride": 8,
+    "ripple_median_atol_A": 0.35,
+    "frequency_rtol": 0.025,
+    "max_refinement_A": 0.13
+  },
+  "source_checks": [
+    {
+      "id": "normalized_baseline_max",
+      "source": 0.5,
+      "atol": 1e-12,
+      "locator": "Eqs. (6)–(7)",
+      "basis": "maximum of the fixed-carrier ripple model",
+      "unit": "pu",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "optimal_ripple_nonlimited_range",
+      "source": 0.0,
+      "atol": 1e-10,
+      "locator": "Eq. (14), Fig. 11(a,b)",
+      "basis": "peak-to-peak envelope variation in unrestricted legs",
+      "unit": "A",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    }
+  ],
+  "assumptions": [
+    "Use the full Fig. 18 three-phase four-wire topology and Table II R-L plus parallel R-C load. The main circuit carries the actual midpoint and two 2 mF capacitors.",
+    "For the separate Eq. (14) test hold the split midpoint voltage, retaining the exact switched legs and load. Compute the three independent frequencies at m=0.3, 0.4 and 0.5. For the large-index leg limit the frequency deviation as in Eq. (20), with mean gain k=1.",
+    "Measure per-carrier ripple after removing the phase fundamental. The laboratory's transistor loss curve and efficiency comparison are outside this electrical-ripple experiment."
+  ],
+  "frozen_utc": "2026-11-27T18:27:32.494340+00:00",
+  "columns": {
+    "fixed": [
+      "time_s",
+      "IA_pp_A",
+      "IB_pp_A",
+      "IC_pp_A"
+    ],
+    "variable": [
+      "time_s",
+      "IA_pp_A",
+      "IB_pp_A",
+      "IC_pp_A"
+    ]
+  },
+  "view": {
+    "xlabel": "Time (ms)",
+    "x_scale": 1000,
+    "panels": [
+      [
+        "Phase A peak-to-peak ripple (A)",
+        [
+          [
+            "fixed",
+            1,
+            "fixed"
+          ],
+          [
+            "variable",
+            1,
+            "variable"
+          ]
+        ],
+        1
+      ],
+      [
+        "Phase B peak-to-peak ripple (A)",
+        [
+          [
+            "fixed",
+            2,
+            "fixed"
+          ],
+          [
+            "variable",
+            2,
+            "variable"
+          ]
+        ],
+        1
+      ],
+      [
+        "Phase C peak-to-peak ripple (A)",
+        [
+          [
+            "fixed",
+            3,
+            "fixed"
+          ],
+          [
+            "variable",
+            3,
+            "variable"
+          ]
+        ],
+        1
+      ]
+    ],
+    "log_x": false,
+    "spectrum": false,
+    "discrete": false,
+    "title": "Variable Switching Frequency PWM for Three-Phase Four-Wire Split-Capacitor Inverter Performance Enhancement"
+  }
+}

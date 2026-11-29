@@ -1,0 +1,271 @@
+{
+  "key": "mmc_circulant",
+  "doi": "10.1109/tpel.2021.3105122",
+  "source_pages": [
+    3,
+    4,
+    5,
+    10,
+    11,
+    12,
+    13,
+    15,
+    16
+  ],
+  "frozen_inputs": {
+    "cases": [
+      {
+        "id": "table_i_1",
+        "n": 5,
+        "levels": [
+          5,
+          4,
+          2,
+          1
+        ],
+        "rank": 5
+      },
+      {
+        "id": "table_i_2",
+        "n": 10,
+        "levels": [
+          10,
+          8,
+          4,
+          2
+        ],
+        "rank": 9
+      },
+      {
+        "id": "table_i_3",
+        "n": 6,
+        "levels": [
+          6,
+          5,
+          4
+        ],
+        "rank": 6
+      },
+      {
+        "id": "table_i_4",
+        "n": 6,
+        "levels": [
+          6,
+          4,
+          2
+        ],
+        "rank": 5
+      },
+      {
+        "id": "table_i_5",
+        "n": 6,
+        "levels": [
+          6,
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "rank": 6
+      },
+      {
+        "id": "table_i_6",
+        "n": 6,
+        "levels": [
+          6,
+          3,
+          0
+        ],
+        "rank": 4
+      }
+    ],
+    "bus": 800.0,
+    "Cdc": 2e-05,
+    "Csm": 6e-05,
+    "CL": 0.0024,
+    "Larm": 0.004,
+    "Lmag": 0.0608,
+    "Cr": 3.3e-07,
+    "turns": 0.3333333333333333,
+    "f": 4000.0,
+    "a": 4,
+    "load_assumed": 5.0,
+    "vo_initial": 20.0,
+    "step_per_cycle": 1000,
+    "cca_skew": 0.075,
+    "arm_R_assumed": 0.02
+  },
+  "source_checks": [
+    {
+      "id": "table_i_1",
+      "atol": 0,
+      "locator": "Table I, case 1",
+      "basis": "Numerical rank of the circulant switching-duty matrix",
+      "unit": "rank",
+      "source": 5,
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "table_i_2",
+      "atol": 0,
+      "locator": "Table I, case 2",
+      "basis": "Numerical rank of the circulant switching-duty matrix",
+      "unit": "rank",
+      "source": 9,
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "table_i_3",
+      "atol": 0,
+      "locator": "Table I, case 3",
+      "basis": "Numerical rank of the circulant switching-duty matrix",
+      "unit": "rank",
+      "source": 6,
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "table_i_4",
+      "atol": 0,
+      "locator": "Table I, case 4",
+      "basis": "Numerical rank of the circulant switching-duty matrix",
+      "unit": "rank",
+      "source": 5,
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "table_i_5",
+      "atol": 0,
+      "locator": "Table I, case 5",
+      "basis": "Numerical rank of the circulant switching-duty matrix",
+      "unit": "rank",
+      "source": 6,
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "table_i_6",
+      "atol": 0,
+      "locator": "Table I, case 6",
+      "basis": "Numerical rank of the circulant switching-duty matrix",
+      "unit": "rank",
+      "source": 4,
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "native_sw_rates",
+      "atol": 1e-07,
+      "locator": "Figs. 5–8 and 11–13",
+      "basis": "Upper-cell switching frequencies for four 6-cell Table I patterns",
+      "unit": "Hz",
+      "source": [
+        1333.3333333333333,
+        2666.6666666666665,
+        4000,
+        4000
+      ],
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    }
+  ],
+  "assumptions": [
+    "Table III 800 V, 4 kHz, and physical LLC components are used for the 6-cell fixtures. Cases 1–2 extrapolate the same component values to the 5- and 10-cell Table I patterns to exercise numerical ranks.",
+    "The published LLC rectifier's load is unavailable, so use an explicit 5 Ω and start its smoothing capacitor at the Table III minimum 20 V. Initial SM voltages use Eq. (zero-stage condition) Vdc/(n+m) with a deterministic ±7.5% spread, not measured laboratory voltages.",
+    "The single circulant window supports the rank claim and switching frequency. The long-term lab voltage-clustering magnitudes are not included. Gate dwell ratios are frozen and rank is independently challenged by varying them."
+  ],
+  "frozen_utc": "2026-11-28T03:24:43.202595+00:00",
+  "columns": {
+    "table_i_1": [
+      "time_s",
+      "g1",
+      "g2",
+      "g3",
+      "g4",
+      "g5"
+    ],
+    "table_i_2": [
+      "time_s",
+      "g1",
+      "g2",
+      "g3",
+      "g4",
+      "g5",
+      "g6",
+      "g7",
+      "g8",
+      "g9",
+      "g10"
+    ],
+    "table_i_3": [
+      "time_s",
+      "g1",
+      "g2",
+      "g3",
+      "g4",
+      "g5",
+      "g6"
+    ],
+    "table_i_4": [
+      "time_s",
+      "g1",
+      "g2",
+      "g3",
+      "g4",
+      "g5",
+      "g6"
+    ],
+    "table_i_5": [
+      "time_s",
+      "g1",
+      "g2",
+      "g3",
+      "g4",
+      "g5",
+      "g6"
+    ],
+    "table_i_6": [
+      "time_s",
+      "g1",
+      "g2",
+      "g3",
+      "g4",
+      "g5",
+      "g6"
+    ]
+  },
+  "view": {
+    "xlabel": "Time (ms)",
+    "x_scale": 1000,
+    "panels": [
+      [
+        "Circulant switch states",
+        [
+          [
+            "table_i_3",
+            1,
+            "Table I case 3"
+          ],
+          [
+            "table_i_4",
+            1,
+            "Table I case 4"
+          ],
+          [
+            "table_i_5",
+            1,
+            "Table I case 5"
+          ],
+          [
+            "table_i_6",
+            1,
+            "Table I case 6"
+          ]
+        ],
+        1.0
+      ]
+    ],
+    "log_x": false,
+    "spectrum": false,
+    "discrete": false,
+    "title": "Inherent SM Voltage Balance for Multilevel Circulant Modulation in Modular Multilevel DC-DC Converters"
+  }
+}

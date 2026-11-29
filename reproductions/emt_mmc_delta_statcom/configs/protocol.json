@@ -1,0 +1,167 @@
+{
+  "key": "mmc_delta_statcom",
+  "doi": "10.1109/TPWRD.2025.3606853",
+  "source_pages": [
+    2,
+    3,
+    5,
+    6,
+    7,
+    8
+  ],
+  "frozen_inputs": {
+    "Sb_VA": 300000000.0,
+    "Vll_RMS_V": 37500.0,
+    "Rphase_ohm": 0.094,
+    "Lphase_H": 0.003,
+    "Rarm_ohm": 0.009,
+    "Larm_H": 0.0015,
+    "f_Hz": 50.0,
+    "N": 3,
+    "Csm_F": 0.005,
+    "active_export_W": 150000000.0,
+    "transfer_AB_BC_pu": 0.4,
+    "transfer_AB_CA_pu": 0.0,
+    "step_s": 1e-06,
+    "duration_s": 0.04,
+    "stride": 4,
+    "ESS_energy_update_s": 4e-06,
+    "assumed_sm_Vref_ratio_to_vll_peak_per_module": 1.0,
+    "cap_base_sensitivity": [
+      0.9,
+      1.0,
+      1.1
+    ],
+    "power_refinement_atol_pu": 0.0002,
+    "cap_same_physics_atol_pu": 0.0006
+  },
+  "source_checks": [
+    {
+      "id": "A_active_current_pu",
+      "locator": "Fig. 6(b), Sec. VI-A",
+      "source": 0.5,
+      "atol": 0.001,
+      "basis": "Grid current independent of circulation",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "A_circulating_rms_pu",
+      "locator": "Fig. 6(a), Sec. VI-A",
+      "source": 0.0,
+      "atol": 0.0001,
+      "basis": "Balanced arms at no energy transfer",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "B_grid_rms_max_pu",
+      "locator": "Fig. 7(a,b), Sec. VI-B",
+      "source": 0.0,
+      "atol": 0.0001,
+      "basis": "Circulation with zero grid injection",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "B_transfer_pu",
+      "locator": "Eq. (36), Fig. 7(c), Sec. VI-B",
+      "source": [
+        0.4,
+        0.0
+      ],
+      "atol": 0.0002,
+      "basis": "P_ab-P_bc, P_ab-P_ca normalized by Sb",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    }
+  ],
+  "assumptions": [
+    "Use Fig. 2 averaged source topology, including both sets of R-L reactors, positive sequence grid, and the original delta branch orientation.",
+    "Nominal cell voltage is undeclared. Use peak line voltage / N for the independent Eq. (50) energy demonstration, and sweep 0.9/1.0/1.1 of that choice.",
+    "An ideal ESS offsets only average branch power. No switching, battery controller, transformer common mode or Case C sequence-priority logic is modeled."
+  ],
+  "frozen_utc": "2026-11-27T17:01:50.111776+00:00",
+  "columns": {
+    "A_export": [
+      "t_s",
+      "i_s_a_A",
+      "i_s_b_A",
+      "i_s_c_A",
+      "i_delta_ab_A",
+      "i_delta_bc_A",
+      "i_delta_ca_A",
+      "i_circ_A",
+      "v_sum_ab_pu",
+      "v_sum_bc_pu",
+      "v_sum_ca_pu"
+    ],
+    "B_swap": [
+      "t_s",
+      "i_s_a_A",
+      "i_s_b_A",
+      "i_s_c_A",
+      "i_delta_ab_A",
+      "i_delta_bc_A",
+      "i_delta_ca_A",
+      "i_circ_A",
+      "v_sum_ab_pu",
+      "v_sum_bc_pu",
+      "v_sum_ca_pu"
+    ]
+  },
+  "view": {
+    "xlabel": "Time (ms)",
+    "x_scale": 1000,
+    "panels": [
+      [
+        "A phase injected current (kA)",
+        [
+          [
+            "A_export",
+            1,
+            "A_export"
+          ],
+          [
+            "B_swap",
+            1,
+            "B_swap"
+          ]
+        ],
+        0.001
+      ],
+      [
+        "Circulating current (kA)",
+        [
+          [
+            "A_export",
+            7,
+            "A_export"
+          ],
+          [
+            "B_swap",
+            7,
+            "B_swap"
+          ]
+        ],
+        0.001
+      ],
+      [
+        "Sum capacitor voltage (pu)",
+        [
+          [
+            "A_export",
+            8,
+            "A_export"
+          ],
+          [
+            "B_swap",
+            8,
+            "B_swap"
+          ]
+        ],
+        1
+      ]
+    ],
+    "log_x": false,
+    "spectrum": false,
+    "discrete": false,
+    "title": "Analysis of a Delta Modular Multilevel Converter for E-STATCOM Applications"
+  }
+}

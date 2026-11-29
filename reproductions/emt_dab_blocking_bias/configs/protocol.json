@@ -1,0 +1,201 @@
+{
+  "key": "dab_blocking_bias",
+  "doi": "10.1109/tpel.2017.2746518",
+  "source_pages": [
+    3,
+    4,
+    5,
+    10,
+    12
+  ],
+  "frozen_inputs": {
+    "Vh_V": 200.0,
+    "turns": 3.5,
+    "L_H": 4e-05,
+    "fsw_Hz": 100000.0,
+    "Cbp_F": 8e-05,
+    "Cbs_F": 0.00015,
+    "steps_cycle": 2000,
+    "cycles": 2,
+    "bias_atol_V": 0.3,
+    "fundamental_atol_V": 0.6,
+    "edge_reference_atol_A": 0.25,
+    "step_atol_A": 0.045,
+    "printed_extrema_atol_A": 0.5,
+    "cases": [
+      {
+        "id": "unit_SPS_shift0.025",
+        "output_pu": 1,
+        "secondary_clamp": false,
+        "delay_pu": 0.025
+      },
+      {
+        "id": "unit_SPS_shift0.15",
+        "output_pu": 1,
+        "secondary_clamp": false,
+        "delay_pu": 0.15
+      },
+      {
+        "id": "double_bias_shift0.025",
+        "output_pu": 2,
+        "secondary_clamp": true,
+        "delay_pu": 0.025
+      },
+      {
+        "id": "double_bias_shift0.15",
+        "output_pu": 2,
+        "secondary_clamp": true,
+        "delay_pu": 0.15
+      },
+      {
+        "id": "mid_SPS_shift0.075",
+        "output_pu": 1.4,
+        "secondary_clamp": false,
+        "delay_pu": 0.075
+      },
+      {
+        "id": "mid_bias_shift0.075",
+        "output_pu": 1.4,
+        "secondary_clamp": true,
+        "delay_pu": 0.075
+      }
+    ]
+  },
+  "source_checks": [
+    {
+      "id": "secondary_block_bias_2pu",
+      "source": 57.142857142857146,
+      "atol": 0.3,
+      "locator": "Fig. 2(b), Table III",
+      "basis": "mean V_Cbs when V_l = 2 V_h/n",
+      "unit": "V",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "matched_transformer_voltage_peak",
+      "source": 57.142857142857146,
+      "atol": 0.6,
+      "locator": "Fig. 13, Table III",
+      "basis": "secondary square-wave level equivalence at 1 pu and 2 pu",
+      "unit": "V",
+      "comparison_scope": "imposed condition, tracking or synthetic recovery"
+    },
+    {
+      "id": "matched_link_wave_difference",
+      "source": 0.0,
+      "atol": 1e-09,
+      "locator": "Fig. 13(a,c) and (b,d)",
+      "basis": "pointwise primary-link current in equal effective ratio conditions",
+      "unit": "A",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    }
+  ],
+  "assumptions": [
+    "Build the Fig. 1(a) series leakage inductor, two blocking capacitor banks, 3.5:1 ideal transformer and both bridges with Table III parameters.",
+    "Run the Fig. 2(a) conventional mode and Fig. 2(b) clamped secondary D terminal. Initialize the physical secondary capacitor at the source's expected DC bias and the primary capacitor at zero. Both capacitors follow EMT charge dynamics.",
+    "The paper's Fig. 13 operating points are compared under the same declared phase shifts, since the precise commands are unprinted. The measured ZVS transients and efficiency curves depend on deadtime and device capacitances and are outside this ideal-bus benchmark."
+  ],
+  "frozen_utc": "2026-11-27T18:01:48.741626+00:00",
+  "columns": {
+    "unit_SPS_shift0.025": [
+      "time_s",
+      "secondary_bridge_V",
+      "blocking_capacitor_V",
+      "secondary_transformer_V",
+      "primary_leakage_current_A"
+    ],
+    "unit_SPS_shift0.15": [
+      "time_s",
+      "secondary_bridge_V",
+      "blocking_capacitor_V",
+      "secondary_transformer_V",
+      "primary_leakage_current_A"
+    ],
+    "double_bias_shift0.025": [
+      "time_s",
+      "secondary_bridge_V",
+      "blocking_capacitor_V",
+      "secondary_transformer_V",
+      "primary_leakage_current_A"
+    ],
+    "double_bias_shift0.15": [
+      "time_s",
+      "secondary_bridge_V",
+      "blocking_capacitor_V",
+      "secondary_transformer_V",
+      "primary_leakage_current_A"
+    ],
+    "mid_SPS_shift0.075": [
+      "time_s",
+      "secondary_bridge_V",
+      "blocking_capacitor_V",
+      "secondary_transformer_V",
+      "primary_leakage_current_A"
+    ],
+    "mid_bias_shift0.075": [
+      "time_s",
+      "secondary_bridge_V",
+      "blocking_capacitor_V",
+      "secondary_transformer_V",
+      "primary_leakage_current_A"
+    ]
+  },
+  "view": {
+    "xlabel": "Time (µs)",
+    "x_scale": 1000000.0,
+    "panels": [
+      [
+        "Bridge Vcd (V)",
+        [
+          [
+            "unit_SPS_shift0.15",
+            1,
+            "unit_SPS_shift0.15"
+          ],
+          [
+            "double_bias_shift0.15",
+            1,
+            "double_bias_shift0.15"
+          ]
+        ],
+        1
+      ],
+      [
+        "Transformer secondary (V)",
+        [
+          [
+            "unit_SPS_shift0.15",
+            3,
+            "unit_SPS_shift0.15"
+          ],
+          [
+            "double_bias_shift0.15",
+            3,
+            "double_bias_shift0.15"
+          ]
+        ],
+        1
+      ],
+      [
+        "Link current (A)",
+        [
+          [
+            "unit_SPS_shift0.15",
+            4,
+            "unit_SPS_shift0.15"
+          ],
+          [
+            "double_bias_shift0.15",
+            4,
+            "double_bias_shift0.15"
+          ]
+        ],
+        1
+      ]
+    ],
+    "log_x": false,
+    "spectrum": false,
+    "discrete": false,
+    "title": "A Dual Active Bridge Converter With an Extended High-Efficiency Range by DC Blocking Capacitor Voltage Control"
+  }
+}

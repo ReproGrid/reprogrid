@@ -1,0 +1,136 @@
+{
+  "key": "machine_loadflow",
+  "doi": "10.1109/TPWRS.2017.2721547",
+  "source_pages": [
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "frozen_inputs": {
+    "rated_voltage_ll_rms_V": 480.0,
+    "Sbase_VA": 1200000.0,
+    "freq_Hz": 60.0,
+    "input_target_W": 1000000.0,
+    "stator_R_pu": 0.0053,
+    "stator_X_pu": 0.106,
+    "rotor_R_pu": 0.007,
+    "rotor_X_pu": 0.12,
+    "mag_X_pu": 4.0,
+    "BUS2LV_voltage_magnitudes_V": [
+      253.0,
+      268.0,
+      265.0
+    ],
+    "BUS2LV_voltage_angles_deg": [
+      -39.2,
+      -157.8,
+      85.05
+    ],
+    "phase_voltage_rounding_probe_V": 1.0,
+    "dt_s": 2e-05,
+    "duration_s": 0.1
+  },
+  "source_checks": [
+    {
+      "id": "slip",
+      "locator": "Case 1 results, PDF p.4",
+      "atol": 3.5e-05,
+      "basis": "positive-sequence slip p.u.",
+      "source": 0.00727434,
+      "comparison_scope": "reported output or trend at the listed conditions"
+    },
+    {
+      "id": "positive_negative_current_A",
+      "locator": "Table II, PDF p.5",
+      "atol": 3.5,
+      "basis": "A RMS, zero-sequence excluded by topology",
+      "source": [
+        1416.2,
+        80.4
+      ],
+      "comparison_scope": "reported output or trend at the listed conditions"
+    },
+    {
+      "id": "Q_kvar",
+      "locator": "Case 1 and Table III operating point, PDF p.5",
+      "atol": 5.0,
+      "basis": "inductive kvar at local machine input",
+      "source": 490.0,
+      "comparison_scope": "reported output or trend at the listed conditions"
+    },
+    {
+      "id": "EMT_mean_P_kW",
+      "locator": "Case 3 and Fig. 7, PDF p.6–7",
+      "atol": 4.0,
+      "basis": "kW in settled time-domain branch",
+      "source": 1000.0,
+      "comparison_scope": "imposed condition, tracking or synthetic recovery"
+    }
+  ],
+  "assumptions": [
+    "Use the published Case 1 rounded BUS2LV RMS phasors of Table III as the terminal boundary. The local machine is the case-I 1200 kVA single cage. No zero-sequence path.",
+    "Table I omits a finite core loss branch and cage factors. Use open core-loss resistance and zero cage modifiers for this steady-speed time window. Scan phasor rounding and stator/rotor resistance separately.",
+    "Rotor speed is fixed at solved load-flow value for the steady initialization test. Mechanical inertia, network power-flow solve and large distribution network are outside this local EMT benchmark."
+  ],
+  "frozen_utc": "2026-11-27T15:37:36.616691+00:00",
+  "columns": {
+    "time": [
+      "t_s",
+      "ia_A",
+      "ib_A",
+      "ic_A",
+      "P_W",
+      "Q_var",
+      "rotor_flux_Wb"
+    ]
+  },
+  "view": {
+    "xlabel": "Time (ms)",
+    "x_scale": 1000,
+    "panels": [
+      [
+        "Stator currents (A)",
+        [
+          [
+            "time",
+            1,
+            "phase a"
+          ],
+          [
+            "time",
+            2,
+            "phase b"
+          ],
+          [
+            "time",
+            3,
+            "phase c"
+          ]
+        ],
+        1
+      ],
+      [
+        "Instantaneous power (kW)",
+        [
+          [
+            "time",
+            4,
+            "P"
+          ],
+          [
+            "time",
+            5,
+            "Q"
+          ]
+        ],
+        0.001
+      ]
+    ],
+    "log_x": false,
+    "spectrum": false,
+    "discrete": false,
+    "title": "Multiphase Load-Flow Solution and Initialization of Induction Machines"
+  }
+}

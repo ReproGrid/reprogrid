@@ -1,0 +1,107 @@
+{
+  "key": "mmc_psswm",
+  "doi": "10.1109/tpel.2018.2885278",
+  "source_pages": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "frozen_inputs": {
+    "Vdc": 250.0,
+    "Pnom": 2000.0,
+    "N": 4,
+    "C": 2e-05,
+    "Ldc": 0.0001,
+    "Lac": 2.5e-05,
+    "fc": 40000.0,
+    "f": 10000.0,
+    "M": 0.8,
+    "d": 0.025,
+    "R": 31.25,
+    "steps_per_carrier": 480,
+    "raw_voltage_atol": 8.0,
+    "refine_voltage_atol": 4.0,
+    "frequency_tolerance": 1000.0
+  },
+  "source_checks": [
+    {
+      "id": "ac_steps_pu",
+      "atol": 0,
+      "locator": "Fig. 5(a) and the paragraph immediately above it",
+      "basis": "Observed high-half differential levels, normalized by Vdc/4",
+      "unit": "Vc",
+      "source": [
+        2,
+        3,
+        4
+      ],
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "ripple_Hz",
+      "atol": 1000,
+      "locator": "Sec. III and Fig. 5(a)",
+      "basis": "Ripple pulse rate within a square-wave half cycle",
+      "unit": "Hz",
+      "source": 160000,
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    }
+  ],
+  "assumptions": [
+    "The four-cell-per-arm prototype uses the stated 250 V and 2 kW rating. The exact RL load branch is unavailable; R=Vdc²/Pnom and the AC reactor uses Table II 25 µH. This is a rated resistive-load assumption with alternate R, M and carrier offset probes.",
+    "Square-wave magnitude 0.8 and offset 0.025 are read approximately from Fig. 2(a) and remain fixed in the native baseline. They are not adjusted against Fig. 5. Carrier alignment is part of the sensitivity.",
+    "The 1:1 arm winding coupling is modeled as ideal with the published magnetizing inductance in each leg. The leakage and semiconductor capacitance are unspecified. Ideal discrete ripple pulse rate is distinct from the dc choke's predicted 2Nfc ripple.",
+    "The verified comparison covers the single MMC stage. The phase and regulation settings of the two-stage prototype are not disclosed."
+  ],
+  "frozen_utc": "2026-11-28T03:19:14.535107+00:00",
+  "columns": {
+    "rated": [
+      "time_s",
+      "iac_A",
+      "vab_V",
+      "idc_A",
+      "vAU_V",
+      "vAL_V",
+      "vBU_V",
+      "vBL_V"
+    ]
+  },
+  "view": {
+    "xlabel": "Time (ms)",
+    "x_scale": 1000,
+    "panels": [
+      [
+        "Differential AC voltage (V)",
+        [
+          [
+            "rated",
+            2,
+            "four cells / arm"
+          ]
+        ],
+        1.0
+      ],
+      [
+        "AC and DC current (A)",
+        [
+          [
+            "rated",
+            1,
+            "AC"
+          ],
+          [
+            "rated",
+            3,
+            "DC"
+          ]
+        ],
+        1.0
+      ]
+    ],
+    "log_x": false,
+    "spectrum": false,
+    "discrete": false,
+    "title": "A Phase-Shifted Square Wave Modulation (PS-SWM) for Modular Multilevel Converter (MMC) and DC Transformer for Medium Voltage Applications"
+  }
+}

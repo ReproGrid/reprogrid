@@ -1,0 +1,196 @@
+{
+  "doi": "10.1109/tpel.2020.2974156",
+  "key": "pwm_dc_ripple_spectrum",
+  "source_pages": [
+    3,
+    4,
+    5,
+    6
+  ],
+  "frozen_inputs": {
+    "Vdc_base_pu": 1.0,
+    "f_Hz": 50.0,
+    "carrier_ratio": 50,
+    "normalized_load_R_ohm_assumed": 10.0,
+    "switch_step_s": 5e-07,
+    "native_step_s": 2e-06,
+    "configurations": [
+      {
+        "id": "flat",
+        "M": 0.85,
+        "ripple": []
+      },
+      {
+        "id": "third",
+        "M": 0.85,
+        "ripple": [
+          [
+            3,
+            0.25,
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "fourth",
+        "M": 0.85,
+        "ripple": [
+          [
+            4,
+            0.25,
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "multi",
+        "M": 0.9,
+        "ripple": [
+          [
+            1,
+            0.25,
+            0.5235987755982988
+          ],
+          [
+            2,
+            0.1,
+            1.0471975511965976
+          ],
+          [
+            6,
+            0.1,
+            -1.5707963267948966
+          ]
+        ]
+      }
+    ],
+    "orders": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      48,
+      49,
+      50,
+      51,
+      52,
+      99,
+      101
+    ],
+    "native_base_atol_pu": 0.004,
+    "native_sideband_atol_pu": 0.0075
+  },
+  "source_checks": [
+    {
+      "id": "flat_DC_and_fundamental",
+      "source": [
+        0.5,
+        0.425
+      ],
+      "atol": 0.0007,
+      "locator": "Eq. (2) and Fig. 2(a), PDF p.3–4",
+      "basis": "p.u. output DC and fundamental peak amplitude",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "third_ripple_baseband",
+      "source": [
+        0.053125,
+        0.125,
+        0.053125
+      ],
+      "atol": 0.0008,
+      "locator": "Eq. (8b) and Fig. 2(b), PDF p.4",
+      "basis": "p.u. peak harmonic orders 2/3/4",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "fourth_ripple_baseband",
+      "source": [
+        0.053125,
+        0.125,
+        0.053125
+      ],
+      "atol": 0.0008,
+      "locator": "Eq. (8b) and Fig. 2(c), PDF p.4",
+      "basis": "p.u. peak harmonic orders 3/4/5",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "Eq7_fourier_coefficients",
+      "atol": 0.0017,
+      "locator": "Eqs. (4), (6)–(8) and Fig. 4, PDF p.3–5",
+      "basis": "direct switching versus paper integrals, all declared orders",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    }
+  ],
+  "assumptions": [
+    "Use the exact normalized ripple magnitude, modulation index and carrier ratio printed for Figs. 2 and 4. For the normalized source, set 1 p.u. to 1 V and choose the 50 Hz reference.",
+    "The circuit is the actual Fig. 1 half bridge with independent DC plus series AC components supplying the rippled bus. A passive 10 Ω terminal resistor only gives a current path.",
+    "Measure one steady periodic cycle. The double Fourier coefficients are integrated independently with the full complex conjugate symmetry. The MMC arm-current loop and module capacitances belong to the later section and are not implicit in this fixture."
+  ],
+  "frozen_utc": "2026-11-27T16:18:29.207141+00:00",
+  "columns": {
+    "flat": [
+      "t_s",
+      "vdc_pu",
+      "pole_pu"
+    ],
+    "third": [
+      "t_s",
+      "vdc_pu",
+      "pole_pu"
+    ],
+    "fourth": [
+      "t_s",
+      "vdc_pu",
+      "pole_pu"
+    ],
+    "multi": [
+      "t_s",
+      "vdc_pu",
+      "pole_pu"
+    ]
+  },
+  "view": {
+    "xlabel": "Time (ms)",
+    "x_scale": 1000,
+    "panels": [
+      [
+        "DC-side voltage (p.u.)",
+        [
+          [
+            "flat",
+            1,
+            "ideal"
+          ],
+          [
+            "multi",
+            1,
+            "ripple"
+          ]
+        ],
+        1.0
+      ],
+      [
+        "Switch node voltage (p.u.)",
+        [
+          [
+            "multi",
+            2,
+            "nonideal source"
+          ]
+        ],
+        1.0
+      ]
+    ],
+    "log_x": false,
+    "spectrum": false,
+    "discrete": false,
+    "title": "Theoretical Harmonic Spectra of PWM Waveforms Including DC Bus Voltage Ripple—Application to a Low-Capacitance Modular Multilevel Converter"
+  }
+}

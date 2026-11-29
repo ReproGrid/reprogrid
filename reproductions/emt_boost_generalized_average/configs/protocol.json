@@ -1,0 +1,138 @@
+{
+  "doi": "10.1109/tpel.2024.3450712",
+  "key": "boost_generalized_average",
+  "source_pages": [
+    4,
+    8,
+    11
+  ],
+  "frozen_inputs": {
+    "Vg_V": 24.0,
+    "L_H": 3.3e-05,
+    "f_carrier_Hz": 100000.0,
+    "D": 0.5,
+    "sideband_order": 49,
+    "R_ohm": [
+      25.0,
+      100.0
+    ],
+    "C_F": [
+      9e-07,
+      7e-07
+    ],
+    "probe_Hz": [
+      10000.0,
+      150000.0
+    ],
+    "probe_duty": 0.01,
+    "duration_s": 0.001,
+    "dt_s": 5e-08,
+    "native_mean_voltage_tolerance_V": 1.5,
+    "native_CCM_min_i_threshold_A": 0.15
+  },
+  "source_checks": [
+    {
+      "id": "mean_steady_DC_voltage",
+      "source": [
+        48.0,
+        60.0
+      ],
+      "atol": 1.5,
+      "locator": "Section V-D and Table 3, PDF p.8",
+      "basis": "means at continuous and discontinuous conduction",
+      "comparison_scope": "reported output or trend at the listed conditions"
+    },
+    {
+      "id": "has_nonconduction_interval",
+      "source": [
+        0,
+        1
+      ],
+      "atol": 0.0,
+      "locator": "Fig. 7 and description in Section V-D, PDF p.8–9",
+      "basis": "0: CCM; 1: DCM",
+      "comparison_scope": "reported output or trend at the listed conditions"
+    },
+    {
+      "id": "DC_CCM_harmonic_balance",
+      "atol": 0.6,
+      "locator": "Eq. (67), PDF p.8",
+      "basis": "V, 49 sidebands vs switched mean at identical parameters",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    }
+  ],
+  "assumptions": [
+    "Fig. 6 and Table 3 provide the complete simple power stage. Use measured bias-dependent capacitances. CCM uses synchronous output-side current; disable that switch and keep a unidirectional diode in DCM.",
+    "Eq. (67) harmonic balance takes the primary PWM pulse centered at zero. Use 49 sidebands in both directions and scan truncation. The two frequency probes reproduce the declared injected frequencies only. The full hardware 1–180 kHz sweep and timing of the source signal generator are not assumed.",
+    "Waveforms start at the calculated ideal steady voltage and current. Analytical steady operating point initializes each mode and is not used to fit the outputs."
+  ],
+  "frozen_utc": "2026-11-27T16:24:24.795103+00:00",
+  "columns": {
+    "CCM": [
+      "t_s",
+      "iL_A",
+      "vo_V",
+      "duty"
+    ],
+    "DCM": [
+      "t_s",
+      "iL_A",
+      "vo_V",
+      "duty"
+    ],
+    "CCM_probe": [
+      "t_s",
+      "iL_A",
+      "vo_V",
+      "duty"
+    ],
+    "DCM_probe": [
+      "t_s",
+      "iL_A",
+      "vo_V",
+      "duty"
+    ]
+  },
+  "view": {
+    "xlabel": "Time (ms)",
+    "x_scale": 1000,
+    "panels": [
+      [
+        "Boost inductor current (A)",
+        [
+          [
+            "CCM",
+            1,
+            "CCM"
+          ],
+          [
+            "DCM",
+            1,
+            "DCM"
+          ]
+        ],
+        1.0
+      ],
+      [
+        "Boost output voltage (V)",
+        [
+          [
+            "CCM",
+            2,
+            "CCM"
+          ],
+          [
+            "DCM",
+            2,
+            "DCM"
+          ]
+        ],
+        1.0
+      ]
+    ],
+    "log_x": false,
+    "spectrum": false,
+    "discrete": false,
+    "title": "High-Order Generalized Averaging Method for Power Electronics Modeling From DC to Above Half the Switching Frequency"
+  }
+}

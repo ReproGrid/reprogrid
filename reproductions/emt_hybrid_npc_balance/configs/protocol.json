@@ -1,0 +1,154 @@
+{
+  "key": "hybrid_npc_balance",
+  "doi": "10.1109/tie.2023.3321999",
+  "source_pages": [
+    3,
+    4,
+    5,
+    6
+  ],
+  "frozen_inputs": {
+    "dc_V": 400.0,
+    "C_F": 0.0005,
+    "R_ohm": 20.0,
+    "L_H": 0.02,
+    "fsw_Hz": 3300.0,
+    "f0_Hz": 50.0,
+    "m": 0.5,
+    "angle_deg_assumed": 37.0,
+    "steps_half": 1500,
+    "case_table": [
+      {
+        "phases": 3,
+        "initial_difference_V": -8.0
+      },
+      {
+        "phases": 3,
+        "initial_difference_V": 2.0
+      },
+      {
+        "phases": 5,
+        "initial_difference_V": -8.0
+      },
+      {
+        "phases": 5,
+        "initial_difference_V": 2.0
+      }
+    ],
+    "midpoint_atol_V": 0.2,
+    "avg_pole_atol_V": 2.0,
+    "paired_refine_atol_V": 0.35
+  },
+  "source_checks": [
+    {
+      "id": "preserved_average_pole_delta",
+      "source": 0.0,
+      "atol": 1e-10,
+      "locator": "Eq. (22)",
+      "basis": "maximum phase error at held capacitor voltages",
+      "unit": "V",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "balanced_charge_residual_C",
+      "source": 0.0,
+      "atol": 1e-13,
+      "locator": "Eqs. (13)–(21)",
+      "basis": "delivered minus requested or feasible clipped neutral charge",
+      "unit": "C",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    }
+  ],
+  "assumptions": [
+    "Use the Table I load and two physical 500 uF capacitors with a floating midpoint and stiff 400 V outer rails.",
+    "Use min–max injection, a zero initial duration of the optional (111) vector and Fig. 6 three-level sequencing. The symmetric half carrier is 1/(2 f_sw). Test at a declared 37 degree angle in the paper's m=0.5 mode, with both imbalance signs.",
+    "Initial phase currents are derived from the published R–L load in balanced sinusoidal steady state. The duty calculation uses held initial currents. Finite current change and midpoint movement during the actual half-carrier are included in the native run.",
+    "Check optional zero-vector reordering separately from the balancing calculation by holding it disabled. The rectifier/autotransformer impedance and laboratory waveforms are outside the frozen-rail bench.",
+    "The workbench uses min(t2*(Uup+Ulow)/Ulow, t0*(Uup+Ulow)/Uup) as the maximum added middle-level duration. The printed equal-shortening approximation and its imbalance sweep are retained separately."
+  ],
+  "frozen_utc": "2026-11-27T17:44:33.893692+00:00",
+  "columns": {
+    "phase3_dv-8": [
+      "time_s",
+      "neutral_current_A",
+      "bus_difference_V"
+    ],
+    "phase3_dv2": [
+      "time_s",
+      "neutral_current_A",
+      "bus_difference_V"
+    ],
+    "phase5_dv-8": [
+      "time_s",
+      "neutral_current_A",
+      "bus_difference_V"
+    ],
+    "phase5_dv2": [
+      "time_s",
+      "neutral_current_A",
+      "bus_difference_V"
+    ]
+  },
+  "view": {
+    "xlabel": "Time (ms)",
+    "x_scale": 1000,
+    "panels": [
+      [
+        "Neutral current (A)",
+        [
+          [
+            "phase3_dv-8",
+            1,
+            "phase3_dv-8"
+          ],
+          [
+            "phase3_dv2",
+            1,
+            "phase3_dv2"
+          ],
+          [
+            "phase5_dv-8",
+            1,
+            "phase5_dv-8"
+          ],
+          [
+            "phase5_dv2",
+            1,
+            "phase5_dv2"
+          ]
+        ],
+        1
+      ],
+      [
+        "Upper minus lower (V)",
+        [
+          [
+            "phase3_dv-8",
+            2,
+            "phase3_dv-8"
+          ],
+          [
+            "phase3_dv2",
+            2,
+            "phase3_dv2"
+          ],
+          [
+            "phase5_dv-8",
+            2,
+            "phase5_dv-8"
+          ],
+          [
+            "phase5_dv2",
+            2,
+            "phase5_dv2"
+          ]
+        ],
+        1
+      ]
+    ],
+    "log_x": false,
+    "spectrum": false,
+    "discrete": false,
+    "title": "Hybridized PWM Strategy for Three- and Multiphase Three-Level NPC Inverters"
+  }
+}

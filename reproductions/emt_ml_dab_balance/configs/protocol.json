@@ -1,0 +1,304 @@
+{
+  "key": "ml_dab_balance",
+  "doi": "10.1109/tie.2019.2910035",
+  "source_pages": [
+    2,
+    3,
+    4,
+    7,
+    8
+  ],
+  "frozen_inputs": {
+    "cases": [
+      {
+        "id": "fig9",
+        "fig": "Fig. 9",
+        "Va": 180,
+        "Vb": 160,
+        "fs": 10000,
+        "phase": 25,
+        "a": [
+          15,
+          37.8,
+          75
+        ],
+        "b": [
+          15,
+          37.8,
+          75
+        ],
+        "Ca": 0.0001,
+        "Cb": 0.0001,
+        "R": 120
+      },
+      {
+        "id": "fig10",
+        "fig": "Fig. 10",
+        "Va": 160,
+        "Vb": 200,
+        "fs": 20000,
+        "phase": 15,
+        "a": [
+          72,
+          75.2,
+          79.3,
+          87
+        ],
+        "b": [
+          45,
+          53.5,
+          64.4,
+          87
+        ],
+        "Ca": 0.0001,
+        "Cb": 0.0001,
+        "R": 271
+      },
+      {
+        "id": "fig11_i",
+        "fig": "Fig. 11(I)",
+        "Va": 100,
+        "Vb": 100,
+        "fs": 25000,
+        "phase": 20,
+        "a": [
+          83.7,
+          90
+        ],
+        "b": [
+          90
+        ],
+        "Ca": 0.0001,
+        "Cb": 3.5e-05,
+        "R": 151.9
+      },
+      {
+        "id": "fig11_ii",
+        "fig": "Fig. 11(II)",
+        "Va": 180,
+        "Vb": 120,
+        "fs": 25000,
+        "phase": 20,
+        "a": [
+          24.8,
+          45.1,
+          86
+        ],
+        "b": [
+          73.4
+        ],
+        "Ca": 0.0001,
+        "Cb": 3.5e-05,
+        "R": 170.3
+      },
+      {
+        "id": "fig11_iii",
+        "fig": "Fig. 11(III)",
+        "Va": 180,
+        "Vb": 120,
+        "fs": 25000,
+        "phase": 60,
+        "a": [
+          74.4,
+          76.1,
+          78
+        ],
+        "b": [
+          83.7,
+          90
+        ],
+        "Ca": 0.0001,
+        "Cb": 0.0001,
+        "R": 46.3
+      }
+    ],
+    "L": 0.0003,
+    "turns": 1,
+    "source_R": 0.01,
+    "steps": 8000,
+    "native_atol": [
+      0.055,
+      0.15,
+      0.15,
+      0.35
+    ],
+    "refine_atol": [
+      0.025,
+      0.08,
+      0.08,
+      0.2
+    ]
+  },
+  "source_checks": [
+    {
+      "id": "fig9",
+      "atol": [
+        0.55,
+        2,
+        3
+      ],
+      "locator": "Fig. 9(a) and Table II",
+      "basis": "Vector current amplitude from half peak-to-peak, stated DC terminal voltage, DC load power implied by the table",
+      "unit": "A, V, W",
+      "source": [
+        3.9979346666529536,
+        160,
+        213.33333333333334
+      ],
+      "comparison_scope": "mixed vector: plotted current, imposed terminal voltage and load power balance"
+    },
+    {
+      "id": "fig10",
+      "atol": [
+        0.55,
+        2,
+        3
+      ],
+      "locator": "Fig. 10(a) and Table II",
+      "basis": "Vector current amplitude from half peak-to-peak, stated DC terminal voltage, DC load power implied by the table",
+      "unit": "A, V, W",
+      "source": [
+        1.9502039660109765,
+        200,
+        147.60147601476015
+      ],
+      "comparison_scope": "mixed vector: plotted current, imposed terminal voltage and load power balance"
+    },
+    {
+      "id": "fig11_i",
+      "atol": [
+        0.55,
+        2,
+        3
+      ],
+      "locator": "Fig. 11(I)(a) and Table II",
+      "basis": "Vector current amplitude from half peak-to-peak, stated DC terminal voltage, DC load power implied by the table",
+      "unit": "A, V, W",
+      "source": [
+        0.7537054672429363,
+        100,
+        65.83278472679395
+      ],
+      "comparison_scope": "mixed vector: plotted current, imposed terminal voltage and load power balance"
+    },
+    {
+      "id": "fig11_ii",
+      "atol": [
+        0.55,
+        2,
+        3
+      ],
+      "locator": "Fig. 11(II)(a) and Table II",
+      "basis": "Vector current amplitude from half peak-to-peak, stated DC terminal voltage, DC load power implied by the table",
+      "unit": "A, V, W",
+      "source": [
+        1.430564305423288,
+        120,
+        84.55666470933646
+      ],
+      "comparison_scope": "mixed vector: plotted current, imposed terminal voltage and load power balance"
+    },
+    {
+      "id": "fig11_iii",
+      "atol": [
+        0.55,
+        2,
+        3
+      ],
+      "locator": "Fig. 11(III)(a) and Table II",
+      "basis": "Vector current amplitude from half peak-to-peak, stated DC terminal voltage, DC load power implied by the table",
+      "unit": "A, V, W",
+      "source": [
+        4.234064144850896,
+        120,
+        311.0151187904968
+      ],
+      "comparison_scope": "mixed vector: plotted current, imposed terminal voltage and load power balance"
+    }
+  ],
+  "assumptions": [
+    "Fig. 2 simulation topology uses switchable taps on each actual split capacitor string. Fig. 7 die-level paths belong to the experimental implementation.",
+    "All balance-controller angles are their frozen Fig. 9–11 steady values. Measured voltages initialize the original split capacitors while the actual Table II load remains connected. Results cover the first switching period; capacitor balancing loop convergence is a separate transient check.",
+    "The initial rough manual-reading protocol and run are archived. A vector-path extraction corrected the current amplitude reading before native testing, with the original tolerances and circuit inputs preserved. Capacitor voltage perturbations are documented independently. Semiconductor conduction is ideal except 10 µΩ native on-resistance. Original primary source resistance stays at 10 mΩ."
+  ],
+  "frozen_utc": "2026-11-28T03:15:33.457023+00:00",
+  "columns": {
+    "fig9": [
+      "time_s",
+      "i_A",
+      "va_V",
+      "vb_V",
+      "VdcB_V",
+      "VdcA_V"
+    ],
+    "fig10": [
+      "time_s",
+      "i_A",
+      "va_V",
+      "vb_V",
+      "VdcB_V",
+      "VdcA_V"
+    ],
+    "fig11_i": [
+      "time_s",
+      "i_A",
+      "va_V",
+      "vb_V",
+      "VdcB_V",
+      "VdcA_V"
+    ],
+    "fig11_ii": [
+      "time_s",
+      "i_A",
+      "va_V",
+      "vb_V",
+      "VdcB_V",
+      "VdcA_V"
+    ],
+    "fig11_iii": [
+      "time_s",
+      "i_A",
+      "va_V",
+      "vb_V",
+      "VdcB_V",
+      "VdcA_V"
+    ]
+  },
+  "view": {
+    "xlabel": "Time (ms)",
+    "x_scale": 1000,
+    "panels": [
+      [
+        "Bridge AC voltage (V)",
+        [
+          [
+            "fig10",
+            2,
+            "primary"
+          ],
+          [
+            "fig10",
+            3,
+            "secondary"
+          ]
+        ],
+        1.0
+      ],
+      [
+        "Link current (A)",
+        [
+          [
+            "fig10",
+            1,
+            "Fig. 10"
+          ]
+        ],
+        1.0
+      ]
+    ],
+    "log_x": false,
+    "spectrum": false,
+    "discrete": false,
+    "title": "Modulation and Capacitor Voltage Balancing Control of Multilevel NPC Dual Active Bridge DC–DC Converters"
+  }
+}

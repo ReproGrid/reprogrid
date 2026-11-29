@@ -1,0 +1,134 @@
+{
+  "key": "vsf_lcl",
+  "doi": "10.1109/tpel.2022.3141268",
+  "source_pages": [
+    5,
+    6,
+    7,
+    8
+  ],
+  "frozen_inputs": {
+    "Vdc_V": 700.0,
+    "grid_V_rms": 230.0,
+    "f0_Hz": 50.0,
+    "power_W": 2200.0,
+    "fc_Hz": 24050.0,
+    "fb_Hz": 1000.0,
+    "Lc_H": 0.00037,
+    "Lg_H": 0.00036,
+    "Cf_F": 5e-06,
+    "duration_s": 0.04,
+    "dt_s": 2.5e-07,
+    "stride": 8,
+    "fm_Hz_assumed": [
+      150.0,
+      300.0
+    ],
+    "injection_probe_Hz": [
+      22550.0,
+      24050.0,
+      25550.0
+    ],
+    "probe_rtol": 0.01,
+    "native_spectral_peak_atol_V": 4.0,
+    "refined_spectral_peak_atol_V": 1.0,
+    "Cdc_F": 0.000365
+  },
+  "source_checks": [
+    {
+      "id": "resonance_ratio",
+      "source": 0.219,
+      "atol": 0.0005,
+      "locator": "Table I, Eq. (17)",
+      "basis": "f_res/f_c0",
+      "unit": "pu",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    }
+  ],
+  "assumptions": [
+    "The source's 700 V DC terminal is stiff. The three-wire LCL is undamped as in Eq. (16) and uses the published inductor and capacitor values.",
+    "The reference amplitude and phase follow the balanced LCL steady-state phasor at the published P operating point with unity grid power factor. SPWM uses continuous phase comparison sampled on the stated control tick.",
+    "Figure 5 prints the carrier center and deviation. The selected rendering does not specify the profile repetition frequency. Declare 150 Hz and check 300 Hz separately, without estimating the frequency by matching the spectrum.",
+    "Run fixed, sinusoidal and triangular carriers on the same substrate. Source comparison is the Table I resonance ratio and the physical transadmittance in Eq. (16). Compare spectra against an independent carrier integration, leaving paper-specific spectral peaks and optimized filter designs unclaimed."
+  ],
+  "frozen_utc": "2026-11-27T17:44:33.883880+00:00",
+  "columns": {
+    "fixed_0": [
+      "frequency_Hz",
+      "dm_peak_V",
+      "cm_peak_V"
+    ],
+    "sine_150": [
+      "frequency_Hz",
+      "dm_peak_V",
+      "cm_peak_V"
+    ],
+    "triangle_150": [
+      "frequency_Hz",
+      "dm_peak_V",
+      "cm_peak_V"
+    ],
+    "sine_300": [
+      "frequency_Hz",
+      "dm_peak_V",
+      "cm_peak_V"
+    ],
+    "triangle_300": [
+      "frequency_Hz",
+      "dm_peak_V",
+      "cm_peak_V"
+    ]
+  },
+  "view": {
+    "xlabel": "Frequency (kHz)",
+    "x_scale": 0.001,
+    "panels": [
+      [
+        "DM peak amplitude (V)",
+        [
+          [
+            "fixed_0",
+            1,
+            "fixed_0"
+          ],
+          [
+            "sine_150",
+            1,
+            "sine_150"
+          ],
+          [
+            "triangle_150",
+            1,
+            "triangle_150"
+          ]
+        ],
+        1
+      ],
+      [
+        "CM peak amplitude (V)",
+        [
+          [
+            "fixed_0",
+            2,
+            "fixed_0"
+          ],
+          [
+            "sine_150",
+            2,
+            "sine_150"
+          ],
+          [
+            "triangle_150",
+            2,
+            "triangle_150"
+          ]
+        ],
+        1
+      ]
+    ],
+    "log_x": false,
+    "spectrum": false,
+    "discrete": false,
+    "title": "Optimal Periodic Variable Switching PWM for Harmonic Performance Enhancement in Grid-Connected Voltage Source Converters"
+  }
+}

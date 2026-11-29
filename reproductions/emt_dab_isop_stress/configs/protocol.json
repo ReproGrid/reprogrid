@@ -1,0 +1,183 @@
+{
+  "key": "dab_isop_stress",
+  "doi": "10.1109/tte.2026.3750296",
+  "source_pages": [
+    4,
+    5,
+    6,
+    8,
+    10
+  ],
+  "frozen_inputs": {
+    "input_V": 300,
+    "fs_Hz": 20000,
+    "steps_per_period": 200,
+    "L_H": [
+      3.52e-05,
+      3.51e-05,
+      3.49e-05
+    ],
+    "R_ohm": [
+      0.14,
+      0.21,
+      0.17
+    ],
+    "Cin_F": [
+      0.000317,
+      0.000304,
+      0.000307
+    ],
+    "Cout_F": [
+      0.000311,
+      0.000309,
+      0.000302
+    ],
+    "turns_N": [
+      0.9901,
+      1.0101,
+      0.9901
+    ],
+    "Rload_ohm_assumed": 4,
+    "shift_cycles": 0.04,
+    "shift_sensitivity_cycles": [
+      0.035,
+      0.04,
+      0.045
+    ],
+    "trapezoid_steps_per_period": 1000,
+    "native_periods": 12,
+    "native_series_atol_V": 1e-06,
+    "native_be_energy_atol_J": 2e-07,
+    "native_trap_atol": [
+      0.12,
+      0.12,
+      0.12,
+      0.12,
+      0.12,
+      0.12,
+      0.12
+    ]
+  },
+  "source_checks": [
+    {
+      "id": "Eq1_input_series",
+      "atol": 1e-09,
+      "locator": "Fig. 2 and Eq. (1)",
+      "basis": "Series constraints applied to all three components",
+      "unit": "V",
+      "source": 0.0,
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "Eq31_discrete_energy",
+      "atol": 1e-09,
+      "locator": "Eq. (31) with Eq. (32)",
+      "basis": "Residual after including the BE energy term",
+      "unit": "J",
+      "source": 0.0,
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "Eq31_zero_input_nonincrease",
+      "atol": 1e-12,
+      "locator": "Eq. (31), zero input",
+      "basis": "L/C stored energy, 24 V initial common output capacitor, no source",
+      "unit": "J",
+      "source": 0.0,
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    }
+  ],
+  "assumptions": [
+    "Use Table I component measurements. Fig. 5(a) gives about 0.04 cycles from the lag of the orange and green switching plateaus (about 9 to 10 horizontal pixels per 240-pixel period on the archival crop). Commands of the other two bridges were not given, so all three receive that common SPS command.",
+    "Represent the 900 W scale by a 4 ohm load from the declared 60 V class voltage and nominal power. This is an excitation assumption, with no fit to Table II. Its hardware IVS controller and per-module full timing are still required to reproduce the printed lab columns.",
+    "Solve the continuous periodic state from the input-series constraint. Compare the full BE equations to their N-dimensional elimination and independently compare the switched workbench to the exact continuous event solution."
+  ],
+  "frozen_utc": "2026-11-28T02:42:53.913395+00:00",
+  "columns": {
+    "exact_sps": [
+      "time_s",
+      "iL1_A",
+      "iL2_A",
+      "iL3_A",
+      "vin1_V",
+      "vin2_V",
+      "vin3_V",
+      "vo_V",
+      "source_A"
+    ],
+    "fixed_BE": [
+      "time_s",
+      "iL1_A",
+      "iL2_A",
+      "iL3_A",
+      "vin1_V",
+      "vin2_V",
+      "vin3_V",
+      "vo_V",
+      "source_A"
+    ],
+    "zero_input_BE": [
+      "time_s",
+      "iL1_A",
+      "iL2_A",
+      "iL3_A",
+      "vin1_V",
+      "vin2_V",
+      "vin3_V",
+      "vo_V",
+      "source_A"
+    ]
+  },
+  "view": {
+    "xlabel": "Time (ms)",
+    "x_scale": 1000,
+    "panels": [
+      [
+        "Leakage current (A)",
+        [
+          [
+            "exact_sps",
+            1,
+            "Module 1"
+          ],
+          [
+            "exact_sps",
+            2,
+            "Module 2"
+          ],
+          [
+            "exact_sps",
+            3,
+            "Module 3"
+          ]
+        ],
+        1.0
+      ],
+      [
+        "DC input voltages (V)",
+        [
+          [
+            "exact_sps",
+            4,
+            "Module 1"
+          ],
+          [
+            "exact_sps",
+            5,
+            "Module 2"
+          ],
+          [
+            "exact_sps",
+            6,
+            "Module 3"
+          ]
+        ],
+        1.0
+      ]
+    ],
+    "log_x": false,
+    "spectrum": false,
+    "discrete": false,
+    "title": "A Topology-Constraint-Preserving Digital Model of ISOP-DAB Converters for Current Stress Assessment in MVDC-Fed EV Charging"
+  }
+}

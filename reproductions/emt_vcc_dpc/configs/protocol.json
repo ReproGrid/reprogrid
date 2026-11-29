@@ -1,0 +1,90 @@
+{
+  "key": "vcc_dpc",
+  "doi": "10.1109/tpel.2018.2883507",
+  "source_pages": [
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "frozen_inputs": {
+    "Vdc": 730.0,
+    "Eph": 110.0,
+    "f": 50.0,
+    "L": 0.005,
+    "R": 0.15,
+    "fs": 10000.0,
+    "I0": 5.0,
+    "I1": 10.0,
+    "step_s": 0.1,
+    "stop_s": 0.18,
+    "f_band_assumed": 200.0,
+    "samples_per_pwm": 240,
+    "i_tolerance": 0.45
+  },
+  "source_checks": [
+    {
+      "id": "steady_currents",
+      "atol": 0.45,
+      "locator": "Fig. 3(b)–(c)",
+      "basis": "Mean d and q current before and after the commanded step",
+      "unit": "A",
+      "source": [
+        5.0,
+        0.0,
+        10.0,
+        0.0
+      ],
+      "comparison_scope": "imposed condition, tracking or synthetic recovery"
+    },
+    {
+      "id": "steady_powers",
+      "atol": 110.0,
+      "locator": "Fig. 3(d)–(e)",
+      "basis": "Digitized steady active/reactive plateaus",
+      "unit": "W, var",
+      "source": [
+        1200.0,
+        0.0,
+        2400.0,
+        0.0
+      ],
+      "comparison_scope": "imposed condition, tracking or synthetic recovery"
+    }
+  ],
+  "assumptions": [
+    "Only the absolute time origin changes for compact simulation; the step magnitudes and physical VSI settings follow Fig. 3 and Table I. The original tracking PI gains are unavailable. A 200 Hz design bandwidth (1/50 of the switching frequency) is declared and scanned, independent of Figure 3 settling times.",
+    "Current references are mapped to p and q with the original balanced grid voltage. The native feedback uses measured instantaneous abc signals reduced algebraically to alpha-beta and does not include a PLL."
+  ],
+  "frozen_utc": "2026-11-28T03:37:07.341980+00:00",
+  "columns": {
+    "d_step": [
+      "time_s",
+      "id_A",
+      "iq_A",
+      "P_W"
+    ]
+  },
+  "view": {
+    "xlabel": "Time (ms)",
+    "x_scale": 1000,
+    "panels": [
+      [
+        "Direct current (A)",
+        [
+          [
+            "d_step",
+            1,
+            "reference model"
+          ]
+        ],
+        1.0
+      ]
+    ],
+    "log_x": false,
+    "spectrum": false,
+    "discrete": false,
+    "title": "Vector Current Control Derived from Direct Power Control for Grid-Connected Inverters"
+  }
+}

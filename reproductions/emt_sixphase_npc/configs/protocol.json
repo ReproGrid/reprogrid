@@ -1,0 +1,291 @@
+{
+  "key": "sixphase_npc",
+  "doi": "10.1109/tie.2017.2703668",
+  "source_pages": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "frozen_inputs": {
+    "Vdc_V": 200,
+    "f_Hz": 50,
+    "fsw_Hz": 2000,
+    "Rs_ohm": 3.6,
+    "Ls_H": 0.0081,
+    "Rr_ohm": 1.8,
+    "Llr_H": 0.0115,
+    "Lm_H": 0.205,
+    "deadtime_s": 6e-06,
+    "Table_I": [
+      [
+        "110001",
+        "111001",
+        "111011",
+        "111111",
+        "211111",
+        "221111",
+        "221112"
+      ],
+      [
+        "110001",
+        "111001",
+        "111011",
+        "211011",
+        "211111",
+        "221111",
+        "221112"
+      ],
+      [
+        "110001",
+        "111001",
+        "211001",
+        "211011",
+        "221011",
+        "221111",
+        "221112"
+      ],
+      [
+        "110001",
+        "111001",
+        "211001",
+        "221001",
+        "221011",
+        "221111",
+        "221112"
+      ],
+      [
+        "110001",
+        "210001",
+        "211001",
+        "211011",
+        "221011",
+        "221012",
+        "221112"
+      ],
+      [
+        "110001",
+        "210001",
+        "211001",
+        "221001",
+        "221011",
+        "221012",
+        "221112"
+      ]
+    ],
+    "modulation": [
+      0.4,
+      1.0
+    ],
+    "cases": [
+      {
+        "id": "mi04_angle005",
+        "angle_deg": 5,
+        "m": 0.4
+      },
+      {
+        "id": "mi04_angle015",
+        "angle_deg": 15,
+        "m": 0.4
+      },
+      {
+        "id": "mi04_angle025",
+        "angle_deg": 25,
+        "m": 0.4
+      },
+      {
+        "id": "mi04_angle035",
+        "angle_deg": 35,
+        "m": 0.4
+      },
+      {
+        "id": "mi04_angle065",
+        "angle_deg": 65,
+        "m": 0.4
+      },
+      {
+        "id": "mi04_angle095",
+        "angle_deg": 95,
+        "m": 0.4
+      },
+      {
+        "id": "mi04_angle155",
+        "angle_deg": 155,
+        "m": 0.4
+      },
+      {
+        "id": "mi04_angle185",
+        "angle_deg": 185,
+        "m": 0.4
+      },
+      {
+        "id": "mi04_angle225",
+        "angle_deg": 225,
+        "m": 0.4
+      },
+      {
+        "id": "mi04_angle275",
+        "angle_deg": 275,
+        "m": 0.4
+      },
+      {
+        "id": "mi04_angle335",
+        "angle_deg": 335,
+        "m": 0.4
+      },
+      {
+        "id": "mi1_angle005",
+        "angle_deg": 5,
+        "m": 1
+      },
+      {
+        "id": "mi1_angle015",
+        "angle_deg": 15,
+        "m": 1
+      },
+      {
+        "id": "mi1_angle025",
+        "angle_deg": 25,
+        "m": 1
+      },
+      {
+        "id": "mi1_angle035",
+        "angle_deg": 35,
+        "m": 1
+      },
+      {
+        "id": "mi1_angle065",
+        "angle_deg": 65,
+        "m": 1
+      },
+      {
+        "id": "mi1_angle095",
+        "angle_deg": 95,
+        "m": 1
+      },
+      {
+        "id": "mi1_angle155",
+        "angle_deg": 155,
+        "m": 1
+      },
+      {
+        "id": "mi1_angle185",
+        "angle_deg": 185,
+        "m": 1
+      },
+      {
+        "id": "mi1_angle225",
+        "angle_deg": 225,
+        "m": 1
+      },
+      {
+        "id": "mi1_angle275",
+        "angle_deg": 275,
+        "m": 1
+      },
+      {
+        "id": "mi1_angle335",
+        "angle_deg": 335,
+        "m": 1
+      }
+    ],
+    "native_steps_per_period": 8000,
+    "native_avg_volt_atol_V": 0.24,
+    "native_step_atol_V": 0.2
+  },
+  "source_checks": [
+    {
+      "id": "state_and_sequence_counts",
+      "atol": 0,
+      "locator": "Sec. II-B/C and Fig. 2",
+      "basis": "Enumerated total, unique phase vectors, ordered, unique ordered, S1, start, paths, patterns",
+      "unit": "count",
+      "source": [
+        729,
+        665,
+        189,
+        157,
+        28,
+        7,
+        64,
+        32
+      ],
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "published_fundamental_peak",
+      "atol": 0.8,
+      "locator": "Eq. (8) and Figs. 8–9",
+      "basis": "Ideal voltage peaks for two stated modulation indices",
+      "unit": "V",
+      "source": [
+        40,
+        100
+      ],
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "voltage_second_plane_balance",
+      "atol": 1e-08,
+      "locator": "Eqs. (1)–(6), Table I",
+      "basis": "Recover the full six phase reference (including zero x-y and 0−)",
+      "unit": "V",
+      "source": 0,
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    }
+  ],
+  "assumptions": [
+    "Apply the printed S1 switching sequences and the published mirror/rotation mapping. Determine the sub-sector using geometric boundaries before dwell solution.",
+    "The voltage-only native harness uses the two fixed DC halves and the six stator series R-L branches with one floating neutral. Rotor dynamics and 6 μs hardware dead time are contextual and are absent from the ideal voltage-vector checks.",
+    "Hold the ideal reference inside each carrier interval, sampled at its midpoint. Additional selected-angle native probes are declared algorithm evaluations."
+  ],
+  "frozen_utc": "2026-11-28T02:46:49.455766+00:00",
+  "columns": {
+    "m0.4": [
+      "t_s",
+      "phase_a_V",
+      "phase_b_V",
+      "phase_c_V",
+      "phase_d_V",
+      "phase_e_V",
+      "phase_f_V"
+    ],
+    "m1": [
+      "t_s",
+      "phase_a_V",
+      "phase_b_V",
+      "phase_c_V",
+      "phase_d_V",
+      "phase_e_V",
+      "phase_f_V"
+    ]
+  },
+  "view": {
+    "xlabel": "Time (ms)",
+    "x_scale": 1000,
+    "panels": [
+      [
+        "Phase A voltage (V)",
+        [
+          [
+            "m0.4",
+            1,
+            "m = 0.4"
+          ],
+          [
+            "m1",
+            1,
+            "m = 1"
+          ]
+        ],
+        1
+      ]
+    ],
+    "log_x": false,
+    "spectrum": false,
+    "discrete": false,
+    "title": "A Space Vector PWM Technique for a Three-Level Symmetrical Six-Phase Drive"
+  }
+}

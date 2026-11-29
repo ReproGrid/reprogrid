@@ -1,0 +1,129 @@
+{
+  "key": "mmc_sensor_noise",
+  "doi": "10.1109/tpel.2020.3008524",
+  "source_pages": [
+    2,
+    3,
+    4
+  ],
+  "frozen_inputs": {
+    "RH_ohm": 100000000.0,
+    "RL_ohm": 200000.0,
+    "CH_F": 1e-12,
+    "SM_test_V": 6250.0,
+    "Ts_s": 0.0001,
+    "duty_sequence": [
+      0.2,
+      0.2,
+      0.5,
+      0.8,
+      0.2,
+      0.5,
+      0.8,
+      0.8,
+      0.2,
+      0.2
+    ],
+    "dt_s": 1e-07,
+    "CH_scale": [
+      0.0,
+      0.5,
+      1.0,
+      2.0
+    ],
+    "avg_alpha_V": 3.0,
+    "paper_lumped_tau_rtol": 0.005,
+    "finite_CH_approx_tolerance_V": 3.0,
+    "native_wave_mean_tolerance_V": 0.05,
+    "native_reduced_tolerance_V": 2e-06
+  },
+  "source_checks": [
+    {
+      "id": "lumped_tau_us",
+      "source": 50.0,
+      "atol": 0.251,
+      "locator": "Eq. (2), Table I",
+      "basis": "R_H C_H / 2",
+      "unit": "µs",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "lumped_alpha_V",
+      "source": 12.5,
+      "atol": 0.035,
+      "locator": "Eqs. (7)–(8), Table I",
+      "basis": "R_L V_SM / R_H",
+      "unit": "V",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "average_alpha_V",
+      "source": 3.0,
+      "atol": 2e-06,
+      "locator": "Fig. 4, §IV model validation",
+      "basis": "published averaged noise-channel coefficient",
+      "unit": "V/duty",
+      "comparison_scope": "reported output or trend at the listed conditions"
+    }
+  ],
+  "assumptions": [
+    "Use the paper's single pickup capacitor, high resistor on either side of the pickup node and the low output resistor. The input treats PWM as an ideal square voltage with centered off period as in Fig. 3.",
+    "Duty sequence is a declared identification stimulus. The first two periods precondition the sensor. Compare sampled average pickup against the exact R network; Eq. (7) is evaluated separately as a first-order approximation.",
+    "In the Fig. 4 average noise block use the validation section's alpha = 3. Individual parasitic sensor coupling capacitances and the complete NL-PWM MMC station are outside the sensor benchmark."
+  ],
+  "frozen_utc": "2026-11-27T17:37:10.080206+00:00",
+  "columns": {
+    "CH_0.0": [
+      "t_s",
+      "voltage_disturbance_V"
+    ],
+    "CH_0.5": [
+      "t_s",
+      "voltage_disturbance_V"
+    ],
+    "CH_1.0": [
+      "t_s",
+      "voltage_disturbance_V"
+    ],
+    "CH_2.0": [
+      "t_s",
+      "voltage_disturbance_V"
+    ]
+  },
+  "view": {
+    "xlabel": "Time (ms)",
+    "x_scale": 1000,
+    "panels": [
+      [
+        "Pickup voltage (V)",
+        [
+          [
+            "CH_0.0",
+            1,
+            "0.0 × CH"
+          ],
+          [
+            "CH_0.5",
+            1,
+            "0.5 × CH"
+          ],
+          [
+            "CH_1.0",
+            1,
+            "1.0 × CH"
+          ],
+          [
+            "CH_2.0",
+            1,
+            "2.0 × CH"
+          ]
+        ],
+        1
+      ]
+    ],
+    "log_x": false,
+    "spectrum": false,
+    "discrete": false,
+    "title": "Modular Multilevel Converter (MMC) Modeling Considering Submodule Voltage Sensor Noise"
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "key": "gfm_limiter_exit",
+  "doi": "10.1109/tpwrs.2024.3402012",
+  "source_pages": [
+    2,
+    3,
+    4
+  ],
+  "frozen_inputs": {
+    "voltage_pu": 1.0,
+    "Pset_pu": 0.6,
+    "Rf_pu": 0.02,
+    "Xf_pu": 0.2,
+    "studies": [
+      {
+        "id": "I12",
+        "imax": 1.2,
+        "xg": 0.0,
+        "rg": 0.0,
+        "source_angle_rad": 0.242,
+        "source_power_pu": 1.171
+      },
+      {
+        "id": "I15",
+        "imax": 1.5,
+        "xg": 0.0,
+        "rg": 0.0,
+        "source_angle_rad": 0.303,
+        "source_power_pu": 1.453
+      },
+      {
+        "id": "I20",
+        "imax": 2.0,
+        "xg": 0.0,
+        "rg": 0.0,
+        "source_angle_rad": 0.405,
+        "source_power_pu": 1.909
+      },
+      {
+        "id": "I25",
+        "imax": 2.5,
+        "xg": 0.0,
+        "rg": 0.0,
+        "source_angle_rad": 0.508,
+        "source_power_pu": 2.345
+      },
+      {
+        "id": "X010",
+        "imax": 1.5,
+        "xg": 0.1,
+        "rg": 0.02,
+        "source_angle_rad": 0.458,
+        "source_power_pu": 1.403
+      },
+      {
+        "id": "X015",
+        "imax": 1.5,
+        "xg": 0.15,
+        "rg": 0.02,
+        "source_angle_rad": 0.535,
+        "source_power_pu": 1.392
+      },
+      {
+        "id": "X020",
+        "imax": 1.5,
+        "xg": 0.2,
+        "rg": 0.02,
+        "source_angle_rad": 0.613,
+        "source_power_pu": 1.378
+      }
+    ],
+    "electrical_base_Hz_assumed": 50.0,
+    "dt_s": 2e-06,
+    "duration_s": 0.04,
+    "VI_R_over_X": [
+      0.05,
+      0.2,
+      1.0
+    ],
+    "scan_delta_rad": [
+      0.2,
+      0.8
+    ],
+    "native_current_atol_A_pu": 0.005,
+    "native_halfstep_power_atol_pu": 2e-05
+  },
+  "source_checks": [
+    {
+      "id": "exit_angle",
+      "source": [
+        0.242,
+        0.303,
+        0.405,
+        0.508,
+        0.458,
+        0.535,
+        0.613
+      ],
+      "atol": 0.001,
+      "locator": "Table I–II, Eq. (16)",
+      "basis": "analytical column",
+      "unit": "rad",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "exit_power",
+      "source": [
+        1.171,
+        1.453,
+        1.909,
+        2.345,
+        1.403,
+        1.392,
+        1.378
+      ],
+      "atol": 0.002,
+      "locator": "Table I–II, Eq. (17)",
+      "basis": "analytical column",
+      "unit": "pu",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    }
+  ],
+  "assumptions": [
+    "The original positive-sequence equivalent is realized with voltage sources and the converter and grid impedances in series.",
+    "The Table I stiff grid and Table II Rg = 0.02 are distinct. A 50 Hz base supplies the X-to-L conversion and is not used to choose the exit angle.",
+    "Compare analytical columns and a measured physical current at the rounded source angle. Detailed PSCAD inner-loop post-fault dynamics and Fig. 3 absolute time are outside this equivalent.",
+    "The virtual impedance ratio is not supplied in the selected analytical cases. Sweep 0.05, 0.2 and 1.0 on the P–delta curves."
+  ],
+  "frozen_utc": "2026-11-27T17:37:10.068737+00:00",
+  "columns": {
+    "P_delta": [
+      "delta_rad",
+      "P_unlimited_pu",
+      "P_d_axis_pu",
+      "P_circular_pu",
+      "P_VI_0p05",
+      "P_VI_0p2",
+      "P_VI_1"
+    ]
+  },
+  "view": {
+    "xlabel": "Angle difference (rad)",
+    "x_scale": 1,
+    "panels": [
+      [
+        "Grid-side P (pu)",
+        [
+          [
+            "P_delta",
+            1,
+            "unlimited"
+          ],
+          [
+            "P_delta",
+            2,
+            "d priority"
+          ],
+          [
+            "P_delta",
+            3,
+            "circular"
+          ],
+          [
+            "P_delta",
+            5,
+            "VI, R/X=0.2"
+          ]
+        ],
+        1
+      ]
+    ],
+    "log_x": false,
+    "spectrum": false,
+    "discrete": false,
+    "title": "Criteria for Grid-Forming Inverters Transitioning Between Current Limiting Mode and Normal Operation"
+  }
+}

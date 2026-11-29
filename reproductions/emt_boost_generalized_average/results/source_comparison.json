@@ -1,0 +1,47 @@
+{
+  "doi": "10.1109/tpel.2024.3450712",
+  "source_claims": [
+    {
+      "id": "mean_steady_DC_voltage",
+      "source": [
+        48.0,
+        60.0
+      ],
+      "atol": 1.5,
+      "locator": "Section V-D and Table 3, PDF p.8",
+      "basis": "means at continuous and discontinuous conduction",
+      "comparison_scope": "reported output or trend at the listed conditions",
+      "computed": [
+        46.954977882698984,
+        60.192185273345345
+      ],
+      "status": "within_tolerance"
+    },
+    {
+      "id": "has_nonconduction_interval",
+      "source": [
+        0,
+        1
+      ],
+      "atol": 0.0,
+      "locator": "Fig. 7 and description in Section V-D, PDF p.8–9",
+      "basis": "0: CCM; 1: DCM",
+      "comparison_scope": "reported output or trend at the listed conditions",
+      "computed": [
+        0,
+        1
+      ],
+      "status": "within_tolerance"
+    },
+    {
+      "id": "DC_CCM_harmonic_balance",
+      "atol": 0.6,
+      "locator": "Eq. (67), PDF p.8",
+      "basis": "V, 49 sidebands vs switched mean at identical parameters",
+      "comparison_scope": "published model, equation, switching state or table-derived check",
+      "source": 46.95543080822004,
+      "computed": 46.954977882698984,
+      "status": "within_tolerance"
+    }
+  ]
+}

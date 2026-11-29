@@ -1,0 +1,155 @@
+{
+  "key": "bridgeless_pfc",
+  "doi": "10.1109/tpel.2020.3028419",
+  "source_pages": [
+    6,
+    7,
+    8,
+    13
+  ],
+  "frozen_inputs": {
+    "L_H": 0.00011,
+    "Vo_V": 160,
+    "Po_W": 100,
+    "eta_design": 0.9,
+    "max_current_A": 10,
+    "line_Hz": 50,
+    "C_pp_F": 0.0015,
+    "C_split_F": 0.0033,
+    "fs_Hz_assumed": 45000,
+    "frequency_sensitivity_Hz": [
+      40000,
+      45000,
+      50000
+    ],
+    "printed_L_bounds_H": [
+      8.89e-05,
+      0.0001157
+    ],
+    "steps_per_period": 5000,
+    "cases": [
+      {
+        "id": "conventional_90",
+        "layout": "conventional",
+        "voltage_rms": 90
+      },
+      {
+        "id": "conventional_135",
+        "layout": "conventional",
+        "voltage_rms": 135
+      },
+      {
+        "id": "ipop_90",
+        "layout": "ipop",
+        "voltage_rms": 90
+      },
+      {
+        "id": "ipop_135",
+        "layout": "ipop",
+        "voltage_rms": 135
+      },
+      {
+        "id": "ipos_90",
+        "layout": "ipos",
+        "voltage_rms": 90
+      },
+      {
+        "id": "ipos_135",
+        "layout": "ipos",
+        "voltage_rms": 135
+      }
+    ],
+    "native_peak_atol_A": 0.08,
+    "native_stress_atol_V": 0.7
+  },
+  "source_checks": [
+    {
+      "id": "max_switch_stress_V",
+      "atol": 0.7,
+      "locator": "Sec. III-C and Fig. 8",
+      "basis": "Peak reverse voltage at the 135 V RMS input bound",
+      "unit": "V",
+      "source": [
+        351,
+        351,
+        271
+      ],
+      "comparison_scope": "reported output or trend at the listed conditions"
+    }
+  ],
+  "assumptions": [
+    "Table IV sets 110 µH and the output capacitors. One switching cycle at each grid crest uses stiff DC output boundaries; the original rectifier, switch, inductor and output-diode paths are connected explicitly.",
+    "45 kHz is the selected local switching clock, with separate 40–50 kHz sensitivity. Duty is determined by the printed peak-current equation. Its design efficiency is not a device loss model.",
+    "The frequencies implied by the two printed L bounds are shown as separate diagnostics, including the circuit-based ramp-condition bound. The workbench tests the electrical DCM conditions and not the cost model or device temperature results."
+  ],
+  "frozen_utc": "2026-11-28T03:09:34.428525+00:00",
+  "columns": {
+    "conventional_90": [
+      "time_s",
+      "inductor_A",
+      "switch_stress_V",
+      "switch_command"
+    ],
+    "conventional_135": [
+      "time_s",
+      "inductor_A",
+      "switch_stress_V",
+      "switch_command"
+    ],
+    "ipop_90": [
+      "time_s",
+      "inductor_A",
+      "switch_stress_V",
+      "switch_command"
+    ],
+    "ipop_135": [
+      "time_s",
+      "inductor_A",
+      "switch_stress_V",
+      "switch_command"
+    ],
+    "ipos_90": [
+      "time_s",
+      "inductor_A",
+      "switch_stress_V",
+      "switch_command"
+    ],
+    "ipos_135": [
+      "time_s",
+      "inductor_A",
+      "switch_stress_V",
+      "switch_command"
+    ]
+  },
+  "view": {
+    "xlabel": "Time (ms)",
+    "x_scale": 1000,
+    "panels": [
+      [
+        "Crest inductor waveform (A)",
+        [
+          [
+            "conventional_90",
+            1,
+            "conventional"
+          ],
+          [
+            "ipop_90",
+            1,
+            "ipop"
+          ],
+          [
+            "ipos_90",
+            1,
+            "ipos"
+          ]
+        ],
+        1.0
+      ]
+    ],
+    "log_x": false,
+    "spectrum": false,
+    "discrete": false,
+    "title": "Bridgeless PFC Topology Simplification and Design for Performance Benchmarking"
+  }
+}

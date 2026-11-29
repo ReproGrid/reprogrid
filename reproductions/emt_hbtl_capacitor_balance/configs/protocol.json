@@ -1,0 +1,109 @@
+{
+  "doi": "10.1109/tpel.2017.2659648",
+  "key": "hbtl_capacitor_balance",
+  "source_pages": [
+    3,
+    4,
+    5,
+    7,
+    9,
+    10,
+    13
+  ],
+  "frozen_inputs": {
+    "Vin_V": 550.0,
+    "Vo_V": 50.0,
+    "Pout_W": 1000.0,
+    "n_turns": 3.125,
+    "Lr_H": 2.07e-05,
+    "Lo_H": 0.00014,
+    "Lin_H": 6e-05,
+    "Co_F": 0.00047,
+    "Csplit_F": 1.44e-05,
+    "Cb_F": 1.2e-05,
+    "fs_Hz": 50000.0,
+    "dead_s": 4e-07,
+    "dt_s": 5e-08,
+    "duration_s": 0.003,
+    "source_R_ohm_assumed": 0.01,
+    "native_rms_abs_A": 0.65,
+    "native_output_abs_V": 3.0
+  },
+  "source_checks": [
+    {
+      "id": "fig6_conventional_RMS_difference_A",
+      "source": 1.77,
+      "atol": 0.2,
+      "locator": "Fig. 6, Eqs. (7)–(9), PDF p.4,9",
+      "basis": "A at 550 V and 1 kW",
+      "comparison_scope": "reported output or trend at the listed conditions"
+    },
+    {
+      "id": "fig8_conventional_RMS_A",
+      "source": [
+        3.05,
+        5.11
+      ],
+      "atol": 0.45,
+      "locator": "Section V-A and Fig. 8(a), PDF p.10",
+      "basis": "A, source simulation",
+      "comparison_scope": "reported output or trend at the listed conditions"
+    },
+    {
+      "id": "fig8_balanced_RMS_A",
+      "source": [
+        4.2,
+        4.2
+      ],
+      "atol": 0.45,
+      "locator": "Section V-A and Fig. 8(b), PDF p.10",
+      "basis": "A, source simulation",
+      "comparison_scope": "reported output or trend at the listed conditions"
+    }
+  ],
+  "assumptions": [
+    "Use real split-C electrical branches, a 60 μH supply inductance, four isolated primary switches with the published 400 ns command dead time, the paper's series capacitor and 25:8 transformer with leakage, a four-diode rectifier and the complete LO/CO filter.",
+    "Use design duty from Eq. (17), assuming d2 = 1−d1 for the conventional fixture. The averaged balancing test exchanges the narrow and wide primary rail pulse allocations on every second carrier period while retaining the same nominal converter voltage. It is a mirrored allocation test, not a ZVS parasitic reconstruction.",
+    "Measured nonlinear Coss and gate-driver data are unavailable. The paper's analytical RMS uses constant input and output current in CCM. Scan ±10% of input current and log the corresponding readout independently."
+  ],
+  "frozen_utc": "2026-11-27T16:25:51.799320+00:00",
+  "columns": {
+    "rms": [
+      "Pout_W",
+      "I_C1_con_A",
+      "I_C2_con_A",
+      "I_C_bal_A"
+    ]
+  },
+  "view": {
+    "xlabel": "Output power (W)",
+    "x_scale": 1.0,
+    "panels": [
+      [
+        "Capacitor current RMS (A)",
+        [
+          [
+            "rms",
+            1,
+            "conventional C1"
+          ],
+          [
+            "rms",
+            2,
+            "conventional C2"
+          ],
+          [
+            "rms",
+            3,
+            "two-mode average"
+          ]
+        ],
+        1.0
+      ]
+    ],
+    "log_x": false,
+    "spectrum": false,
+    "discrete": false,
+    "title": "Zero-Voltage Switching PWM Strategy Based Capacitor Current-Balancing Control for Half-Bridge Three-Level DC/DC Converter"
+  }
+}

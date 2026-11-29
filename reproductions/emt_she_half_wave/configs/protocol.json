@@ -1,0 +1,228 @@
+{
+  "doi": "10.1109/tpel.2018.2819724",
+  "key": "she_half_wave",
+  "source_pages": [
+    3,
+    5,
+    11,
+    15
+  ],
+  "frozen_inputs": {
+    "f_Hz": 50.0,
+    "cell_V_normalized": 1.0,
+    "R_load_ohm_assumed": 1.0,
+    "n_cell_per_phase": 4,
+    "t_window_s": 0.04,
+    "dt_s": 5e-06,
+    "max_harmonic_for_THD_assumed": 2000,
+    "eliminate": [
+      5,
+      7,
+      11,
+      13,
+      17
+    ],
+    "angles": [
+      {
+        "m": 0.5,
+        "initial": 1,
+        "theta": [
+          0.0764,
+          0.2453,
+          1.0919,
+          1.2241,
+          1.3905,
+          1.779,
+          1.865,
+          2.0199,
+          2.343,
+          2.4707,
+          2.7649,
+          3.0553
+        ],
+        "steps": [
+          1,
+          -1,
+          -1,
+          1,
+          1,
+          1,
+          -1,
+          1,
+          -1,
+          -1,
+          -1,
+          -1
+        ]
+      },
+      {
+        "m": 0.9,
+        "initial": 0,
+        "theta": [
+          0.1069,
+          0.286,
+          0.9422,
+          1.1075,
+          1.146,
+          1.5662,
+          1.6237,
+          1.6744,
+          2.0257,
+          2.5318,
+          2.7044,
+          2.8551
+        ],
+        "steps": [
+          1,
+          1,
+          1,
+          1,
+          -1,
+          1,
+          -1,
+          1,
+          -1,
+          -1,
+          -1,
+          -1
+        ]
+      },
+      {
+        "m": 1.1,
+        "initial": 0,
+        "theta": [
+          0.0985,
+          0.2854,
+          0.4993,
+          0.8185,
+          1.9978,
+          2.1092,
+          2.2548,
+          2.3514,
+          2.3891,
+          2.6362,
+          2.8615,
+          3.113
+        ],
+        "steps": [
+          1,
+          1,
+          1,
+          1,
+          -1,
+          1,
+          -1,
+          1,
+          -1,
+          -1,
+          -1,
+          -1
+        ]
+      }
+    ],
+    "native_triplen_atol_pct": 0.5,
+    "native_main_peak_atol_pu": 0.015,
+    "native_timing_extra_atol_pct": 0.3
+  },
+  "source_checks": [
+    {
+      "id": "third_harmonic_pct",
+      "source": [
+        51.9,
+        11.82,
+        9.52
+      ],
+      "atol": 0.2,
+      "locator": "Table II, Case II-HW, PDF p.11",
+      "basis": "% fundamental",
+      "comparison_scope": "reported output or trend at the listed conditions"
+    },
+    {
+      "id": "ninth_harmonic_pct",
+      "source": [
+        18.69,
+        10.86,
+        2.59
+      ],
+      "atol": 0.2,
+      "locator": "Table II, Case II-HW, PDF p.11",
+      "basis": "% fundamental",
+      "comparison_scope": "reported output or trend at the listed conditions"
+    },
+    {
+      "id": "line_voltage_THD_pct",
+      "source": [
+        15.64,
+        7.47,
+        7.4
+      ],
+      "atol": 0.4,
+      "locator": "Table II, Case II-HW, PDF p.11",
+      "basis": "% nontriplen line-voltage harmonics",
+      "comparison_scope": "reported output or trend at the listed conditions"
+    },
+    {
+      "id": "eliminated_harmonic_max_pct",
+      "source": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "atol": 0.09,
+      "locator": "Table III and Section V, PDF p.15",
+      "basis": "% fundamental, Fig. case three operating points",
+      "comparison_scope": "reported output or trend at the listed conditions"
+    }
+  ],
+  "assumptions": [
+    "The printed angles have four decimal places. Use their literal time sequence and positive/negative jumps.",
+    "Table II phase triplen amplitudes are directional and the line spectrum cancels triplen. 50 Hz, 1 V cells and 1 ohm Y resistors give a per-unit switching fixture.",
+    "THD cutoff is not marked in Table II; use 2000 harmonics as baseline and report 49/99/199/999 separately. The paper's angle search is not repeated because the published solution set is the native gate input."
+  ],
+  "frozen_utc": "2026-11-27T16:04:49.994032+00:00",
+  "columns": {
+    "0.5": [
+      "harmonic_number",
+      "amplitude_pct"
+    ],
+    "0.9": [
+      "harmonic_number",
+      "amplitude_pct"
+    ],
+    "1.1": [
+      "harmonic_number",
+      "amplitude_pct"
+    ]
+  },
+  "view": {
+    "xlabel": "Harmonic number",
+    "x_scale": 1.0,
+    "panels": [
+      [
+        "Harmonics (% fundamental)",
+        [
+          [
+            "0.5",
+            1,
+            "M=0.5"
+          ],
+          [
+            "0.9",
+            1,
+            "M=0.9"
+          ],
+          [
+            "1.1",
+            1,
+            "M=1.1"
+          ]
+        ],
+        1.0
+      ]
+    ],
+    "log_x": false,
+    "spectrum": true,
+    "discrete": false,
+    "title": "A Universal Formulation for Multilevel Selective-Harmonic-Eliminated PWM With Half-Wave Symmetry"
+  }
+}

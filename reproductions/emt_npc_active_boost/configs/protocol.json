@@ -1,0 +1,164 @@
+{
+  "key": "npc_active_boost",
+  "doi": "10.1109/tie.2019.2957712",
+  "source_pages": [
+    3,
+    4,
+    5,
+    8
+  ],
+  "frozen_inputs": {
+    "cases": [
+      {
+        "id": "table_vii",
+        "V": 380.0
+      },
+      {
+        "id": "fig13",
+        "V": 400.0
+      }
+    ],
+    "Co": 0.00047,
+    "Cf": 0.00047,
+    "Lf": 0.00032,
+    "Cfilter": 2.2e-06,
+    "line_rms": 230.0,
+    "P": 1200.0,
+    "f0": 50.0,
+    "fc": 20000.0,
+    "Lsigma": 1e-07,
+    "RLsigma_assumed": 0.02,
+    "Ron_assumed": 0.015,
+    "steps": 100,
+    "periods": 3,
+    "states": [
+      [
+        0,
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    ]
+  },
+  "source_checks": [
+    {
+      "id": "terminal_states",
+      "atol": 1e-12,
+      "locator": "Table I and Fig. 5",
+      "basis": "Peak output states normalized by DC link",
+      "unit": "pu",
+      "source": [
+        0.5,
+        0,
+        1,
+        -0.5,
+        0,
+        -1
+      ],
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "line_rms",
+      "atol": 14.0,
+      "locator": "Fig. 13(a) and Table VII",
+      "basis": "Fundamental filtered load voltage in each bus condition",
+      "unit": "V",
+      "source": 230.0,
+      "comparison_scope": "reported output or trend at the listed conditions"
+    },
+    {
+      "id": "levels",
+      "atol": 0,
+      "locator": "Fig. 13(a)",
+      "basis": "Five positive-power output levels",
+      "unit": "levels",
+      "source": 5,
+      "comparison_scope": "reported output or trend at the listed conditions"
+    }
+  ],
+  "assumptions": [
+    "Table VII gives 380 V while Sec. V describes a 400 V DC-link in the 230 V case. Both values are frozen as their labeled diagrams. Modulation index is calculated from 230 Vrms and DC bus.",
+    "The nominal resistor is 230²/1200 Ω within the printed 30–60 Ω range. The 100 nH charging loop falls in the article's 10 nH–1 µH range. Device resistance is assumed and thermal and reactive cases are excluded."
+  ],
+  "frozen_utc": "2026-11-28T03:29:52.605418+00:00",
+  "columns": {
+    "table_vii": [
+      "time_s",
+      "switch_V",
+      "filtered_V"
+    ],
+    "fig13": [
+      "time_s",
+      "switch_V",
+      "filtered_V"
+    ]
+  },
+  "view": {
+    "xlabel": "Time (ms)",
+    "x_scale": 1000,
+    "panels": [
+      [
+        "Filtered load voltage (V)",
+        [
+          [
+            "table_vii",
+            2,
+            "380 V"
+          ],
+          [
+            "fig13",
+            2,
+            "400 V"
+          ]
+        ],
+        1.0
+      ]
+    ],
+    "log_x": false,
+    "spectrum": false,
+    "discrete": false,
+    "title": "Analysis and Design of a Novel Six-Switch Five-Level Active Boost Neutral Point Clamped Inverter"
+  }
+}

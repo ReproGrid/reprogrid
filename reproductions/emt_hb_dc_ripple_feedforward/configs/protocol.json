@@ -1,0 +1,202 @@
+{
+  "key": "hb_dc_ripple_feedforward",
+  "doi": "10.1109/tpel.2020.2996418",
+  "source_pages": [
+    4,
+    5,
+    6
+  ],
+  "frozen_inputs": {
+    "Vbase_V": 100.0,
+    "Ibase_A": 10.0,
+    "load_pu": 0.5,
+    "f0_Hz": 50.0,
+    "X_base_pu": 0.1,
+    "ripple_coeffs": [
+      0.075,
+      0.05
+    ],
+    "dt_s": 5e-07,
+    "duration_s": 0.04,
+    "stride": 10,
+    "native_harmonic_atol_pu": 0.012,
+    "native_refine_atol_pu": 0.002,
+    "cases": [
+      {
+        "id": "flat",
+        "mode": "flat",
+        "mhat": 0.2,
+        "fsw": 5000.0
+      },
+      {
+        "id": "uncompensated",
+        "mode": "raw",
+        "mhat": 0.2,
+        "fsw": 5000.0
+      },
+      {
+        "id": "normalized",
+        "mode": "ratio",
+        "mhat": 0.2,
+        "fsw": 5000.0
+      },
+      {
+        "id": "normalized_2500",
+        "mode": "ratio",
+        "mhat": 0.2,
+        "fsw": 2500.0
+      },
+      {
+        "id": "normalized_10000",
+        "mode": "ratio",
+        "mhat": 0.2,
+        "fsw": 10000.0
+      },
+      {
+        "id": "fig7_raw",
+        "mode": "raw",
+        "mhat": 0.9,
+        "fsw": 5000.0
+      },
+      {
+        "id": "fig7_normalized",
+        "mode": "ratio",
+        "mhat": 0.9,
+        "fsw": 5000.0
+      }
+    ]
+  },
+  "source_checks": [
+    {
+      "id": "feedforward_2f_3f_VL",
+      "source": [
+        0.0,
+        0.0
+      ],
+      "atol": 1e-12,
+      "locator": "Eqs. (4)–(5)",
+      "basis": "average inductor voltage at 2f and 3f",
+      "unit": "pu",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "flat_fundamental",
+      "source": 0.1,
+      "atol": 1e-12,
+      "locator": "Eq. (3), Fig. 5(a)",
+      "basis": "inductor voltage peak for 1 pu current at X=0.1 pu",
+      "unit": "pu",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    }
+  ],
+  "assumptions": [
+    "Build the Fig. 5 half bridge, opposing 0.5 pu ideal source and 0.1 pu inductor. Base voltage and current 100 V and 10 A are declared for the per-unit model.",
+    "Use the ideal fundamental PR voltage demand corresponding to 1 pu current and source X=0.1 pu. Controller gains are not specified. This isolates feedforward Eq. (4) from closed-loop gain choices.",
+    "The paper's Fig. 7 separately prints modulation depth 0.9. The carrier frequency for these benches is 5 kHz with 2.5 and 10 kHz sensitivity because Fig. 5 does not label its carrier.",
+    "Directly compare low-frequency voltage coefficients. Uncompensated DC inductor voltage can produce a current ramp when ideal series R is zero. Report raw traces and voltage-derived harmonics."
+  ],
+  "frozen_utc": "2026-11-27T17:55:50.639201+00:00",
+  "columns": {
+    "flat": [
+      "time_s",
+      "Vdc_pu",
+      "duty",
+      "avg_vL_pu",
+      "avg_iL_pu"
+    ],
+    "uncompensated": [
+      "time_s",
+      "Vdc_pu",
+      "duty",
+      "avg_vL_pu",
+      "avg_iL_pu"
+    ],
+    "normalized": [
+      "time_s",
+      "Vdc_pu",
+      "duty",
+      "avg_vL_pu",
+      "avg_iL_pu"
+    ],
+    "normalized_2500": [
+      "time_s",
+      "Vdc_pu",
+      "duty",
+      "avg_vL_pu",
+      "avg_iL_pu"
+    ],
+    "normalized_10000": [
+      "time_s",
+      "Vdc_pu",
+      "duty",
+      "avg_vL_pu",
+      "avg_iL_pu"
+    ],
+    "fig7_raw": [
+      "time_s",
+      "Vdc_pu",
+      "duty",
+      "avg_vL_pu",
+      "avg_iL_pu"
+    ],
+    "fig7_normalized": [
+      "time_s",
+      "Vdc_pu",
+      "duty",
+      "avg_vL_pu",
+      "avg_iL_pu"
+    ]
+  },
+  "view": {
+    "xlabel": "Time (ms)",
+    "x_scale": 1000,
+    "panels": [
+      [
+        "Inductor voltage average (pu)",
+        [
+          [
+            "flat",
+            3,
+            "flat"
+          ],
+          [
+            "uncompensated",
+            3,
+            "uncompensated"
+          ],
+          [
+            "normalized",
+            3,
+            "normalized"
+          ]
+        ],
+        1
+      ],
+      [
+        "Inductor current average (pu)",
+        [
+          [
+            "flat",
+            4,
+            "flat"
+          ],
+          [
+            "uncompensated",
+            4,
+            "uncompensated"
+          ],
+          [
+            "normalized",
+            4,
+            "normalized"
+          ]
+        ],
+        1
+      ]
+    ],
+    "log_x": false,
+    "spectrum": false,
+    "discrete": false,
+    "title": "Comprehensive Spectral Analysis of PWM Waveforms With Compensated DC-Link Oscillations"
+  }
+}

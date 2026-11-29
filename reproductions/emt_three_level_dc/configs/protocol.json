@@ -1,0 +1,163 @@
+{
+  "key": "three_level_dc",
+  "doi": "10.1109/tpel.2018.2873765",
+  "source_pages": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "frozen_inputs": {
+    "cases": [
+      {
+        "id": "upper_22",
+        "uc": 22.0,
+        "select": "upper",
+        "hi": 25.0
+      },
+      {
+        "id": "lower_22",
+        "uc": 22.0,
+        "select": "lower",
+        "hi": 25.0
+      },
+      {
+        "id": "full_27",
+        "uc": 27.0,
+        "select": "full",
+        "hi": 50.0
+      }
+    ],
+    "Vdc": 50.0,
+    "Vbat": 12.0,
+    "Cdc": 0.00044,
+    "Cuc": 29.0,
+    "L1": 0.001,
+    "L2": 0.0005,
+    "Ts": 5e-05,
+    "I1": 2.5,
+    "I2": 1.25,
+    "steps": 4000,
+    "level_atol_V": 0.16,
+    "ripple_atol_A": 0.035
+  },
+  "source_checks": [
+    {
+      "id": "upper_22",
+      "atol": 0.16,
+      "locator": "Fig. 2 and Table II",
+      "basis": "Selected source high and freewheel levels",
+      "unit": "V",
+      "source": [
+        25.0,
+        0
+      ],
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "lower_22",
+      "atol": 0.16,
+      "locator": "Fig. 2 and Table II",
+      "basis": "Selected source high and freewheel levels",
+      "unit": "V",
+      "source": [
+        25.0,
+        0
+      ],
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "full_27",
+      "atol": 0.16,
+      "locator": "Fig. 2 and Table II",
+      "basis": "Selected source high and freewheel levels",
+      "unit": "V",
+      "source": [
+        50.0,
+        0
+      ],
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "upper_22_ripple",
+      "atol": 0.035,
+      "locator": "Eq. (1) and Table II",
+      "basis": "Analytic paper slope vs integrated inductor ripple",
+      "unit": "A",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "lower_22_ripple",
+      "atol": 0.035,
+      "locator": "Eq. (1) and Table II",
+      "basis": "Analytic paper slope vs integrated inductor ripple",
+      "unit": "A",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "full_27_ripple",
+      "atol": 0.035,
+      "locator": "Eq. (1) and Table II",
+      "basis": "Analytic paper slope vs integrated inductor ripple",
+      "unit": "A",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    }
+  ],
+  "assumptions": [
+    "The original 50 V/12 V stores, 29 F ultracapacitor and both inductors are wired. Workbench applies the positive-load steady states and Eq. (6) duty, with the two neutral-point vectors run separately. Short single cycles isolate voltage state and ripple.",
+    "Initial current in stage 1 is the stated 2.5 A rated current; stage 2 at 1.25 A is an explicit simultaneous charge condition. Unknown losses and the digital search resolution are recorded separately. The full load-reversal control and neutral-point startup are outside this fixture."
+  ],
+  "frozen_utc": "2026-11-28T03:29:52.584277+00:00",
+  "columns": {
+    "upper_22": [
+      "time_s",
+      "i1_A",
+      "i2_A",
+      "Vuc_V",
+      "Vstage1_V",
+      "Vstage2_V"
+    ],
+    "lower_22": [
+      "time_s",
+      "i1_A",
+      "i2_A",
+      "Vuc_V",
+      "Vstage1_V",
+      "Vstage2_V"
+    ],
+    "full_27": [
+      "time_s",
+      "i1_A",
+      "i2_A",
+      "Vuc_V",
+      "Vstage1_V",
+      "Vstage2_V"
+    ]
+  },
+  "view": {
+    "xlabel": "Time (ms)",
+    "x_scale": 1000,
+    "panels": [
+      [
+        "Storage inductor current (A)",
+        [
+          [
+            "upper_22",
+            1,
+            "upper_22"
+          ],
+          [
+            "full_27",
+            1,
+            "full_27"
+          ]
+        ],
+        1.0
+      ]
+    ],
+    "log_x": false,
+    "spectrum": false,
+    "discrete": false,
+    "title": "A Model Predictive Current Controlled Bidirectional Three-Level DC/DC Converter for Hybrid Energy Storage System in DC Microgrids"
+  }
+}

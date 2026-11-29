@@ -1,0 +1,139 @@
+{
+  "key": "pwm_carriers",
+  "doi": "10.1109/TIE.2022.3190872",
+  "source_pages": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "frozen_inputs": {
+    "dc_V": 700.0,
+    "P_W": 3000.0,
+    "Q_var": 1000.0,
+    "L_H": 0.015,
+    "power_factor": 0.948,
+    "modulation": 0.906,
+    "nominal_phase_Ipk_A": 6.45,
+    "fsw_Hz": 10000.0,
+    "fundamental_Hz_assumed": 50.0,
+    "R_Hz_scope_max": 3,
+    "max_n_sideband": 6,
+    "carrier_grid_degrees": 2.0,
+    "time_end_s": 0.04,
+    "dt_s": 5e-07,
+    "line_R_ohm_assumed": 0.0
+  },
+  "source_checks": [
+    {
+      "id": "min_CMV_angles_deg",
+      "locator": "Fig. 4 description, Eq. (4)–(7), PDF p.3–4",
+      "atol": 3.0,
+      "basis": "degrees, choose the solution with phi_b<phi_c among symmetric minima",
+      "source": [
+        120.0,
+        240.0
+      ],
+      "comparison_scope": "reported output or trend at the listed conditions"
+    },
+    {
+      "id": "min_PCC_current_THD_angles_deg",
+      "locator": "Fig. 6 and corresponding text, PDF p.6–7",
+      "atol": 4.0,
+      "basis": "deg from the single carrier with all phase shifts equal",
+      "source": [
+        0.0,
+        0.0
+      ],
+      "comparison_scope": "reported output or trend at the listed conditions"
+    },
+    {
+      "id": "equation_4_vs_cmv_switching_harmonics",
+      "locator": "Eqs. (4)–(6), PDF p.3–4",
+      "atol": 0.012,
+      "basis": "normalized Vdc peak amplitude, switched FFT vs Bessel coefficient",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "source_average_dc_current",
+      "locator": "Eq. (18), PDF p.6",
+      "atol": 0.09,
+      "basis": "A, imposed current in the capacitor current equation",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    }
+  ],
+  "assumptions": [
+    "Three independent triangular carriers and bipolar leg gates as in Fig. 2. Use the published 700 V and modulation and L. The voltage rotating frequency is assumed 50 Hz for the small bench.",
+    "CMV and THD compare the paper’s m<=3, n<=6 subband under the common normalization. The small time-domain harness uses imposed phase currents for DC high-frequency ripple and a separate ideal line inductance for current harmonic impact.",
+    "The capacitor lifetime model, layout and parasitic leakage-current path are outside the passive VSC model. The two optimum-angle figures are read from the text."
+  ],
+  "frozen_utc": "2026-11-27T15:37:36.650851+00:00",
+  "columns": {
+    "equal": [
+      "t_s",
+      "common_mode_V",
+      "inverter_input_A",
+      "phase_a_V",
+      "phase_a_A"
+    ],
+    "shifted": [
+      "t_s",
+      "common_mode_V",
+      "inverter_input_A",
+      "phase_a_V",
+      "phase_a_A"
+    ],
+    "dc_current": [
+      "t_s",
+      "common_mode_V",
+      "inverter_input_A",
+      "phase_a_V",
+      "phase_a_A"
+    ]
+  },
+  "view": {
+    "xlabel": "Time (ms)",
+    "x_scale": 1000,
+    "panels": [
+      [
+        "Common-mode voltage (V)",
+        [
+          [
+            "equal",
+            1,
+            "equal carriers"
+          ],
+          [
+            "shifted",
+            1,
+            "120° / 240°"
+          ]
+        ],
+        1
+      ],
+      [
+        "Bridge DC current (A)",
+        [
+          [
+            "equal",
+            2,
+            "equal"
+          ],
+          [
+            "shifted",
+            2,
+            "120° / 240°"
+          ]
+        ],
+        1
+      ]
+    ],
+    "log_x": false,
+    "spectrum": false,
+    "discrete": false,
+    "title": "Generalized Multicarrier PWM Technique for Two-Level Voltage Source Inverters"
+  }
+}

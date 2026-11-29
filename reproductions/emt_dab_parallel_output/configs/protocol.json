@@ -1,0 +1,191 @@
+{
+  "key": "dab_parallel_output",
+  "doi": "10.1109/tpel.2024.3509529",
+  "source_pages": [
+    2,
+    3,
+    4,
+    5,
+    7,
+    9
+  ],
+  "frozen_inputs": {
+    "Vin": 750,
+    "turns": 2,
+    "L_H": 0.000255,
+    "Cout_F": 2e-05,
+    "fs_Hz": 48000,
+    "cases": [
+      {
+        "id": "I_1500",
+        "Vo": 1500,
+        "series": true,
+        "complementary": false,
+        "phi": 0.4
+      },
+      {
+        "id": "II_750",
+        "Vo": 750,
+        "series": false,
+        "complementary": false,
+        "phi": 0.4
+      },
+      {
+        "id": "III_750",
+        "Vo": 750,
+        "series": true,
+        "complementary": true,
+        "phi": 0.4
+      },
+      {
+        "id": "IV_375",
+        "Vo": 375,
+        "series": false,
+        "complementary": true,
+        "phi": 0.4
+      },
+      {
+        "id": "II_600",
+        "Vo": 600,
+        "series": false,
+        "complementary": false,
+        "phi": 0.4
+      }
+    ],
+    "steps_per_period": 4000,
+    "periods": 4,
+    "winding_R_regularization_ohm": 0.001,
+    "native_eq1_atol_W": 90,
+    "native_step_atol_W": 50
+  },
+  "source_checks": [
+    {
+      "id": "I_1500",
+      "atol": 1e-07,
+      "locator": "Table I and Eq. (1)",
+      "basis": "Two waveform integrals with mode-specific reflected ratios",
+      "unit": "W",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "II_750",
+      "atol": 1e-07,
+      "locator": "Table I and Eq. (1)",
+      "basis": "Two waveform integrals with mode-specific reflected ratios",
+      "unit": "W",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "III_750",
+      "atol": 1e-07,
+      "locator": "Table I and Eq. (1)",
+      "basis": "Two waveform integrals with mode-specific reflected ratios",
+      "unit": "W",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "IV_375",
+      "atol": 1e-07,
+      "locator": "Table I and Eq. (1)",
+      "basis": "Two waveform integrals with mode-specific reflected ratios",
+      "unit": "W",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "II_600",
+      "atol": 1e-07,
+      "locator": "Table I and Eq. (1)",
+      "basis": "Two waveform integrals with mode-specific reflected ratios",
+      "unit": "W",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "Fig15f_600V",
+      "atol": 300,
+      "locator": "Fig. 15(f) and Sec. IV-A",
+      "basis": "Mode II, phi = 0.4",
+      "unit": "W",
+      "source": 8800,
+      "comparison_scope": "reported output or trend at the listed conditions"
+    }
+  ],
+  "assumptions": [
+    "Use the Table III value 255 µH with the 28:14:14 windings. Build both synchronous and complementary operation. The low-frequency aux switches are fixed as their series/parallel wiring configuration in each project.",
+    "The four secondary windings use 1 mΩ series regularization to resolve parallel ideal constraints; a 2 mΩ sensitivity is provided at nominal mode I. This value represents numerical conditioning, not a measured loss.",
+    "The model uses the SPS ideal stage; it does not implement the paper's efficiency optimization, loss model or dynamic handover."
+  ],
+  "frozen_utc": "2026-11-28T02:56:43.601616+00:00",
+  "columns": {
+    "I_1500": [
+      "time_s",
+      "primary_square_V",
+      "reflected_secondary_V",
+      "leakage_A",
+      "second_leakage_A"
+    ],
+    "II_750": [
+      "time_s",
+      "primary_square_V",
+      "reflected_secondary_V",
+      "leakage_A",
+      "second_leakage_A"
+    ],
+    "III_750": [
+      "time_s",
+      "primary_square_V",
+      "reflected_secondary_V",
+      "leakage_A",
+      "second_leakage_A"
+    ],
+    "IV_375": [
+      "time_s",
+      "primary_square_V",
+      "reflected_secondary_V",
+      "leakage_A",
+      "second_leakage_A"
+    ],
+    "II_600": [
+      "time_s",
+      "primary_square_V",
+      "reflected_secondary_V",
+      "leakage_A",
+      "second_leakage_A"
+    ]
+  },
+  "view": {
+    "xlabel": "Time (ms)",
+    "x_scale": 1000,
+    "panels": [
+      [
+        "Leakage current (A)",
+        [
+          [
+            "I_1500",
+            3,
+            "mode I, A"
+          ],
+          [
+            "I_1500",
+            4,
+            "mode I, B"
+          ],
+          [
+            "IV_375",
+            3,
+            "mode IV, A"
+          ],
+          [
+            "IV_375",
+            4,
+            "mode IV, B"
+          ]
+        ],
+        1
+      ]
+    ],
+    "log_x": false,
+    "spectrum": false,
+    "discrete": false,
+    "title": "A Parallel Input and Versatile Output Dual Active Bridge Converter"
+  }
+}

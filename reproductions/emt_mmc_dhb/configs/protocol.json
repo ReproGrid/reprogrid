@@ -1,0 +1,174 @@
+{
+  "key": "mmc_dhb",
+  "doi": "10.1109/tpel.2020.3026394",
+  "source_pages": [
+    3,
+    4,
+    5,
+    6
+  ],
+  "frozen_inputs": {
+    "Vdc_V": 300,
+    "N_pairs_per_arm": 3,
+    "C_F": 0.0039,
+    "Vcell_V": 50,
+    "Larm_H": 0.0018,
+    "Lf_H": 0.0018,
+    "Rload_ohm": 10,
+    "f_Hz": 50,
+    "fc_Hz": 400,
+    "arm_R_ohm_assumed": 0,
+    "switch_R_on_ohm": 1e-05,
+    "switch_R_off_ohm": 1000000000.0,
+    "nominal_phase_peak_A": [
+      9,
+      4.5
+    ],
+    "command_step_s_assumed": 0.08,
+    "phase_dt_s": 2e-06,
+    "phase_stop_s": 0.16,
+    "phase_stride": 8,
+    "probe_arm_A": 4.5,
+    "probe_spread_V": [
+      0,
+      2
+    ],
+    "probe_period_steps": 2500,
+    "state_midpoints": [
+      0.125,
+      0.375,
+      0.625,
+      0.875
+    ],
+    "native_switch_tolerance_V": 0.006,
+    "native_refinement_tolerance_V": 0.006,
+    "sampled_sensor_tolerance_V": 0.006,
+    "sample_skew_kvl_tolerance_V": 0.012
+  },
+  "source_checks": [
+    {
+      "id": "TableV_voltage_Eq1",
+      "atol": 1e-10,
+      "locator": "Eq. (1), Table V",
+      "basis": "Published rated capacitor voltage",
+      "unit": "V",
+      "source": 50,
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "TableII_sensor",
+      "atol": 1e-10,
+      "locator": "Table II and Fig. 2",
+      "basis": "Both sensor modes, four gate states and both current directions",
+      "unit": "V",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "TableI_states",
+      "atol": 1e-08,
+      "locator": "Table I, Fig. 1(b)",
+      "basis": "Current-driven capacitor slopes by insertion state",
+      "unit": "V/s",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "TableIII_gate_state",
+      "atol": 0,
+      "locator": "Table III and Eqs. (4)–(5)",
+      "basis": "Second half bridge at carrier peak and valley",
+      "unit": "binary",
+      "source": [
+        0,
+        1
+      ],
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    }
+  ],
+  "assumptions": [
+    "Table V fixes the 300 V, 3 DHB per arm, 3.9 mF, 1.8 mH and 400 Hz laboratory hardware. The dedicated voltage-sensor fixture forces 4.5 A, half the high phase-current label in Fig. 11, and reverses it to exercise Table I. A 2 V initial spread is a sensitivity case.",
+    "The phase-leg model uses the published shifted carrier times and a feedforward command derived from Rload and Lf+Larm/2. The proprietary DSP/FPGA current and balancing gains, arm series resistance and ADC delay are absent. The 80 ms command transition is a local test time.",
+    "Measured sensor samples at exact carrier extrema are used for Eqs. (6)–(8). Numerical sampling skew is reported from the model; original Fig. 11–12 hardware waveforms remain contextual."
+  ],
+  "frozen_utc": "2026-11-28T02:28:20.537157+00:00",
+  "columns": {
+    "probe_charge_0": [
+      "t_s",
+      "cell_1_V",
+      "cell_2_V",
+      "sensor_V",
+      "gate_1",
+      "gate_2"
+    ],
+    "probe_charge_2": [
+      "t_s",
+      "cell_1_V",
+      "cell_2_V",
+      "sensor_V",
+      "gate_1",
+      "gate_2"
+    ],
+    "probe_discharge_0": [
+      "t_s",
+      "cell_1_V",
+      "cell_2_V",
+      "sensor_V",
+      "gate_1",
+      "gate_2"
+    ],
+    "probe_discharge_2": [
+      "t_s",
+      "cell_1_V",
+      "cell_2_V",
+      "sensor_V",
+      "gate_1",
+      "gate_2"
+    ]
+  },
+  "view": {
+    "xlabel": "Time (ms)",
+    "x_scale": 1000,
+    "panels": [
+      [
+        "Voltage (V)",
+        [
+          [
+            "probe_charge_2",
+            1,
+            "cell 1"
+          ],
+          [
+            "probe_charge_2",
+            2,
+            "cell 2"
+          ],
+          [
+            "probe_charge_2",
+            3,
+            "single sensor"
+          ]
+        ],
+        1
+      ],
+      [
+        "Insertion",
+        [
+          [
+            "probe_charge_2",
+            4,
+            "cell 1"
+          ],
+          [
+            "probe_charge_2",
+            5,
+            "cell 2"
+          ]
+        ],
+        1
+      ]
+    ],
+    "log_x": false,
+    "spectrum": false,
+    "discrete": false,
+    "title": "Double Half-Bridge Submodule-Based Modular Multilevel Converters With Reduced Voltage Sensors"
+  }
+}

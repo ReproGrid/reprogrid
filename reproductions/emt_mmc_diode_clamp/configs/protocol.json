@@ -1,0 +1,171 @@
+{
+  "key": "mmc_diode_clamp",
+  "doi": "10.1109/tpel.2020.3041599",
+  "source_pages": [
+    2,
+    3,
+    5,
+    6,
+    7,
+    8
+  ],
+  "frozen_inputs": {
+    "Vdc": 120.0,
+    "n": 4,
+    "C": 0.0045,
+    "Cdc": 0.0049,
+    "Ls": 0.002,
+    "Lclamp": 7.5e-06,
+    "f": 50.0,
+    "fc": 10000.0,
+    "M": 0.95,
+    "R_assumed": 12.0,
+    "diode_V": 0.35,
+    "diode_R": 0.025,
+    "delta": 0.02,
+    "duty_probe": 0.5,
+    "probe_cycles": 9,
+    "probe_steps": 240,
+    "leg_dt": 2e-06,
+    "leg_cycles": 2,
+    "cases": [
+      {
+        "id": "low_cell_high",
+        "V": [
+          26.25,
+          33.75
+        ]
+      },
+      {
+        "id": "upper_cell_high",
+        "V": [
+          33.75,
+          26.25
+        ]
+      },
+      {
+        "id": "equal_cell",
+        "V": [
+          30.0,
+          30.0
+        ]
+      }
+    ],
+    "state_voltage_atol_V": 0.08,
+    "charge_current_atol_A": 0.28
+  },
+  "source_checks": [
+    {
+      "id": "low_cell_high",
+      "atol": 0,
+      "locator": "Eq. (1), Fig. 2, Fig. 3",
+      "basis": "Lower-to-upper transfer enabled and positive current only",
+      "unit": "class",
+      "source": [
+        1,
+        1
+      ],
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "upper_cell_high",
+      "atol": 0,
+      "locator": "Eq. (1), Fig. 2, Fig. 3",
+      "basis": "Lower-to-upper transfer enabled and positive current only",
+      "unit": "class",
+      "source": [
+        0,
+        1
+      ],
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "equal_cell",
+      "atol": 0,
+      "locator": "Eq. (1), Fig. 2, Fig. 3",
+      "basis": "Lower-to-upper transfer enabled and positive current only",
+      "unit": "class",
+      "source": [
+        0,
+        1
+      ],
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "offset_sums",
+      "atol": 1e-12,
+      "locator": "Eqs. (7) and (8)",
+      "basis": "Sum of carrier displacement at Δa=0.02",
+      "unit": "pu",
+      "source": 0.0,
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "leg_level_count",
+      "atol": 0,
+      "locator": "Section V-B and Fig. 10",
+      "basis": "Five observable phase-output plateaus",
+      "unit": "levels",
+      "source": 5,
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    }
+  ],
+  "assumptions": [
+    "Published Table II Lclamp=7.5 µH is used and the text distinguishes about 4.5 mF for each SM from 4.9 mF DC capacitors. The exact switch/diode drops and output load are unreported, so these are assumed and scanned.",
+    "Three isolated two-cell fixtures test Eq. (1) with both initial orderings and no imposed arm load. A complete single-phase stage reproduces 4+4 modules and Fig. 10 carrier displacement. Its two line cycles cover output plateau and current paths, with a separate sensitivity in the small clamp fixture.",
+    "The phase shifter and offset follow Eqs. (7) and (8). Fig. 11 long balancing times require the unreported exact load and initialization; the native bench demonstrates the switching mechanism over the declared duration."
+  ],
+  "frozen_utc": "2026-11-28T03:24:43.192148+00:00",
+  "columns": {
+    "low_cell_high": [
+      "time_s",
+      "uc1_V",
+      "uc2_V",
+      "i_clamp_A",
+      "ud_total_V",
+      "S2_insert"
+    ],
+    "upper_cell_high": [
+      "time_s",
+      "uc1_V",
+      "uc2_V",
+      "i_clamp_A",
+      "ud_total_V",
+      "S2_insert"
+    ],
+    "equal_cell": [
+      "time_s",
+      "uc1_V",
+      "uc2_V",
+      "i_clamp_A",
+      "ud_total_V",
+      "S2_insert"
+    ]
+  },
+  "view": {
+    "xlabel": "Time (ms)",
+    "x_scale": 1000,
+    "panels": [
+      [
+        "Clamp inductor current (A)",
+        [
+          [
+            "low_cell_high",
+            3,
+            "low_cell_high"
+          ],
+          [
+            "upper_cell_high",
+            3,
+            "upper_cell_high"
+          ]
+        ],
+        1.0
+      ]
+    ],
+    "log_x": false,
+    "spectrum": false,
+    "discrete": false,
+    "title": "Modular Multilevel Converter With Sensorless Diode-Clamped Balancing Through Level-Adjusted Phase-Shifted Modulation"
+  }
+}

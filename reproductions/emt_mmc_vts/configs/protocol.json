@@ -1,0 +1,113 @@
+{
+  "key": "mmc_vts",
+  "doi": "10.1109/TIE.2018.2880671",
+  "source_pages": [
+    2,
+    3,
+    4,
+    6,
+    7
+  ],
+  "frozen_inputs": {
+    "C_table_example_F": 0.02,
+    "Ron_ohm": 0.0004,
+    "Roff_ohm_assumed": 1000000.0,
+    "local_i0_A_assumed": 17.0,
+    "cell_V0_V_assumed": 1000.0,
+    "h_min_s": 1e-08,
+    "h_max_s": 5e-07,
+    "fts_planning_s": 2e-05,
+    "lte_fit_h_s": [
+      1e-07,
+      1.2e-06
+    ],
+    "R_arm_local_ohm_assumed": 0.2,
+    "L_arm_local_H": 0.05
+  },
+  "source_checks": [
+    {
+      "id": "eq9_nodal_volts",
+      "locator": "Eq. (9), Fig. 3, PDF p.3–4",
+      "atol": 4e-06,
+      "basis": "V, 4 probes compared to independent branch elimination",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "eq6_AM_weights",
+      "locator": "Eq. (6), PDF p.2",
+      "atol": 5e-11,
+      "basis": "uniform stencil weights normalized by h/24",
+      "source": [
+        9.0,
+        19.0,
+        -5.0,
+        1.0
+      ],
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "lcl_vts_lte_order",
+      "locator": "Eqs. (5)–(6) and Fig. 8(c), PDF p.2,7",
+      "atol": 0.18,
+      "basis": "smooth-step local error order of TR vs higher-order AM",
+      "source": 3.0,
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    }
+  ],
+  "assumptions": [
+    "TSSM submodule matrix in Eq. (9) and its undelayed local eliminated branch. Eq. (6) printed uniform weights generalized using Eq. (4) at nonuniform steps.",
+    "No device-level nine-level benchmark netlist or BSM 300GA 160D extracted nonlinear parameters. Use openly specified Appendix SM capacitance and arm inductance, with separately stated local current and off-resistance probes.",
+    "No GPU speedup comparison. Ranges and acceptance criterion are used to test a reusable integration block."
+  ],
+  "frozen_utc": "2026-11-27T15:33:35.392730+00:00",
+  "columns": {
+    "adaptive": [
+      "t_s",
+      "arm_current_A",
+      "step_s",
+      "local_error_A",
+      "reference_A"
+    ],
+    "smooth_local_error": [
+      "h_s",
+      "tr_am_difference_A"
+    ]
+  },
+  "view": {
+    "xlabel": "Time (µs)",
+    "x_scale": 1000000.0,
+    "panels": [
+      [
+        "Arm current (A)",
+        [
+          [
+            "adaptive",
+            1,
+            "adaptive"
+          ],
+          [
+            "adaptive",
+            4,
+            "exact"
+          ]
+        ],
+        1.0
+      ],
+      [
+        "Local step (ns)",
+        [
+          [
+            "adaptive",
+            2,
+            "accepted step"
+          ]
+        ],
+        1000000000.0
+      ]
+    ],
+    "log_x": false,
+    "spectrum": false,
+    "discrete": false,
+    "title": "Variable Time-Stepping Modular Multilevel Converter Model for Fast and Parallel Transient Simulation of Multiterminal DC Grid"
+  }
+}

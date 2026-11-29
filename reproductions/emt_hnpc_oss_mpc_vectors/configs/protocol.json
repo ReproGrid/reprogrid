@@ -1,0 +1,148 @@
+{
+  "doi": "10.1109/tie.2019.2941131",
+  "key": "hnpc_oss_mpc_vectors",
+  "source_pages": [
+    3,
+    4,
+    8
+  ],
+  "frozen_inputs": {
+    "Vdc_V": 400.0,
+    "Csplit_F": 0.002475,
+    "L_H": 0.01,
+    "R_ohm": 0.00201,
+    "source_V_rms": 230.0,
+    "sampling_Hz": 5000.0,
+    "switching_Hz": 2500.0,
+    "winding_current_test_A": [
+      10.0,
+      -10.0
+    ],
+    "voltage_vectors": [
+      [
+        -1,
+        -1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "native_voltage_atol_V": 1.2,
+    "native_charge_slope_atol_V_per_s": 25.0,
+    "source_R_pu_printed": 0.013,
+    "nominal_S_VA": 3500.0
+  },
+  "source_checks": [
+    {
+      "id": "output_voltage_vectors_V",
+      "source": [
+        0.0,
+        200.0,
+        400.0,
+        -200.0,
+        0.0,
+        200.0,
+        -400.0,
+        -200.0,
+        0.0
+      ],
+      "atol": 1e-10,
+      "locator": "Table I, PDF p.4",
+      "basis": "initial balanced dc link",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "normalized_midpoint_current",
+      "source": [
+        0.0,
+        1.0,
+        0.0,
+        -1.0,
+        0.0,
+        -1.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "atol": 1e-10,
+      "locator": "Table I and Eq. (4), PDF p.3–4",
+      "basis": "Δi/i_s",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    }
+  ],
+  "assumptions": [
+    "Use the two three-level legs, split capacitors and nominal R and L of Table VII. The switching-vector fixture injects the paper's 10 A limit into the inverter port (both polarities) and holds each vector for one sampling period.",
+    "The grid source is replaced by the current fixture only for the capacitance-slope test. The voltage level and charge direction under each of the nine OSS-MPC basis vectors can then be checked independently.",
+    "Table VII lists 2.01 mΩ and 0.013 p.u. for r. Log the alternative interpretation using 230 V and 3.5 kVA as bases and scan its effect on the one-step current calculation. QP sequence selection and the closed-loop balancing transient are not inferred from the vector fixture."
+  ],
+  "frozen_utc": "2026-11-27T16:22:55.046447+00:00",
+  "columns": {
+    "vectors": [
+      "index",
+      "Vab_V",
+      "midpoint_normalized",
+      "difference_V_per_s"
+    ]
+  },
+  "view": {
+    "xlabel": "Switching vector index",
+    "x_scale": 1.0,
+    "panels": [
+      [
+        "Vector voltage (V)",
+        [
+          [
+            "vectors",
+            1,
+            "the double-leg output"
+          ]
+        ],
+        1.0
+      ],
+      [
+        "Capacitor voltage difference slope (V/s)",
+        [
+          [
+            "vectors",
+            3,
+            "current into inverter, 10 A"
+          ]
+        ],
+        1.0
+      ]
+    ],
+    "log_x": false,
+    "spectrum": false,
+    "discrete": true,
+    "title": "DC-Link Voltage-Balancing Strategy Based on Optimal Switching Sequence Model Predictive Control for Single-Phase H-NPC Converters"
+  }
+}

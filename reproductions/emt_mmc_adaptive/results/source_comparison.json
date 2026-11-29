@@ -1,0 +1,55 @@
+{
+  "doi": "10.1109/TPWRD.2020.2993502",
+  "source_claims": [
+    {
+      "id": "AEM_negative_nhb",
+      "locator": "Eq. (15), PDF p.4",
+      "source": 0,
+      "atol": 0,
+      "basis": "negative insertion command, Fig. 6 Pseudo-CBA",
+      "comparison_scope": "published model, equation, switching state or table-derived check",
+      "computed": 0,
+      "status": "within_tolerance"
+    },
+    {
+      "id": "AEM_negative_nfb",
+      "locator": "Eq. (16), PDF p.4",
+      "source": -128,
+      "atol": 0,
+      "basis": "set the admissible diagnostic command n_ref=-128",
+      "comparison_scope": "imposed condition, tracking or synthetic recovery",
+      "computed": -128,
+      "status": "within_tolerance"
+    },
+    {
+      "id": "AEM_to_DEM_mean_v_difference_V",
+      "locator": "Section III-C, PDF p.6",
+      "source": 0,
+      "atol": 1e-07,
+      "basis": "initializing all SM voltages to the respective AEM HB or FB mean",
+      "comparison_scope": "published model, equation, switching state or table-derived check",
+      "computed": 2.2737367544323206e-13,
+      "status": "within_tolerance"
+    },
+    {
+      "id": "cap_avm_over_Ceq",
+      "locator": "Eq. (1), PDF p.3",
+      "source": 4,
+      "atol": 1e-09,
+      "basis": "arm AVM energy equivalence at half DC voltage",
+      "comparison_scope": "published model, equation, switching state or table-derived check",
+      "computed": 4.0,
+      "status": "within_tolerance"
+    },
+    {
+      "id": "block_hybrid_current_states",
+      "locator": "Fig. 5, PDF p.4",
+      "source": 3,
+      "atol": 0,
+      "basis": "positive, negative and blocked solutions derived using independent complementarity",
+      "comparison_scope": "published model, equation, switching state or table-derived check",
+      "computed": 3,
+      "status": "within_tolerance"
+    }
+  ]
+}

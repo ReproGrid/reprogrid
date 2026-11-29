@@ -1,0 +1,52 @@
+{
+  "doi": "10.1109/tie.2019.2957712",
+  "source_claims": [
+    {
+      "id": "terminal_states",
+      "atol": 1e-12,
+      "locator": "Table I and Fig. 5",
+      "basis": "Peak output states normalized by DC link",
+      "unit": "pu",
+      "source": [
+        0.5,
+        0,
+        1,
+        -0.5,
+        0,
+        -1
+      ],
+      "comparison_scope": "published model, equation, switching state or table-derived check",
+      "computed": [
+        0.4999999999999997,
+        2.024184491914841e-16,
+        0.9999999999999984,
+        -0.5000000000000003,
+        2.7755575615628914e-16,
+        -0.9999999999999989
+      ],
+      "status": "within_tolerance"
+    },
+    {
+      "id": "line_rms",
+      "atol": 14.0,
+      "locator": "Fig. 13(a) and Table VII",
+      "basis": "Fundamental filtered load voltage in each bus condition",
+      "unit": "V",
+      "source": 230.0,
+      "comparison_scope": "reported output or trend at the listed conditions",
+      "computed": 230.06605869320612,
+      "status": "within_tolerance"
+    },
+    {
+      "id": "levels",
+      "atol": 0,
+      "locator": "Fig. 13(a)",
+      "basis": "Five positive-power output levels",
+      "unit": "levels",
+      "source": 5,
+      "comparison_scope": "reported output or trend at the listed conditions",
+      "computed": 5,
+      "status": "within_tolerance"
+    }
+  ]
+}

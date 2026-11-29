@@ -1,0 +1,184 @@
+{
+  "key": "bcml_zero_common_pwm",
+  "doi": "10.1109/tie.2024.3357843",
+  "source_pages": [
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "frozen_inputs": {
+    "v_base": 44.5,
+    "frequency_Hz": 2500.0,
+    "phase_R_ohm": 240.0,
+    "phase_L_H": 0.008,
+    "ratios": [
+      1,
+      2,
+      4
+    ],
+    "n_level": 15,
+    "dt_per_carrier": 2000,
+    "periods": 2,
+    "case_table": [
+      {
+        "id": "delta_plus",
+        "sign": 1,
+        "v1": [
+          6,
+          -6,
+          0
+        ],
+        "d2": 0.22,
+        "d3": 0.36
+      },
+      {
+        "id": "delta_minus",
+        "sign": -1,
+        "v1": [
+          7,
+          -6,
+          -1
+        ],
+        "d2": 0.22,
+        "d3": 0.36
+      }
+    ],
+    "mean_tol_V": 0.1,
+    "neutral_abs_tol_V": 1e-08,
+    "halfstep_mean_tol_V": 0.05,
+    "cell_voltage_error_cases": [
+      0.0,
+      0.002,
+      0.01
+    ]
+  },
+  "source_checks": [
+    {
+      "id": "zcmv_count",
+      "source": 169,
+      "atol": 0,
+      "locator": "Eq. (6), N=15",
+      "basis": "enumerating distinct integer triplets",
+      "unit": "vectors",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "delta_plus_v1",
+      "source": [
+        6,
+        -6,
+        0
+      ],
+      "atol": 0,
+      "locator": "Fig. 7(a)",
+      "basis": "V1 abc",
+      "unit": "level",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "delta_minus_v1",
+      "source": [
+        7,
+        -6,
+        -1
+      ],
+      "atol": 0,
+      "locator": "Fig. 7(b)",
+      "basis": "V1 abc",
+      "unit": "level",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "nominal_zcmv",
+      "source": 0.0,
+      "atol": 1e-08,
+      "locator": "Eqs. (7), (12); Fig. 7(a,b)",
+      "basis": "sum of the pole voltages divided by three",
+      "unit": "V",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    }
+  ],
+  "assumptions": [
+    "The experiment is a 15-level binary-weighted cascaded bridge; keep the 1:2:4 cells and star RL load.",
+    "Two fixed sector-1 switching intervals use the published V1 and order. The unprinted dwell fractions are declared test inputs, not estimates from the experiment.",
+    "Cell sources are stiff at the specified voltage. Increase A-phase 4Vdc cell voltage by 0.2% and 1% to assess residual common mode.",
+    "The high-frequency switching pulse uses ideal reciprocal cells. Higher-cell deadtime spikes and the full modulation-index sweep are not inferred."
+  ],
+  "frozen_utc": "2026-11-27T17:37:10.074843+00:00",
+  "columns": {
+    "delta_plus": [
+      "t_s",
+      "pole_a_V",
+      "pole_b_V",
+      "pole_c_V",
+      "common_V",
+      "i_a_A",
+      "i_b_A",
+      "i_c_A"
+    ],
+    "delta_minus": [
+      "t_s",
+      "pole_a_V",
+      "pole_b_V",
+      "pole_c_V",
+      "common_V",
+      "i_a_A",
+      "i_b_A",
+      "i_c_A"
+    ]
+  },
+  "view": {
+    "xlabel": "Time (ms)",
+    "x_scale": 1000,
+    "panels": [
+      [
+        "Pole voltage (V)",
+        [
+          [
+            "delta_plus",
+            1,
+            "A"
+          ],
+          [
+            "delta_plus",
+            2,
+            "B"
+          ],
+          [
+            "delta_plus",
+            3,
+            "C"
+          ]
+        ],
+        1
+      ],
+      [
+        "Current (A)",
+        [
+          [
+            "delta_plus",
+            5,
+            "A"
+          ],
+          [
+            "delta_plus",
+            6,
+            "B"
+          ],
+          [
+            "delta_plus",
+            7,
+            "C"
+          ]
+        ],
+        1
+      ]
+    ],
+    "log_x": false,
+    "spectrum": false,
+    "discrete": false,
+    "title": "Space Vector Pulsewidth Modulation Based on a Novel Digital Coordinate Transformation for Multilevel Inverters Eliminating Common-Mode Voltages"
+  }
+}

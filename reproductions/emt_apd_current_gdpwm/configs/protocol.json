@@ -1,0 +1,239 @@
+{
+  "key": "apd_current_gdpwm",
+  "doi": "10.1109/tie.2020.3038099",
+  "source_pages": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "frozen_inputs": {
+    "ac_V_rms": 220.0,
+    "f0_Hz": 50.0,
+    "dc_V": 400.0,
+    "Lac_H": 0.00144,
+    "Lc_H": 0.00115,
+    "Cac_F": 0.00013,
+    "Cdc_F": 0.000135,
+    "S_VA": 2000.0,
+    "fsw_Hz": 40000.0,
+    "R_dc_ohm": 80.0,
+    "theta_deg_assumed": [
+      17.0,
+      59.0,
+      112.0,
+      168.0
+    ],
+    "phase_deg": [
+      0.0,
+      45.0
+    ],
+    "steps_cycle": 1000,
+    "native_voltage_mean_atol_V": 2.0,
+    "native_refine_atol_V": 1.0,
+    "current_sum_atol_A": 0.0001
+  },
+  "source_checks": [
+    {
+      "id": "ac_capacitance_uF",
+      "source": 130.0,
+      "atol": 2.0,
+      "locator": "Eq. (9), Section III",
+      "basis": "Smax/(omega*Ucac_rms^2)",
+      "unit": "µF",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "preserved_line_voltage",
+      "source": 0.0,
+      "atol": 1e-10,
+      "locator": "Eqs. (7)–(8)",
+      "basis": "maximum reference line-line error from common offset",
+      "unit": "V",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    }
+  ],
+  "assumptions": [
+    "Use the published three-leg Fig. 1 topology, including the separate AC capacitor and inductor. Use a stiff 400 V DC boundary to isolate the choice of PWM zero sequence.",
+    "Run one carrier at each declared electrical angle with grid current and capacitor excitation computed from the source operating conditions. The full PFC and APD regulators and the event at 0.2 seconds are outside the held-reference bench.",
+    "Eligibility requires an extreme pole command. Apply Fig. 2's maximum-current eligible phase and compare with min–max SVPWM and voltage-only DPWM1. The native leg-edge current sum is a relative proxy; device switching-energy or efficiency curves require the unreported implementation details."
+  ],
+  "frozen_utc": "2026-11-27T17:55:50.647859+00:00",
+  "columns": {
+    "phi0_angle17_continuous": [
+      "time_s",
+      "pole_A_V",
+      "pole_B_V",
+      "pole_C_V"
+    ],
+    "phi0_angle17_dpwm1": [
+      "time_s",
+      "pole_A_V",
+      "pole_B_V",
+      "pole_C_V"
+    ],
+    "phi0_angle17_gdpwm": [
+      "time_s",
+      "pole_A_V",
+      "pole_B_V",
+      "pole_C_V"
+    ],
+    "phi0_angle59_continuous": [
+      "time_s",
+      "pole_A_V",
+      "pole_B_V",
+      "pole_C_V"
+    ],
+    "phi0_angle59_dpwm1": [
+      "time_s",
+      "pole_A_V",
+      "pole_B_V",
+      "pole_C_V"
+    ],
+    "phi0_angle59_gdpwm": [
+      "time_s",
+      "pole_A_V",
+      "pole_B_V",
+      "pole_C_V"
+    ],
+    "phi0_angle112_continuous": [
+      "time_s",
+      "pole_A_V",
+      "pole_B_V",
+      "pole_C_V"
+    ],
+    "phi0_angle112_dpwm1": [
+      "time_s",
+      "pole_A_V",
+      "pole_B_V",
+      "pole_C_V"
+    ],
+    "phi0_angle112_gdpwm": [
+      "time_s",
+      "pole_A_V",
+      "pole_B_V",
+      "pole_C_V"
+    ],
+    "phi0_angle168_continuous": [
+      "time_s",
+      "pole_A_V",
+      "pole_B_V",
+      "pole_C_V"
+    ],
+    "phi0_angle168_dpwm1": [
+      "time_s",
+      "pole_A_V",
+      "pole_B_V",
+      "pole_C_V"
+    ],
+    "phi0_angle168_gdpwm": [
+      "time_s",
+      "pole_A_V",
+      "pole_B_V",
+      "pole_C_V"
+    ],
+    "phi45_angle17_continuous": [
+      "time_s",
+      "pole_A_V",
+      "pole_B_V",
+      "pole_C_V"
+    ],
+    "phi45_angle17_dpwm1": [
+      "time_s",
+      "pole_A_V",
+      "pole_B_V",
+      "pole_C_V"
+    ],
+    "phi45_angle17_gdpwm": [
+      "time_s",
+      "pole_A_V",
+      "pole_B_V",
+      "pole_C_V"
+    ],
+    "phi45_angle59_continuous": [
+      "time_s",
+      "pole_A_V",
+      "pole_B_V",
+      "pole_C_V"
+    ],
+    "phi45_angle59_dpwm1": [
+      "time_s",
+      "pole_A_V",
+      "pole_B_V",
+      "pole_C_V"
+    ],
+    "phi45_angle59_gdpwm": [
+      "time_s",
+      "pole_A_V",
+      "pole_B_V",
+      "pole_C_V"
+    ],
+    "phi45_angle112_continuous": [
+      "time_s",
+      "pole_A_V",
+      "pole_B_V",
+      "pole_C_V"
+    ],
+    "phi45_angle112_dpwm1": [
+      "time_s",
+      "pole_A_V",
+      "pole_B_V",
+      "pole_C_V"
+    ],
+    "phi45_angle112_gdpwm": [
+      "time_s",
+      "pole_A_V",
+      "pole_B_V",
+      "pole_C_V"
+    ],
+    "phi45_angle168_continuous": [
+      "time_s",
+      "pole_A_V",
+      "pole_B_V",
+      "pole_C_V"
+    ],
+    "phi45_angle168_dpwm1": [
+      "time_s",
+      "pole_A_V",
+      "pole_B_V",
+      "pole_C_V"
+    ],
+    "phi45_angle168_gdpwm": [
+      "time_s",
+      "pole_A_V",
+      "pole_B_V",
+      "pole_C_V"
+    ]
+  },
+  "view": {
+    "xlabel": "Time (µs)",
+    "x_scale": 1000000.0,
+    "panels": [
+      [
+        "A pole voltage (V)",
+        [
+          [
+            "phi0_angle59_continuous",
+            1,
+            "continuous"
+          ],
+          [
+            "phi0_angle59_dpwm1",
+            1,
+            "dpwm1"
+          ],
+          [
+            "phi0_angle59_gdpwm",
+            1,
+            "gdpwm"
+          ]
+        ],
+        1
+      ]
+    ],
+    "log_x": false,
+    "spectrum": false,
+    "discrete": false,
+    "title": "Carrier-Based Generalized Discontinuous PWM Strategy for Single-Phase Three-Legs Active Power Decoupling Converters"
+  }
+}

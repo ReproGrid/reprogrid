@@ -1,0 +1,143 @@
+{
+  "key": "npc_dual_pmsm",
+  "doi": "10.1109/tpel.2021.3068562",
+  "source_pages": [
+    2,
+    3,
+    4,
+    7,
+    8,
+    9
+  ],
+  "frozen_inputs": {
+    "cases": [
+      {
+        "id": "d_one",
+        "axis": "d",
+        "mode": "one"
+      },
+      {
+        "id": "d_both",
+        "axis": "d",
+        "mode": "both"
+      },
+      {
+        "id": "q_one",
+        "axis": "q",
+        "mode": "one"
+      },
+      {
+        "id": "q_both",
+        "axis": "q",
+        "mode": "both"
+      }
+    ],
+    "Vdc": 100.0,
+    "Cdc": 0.004,
+    "Ld": 0.01,
+    "Lq": 0.013,
+    "Lleak": 0.005,
+    "Rs": 0.225,
+    "f_vector": 7500.0,
+    "steps": 1200
+  },
+  "source_checks": [
+    {
+      "id": "d_one",
+      "atol": 0.008,
+      "locator": "Table I and continuous dual-winding submodel in Sec. II",
+      "basis": "Original self/mutual dq inductance predicts both current changes over interleaved Ts/2",
+      "unit": "A",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "d_both",
+      "atol": 0.008,
+      "locator": "Table I and continuous dual-winding submodel in Sec. II",
+      "basis": "Original self/mutual dq inductance predicts both current changes over interleaved Ts/2",
+      "unit": "A",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "q_one",
+      "atol": 0.008,
+      "locator": "Table I and continuous dual-winding submodel in Sec. II",
+      "basis": "Original self/mutual dq inductance predicts both current changes over interleaved Ts/2",
+      "unit": "A",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "q_both",
+      "atol": 0.008,
+      "locator": "Table I and continuous dual-winding submodel in Sec. II",
+      "basis": "Original self/mutual dq inductance predicts both current changes over interleaved Ts/2",
+      "unit": "A",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "time_us",
+      "atol": 0.5,
+      "locator": "Fig. 17 and Sec. V-B",
+      "basis": "Synchronous and interleaved sampling intervals",
+      "unit": "µs",
+      "source": [
+        133.0,
+        67.0
+      ],
+      "comparison_scope": "imposed condition, tracking or synthetic recovery"
+    }
+  ],
+  "assumptions": [
+    "At standstill and fixed rotor angle, the self/mutual dq subsystem is an exact two-winding RL network. The mutual term follows Lself-Lleak. The two 50 V d/q boundary states are declared hardware tests of this physical predictor; they do not reuse an unreported experimental PWM waveform.",
+    "The reported vector-selection timing is independently checked. Motor rotation, saturation, torque control and current THD need the six-phase rotating plant and controller and are outside this benchmark."
+  ],
+  "frozen_utc": "2026-11-28T03:50:05.959727+00:00",
+  "columns": {
+    "d_one": [
+      "time_s",
+      "winding_1_A",
+      "winding_2_A"
+    ],
+    "d_both": [
+      "time_s",
+      "winding_1_A",
+      "winding_2_A"
+    ],
+    "q_one": [
+      "time_s",
+      "winding_1_A",
+      "winding_2_A"
+    ],
+    "q_both": [
+      "time_s",
+      "winding_1_A",
+      "winding_2_A"
+    ]
+  },
+  "view": {
+    "xlabel": "Time (ms)",
+    "x_scale": 1000,
+    "panels": [
+      [
+        "d-axis pulse response (A)",
+        [
+          [
+            "d_one",
+            1,
+            "driven winding"
+          ],
+          [
+            "d_one",
+            2,
+            "coupled winding"
+          ]
+        ],
+        1.0
+      ]
+    ],
+    "log_x": false,
+    "spectrum": false,
+    "discrete": false,
+    "title": "Interleaved Model Predictive Control for Three-Level Neutral-Point-Clamped Dual Three-Phase PMSM Drives With Low Switching Frequencies"
+  }
+}

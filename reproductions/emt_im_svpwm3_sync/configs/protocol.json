@@ -1,0 +1,141 @@
+{
+  "key": "im_svpwm3_sync",
+  "doi": "10.1109/tie.2017.2686298",
+  "source_pages": [
+    5,
+    8,
+    9
+  ],
+  "frozen_inputs": {
+    "Vdc_V": 540.0,
+    "f_e_Hz": 50.0,
+    "R_s_ohm": 1.76,
+    "R_r_ohm": 1.29,
+    "L_s_H": 0.17,
+    "L_r_H": 0.17,
+    "Lm_H": 0.158,
+    "slip_fixture": 0.04,
+    "M_cases": [
+      0.4,
+      0.8,
+      1.05
+    ],
+    "candidate_modes": [
+      "modified",
+      "direct"
+    ],
+    "steps": 4000,
+    "fundamental_atol_pu": 0.005,
+    "native_refinement_pu": 0.002
+  },
+  "source_checks": [
+    {
+      "id": "modulation_residual",
+      "source": 0.0,
+      "atol": 1e-12,
+      "locator": "Eqs. (12)–(14)",
+      "basis": "commanded minus achieved analytical modulation index",
+      "unit": "pu",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "sampling_angles_deg",
+      "source": [
+        10.0,
+        30.0,
+        50.0
+      ],
+      "atol": 1e-12,
+      "locator": "Table II",
+      "basis": "updated first-sector sample positions",
+      "unit": "degrees",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    }
+  ],
+  "assumptions": [
+    "Use the Table III 2.2 kW motor DC bus and 50 Hz operating-point parameters. Build the split winding T equivalent at a declared fixed 4% fundamental slip. That equivalent is a load boundary for voltage and flux tests.",
+    "Implement Table II sample partition (01,12,27) in sector 1 and rotate through all six sectors. Compare Eq. (14)'s mapped modulation with the same switching schedule using an unmapped input saturated at 1. Use only the declared range for which the 20-degree segments have nonnegative dwell.",
+    "For the scalar waveform check, flux linkage is the lossless integral of differential stator voltage as in the introductory flux-trajectory analysis. The closed-loop motor dynamics, rotor acceleration and BBCS pattern transfers are outside this bench."
+  ],
+  "frozen_utc": "2026-11-27T18:23:04.170974+00:00",
+  "columns": {
+    "modified_M0.4": [
+      "time_s",
+      "phase_A_voltage_V",
+      "psi_alpha_Wb",
+      "psi_beta_Wb"
+    ],
+    "direct_M0.4": [
+      "time_s",
+      "phase_A_voltage_V",
+      "psi_alpha_Wb",
+      "psi_beta_Wb"
+    ],
+    "modified_M0.8": [
+      "time_s",
+      "phase_A_voltage_V",
+      "psi_alpha_Wb",
+      "psi_beta_Wb"
+    ],
+    "direct_M0.8": [
+      "time_s",
+      "phase_A_voltage_V",
+      "psi_alpha_Wb",
+      "psi_beta_Wb"
+    ],
+    "modified_M1.05": [
+      "time_s",
+      "phase_A_voltage_V",
+      "psi_alpha_Wb",
+      "psi_beta_Wb"
+    ],
+    "direct_M1.05": [
+      "time_s",
+      "phase_A_voltage_V",
+      "psi_alpha_Wb",
+      "psi_beta_Wb"
+    ]
+  },
+  "view": {
+    "xlabel": "Time (ms)",
+    "x_scale": 1000,
+    "panels": [
+      [
+        "Phase A differential voltage (V)",
+        [
+          [
+            "modified_M0.8",
+            1,
+            "modified_M0.8"
+          ],
+          [
+            "direct_M0.8",
+            1,
+            "direct_M0.8"
+          ]
+        ],
+        1
+      ],
+      [
+        "Flux-linkage alpha (Wb)",
+        [
+          [
+            "modified_M0.8",
+            2,
+            "modified_M0.8"
+          ],
+          [
+            "direct_M0.8",
+            2,
+            "direct_M0.8"
+          ]
+        ],
+        1
+      ]
+    ],
+    "log_x": false,
+    "spectrum": false,
+    "discrete": false,
+    "title": "Hybrid Synchronized PWM Schemes for Closed-Loop Current Control of High-Power Motor Drives"
+  }
+}

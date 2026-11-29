@@ -1,0 +1,79 @@
+{
+  "doi": "10.1109/TIE.2018.2880671",
+  "source_claims": [
+    {
+      "id": "eq9_nodal_volts",
+      "locator": "Eq. (9), Fig. 3, PDF p.3–4",
+      "atol": 4e-06,
+      "basis": "V, 4 probes compared to independent branch elimination",
+      "comparison_scope": "published model, equation, switching state or table-derived check",
+      "source": [
+        [
+          1000.00000424975,
+          1000.0068038493737
+        ],
+        [
+          999.99999999975,
+          0.00680039999727984
+        ],
+        [
+          1000.0002124874999,
+          1000.0070120881333
+        ],
+        [
+          999.9999999875001,
+          0.0068003999972798355
+        ]
+      ],
+      "computed": [
+        [
+          1000.0000042497501,
+          1000.0068038497474
+        ],
+        [
+          999.9999999997501,
+          0.006800399997279841
+        ],
+        [
+          1000.0002124875001,
+          1000.0070120874973
+        ],
+        [
+          999.9999999875001,
+          0.0068003999972798355
+        ]
+      ],
+      "status": "within_tolerance"
+    },
+    {
+      "id": "eq6_AM_weights",
+      "locator": "Eq. (6), PDF p.2",
+      "atol": 5e-11,
+      "basis": "uniform stencil weights normalized by h/24",
+      "source": [
+        9.0,
+        19.0,
+        -5.0,
+        1.0
+      ],
+      "comparison_scope": "published model, equation, switching state or table-derived check",
+      "computed": [
+        9.000000000000002,
+        19.000000000000004,
+        -5.000000000000001,
+        1.0
+      ],
+      "status": "within_tolerance"
+    },
+    {
+      "id": "lcl_vts_lte_order",
+      "locator": "Eqs. (5)–(6) and Fig. 8(c), PDF p.2,7",
+      "atol": 0.18,
+      "basis": "smooth-step local error order of TR vs higher-order AM",
+      "source": 3.0,
+      "comparison_scope": "published model, equation, switching state or table-derived check",
+      "computed": 3.094855322028858,
+      "status": "within_tolerance"
+    }
+  ]
+}

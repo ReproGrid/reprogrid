@@ -1,0 +1,146 @@
+{
+  "key": "series_resonant",
+  "doi": "10.1109/tpel.2018.2876346",
+  "source_pages": [
+    3,
+    4,
+    5,
+    14,
+    15,
+    16
+  ],
+  "frozen_inputs": {
+    "cases": [
+      {
+        "id": "A",
+        "vin": 17.0,
+        "Vo": 340.0,
+        "P": 170.0,
+        "half_bridge": true
+      },
+      {
+        "id": "D",
+        "vin": 34.0,
+        "Vo": 340.0,
+        "P": 250.0,
+        "half_bridge": false
+      },
+      {
+        "id": "F",
+        "vin": 43.0,
+        "Vo": 430.0,
+        "P": 220.0,
+        "half_bridge": false
+      }
+    ],
+    "n": 10.0,
+    "Lr": 3.4e-05,
+    "Cr": 7.5e-10,
+    "Lm": 0.000152,
+    "Cout": 0.00018,
+    "fs": 1000000.0,
+    "steps": 3600,
+    "cycles": 4,
+    "primary_R": 0.0032,
+    "secondary_on_R": 0.1,
+    "Vf_assumed": 0.35,
+    "current_atol_A": 0.14
+  },
+  "source_checks": [
+    {
+      "id": "frequency_Hz",
+      "atol": 10000.0,
+      "locator": "Table IV and Sec. II",
+      "basis": "Series-ringing frequency from published Lr/Cr",
+      "unit": "Hz",
+      "source": 1000000.0,
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "A",
+      "atol": 17.0,
+      "locator": "Fig. 25(a) and Eq. (3)",
+      "basis": "Endpoint input power for the published measured buffer-cap start condition",
+      "unit": "W",
+      "source": 170.0,
+      "comparison_scope": "reported output or trend at the listed conditions"
+    },
+    {
+      "id": "D",
+      "atol": 25.0,
+      "locator": "Fig. 25(d) and Eq. (3)",
+      "basis": "Endpoint input power for the published measured buffer-cap start condition",
+      "unit": "W",
+      "source": 250.0,
+      "comparison_scope": "reported output or trend at the listed conditions"
+    },
+    {
+      "id": "F",
+      "atol": 22.0,
+      "locator": "Fig. 25(f) and Eq. (3)",
+      "basis": "Endpoint input power for the published measured buffer-cap start condition",
+      "unit": "W",
+      "source": 220.0,
+      "comparison_scope": "reported output or trend at the listed conditions"
+    }
+  ],
+  "assumptions": [
+    "A, D and F are the endpoint HBR/FBR gain cases. The initial resonant capacitor voltage follows printed Eq. (3) using the measured operating power. Agreement in power from these initial conditions tests the first switching cycles, not an independent power prediction.",
+    "The complete DMR path retains two anti-series switches and four output diodes. Diode forward drop is an assumption. Intermediate dwell settings and hardware mains regulation are outside this fixture."
+  ],
+  "frozen_utc": "2026-11-28T03:29:52.595354+00:00",
+  "columns": {
+    "A": [
+      "time_s",
+      "ir_A",
+      "vcr_V",
+      "vsec_V",
+      "vcd_V"
+    ],
+    "D": [
+      "time_s",
+      "ir_A",
+      "vcr_V",
+      "vsec_V",
+      "vcd_V"
+    ],
+    "F": [
+      "time_s",
+      "ir_A",
+      "vcr_V",
+      "vsec_V",
+      "vcd_V"
+    ]
+  },
+  "view": {
+    "xlabel": "Time (ms)",
+    "x_scale": 1000,
+    "panels": [
+      [
+        "Resonant inductor current (A)",
+        [
+          [
+            "A",
+            1,
+            "Point A"
+          ],
+          [
+            "D",
+            1,
+            "Point D"
+          ],
+          [
+            "F",
+            1,
+            "Point F"
+          ]
+        ],
+        1.0
+      ]
+    ],
+    "log_x": false,
+    "spectrum": false,
+    "discrete": false,
+    "title": "A 1-MHz Series Resonant DC–DC Converter With a Dual-Mode Rectifier for PV Microinverters"
+  }
+}

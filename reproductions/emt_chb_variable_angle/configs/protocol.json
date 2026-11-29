@@ -1,0 +1,193 @@
+{
+  "key": "chb_variable_angle",
+  "doi": "10.1109/TIE.2017.2652406",
+  "source_pages": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "frozen_inputs": {
+    "pwm_Hz": 1000.0,
+    "fundamental_Hz": 50.0,
+    "balance_V": [
+      48.0,
+      48.0,
+      48.0
+    ],
+    "balance_m": [
+      0.9,
+      0.9,
+      0.9
+    ],
+    "unbalance_V": [
+      70.0,
+      50.0,
+      40.0
+    ],
+    "unbalance_m": [
+      0.95,
+      0.9,
+      0.85
+    ],
+    "dt_s": 5e-07,
+    "time_end_s": 0.2,
+    "load_R_ohm_assumed": 12.0,
+    "load_L_H_assumed": 0.006,
+    "sidebands_Hz": [
+      1800.0,
+      2200.0
+    ],
+    "thd_orders": [
+      30,
+      40,
+      50
+    ]
+  },
+  "source_checks": [
+    {
+      "id": "balanced_half_angles_deg",
+      "locator": "Eq. (17), Fig. 5(a), PDF p.4,6",
+      "source": [
+        60.0,
+        120.0
+      ],
+      "atol": 0.25,
+      "basis": "physical degrees",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "frozen_phase_residual",
+      "locator": "Eqs. (18)–(19), PDF p.5",
+      "source": 0.0,
+      "atol": 1e-08,
+      "basis": "V, samplewise phase vector cancellation",
+      "source_kind": "printed_equation_invariant",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "fixed_peak_sideband_pct",
+      "locator": "Figs. 6–7 and Section V, PDF p.6–8",
+      "source": 4.0,
+      "atol": 1.0,
+      "basis": "percentage points, tallest bar near 2 kHz",
+      "comparison_scope": "reported output or trend at the listed conditions"
+    },
+    {
+      "id": "variable_peak_sideband_pct",
+      "locator": "Figs. 6–7 and Section V, PDF p.6–8",
+      "source": 1.0,
+      "atol": 0.65,
+      "basis": "percentage points, tallest bar near 2 kHz",
+      "comparison_scope": "reported output or trend at the listed conditions"
+    },
+    {
+      "id": "thd_variable_pct",
+      "locator": "Fig. 7(b), PDF p.7",
+      "source": [
+        1.65,
+        2.04,
+        2.51
+      ],
+      "atol": 0.9,
+      "basis": "percentage points, THD30, THD40, THD50",
+      "comparison_scope": "reported output or trend at the listed conditions"
+    }
+  ],
+  "assumptions": [
+    "Use the published unipolar two-leg gate scheme. Phase-angle offsets update once per carrier period. The normalized reference is a continuous 50 Hz sinusoid in the nominal test; also test once-per-period held reference.",
+    "A series RL harness uses assumed 12 Ω and 6 mH. The voltage/FFT experiment uses the published ideal DC sources. Load harness does not determine the ideal bridge voltage. Gate delay and deadtime are only assessed as isolated timing sensitivity."
+  ],
+  "frozen_utc": "2026-11-27T15:20:28.071189+00:00",
+  "columns": {
+    "balanced": [
+      "t_s",
+      "output_V",
+      "load_A",
+      "cell1_V",
+      "cell2_V",
+      "cell3_V",
+      "carrier_2_deg",
+      "carrier_3_deg"
+    ],
+    "fixed": [
+      "t_s",
+      "output_V",
+      "load_A",
+      "cell1_V",
+      "cell2_V",
+      "cell3_V",
+      "carrier_2_deg",
+      "carrier_3_deg"
+    ],
+    "variable": [
+      "t_s",
+      "output_V",
+      "load_A",
+      "cell1_V",
+      "cell2_V",
+      "cell3_V",
+      "carrier_2_deg",
+      "carrier_3_deg"
+    ],
+    "balanced_fft": [
+      "frequency_Hz",
+      "amplitude_V",
+      "percent_of_fundamental"
+    ],
+    "fixed_fft": [
+      "frequency_Hz",
+      "amplitude_V",
+      "percent_of_fundamental"
+    ],
+    "variable_fft": [
+      "frequency_Hz",
+      "amplitude_V",
+      "percent_of_fundamental"
+    ]
+  },
+  "view": {
+    "xlabel": "Time (ms)",
+    "x_scale": 1000,
+    "panels": [
+      [
+        "CHB output voltage (V)",
+        [
+          [
+            "variable",
+            1,
+            "variable angle"
+          ],
+          [
+            "fixed",
+            1,
+            "fixed angle"
+          ]
+        ],
+        1
+      ],
+      [
+        "Carrier phase shift (deg)",
+        [
+          [
+            "variable",
+            6,
+            "cell 2"
+          ],
+          [
+            "variable",
+            7,
+            "cell 3"
+          ]
+        ],
+        1
+      ]
+    ],
+    "log_x": false,
+    "spectrum": false,
+    "discrete": false,
+    "title": "Variable-Angle Phase-Shifted PWM for Multilevel Three-Cell Cascaded H-Bridge Converters"
+  }
+}

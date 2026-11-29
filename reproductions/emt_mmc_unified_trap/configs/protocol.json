@@ -1,0 +1,160 @@
+{
+  "key": "mmc_unified_trap",
+  "doi": "10.1109/tpel.2024.3384575",
+  "source_pages": [
+    3,
+    4,
+    7,
+    12,
+    13,
+    15
+  ],
+  "frozen_inputs": {
+    "cases": [
+      {
+        "id": "fig20",
+        "r": [
+          0.01,
+          0.02
+        ],
+        "phi_pi": 0.24
+      },
+      {
+        "id": "fig21",
+        "r": [
+          0.2,
+          0.2
+        ],
+        "phi_pi": 0.29
+      }
+    ],
+    "V": [
+      300.0,
+      450.0
+    ],
+    "n": [
+      2,
+      3
+    ],
+    "ratio_secondary_to_primary": 1.5,
+    "fs": 4000.0,
+    "Larm": [
+      0.000184,
+      0.000184
+    ],
+    "Lac_eq": 0.001,
+    "C": 2e-05,
+    "Pnom": 2000.0,
+    "Rarm_assumed": 0.05,
+    "cycles": 1,
+    "steps": 12000,
+    "level_voltage_atol": [
+      40.0,
+      40.0
+    ],
+    "power_tolerance_W": 300.0
+  },
+  "source_checks": [
+    {
+      "id": "fig20__arm_levels",
+      "atol": 0,
+      "locator": "Eq. (7), Fig. 20, Table IV",
+      "basis": "Number of arm insertion stages at each side",
+      "unit": "levels",
+      "source": [
+        3,
+        4
+      ],
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "fig21__arm_levels",
+      "atol": 0,
+      "locator": "Eq. (7), Fig. 21, Table IV",
+      "basis": "Number of arm insertion stages at each side",
+      "unit": "levels",
+      "source": [
+        3,
+        4
+      ],
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "fig21__power",
+      "atol": 300.0,
+      "locator": "Table V (r1=r2=0.20, m=1), operating phase in Fig. 21",
+      "basis": "Measured power with both phase-shifted trapezoids",
+      "unit": "W",
+      "source": 1940.0,
+      "comparison_scope": "reported output or trend at the listed conditions"
+    }
+  ],
+  "assumptions": [
+    "Both published steady UTW shapes and phase shifts use m=1. Eq. (7) supplies integer insertion. Stiff-link periodic inductance current and rated 2 kW average arm current initialize the native devices. SM capacitor voltages are allowed to evolve.",
+    "Total referred inductance includes the two tabulated arm impedances, leaving Llk=Lsum-Lp-Ls/n² at the transformer. Arm series resistance and cell commutation details are not listed; assumed R and cell spread are declared.",
+    "The main check covers stage count and AC port power. Ideal current sign at transitions is retained as a diagnostic; device-level Coss-dependent turn-on is not inferred."
+  ],
+  "frozen_utc": "2026-11-28T03:50:05.941048+00:00",
+  "columns": {
+    "fig20": [
+      "time_s",
+      "link_A",
+      "v_arm_primary_V",
+      "v_arm_secondary_V",
+      "primary_arm_A",
+      "secondary_arm_A",
+      "secondary_AC_W"
+    ],
+    "fig21": [
+      "time_s",
+      "link_A",
+      "v_arm_primary_V",
+      "v_arm_secondary_V",
+      "primary_arm_A",
+      "secondary_arm_A",
+      "secondary_AC_W"
+    ]
+  },
+  "view": {
+    "xlabel": "Time (ms)",
+    "x_scale": 1000,
+    "panels": [
+      [
+        "MMC arm voltages (V)",
+        [
+          [
+            "fig21",
+            2,
+            "primary"
+          ],
+          [
+            "fig21",
+            3,
+            "secondary"
+          ]
+        ],
+        1.0
+      ],
+      [
+        "Transformer current (A)",
+        [
+          [
+            "fig20",
+            1,
+            "Fig. 20"
+          ],
+          [
+            "fig21",
+            1,
+            "Fig. 21"
+          ]
+        ],
+        1.0
+      ]
+    ],
+    "log_x": false,
+    "spectrum": false,
+    "discrete": false,
+    "title": "Modeling and ZVS Operation of the Isolated Modular Multilevel DC–DC Converter With a Unified Trapezoidal Wave Modulation"
+  }
+}

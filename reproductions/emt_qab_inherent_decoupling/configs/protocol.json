@@ -1,0 +1,205 @@
+{
+  "key": "qab_inherent_decoupling",
+  "doi": "10.1109/tpel.2020.3006266",
+  "source_pages": [
+    4,
+    5,
+    7,
+    9,
+    12,
+    13
+  ],
+  "frozen_inputs": {
+    "V_V": [
+      200.0,
+      200.0,
+      200.0,
+      160.0
+    ],
+    "fs_Hz": 100000.0,
+    "L_base_H": 2.5e-05,
+    "C_F": [
+      0.0005,
+      0.0005,
+      0.0005,
+      0.0001
+    ],
+    "steps_cycle": 4000,
+    "powers_W": [
+      800.0,
+      -800.0,
+      -700.0
+    ],
+    "master_leakage_pu": [
+      0.0,
+      0.04,
+      0.2,
+      0.8
+    ],
+    "phase2_probe_rad": 0.04,
+    "port_power_atol_W": 3.0,
+    "port_power_halfstep_atol_W": 1.0,
+    "zero_cross_tolerance_W": 0.5,
+    "refined_star_delta_V": 0.0001
+  },
+  "source_checks": [
+    {
+      "id": "base_leakage_uH",
+      "source": 25.0,
+      "atol": 0.05,
+      "locator": "Table II and Eq. (26)",
+      "basis": "200 V, 2 kW base",
+      "unit": "µH",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "zero_slave_coupling",
+      "source": 0.0,
+      "atol": 1e-09,
+      "locator": "Eqs. (20), (21), (24)",
+      "basis": "slave port cross-shift derivatives at zero master leakage",
+      "unit": "W/rad",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    }
+  ],
+  "assumptions": [
+    "Use the original four-bridge 8:8:8:8 ratio and Fig. 2 star equivalent. For zero leakage, port 1 directly fixes the star voltage as in Eq. (18). Other legs each use the Table II base leakage inductance.",
+    "The operating phases follow Eq. (21) from the source's +800, -800 and -700 W operating point. All sensitivity runs hold those phases except for a declared 0.04 rad increment at port 2.",
+    "DC port voltages are bounded by stiff sources for the original analytical port-power model, with magnetization omitted as in Eq. (9). This bench omits Fig. 8 low-frequency PI loops, input chokes and hardware loss/thermal data."
+  ],
+  "frozen_utc": "2026-11-27T17:51:59.730121+00:00",
+  "columns": {
+    "L1_0_base": [
+      "time_s",
+      "V1_V",
+      "V2_V",
+      "V3_V",
+      "V4_V",
+      "I1_A",
+      "I2_A",
+      "I3_A",
+      "I4_A",
+      "star_V"
+    ],
+    "L1_0_probe": [
+      "time_s",
+      "V1_V",
+      "V2_V",
+      "V3_V",
+      "V4_V",
+      "I1_A",
+      "I2_A",
+      "I3_A",
+      "I4_A",
+      "star_V"
+    ],
+    "L1_0.04_base": [
+      "time_s",
+      "V1_V",
+      "V2_V",
+      "V3_V",
+      "V4_V",
+      "I1_A",
+      "I2_A",
+      "I3_A",
+      "I4_A",
+      "star_V"
+    ],
+    "L1_0.04_probe": [
+      "time_s",
+      "V1_V",
+      "V2_V",
+      "V3_V",
+      "V4_V",
+      "I1_A",
+      "I2_A",
+      "I3_A",
+      "I4_A",
+      "star_V"
+    ],
+    "L1_0.2_base": [
+      "time_s",
+      "V1_V",
+      "V2_V",
+      "V3_V",
+      "V4_V",
+      "I1_A",
+      "I2_A",
+      "I3_A",
+      "I4_A",
+      "star_V"
+    ],
+    "L1_0.2_probe": [
+      "time_s",
+      "V1_V",
+      "V2_V",
+      "V3_V",
+      "V4_V",
+      "I1_A",
+      "I2_A",
+      "I3_A",
+      "I4_A",
+      "star_V"
+    ],
+    "L1_0.8_base": [
+      "time_s",
+      "V1_V",
+      "V2_V",
+      "V3_V",
+      "V4_V",
+      "I1_A",
+      "I2_A",
+      "I3_A",
+      "I4_A",
+      "star_V"
+    ],
+    "L1_0.8_probe": [
+      "time_s",
+      "V1_V",
+      "V2_V",
+      "V3_V",
+      "V4_V",
+      "I1_A",
+      "I2_A",
+      "I3_A",
+      "I4_A",
+      "star_V"
+    ]
+  },
+  "view": {
+    "xlabel": "Time (µs)",
+    "x_scale": 1000000.0,
+    "panels": [
+      [
+        "Port 3 winding current (A)",
+        [
+          [
+            "L1_0_base",
+            7,
+            "0 pu base"
+          ],
+          [
+            "L1_0_probe",
+            7,
+            "0 pu probe"
+          ],
+          [
+            "L1_0.8_base",
+            7,
+            "0.8 pu base"
+          ],
+          [
+            "L1_0.8_probe",
+            7,
+            "0.8 pu probe"
+          ]
+        ],
+        1
+      ]
+    ],
+    "log_x": false,
+    "spectrum": false,
+    "discrete": false,
+    "title": "A Multiactive Bridge Converter With Inherently Decoupled Power Flows"
+  }
+}

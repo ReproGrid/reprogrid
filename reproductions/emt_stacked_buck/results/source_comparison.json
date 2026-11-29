@@ -1,0 +1,65 @@
+{
+  "doi": "10.1109/TPEL.2021.3131215",
+  "source_claims": [
+    {
+      "id": "low_high_rails_V",
+      "locator": "Fig. 6 and Fig. 18, PDF p.4,9",
+      "source": [
+        0.0,
+        15.0,
+        15.0,
+        30.0
+      ],
+      "atol": 0.15,
+      "basis": "V, rail minima and maxima for low/high operation",
+      "comparison_scope": "imposed condition, tracking or synthetic recovery",
+      "computed": [
+        0.0,
+        15.0,
+        15.0,
+        30.0
+      ],
+      "status": "within_tolerance"
+    },
+    {
+      "id": "quarter_power_boundary_W",
+      "locator": "Eqs. (4)–(5) and Fig. 15, PDF p.8",
+      "source": 22.5,
+      "atol": 0.01,
+      "basis": "W at 15 V across published 10 Ω",
+      "comparison_scope": "published model, equation, switching state or table-derived check",
+      "computed": 22.5,
+      "status": "within_tolerance"
+    },
+    {
+      "id": "maximum_output_power_W",
+      "locator": "Eq. (5) and Fig. 15, PDF p.8",
+      "source": 90.0,
+      "atol": 0.01,
+      "basis": "W at 30 V into published 10 Ω, theoretical ceiling",
+      "comparison_scope": "published model, equation, switching state or table-derived check",
+      "computed": 90.0,
+      "status": "within_tolerance"
+    },
+    {
+      "id": "filter_cutoff_MHz",
+      "locator": "Fig. 14, PDF p.7",
+      "source": 3.0,
+      "atol": 0.3,
+      "basis": "MHz, first −3 dB frequency of hardware component values",
+      "comparison_scope": "published model, equation, switching state or table-derived check",
+      "computed": 3.003702976544614,
+      "status": "within_tolerance"
+    },
+    {
+      "id": "half_rail_peak_power_W",
+      "locator": "Fig. 15 and Eq. (4), PDF p.8",
+      "source": 22.5,
+      "atol": 0.35,
+      "basis": "W, maximum numerical average half-rail supply power in quasi-steady analytical branch",
+      "comparison_scope": "published model, equation, switching state or table-derived check",
+      "computed": 22.5,
+      "status": "within_tolerance"
+    }
+  ]
+}

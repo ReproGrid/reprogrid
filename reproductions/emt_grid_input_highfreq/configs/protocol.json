@@ -1,0 +1,204 @@
+{
+  "key": "grid_input_highfreq",
+  "doi": "10.1109/TPEL.2022.3171611",
+  "source_pages": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "frozen_inputs": {
+    "nominal_power_W": 3000.0,
+    "dc_V": 400.0,
+    "pcc_RMS_V": 230.0,
+    "f1_Hz": 50.0,
+    "L_H": 0.0025,
+    "fpwm_Hz": 20000.0,
+    "fs_Hz": 40000.0,
+    "fc_Hz": 4000.0,
+    "deadtime_ratio": 0.01,
+    "N_side": 500,
+    "frequencies_Hz": [
+      6500.0,
+      12500.0,
+      19500.0,
+      27000.0,
+      35000.0,
+      43500.0,
+      62500.0,
+      77500.0
+    ],
+    "dc_duty": [
+      0.5,
+      0.75,
+      0.85
+    ],
+    "upkpk": [
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      1.0
+    ]
+  },
+  "source_checks": [
+    {
+      "id": "dc_modulator_exp_vs_cos",
+      "locator": "Eqs. (5)–(6), PDF p.4",
+      "atol": 1e-12,
+      "basis": "magnitude, direct sums versus factored form",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "sac_Bessel_vs_fundamental_quadrature",
+      "locator": "Eqs. (16)–(17), PDF p.7",
+      "atol": 1e-07,
+      "basis": "absolute magnitude, J0 vs independent cycle integral",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "series_vs_independent_rank_one_solution",
+      "locator": "Eqs. (12)–(13), PDF p.5",
+      "atol": 1e-11,
+      "basis": "S, independent rank-one harmonic injection at K=12",
+      "comparison_scope": "published model, equation, switching state or table-derived check"
+    },
+    {
+      "id": "figure5_midpoint_magnitude_dBS",
+      "locator": "Fig. 5(top), PDF p.6",
+      "atol": 2.5,
+      "basis": "dBS at 10,20,40 kHz, ideal source-model visual readout",
+      "source": [
+        -44.0,
+        -50.0,
+        -56.0
+      ],
+      "comparison_scope": "reported output or trend at the listed conditions"
+    }
+  ],
+  "assumptions": [
+    "Base full-bridge and output L use Table I. The small-signal age is locked at the published operating points with exact one-sample delay. Use the paper’s 1000-term truncation approximately as a symmetric 1001-term sum.",
+    "The source single-frequency and multi-frequency admittance models are evaluated across and above Nyquist using the frequency sequence. Exact multiples of fs are approached one-sided to avoid a removable numerical singularity.",
+    "No full switched replication of the laboratory injection traces is claimed. The paper’s midpoint analytical plot and direct closed-form equations are checked separately from truncation and controller crossover sensitivity."
+  ],
+  "frozen_utc": "2026-11-27T15:37:36.662879+00:00",
+  "columns": {
+    "low_N": [
+      "frequency_Hz",
+      "magnitude_dBS",
+      "phase_deg",
+      "real_S",
+      "imag_S"
+    ],
+    "mid": [
+      "frequency_Hz",
+      "magnitude_dBS",
+      "phase_deg",
+      "real_S",
+      "imag_S"
+    ],
+    "dc85": [
+      "frequency_Hz",
+      "magnitude_dBS",
+      "phase_deg",
+      "real_S",
+      "imag_S"
+    ],
+    "ac08": [
+      "frequency_Hz",
+      "magnitude_dBS",
+      "phase_deg",
+      "real_S",
+      "imag_S"
+    ],
+    "ac04": [
+      "frequency_Hz",
+      "magnitude_dBS",
+      "phase_deg",
+      "real_S",
+      "imag_S"
+    ],
+    "zoh": [
+      "frequency_Hz",
+      "magnitude_dBS",
+      "phase_deg",
+      "real_S",
+      "imag_S"
+    ]
+  },
+  "view": {
+    "xlabel": "Frequency (kHz)",
+    "x_scale": 0.001,
+    "panels": [
+      [
+        "Input admittance (dBS)",
+        [
+          [
+            "mid",
+            1,
+            "mid"
+          ],
+          [
+            "dc85",
+            1,
+            "dc85"
+          ],
+          [
+            "ac08",
+            1,
+            "ac08"
+          ],
+          [
+            "ac04",
+            1,
+            "ac04"
+          ]
+        ],
+        1.0
+      ],
+      [
+        "Admittance phase (deg)",
+        [
+          [
+            "low_N",
+            2,
+            "low_N"
+          ],
+          [
+            "mid",
+            2,
+            "mid"
+          ],
+          [
+            "dc85",
+            2,
+            "dc85"
+          ],
+          [
+            "ac08",
+            2,
+            "ac08"
+          ],
+          [
+            "ac04",
+            2,
+            "ac04"
+          ],
+          [
+            "zoh",
+            2,
+            "zoh"
+          ]
+        ],
+        1.0
+      ]
+    ],
+    "log_x": false,
+    "spectrum": false,
+    "discrete": false,
+    "title": "Accurate High-Frequency Modeling of the Input Admittance of PWM Grid-Connected VSCs"
+  }
+}
