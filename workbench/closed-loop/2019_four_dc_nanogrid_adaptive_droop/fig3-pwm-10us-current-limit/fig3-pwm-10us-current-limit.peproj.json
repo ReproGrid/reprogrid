@@ -1,0 +1,707 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "Four isolated nanogrids under SOC-adaptive droop · Fig. 3",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 55,
+      "y": 85,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CONTROL",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 905,
+      "y": 65,
+      "rotate": 90,
+      "params": {
+        "v": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "MID",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 1060,
+      "y": 65,
+      "rotate": 90,
+      "params": {
+        "v": 0.5
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "VB",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 785,
+      "y": 295,
+      "rotate": 90,
+      "params": {
+        "c": 0.01,
+        "esr": 0,
+        "v0": 24
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "HLOAD",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 980,
+      "y": 390,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "GLOAD",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 1125,
+      "y": 390,
+      "rotate": 0,
+      "params": {
+        "gm": 80
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "COMMUNITY",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 1120,
+      "y": 555,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000001,
+        "nin": 1,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=0.5+((t>=0.025)?500/(in[0]>20?in[0]:20):0)/80;"
+    },
+    {
+      "id": "REF0",
+      "kind": "localReference",
+      "model": "localReference@1.0.0",
+      "x": 75,
+      "y": 271,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CELL0",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 130,
+      "y": 190,
+      "rotate": 90,
+      "params": {
+        "v": 24
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "IL0",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 310,
+      "y": 190,
+      "rotate": 0,
+      "params": {
+        "l": 0.0005,
+        "r": 0,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "STAGE0",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 540,
+      "y": 190,
+      "rotate": 0,
+      "params": {
+        "average": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "PWM0",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 675,
+      "y": 258,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000001,
+        "nin": 1,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=((t*10000-floor(t*10000))<in[0])?1:0;"
+    },
+    {
+      "id": "SOC0",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 380,
+      "y": 265,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00001,
+        "nin": 2,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=(t<Ts/2)?0.4:state[0]-Ts*24*in[1]/8640000;\nstate[1]=(state[0]-0.3)/0.5;\nstate[2]=(in[0]<=48)?(1+state[1])/0.218:(2-state[1])/0.218;\nstate[3]=(state[0]<0.3)?((in[0]>45.6)?10*(state[0]/0.3-1):(45.6-in[0])/0.218):((state[0]>0.8)?((in[0]<50.4)?10*(state[0]-0.8)/0.2:(50.4-in[0])/0.218):state[2]*(48-in[0]));\nstate[6]=(t<Ts/2)?0:state[6];\nstate[4]=clamp(state[3],-10,10)-in[1];\nstate[5]=0.33*state[4]+state[6];\nstate[6]=(state[5]>=1 && state[4]>0 || state[5]<=0 && state[4]<0)?state[6]:state[6]+Ts*15*state[4];\nout[0]=1-clamp(0.33*state[4]+state[6],0,0.98);"
+    },
+    {
+      "id": "REF1",
+      "kind": "localReference",
+      "model": "localReference@1.0.0",
+      "x": 75,
+      "y": 476,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CELL1",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 130,
+      "y": 395,
+      "rotate": 90,
+      "params": {
+        "v": 24
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "IL1",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 310,
+      "y": 395,
+      "rotate": 0,
+      "params": {
+        "l": 0.0005,
+        "r": 0,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "STAGE1",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 540,
+      "y": 395,
+      "rotate": 0,
+      "params": {
+        "average": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "PWM1",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 675,
+      "y": 463,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000001,
+        "nin": 1,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=((t*10000-floor(t*10000))<in[0])?1:0;"
+    },
+    {
+      "id": "SOC1",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 380,
+      "y": 470,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00001,
+        "nin": 2,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=(t<Ts/2)?0.5:state[0]-Ts*24*in[1]/8640000;\nstate[1]=(state[0]-0.3)/0.5;\nstate[2]=(in[0]<=48)?(1+state[1])/0.218:(2-state[1])/0.218;\nstate[3]=(state[0]<0.3)?((in[0]>45.6)?10*(state[0]/0.3-1):(45.6-in[0])/0.218):((state[0]>0.8)?((in[0]<50.4)?10*(state[0]-0.8)/0.2:(50.4-in[0])/0.218):state[2]*(48-in[0]));\nstate[6]=(t<Ts/2)?0:state[6];\nstate[4]=clamp(state[3],-10,10)-in[1];\nstate[5]=0.33*state[4]+state[6];\nstate[6]=(state[5]>=1 && state[4]>0 || state[5]<=0 && state[4]<0)?state[6]:state[6]+Ts*15*state[4];\nout[0]=1-clamp(0.33*state[4]+state[6],0,0.98);"
+    },
+    {
+      "id": "REF2",
+      "kind": "localReference",
+      "model": "localReference@1.0.0",
+      "x": 75,
+      "y": 681,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CELL2",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 130,
+      "y": 600,
+      "rotate": 90,
+      "params": {
+        "v": 24
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "IL2",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 310,
+      "y": 600,
+      "rotate": 0,
+      "params": {
+        "l": 0.0005,
+        "r": 0,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "STAGE2",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 540,
+      "y": 600,
+      "rotate": 0,
+      "params": {
+        "average": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "PWM2",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 675,
+      "y": 668,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000001,
+        "nin": 1,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=((t*10000-floor(t*10000))<in[0])?1:0;"
+    },
+    {
+      "id": "SOC2",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 380,
+      "y": 675,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00001,
+        "nin": 2,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=(t<Ts/2)?0.6:state[0]-Ts*24*in[1]/8640000;\nstate[1]=(state[0]-0.3)/0.5;\nstate[2]=(in[0]<=48)?(1+state[1])/0.218:(2-state[1])/0.218;\nstate[3]=(state[0]<0.3)?((in[0]>45.6)?10*(state[0]/0.3-1):(45.6-in[0])/0.218):((state[0]>0.8)?((in[0]<50.4)?10*(state[0]-0.8)/0.2:(50.4-in[0])/0.218):state[2]*(48-in[0]));\nstate[6]=(t<Ts/2)?0:state[6];\nstate[4]=clamp(state[3],-10,10)-in[1];\nstate[5]=0.33*state[4]+state[6];\nstate[6]=(state[5]>=1 && state[4]>0 || state[5]<=0 && state[4]<0)?state[6]:state[6]+Ts*15*state[4];\nout[0]=1-clamp(0.33*state[4]+state[6],0,0.98);"
+    },
+    {
+      "id": "REF3",
+      "kind": "localReference",
+      "model": "localReference@1.0.0",
+      "x": 75,
+      "y": 886,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CELL3",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 130,
+      "y": 805,
+      "rotate": 90,
+      "params": {
+        "v": 24
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "IL3",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 310,
+      "y": 805,
+      "rotate": 0,
+      "params": {
+        "l": 0.0005,
+        "r": 0,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "STAGE3",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 540,
+      "y": 805,
+      "rotate": 0,
+      "params": {
+        "average": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "PWM3",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 675,
+      "y": 873,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000001,
+        "nin": 1,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=((t*10000-floor(t*10000))<in[0])?1:0;"
+    },
+    {
+      "id": "SOC3",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 380,
+      "y": 880,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00001,
+        "nin": 2,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=(t<Ts/2)?0.7:state[0]-Ts*24*in[1]/8640000;\nstate[1]=(state[0]-0.3)/0.5;\nstate[2]=(in[0]<=48)?(1+state[1])/0.218:(2-state[1])/0.218;\nstate[3]=(state[0]<0.3)?((in[0]>45.6)?10*(state[0]/0.3-1):(45.6-in[0])/0.218):((state[0]>0.8)?((in[0]<50.4)?10*(state[0]-0.8)/0.2:(50.4-in[0])/0.218):state[2]*(48-in[0]));\nstate[6]=(t<Ts/2)?0:state[6];\nstate[4]=clamp(state[3],-10,10)-in[1];\nstate[5]=0.33*state[4]+state[6];\nstate[6]=(state[5]>=1 && state[4]>0 || state[5]<=0 && state[4]<0)?state[6]:state[6]+Ts*15*state[4];\nout[0]=1-clamp(0.33*state[4]+state[6],0,0.98);"
+    }
+  ],
+  "wires": [
+    {
+      "a": "VB.y",
+      "b": "COMMUNITY.u0",
+      "via": []
+    },
+    {
+      "a": "COMMUNITY.y0",
+      "b": "HLOAD.g",
+      "via": []
+    },
+    {
+      "a": "PWM0.y0",
+      "b": "STAGE0.g",
+      "via": []
+    },
+    {
+      "a": "VB.y",
+      "b": "SOC0.u0",
+      "via": []
+    },
+    {
+      "a": "IL0.y",
+      "b": "SOC0.u1",
+      "via": []
+    },
+    {
+      "a": "SOC0.y0",
+      "b": "PWM0.u0",
+      "via": []
+    },
+    {
+      "a": "PWM1.y0",
+      "b": "STAGE1.g",
+      "via": []
+    },
+    {
+      "a": "VB.y",
+      "b": "SOC1.u0",
+      "via": []
+    },
+    {
+      "a": "IL1.y",
+      "b": "SOC1.u1",
+      "via": []
+    },
+    {
+      "a": "SOC1.y0",
+      "b": "PWM1.u0",
+      "via": []
+    },
+    {
+      "a": "PWM2.y0",
+      "b": "STAGE2.g",
+      "via": []
+    },
+    {
+      "a": "VB.y",
+      "b": "SOC2.u0",
+      "via": []
+    },
+    {
+      "a": "IL2.y",
+      "b": "SOC2.u1",
+      "via": []
+    },
+    {
+      "a": "SOC2.y0",
+      "b": "PWM2.u0",
+      "via": []
+    },
+    {
+      "a": "PWM3.y0",
+      "b": "STAGE3.g",
+      "via": []
+    },
+    {
+      "a": "VB.y",
+      "b": "SOC3.u0",
+      "via": []
+    },
+    {
+      "a": "IL3.y",
+      "b": "SOC3.u1",
+      "via": []
+    },
+    {
+      "a": "SOC3.y0",
+      "b": "PWM3.u0",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "STAGE0.n",
+      "via": []
+    },
+    {
+      "a": "STAGE0.n",
+      "b": "STAGE1.n",
+      "via": []
+    },
+    {
+      "a": "STAGE1.n",
+      "b": "STAGE2.n",
+      "via": []
+    },
+    {
+      "a": "STAGE2.n",
+      "b": "STAGE3.n",
+      "via": []
+    },
+    {
+      "a": "STAGE1.n",
+      "b": "VB.n",
+      "via": []
+    },
+    {
+      "a": "VB.n",
+      "b": "HLOAD.b",
+      "via": []
+    },
+    {
+      "a": "HLOAD.b",
+      "b": "HLOAD.n",
+      "via": []
+    },
+    {
+      "a": "HLOAD.n",
+      "b": "GLOAD.n",
+      "via": []
+    },
+    {
+      "a": "HLOAD.b",
+      "b": "MID.n",
+      "via": []
+    },
+    {
+      "a": "MID.n",
+      "b": "CONTROL.n",
+      "via": []
+    },
+    {
+      "a": "CONTROL.p",
+      "b": "HLOAD.p",
+      "via": []
+    },
+    {
+      "a": "MID.p",
+      "b": "GLOAD.cn",
+      "via": []
+    },
+    {
+      "a": "VB.p",
+      "b": "STAGE0.p",
+      "via": []
+    },
+    {
+      "a": "STAGE0.p",
+      "b": "STAGE1.p",
+      "via": []
+    },
+    {
+      "a": "STAGE1.p",
+      "b": "STAGE2.p",
+      "via": []
+    },
+    {
+      "a": "STAGE2.p",
+      "b": "STAGE3.p",
+      "via": []
+    },
+    {
+      "a": "VB.p",
+      "b": "GLOAD.p",
+      "via": []
+    },
+    {
+      "a": "HLOAD.a",
+      "b": "GLOAD.cp",
+      "via": []
+    },
+    {
+      "a": "REF0.g",
+      "b": "CELL0.n",
+      "via": []
+    },
+    {
+      "a": "CELL0.n",
+      "b": "STAGE0.b",
+      "via": []
+    },
+    {
+      "a": "CELL0.p",
+      "b": "IL0.p",
+      "via": []
+    },
+    {
+      "a": "IL0.n",
+      "b": "STAGE0.a",
+      "via": []
+    },
+    {
+      "a": "REF1.g",
+      "b": "CELL1.n",
+      "via": []
+    },
+    {
+      "a": "CELL1.n",
+      "b": "STAGE1.b",
+      "via": []
+    },
+    {
+      "a": "CELL1.p",
+      "b": "IL1.p",
+      "via": []
+    },
+    {
+      "a": "IL1.n",
+      "b": "STAGE1.a",
+      "via": []
+    },
+    {
+      "a": "REF2.g",
+      "b": "CELL2.n",
+      "via": []
+    },
+    {
+      "a": "CELL2.n",
+      "b": "STAGE2.b",
+      "via": []
+    },
+    {
+      "a": "CELL2.p",
+      "b": "IL2.p",
+      "via": []
+    },
+    {
+      "a": "IL2.n",
+      "b": "STAGE2.a",
+      "via": []
+    },
+    {
+      "a": "REF3.g",
+      "b": "CELL3.n",
+      "via": []
+    },
+    {
+      "a": "CELL3.n",
+      "b": "STAGE3.b",
+      "via": []
+    },
+    {
+      "a": "CELL3.p",
+      "b": "IL3.p",
+      "via": []
+    },
+    {
+      "a": "IL3.n",
+      "b": "STAGE3.a",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 0.000001,
+    "stop": 0.13999999999999999,
+    "stride": 10,
+    "method": "trap",
+    "align": false
+  },
+  "paper": null
+}

@@ -1,0 +1,199 @@
+{
+  "id": "2019_four_dc_nanogrid_adaptive_droop",
+  "doi": "10.1109/TPEL.2018.2828538",
+  "project": "fig3-pwm-10us-preconditioned.peproj.json",
+  "sha256": "f0b68626462efba5596e30410a6324b8509499a22213b89de0286af26fe9c3a8",
+  "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+  "parts": 31,
+  "wires": 52,
+  "samples": 14001,
+  "signals": [
+    "VB.y",
+    "IL0.y",
+    "IL1.y",
+    "IL2.y",
+    "IL3.y"
+  ],
+  "dt_s": 1e-06,
+  "identical": true,
+  "trace_sha256": "8f20aae58d71aad4a990e06b1b6302763251a2f5e64d8e30004492d3c8b43e0c",
+  "observations": {
+    "fig3_window_s": [
+      0.04,
+      0.05
+    ],
+    "mean_final_10ms": [
+      47.25162636961057,
+      4.161423698823764,
+      4.878837977771676,
+      5.56403760829001,
+      6.25695796668079
+    ],
+    "bus_range_V": [
+      47.22354410221097,
+      48.07950924563493
+    ],
+    "comparisons": [
+      {
+        "metric": "local_lossless 母线电压",
+        "source": {
+          "pdf_page": 8,
+          "location": "Fig. 3 原四路纳电网",
+          "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+        },
+        "reference": 47.3,
+        "measured": 47.26381884333606,
+        "error": -0.036181156663936065,
+        "tolerance_abs": 0.15,
+        "unit": "V",
+        "pass": true
+      },
+      {
+        "metric": "local_lossless 第 1 路电流",
+        "source": {
+          "pdf_page": 8,
+          "location": "Fig. 3 原四路纳电网",
+          "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+        },
+        "reference": 4.1,
+        "measured": 4.17818194416605,
+        "error": 0.07818194416605007,
+        "tolerance_abs": 0.3,
+        "unit": "A",
+        "pass": true
+      },
+      {
+        "metric": "local_lossless 第 2 路电流",
+        "source": {
+          "pdf_page": 8,
+          "location": "Fig. 3 原四路纳电网",
+          "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+        },
+        "reference": 4.8,
+        "measured": 4.874594806423159,
+        "error": 0.07459480642315874,
+        "tolerance_abs": 0.3,
+        "unit": "A",
+        "pass": true
+      },
+      {
+        "metric": "local_lossless 第 3 路电流",
+        "source": {
+          "pdf_page": 8,
+          "location": "Fig. 3 原四路纳电网",
+          "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+        },
+        "reference": 5.6,
+        "measured": 5.554154711473467,
+        "error": -0.04584528852653236,
+        "tolerance_abs": 0.3,
+        "unit": "A",
+        "pass": true
+      },
+      {
+        "metric": "local_lossless 第 4 路电流",
+        "source": {
+          "pdf_page": 8,
+          "location": "Fig. 3 原四路纳电网",
+          "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+        },
+        "reference": 6.2,
+        "measured": 6.238370888539418,
+        "error": 0.038370888539417614,
+        "tolerance_abs": 0.3,
+        "unit": "A",
+        "pass": true
+      }
+    ]
+  },
+  "halfStep": {
+    "fig3_window_s": [
+      0.04,
+      0.05
+    ],
+    "mean_final_10ms": [
+      47.25102395505002,
+      4.171730557817993,
+      4.86354990678344,
+      5.571804098046241,
+      6.257653002785066
+    ],
+    "bus_range_V": [
+      47.223083690791164,
+      48.08198716223782
+    ],
+    "comparisons": [
+      {
+        "metric": "local_lossless 母线电压",
+        "source": {
+          "pdf_page": 8,
+          "location": "Fig. 3 原四路纳电网",
+          "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+        },
+        "reference": 47.3,
+        "measured": 47.26431143776546,
+        "error": -0.0356885622345402,
+        "tolerance_abs": 0.15,
+        "unit": "V",
+        "pass": true
+      },
+      {
+        "metric": "local_lossless 第 1 路电流",
+        "source": {
+          "pdf_page": 8,
+          "location": "Fig. 3 原四路纳电网",
+          "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+        },
+        "reference": 4.1,
+        "measured": 4.189170653851344,
+        "error": 0.08917065385134393,
+        "tolerance_abs": 0.3,
+        "unit": "A",
+        "pass": true
+      },
+      {
+        "metric": "local_lossless 第 2 路电流",
+        "source": {
+          "pdf_page": 8,
+          "location": "Fig. 3 原四路纳电网",
+          "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+        },
+        "reference": 4.8,
+        "measured": 4.8687062014971705,
+        "error": 0.06870620149717066,
+        "tolerance_abs": 0.3,
+        "unit": "A",
+        "pass": true
+      },
+      {
+        "metric": "local_lossless 第 3 路电流",
+        "source": {
+          "pdf_page": 8,
+          "location": "Fig. 3 原四路纳电网",
+          "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+        },
+        "reference": 5.6,
+        "measured": 5.556814295739921,
+        "error": -0.04318570426007895,
+        "tolerance_abs": 0.3,
+        "unit": "A",
+        "pass": true
+      },
+      {
+        "metric": "local_lossless 第 4 路电流",
+        "source": {
+          "pdf_page": 8,
+          "location": "Fig. 3 原四路纳电网",
+          "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+        },
+        "reference": 6.2,
+        "measured": 6.24108494975073,
+        "error": 0.04108494975073018,
+        "tolerance_abs": 0.3,
+        "unit": "A",
+        "pass": true
+      }
+    ]
+  },
+  "half_trace_sha256": "484c53c9d6409ca93d3feb34fbc9c1fa73861dd70fefe02bba1b22e08bad074e"
+}

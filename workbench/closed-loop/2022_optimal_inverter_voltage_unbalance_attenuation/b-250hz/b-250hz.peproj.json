@@ -1,0 +1,821 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "OVUA · B · negative-sequence current control",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 50,
+      "y": 60,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DCpos",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 60,
+      "y": 120,
+      "rotate": 90,
+      "params": {
+        "v": 240
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DCneg",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 260,
+      "y": 120,
+      "rotate": 90,
+      "params": {
+        "v": 240
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "OVUA",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 670,
+      "y": 850,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000041666666666666665,
+        "nin": 6,
+        "nout": 8
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=(2*in[3]-in[4]-in[5])/3/204.12414523193152;\nstate[1]=(in[4]-in[5])/sqrt(3)/204.12414523193152;\nstate[2]=cos(376.99111843077515*t);\nstate[3]=sin(376.99111843077515*t);\nstate[4]=(state[0]*state[2]-state[1]*state[3]);\nstate[5]=(state[0]*state[3]+state[1]*state[2]);\nstate[6]=(t>=2+2/60-Ts/2 && t<2+3/60-Ts/2)?state[6]+state[4]/400:state[6];\nstate[7]=(t>=2+2/60-Ts/2 && t<2+3/60-Ts/2)?state[7]+state[5]/400:state[7];\nstate[8]=sqrt(state[6]*state[6]+state[7]*state[7]);\nstate[17]=1.5*(state[8]-0.15)*2/sqrt(5);\nstate[18]=(state[8]<=0.15)?1:((state[17]<=0.3)?2:3);\nstate[9]=(state[18]==3)?0:fmin(1.5,state[8]/0.1);\nstate[10]=-(state[6]*2-state[7])*state[9]/(sqrt(5)*fmax(0.000001,state[8]));\nstate[11]=-(state[6]+2*state[7])*state[9]/(sqrt(5)*fmax(0.000001,state[8]));\nstate[12]=t<2?(0.9588808360482552)*state[2]:((t<2+3/60)?0:state[10]*state[2]+state[11]*state[3]);\nstate[13]=t<2?(0.9588808360482552)*state[3]:((t<2+3/60)?0:state[11]*state[2]-state[10]*state[3]);\nstate[14]=t<2?-376.99111843077515*state[13]:((t<2+3/60)?0:376.99111843077515*state[13]);\nstate[15]=t<2?376.99111843077515*state[12]:((t<2+3/60)?0:-376.99111843077515*state[12]);\nstate[16]=(816.496580927726)*((1)*state[12]+(0)*state[13])-in[0];\nstate[20]=fmax(-80,fmin(80,state[20]+(1.963495408493621)*Ts*state[16]));\nout[0]=fmax(0,fmin(1,0.5+(in[3]+(0.0012500000000000002)*((816.496580927726)*((1)*state[12]+(0)*state[13]))+(0.03248736671806984)*((1)*state[14]+(0)*state[15])+(0.06250000000000001)*state[16]+state[20])/480));\nstate[16]=(816.496580927726)*((-0.4999999999999998)*state[12]+(0.8660254037844387)*state[13])-in[1];\nstate[21]=fmax(-80,fmin(80,state[21]+(1.963495408493621)*Ts*state[16]));\nout[1]=fmax(0,fmin(1,0.5+(in[4]+(0.0012500000000000002)*((816.496580927726)*((-0.4999999999999998)*state[12]+(0.8660254037844387)*state[13]))+(0.03248736671806984)*((-0.4999999999999998)*state[14]+(0.8660254037844387)*state[15])+(0.06250000000000001)*state[16]+state[21])/480));\nstate[16]=(816.496580927726)*((-0.4999999999999998)*state[12]+(-0.8660254037844387)*state[13])-in[2];\nstate[22]=fmax(-80,fmin(80,state[22]+(1.963495408493621)*Ts*state[16]));\nout[2]=fmax(0,fmin(1,0.5+(in[5]+(0.0012500000000000002)*((816.496580927726)*((-0.4999999999999998)*state[12]+(-0.8660254037844387)*state[13]))+(0.03248736671806984)*((-0.4999999999999998)*state[14]+(-0.8660254037844387)*state[15])+(0.06250000000000001)*state[16]+state[22])/480));\nout[3]=state[8];\nout[4]=state[9];\nout[5]=(t>=2)?1:0;\nout[6]=1-out[5];\nout[7]=(t<2+3/60)?0:state[18];"
+    },
+    {
+      "id": "BRA",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 170,
+      "y": 210,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "FILTERA",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 330,
+      "y": 210,
+      "rotate": 0,
+      "params": {
+        "l": 0.000039788735772973844,
+        "r": 0.0012500000000000002,
+        "i0": 782.9229241505197
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "PCCA",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 490,
+      "y": 275,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "GA",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 640,
+      "y": 210,
+      "rotate": 0,
+      "params": {
+        "l": 0.000029656772642382385,
+        "r": 0.0223606797749979,
+        "i0": 391.4614620752599
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "G2A",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 640,
+      "y": 265,
+      "rotate": 0,
+      "params": {
+        "l": 0.000029656772642382385,
+        "r": 0.0223606797749979,
+        "i0": 391.4614620752599
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CUTA",
+      "kind": "switch",
+      "model": "switch@1.0.0",
+      "x": 810,
+      "y": 270,
+      "rotate": 0,
+      "params": {
+        "ron": 0.000001,
+        "roff": 250
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BASEA",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 1090,
+      "y": 210,
+      "rotate": 0,
+      "params": {
+        "amp": 204.12414523193152,
+        "f": 60,
+        "phase": 90
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "SAGA",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 1240,
+      "y": 210,
+      "rotate": 0,
+      "params": {
+        "amp": 78.30594834101,
+        "f": 60,
+        "phase": -53.19694866031887
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "FAULTA",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 990,
+      "y": 285,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BRB",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 170,
+      "y": 365,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "FILTERB",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 330,
+      "y": 365,
+      "rotate": 0,
+      "params": {
+        "l": 0.000039788735772973844,
+        "r": 0.0012500000000000002,
+        "i0": -391.4614620752597
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "PCCB",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 490,
+      "y": 430,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "GB",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 640,
+      "y": 365,
+      "rotate": 0,
+      "params": {
+        "l": 0.000029656772642382385,
+        "r": 0.0223606797749979,
+        "i0": -195.73073103762985
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "G2B",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 640,
+      "y": 420,
+      "rotate": 0,
+      "params": {
+        "l": 0.000029656772642382385,
+        "r": 0.0223606797749979,
+        "i0": -195.73073103762985
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CUTB",
+      "kind": "switch",
+      "model": "switch@1.0.0",
+      "x": 810,
+      "y": 425,
+      "rotate": 0,
+      "params": {
+        "ron": 0.000001,
+        "roff": 250
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BASEB",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 1090,
+      "y": 365,
+      "rotate": 0,
+      "params": {
+        "amp": 204.12414523193152,
+        "f": 60,
+        "phase": -29.999999999999986
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "SAGB",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 1240,
+      "y": 365,
+      "rotate": 0,
+      "params": {
+        "amp": 162.7168202102022,
+        "f": 60,
+        "phase": 153.7470169862312
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "FAULTB",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 990,
+      "y": 440,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BRC",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 170,
+      "y": 520,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "FILTERC",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 330,
+      "y": 520,
+      "rotate": 0,
+      "params": {
+        "l": 0.000039788735772973844,
+        "r": 0.0012500000000000002,
+        "i0": -391.4614620752597
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "PCCC",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 490,
+      "y": 585,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "GC",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 640,
+      "y": 520,
+      "rotate": 0,
+      "params": {
+        "l": 0.000029656772642382385,
+        "r": 0.0223606797749979,
+        "i0": -195.73073103762985
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "G2C",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 640,
+      "y": 575,
+      "rotate": 0,
+      "params": {
+        "l": 0.000029656772642382385,
+        "r": 0.0223606797749979,
+        "i0": -195.73073103762985
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CUTC",
+      "kind": "switch",
+      "model": "switch@1.0.0",
+      "x": 810,
+      "y": 580,
+      "rotate": 0,
+      "params": {
+        "ron": 0.000001,
+        "roff": 250
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BASEC",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 1090,
+      "y": 520,
+      "rotate": 0,
+      "params": {
+        "amp": 204.12414523193152,
+        "f": 60,
+        "phase": 210
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "SAGC",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 1240,
+      "y": 520,
+      "rotate": 0,
+      "params": {
+        "amp": 99.45559247772755,
+        "f": 60,
+        "phase": -5.351555099233252
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "FAULTC",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 990,
+      "y": 595,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "FROZEN_V",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1000,
+      "y": 860,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "IORDER",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1000,
+      "y": 930,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "STAGE",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1000,
+      "y": 1140,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    }
+  ],
+  "wires": [
+    {
+      "a": "OVUA.y0",
+      "b": "BRA.g",
+      "via": []
+    },
+    {
+      "a": "OVUA.y5",
+      "b": "FAULTA.g",
+      "via": []
+    },
+    {
+      "a": "OVUA.y6",
+      "b": "CUTA.g",
+      "via": []
+    },
+    {
+      "a": "FILTERA.y",
+      "b": "OVUA.u0",
+      "via": []
+    },
+    {
+      "a": "PCCA.y",
+      "b": "OVUA.u3",
+      "via": []
+    },
+    {
+      "a": "OVUA.y1",
+      "b": "BRB.g",
+      "via": []
+    },
+    {
+      "a": "OVUA.y5",
+      "b": "FAULTB.g",
+      "via": []
+    },
+    {
+      "a": "OVUA.y6",
+      "b": "CUTB.g",
+      "via": []
+    },
+    {
+      "a": "FILTERB.y",
+      "b": "OVUA.u1",
+      "via": []
+    },
+    {
+      "a": "PCCB.y",
+      "b": "OVUA.u4",
+      "via": []
+    },
+    {
+      "a": "OVUA.y2",
+      "b": "BRC.g",
+      "via": []
+    },
+    {
+      "a": "OVUA.y5",
+      "b": "FAULTC.g",
+      "via": []
+    },
+    {
+      "a": "OVUA.y6",
+      "b": "CUTC.g",
+      "via": []
+    },
+    {
+      "a": "FILTERC.y",
+      "b": "OVUA.u2",
+      "via": []
+    },
+    {
+      "a": "PCCC.y",
+      "b": "OVUA.u5",
+      "via": []
+    },
+    {
+      "a": "OVUA.y3",
+      "b": "FROZEN_V.u",
+      "via": []
+    },
+    {
+      "a": "OVUA.y4",
+      "b": "IORDER.u",
+      "via": []
+    },
+    {
+      "a": "OVUA.y7",
+      "b": "STAGE.u",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "DCpos.n",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "DCneg.p",
+      "via": []
+    },
+    {
+      "a": "DCneg.p",
+      "b": "PCCA.n",
+      "via": []
+    },
+    {
+      "a": "PCCA.n",
+      "b": "PCCB.n",
+      "via": []
+    },
+    {
+      "a": "PCCB.n",
+      "b": "PCCC.n",
+      "via": []
+    },
+    {
+      "a": "PCCA.n",
+      "b": "FAULTA.n",
+      "via": []
+    },
+    {
+      "a": "FAULTA.n",
+      "b": "FAULTB.n",
+      "via": []
+    },
+    {
+      "a": "FAULTB.n",
+      "b": "FAULTC.n",
+      "via": []
+    },
+    {
+      "a": "FAULTA.n",
+      "b": "BASEB.n",
+      "via": []
+    },
+    {
+      "a": "BASEB.n",
+      "b": "SAGB.n",
+      "via": []
+    },
+    {
+      "a": "BASEB.n",
+      "b": "BASEA.n",
+      "via": []
+    },
+    {
+      "a": "BASEA.n",
+      "b": "SAGA.n",
+      "via": []
+    },
+    {
+      "a": "BASEB.n",
+      "b": "BASEC.n",
+      "via": []
+    },
+    {
+      "a": "BASEC.n",
+      "b": "SAGC.n",
+      "via": []
+    },
+    {
+      "a": "DCpos.p",
+      "b": "BRA.p",
+      "via": []
+    },
+    {
+      "a": "BRA.p",
+      "b": "BRB.p",
+      "via": []
+    },
+    {
+      "a": "BRB.p",
+      "b": "BRC.p",
+      "via": []
+    },
+    {
+      "a": "DCneg.n",
+      "b": "BRA.b",
+      "via": []
+    },
+    {
+      "a": "BRA.b",
+      "b": "BRA.n",
+      "via": []
+    },
+    {
+      "a": "BRA.n",
+      "b": "BRB.b",
+      "via": []
+    },
+    {
+      "a": "BRB.b",
+      "b": "BRB.n",
+      "via": []
+    },
+    {
+      "a": "BRB.n",
+      "b": "BRC.b",
+      "via": []
+    },
+    {
+      "a": "BRC.b",
+      "b": "BRC.n",
+      "via": []
+    },
+    {
+      "a": "BRA.a",
+      "b": "FILTERA.p",
+      "via": []
+    },
+    {
+      "a": "FILTERA.n",
+      "b": "PCCA.p",
+      "via": []
+    },
+    {
+      "a": "PCCA.p",
+      "b": "G2A.p",
+      "via": []
+    },
+    {
+      "a": "G2A.p",
+      "b": "GA.p",
+      "via": []
+    },
+    {
+      "a": "GA.n",
+      "b": "CUTA.n",
+      "via": []
+    },
+    {
+      "a": "CUTA.n",
+      "b": "FAULTA.a",
+      "via": []
+    },
+    {
+      "a": "G2A.n",
+      "b": "CUTA.p",
+      "via": []
+    },
+    {
+      "a": "BASEA.p",
+      "b": "FAULTA.b",
+      "via": []
+    },
+    {
+      "a": "SAGA.p",
+      "b": "FAULTA.p",
+      "via": []
+    },
+    {
+      "a": "BRB.a",
+      "b": "FILTERB.p",
+      "via": []
+    },
+    {
+      "a": "FILTERB.n",
+      "b": "PCCB.p",
+      "via": []
+    },
+    {
+      "a": "PCCB.p",
+      "b": "G2B.p",
+      "via": []
+    },
+    {
+      "a": "G2B.p",
+      "b": "GB.p",
+      "via": []
+    },
+    {
+      "a": "GB.n",
+      "b": "CUTB.n",
+      "via": []
+    },
+    {
+      "a": "CUTB.n",
+      "b": "FAULTB.a",
+      "via": []
+    },
+    {
+      "a": "G2B.n",
+      "b": "CUTB.p",
+      "via": []
+    },
+    {
+      "a": "BASEB.p",
+      "b": "FAULTB.b",
+      "via": []
+    },
+    {
+      "a": "SAGB.p",
+      "b": "FAULTB.p",
+      "via": []
+    },
+    {
+      "a": "BRC.a",
+      "b": "FILTERC.p",
+      "via": []
+    },
+    {
+      "a": "FILTERC.n",
+      "b": "PCCC.p",
+      "via": []
+    },
+    {
+      "a": "PCCC.p",
+      "b": "G2C.p",
+      "via": []
+    },
+    {
+      "a": "G2C.p",
+      "b": "GC.p",
+      "via": []
+    },
+    {
+      "a": "GC.n",
+      "b": "CUTC.n",
+      "via": []
+    },
+    {
+      "a": "CUTC.n",
+      "b": "FAULTC.a",
+      "via": []
+    },
+    {
+      "a": "G2C.n",
+      "b": "CUTC.p",
+      "via": []
+    },
+    {
+      "a": "BASEC.p",
+      "b": "FAULTC.b",
+      "via": []
+    },
+    {
+      "a": "SAGC.p",
+      "b": "FAULTC.p",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 0.000020833333333333333,
+    "stop": 2.4,
+    "stride": 4,
+    "method": "trap",
+    "align": false
+  },
+  "paper": null
+}

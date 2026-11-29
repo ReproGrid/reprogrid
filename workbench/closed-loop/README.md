@@ -10,6 +10,14 @@ Four three-phase LC-filtered DGUs and four RL lines close the local voltage loop
 
 [Paper](https://doi.org/10.1109/tie.2017.2694346) · [Results and limitations](2017_four_dgu_sliding_mode_voltage/README.md) · [Editable circuit and results](2017_four_dgu_sliding_mode_voltage/native-projects.zip)
 
+## 2017 two boost dc synchronverter
+
+Two averaged boost stages with 2 mH chokes, 500 µF capacitors and unequal R–L feeders close both inner PI loops and the local frequency/reactive-power feedback. At 0.7/1.7 s load insertions, source-1 median currents reached 4.807/7.367 A; the first frequency drop was 0.572 Hz. Under the stated quadrature estimator all six Fig. 6/8 comparisons passed at 5 and 2.5 µs, with 392.1–408.4 V at the source terminals and positive choke currents.
+
+两路平均升压级接入 2 mH、500 µF 与不对称 R–L 馈线，以各自本地测量驱动双 PI 和频率/无功反馈。0.7、1.7 s 两次投切后，支路 1 的窗口电流为 4.807、7.367 A，首阶频降 0.572 Hz。选定的正交估计器下，图 6、8 登记的六项在 5、2.5 µs 步长均通过；两台端电压始终介于 392.1–408.4 V，电感电流保持为正。
+
+[Paper](https://doi.org/10.1109/tpel.2016.2632441) · [Results and limitations](2017_two_boost_dc_synchronverter/README.md) · [Editable circuit and results](2017_two_boost_dc_synchronverter/native-projects.zip)
+
 ## 2018 pmsm fixed period smc
 
 A switched three-phase bridge, shaft-coupled PMSM and predictive sliding-mode torque controller execute the Fig. 5 reversal from +8.1 to −8.1 N·m at 150 ms. Across 3,754 phase-A gate periods the mean is 79.888 µs (79.900 µs at half step), within the registered 80 ± 5 µs target. Mean torque before and after reversal is +8.103 and −8.099 N·m.
@@ -17,6 +25,22 @@ A switched three-phase bridge, shaft-coupled PMSM and predictive sliding-mode to
 在工作台搭建三相开关桥、带转轴的永磁电机和预测滑模转矩控制器，按图 5 在 150 ms 将 +8.1 N·m 切到 −8.1 N·m。A 相门极的 3754 个周期均值为 79.888 µs，半步长为 79.900 µs，均满足已登记的 80 ± 5 µs 目标。切换前后平均转矩分别为 +8.103 和 −8.099 N·m。
 
 [Paper](https://doi.org/10.1109/tie.2017.2745469) · [Results and limitations](2018_pmsm_fixed_period_smc/README.md) · [Editable circuit and results](2018_pmsm_fixed_period_smc/native-projects.zip)
+
+## 2019 dc pnp cluster
+
+Eight averaged converters and four R–L links connect four microgrids. Local voltage/current feedback and integral states use the original gains. The four Fig. 6 current-reference steps produced a maximum node-voltage excursion of 0.05738 V at both steps, within the registered 0.05 ±0.02 V. Final current setpoints were 2.5, 3.5, 1.5 and 5.5 A.
+
+四组微网、八个平均变换器与四段 R–L 馈线按原文接线，分别反馈电压、电流及误差积分。按图 6 的四次电流给定值阶跃，最大节点电压偏差 0.05738 V，半步长 0.05738 V；原文约 0.05 V，登记容差 ±0.02 V。末态四路受控电流跟踪 2.5、3.5、1.5、5.5 A。
+
+[Paper](https://doi.org/10.1109/TPWRS.2018.2884876) · [Results and limitations](2019_dc_pnp_cluster/README.md) · [Editable circuit and results](2019_dc_pnp_cluster/native-projects.zip)
+
+## 2019 four dc nanogrid adaptive droop
+
+Four isolated bidirectional switching ports, 500 µH chokes and 10 kHz PWM implement the Fig. 2 SOC-dependent current droop. Starting from the 48 V pre-event state, switching in 500 W gave 47.264 V and 4.178, 4.875, 5.554, 6.238 A at the four battery ports in the 40–50 ms window. All five registered Fig. 3 tests passed at 1 and 0.5 µs.
+
+四组隔离双向开关端口、500 µH 电感、10 kHz PWM 和 SOC 自适应下垂按图 2 联动。由原图投切前的 48 V 工作点投入 500 W 后，40–50 ms 平均母线为 47.264 V，四路电池侧电流为 4.178、4.875、5.554、6.238 A。五个登记指标在 1 与 0.5 µs 步长都通过。
+
+[Paper](https://doi.org/10.1109/TPEL.2018.2828538) · [Results and limitations](2019_four_dc_nanogrid_adaptive_droop/README.md) · [Editable circuit and results](2019_four_dc_nanogrid_adaptive_droop/native-projects.zip)
 
 ## 2019 nonlinear dc droop load sharing
 
@@ -33,6 +57,14 @@ Four PWM buck stages, physical feeder inductances, local voltage/current PI loop
 四路 1.25 kHz 降压桥、馈线电感、双闭环 PI 与式 (12) 的环形二次反馈共同驱动阻性负荷。开关模型四段母线平台为 42.332、48.000、48.000、48.000 V，两个步长下均满足图 4(b) 的 ±0.5 V 容差。
 
 [Paper](https://doi.org/10.1109/tsg.2019.2956515) · [Results and limitations](2020_dc_secondary_virtual_drop/README.md) · [Editable circuit and results](2020_dc_secondary_virtual_drop/native-projects.zip)
+
+## 2020 pmarel rls switching prediction
+
+At 700 rpm the original four-parameter RLS selects three-phase switch states. Unsaturated Table I constants require 295.33 V, whereas Fig. 4 flux curves require 166.09 V, inside the 173.21 V continuous range on a 300 V bus. With f = 0.94 the mean final dq currents are -4.411/4.064 A versus −4.42/+4.05 A. All three forgetting factors pass the registered reachability check at both time steps.
+
+原四参数 RLS 选择三相功率桥开关矢量。700 rpm 时，表 I 未饱和常数预测需 295.33 V；按图 4 两轴饱和磁链则需 166.09 V，在 300 V 母线的 173.21 V 连续范围内。f=0.94 时末段 dq 平均电流 -4.411/4.064 A，目标 −4.42/+4.05 A。三种遗忘因子均以两步长通过登记的可达性判据。
+
+[Paper](https://doi.org/10.1109/tie.2019.2956407) · [Results and limitations](2020_pmarel_rls_switching_prediction/README.md) · [Editable circuit and results](2020_pmarel_rls_switching_prediction/native-projects.zip)
 
 ## 2020 two source cpl large signal
 
@@ -65,3 +97,43 @@ Fig. 13 torque reversal of the nine-phase PMSM at 1,500 rpm and 450 V. Nine swit
 图 13 的 1500 rpm、450 V 九相电机转矩反向。三个星接绕组与九个开关桥臂按 15° 布置、共用励磁支路，母线电压经原模块化电流反馈和电压解耦生成 PWM。5 kHz 开关、10 kHz 双边采样、6 µs 死区下，末个电周期平均转矩 12.458 N·m，半步长 12.457 N·m，均在登记的 12.50 ± 0.15 N·m 内。
 
 [Paper](https://doi.org/10.1109/tie.2020.3026271) · [Results and limitations](2021_modular_nine_phase_pmsm/README.md) · [Editable circuit and results](2021_modular_nine_phase_pmsm/native-projects.zip)
+
+## 2022 optimal inverter voltage unbalance attenuation
+
+An averaged three-phase bridge injects current through physical filter and grid inductors. Following the 2 s sag, the controller measures the negative sequence at the PCC and closes the current loop. Case B gives 0.14988 pu with a 500 Hz loop and 0.14978 pu at half time step against the original 0.150 ± 0.006 pu. The 250 and 1,000 Hz cases also meet that tolerance.
+
+三相平均桥通过滤波电感与两条可切换的电网支路相连。2 s 跌落后，控制器从 PCC 电压测出负序并闭环调节电流。Case B 在 500 Hz 电流环下得到 0.14988 pu，半步长为 0.14978 pu，原图为 0.150 ± 0.006 pu。250 和 1000 Hz 两档也在原容差内。
+
+[Paper](https://doi.org/10.1109/tste.2022.3163074) · [Results and limitations](2022_optimal_inverter_voltage_unbalance_attenuation/README.md) · [Editable circuit and results](2022_optimal_inverter_voltage_unbalance_attenuation/native-projects.zip)
+
+## 2023 spmsm zero d current if
+
+Fig. 16 applies and releases 5.8 N·m on the shaft of a three-phase motor with an averaged bridge, FCL, CCL and independent back-EMF PLL. At the assumed 540 V bus and 0.003 N·m·s/rad friction, median loaded d-axis current is −0.00349/−0.03144 A at 450/4,500 rpm; half steps give −0.00206/−0.01853 A, within the registered 0 ± 0.05 A.
+
+图 16 的 5.8 N·m 加载/卸载采用带转轴电机、三相平均桥、FCL、CCL 和独立反电势 PLL。假设 540 V 及 0.003 N·m·s/rad 摩擦，450 与 4500 rpm 的加载平台 d 轴电流中位数为 −0.00349 和 −0.03144 A，半步长为 −0.00206 和 −0.01853 A，均在已登记的 0 ± 0.05 A 内。
+
+[Paper](https://doi.org/10.1109/tpel.2023.3246361) · [Results and limitations](2023_spmsm_zero_d_current_if/README.md) · [Editable circuit and results](2023_spmsm_zero_d_current_if/native-projects.zip)
+
+## 2024 gain phase gfl small system
+
+Example 2 closes the original LCL, average bridge, PQ loops, current loop and PLL. The 0.20 and 0.25 pu finite reactor steps decay. Interpreting the pre-event 1.0135 pu source-plot voltage as the filter voltage puts the small-disturbance boundary near 0.292 and 0.293 pu on the two grids, within the registered 0.295 ± 0.005 pu.
+
+例 2 的三相 LCL、平均桥、P/Q 外环、电流环和 PLL 完成原图 17 的三次电抗切换，0.20、0.25 pu 两档均衰减。将原图事件前 1.0135 pu 读作滤波端电压时，两步长的小扰动临界值约为 0.292、0.293 pu，落入原登记 0.295 ± 0.005 pu。
+
+[Paper](https://doi.org/10.1109/tpwrs.2024.3380528) · [Results and limitations](2024_gain_phase_gfl_small_system/README.md) · [Editable circuit and results](2024_gain_phase_gfl_small_system/native-projects.zip)
+
+## vcc dpc
+
+A three-phase switched converter closes the power loop on measured voltages and currents. The 5 to 10 A active-current step gives 4.9997 and 9.9994 A. Active power is 1,166.7 and 2,333.3 W against the Fig. 3 plateaus of 1,200 and 2,400 W, within ±110 W. Reactive current and power also meet the original limits.
+
+三相两电平变换器用实测电压和电流闭环控制功率。图 3 的有功电流从 5 A 切到 10 A，复跑得到 4.9997 和 9.9994 A。有功平台为 1166.7 和 2333.3 W，对应原图 1200 和 2400 W，在 ±110 W 内。同期无功电流和无功功率也在原容差内。
+
+[Paper](https://doi.org/10.1109/tpel.2018.2883507) · [Results and limitations](vcc_dpc/README.md) · [Editable circuit and results](vcc_dpc/native-projects.zip)
+
+## vsc lcl
+
+The three-phase switched VSI, LCL filter, discrete PR controller and one-sample delay reproduce the Fig. 18 phase-A current step. Fundamental amplitudes are 12.861 and 6.431 A versus 12.86 and 6.43 A in the paper, each within ±0.65 A.
+
+图 18 的三相两电平开关桥、LCL 滤波器、离散 PR 控制及一拍延迟均在工作台求解。电流阶跃前后 A 相基波幅值分别为 12.861 和 6.431 A，原图为 12.86 和 6.43 A，各容差 ±0.65 A。
+
+[Paper](https://doi.org/10.1109/tpel.2020.2990496) · [Results and limitations](vsc_lcl/README.md) · [Editable circuit and results](vsc_lcl/native-projects.zip)

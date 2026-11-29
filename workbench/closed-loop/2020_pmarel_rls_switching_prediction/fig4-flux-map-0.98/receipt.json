@@ -1,0 +1,75 @@
+{
+  "project": "fig4-flux-map-0.98.peproj.json",
+  "sha256": "9b1a7ef9e79155703ff0f3eda02bcdd32db4a67d7b15e8eedf71fd34bc2a2099",
+  "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+  "samples": 20001,
+  "signals": [
+    "Ia.y",
+    "Ib.y",
+    "Ic.y",
+    "ID.y",
+    "IQ.y",
+    "PD.y",
+    "PQ.y",
+    "MAGV.y",
+    "GA.y",
+    "GB.y",
+    "GC.y"
+  ],
+  "observations": {
+    "sample_us": 100,
+    "forgetting_factor": 0.98,
+    "Ld_H": 0.08161163143792899,
+    "Lq_H": 0.2440661749974343,
+    "measured": true,
+    "source_value": true,
+    "absolute_tolerance": null,
+    "required_dq_V": 166.08685618672285,
+    "continuous_rotating_vector_V": 173.20508075688775,
+    "largest_switch_vector_V": 200,
+    "mean_id_A": -4.4209520454556985,
+    "mean_iq_A": 4.063459258283867,
+    "joint_dq_rms_error_A": 0.09221856506614527,
+    "fig6_dstep_rms_error_A": 0.07032372304394979,
+    "pass": true,
+    "independent_stationary_flux_check": {
+      "tested_intervals": 16926,
+      "relative_rms": 0.0013093158619839973,
+      "rms_voltage_residual_V": 0.14923971882380396
+    },
+    "peak_correction_voltage_V": 1414.4729885437296
+  },
+  "halfStep": {
+    "sample_us": 100,
+    "forgetting_factor": 0.98,
+    "Ld_H": 0.08161163143792899,
+    "Lq_H": 0.2440661749974343,
+    "measured": true,
+    "source_value": true,
+    "absolute_tolerance": null,
+    "required_dq_V": 166.08685618672285,
+    "continuous_rotating_vector_V": 173.20508075688775,
+    "largest_switch_vector_V": 200,
+    "mean_id_A": -4.417736142708736,
+    "mean_iq_A": 4.063702691423891,
+    "joint_dq_rms_error_A": 0.09214607091261043,
+    "fig6_dstep_rms_error_A": 0.06832406986657077,
+    "pass": true,
+    "independent_stationary_flux_check": {
+      "tested_intervals": 16924,
+      "relative_rms": 0.0011699857108818197,
+      "rms_voltage_residual_V": 0.13330034524442538
+    },
+    "peak_correction_voltage_V": 1414.7224499310869
+  },
+  "identical": true,
+  "trace_sha256": "704631952baf87bb46a2e73b37cfc9bb233b2d3f2d46e5f1ded8f434094a8040",
+  "half_trace_sha256": "bb1d8e01ed7ce33f38f412f8ad69b86e70994f42617ac3fb8c3efbfaf05320d9",
+  "half_samples": 20001,
+  "parts": 26,
+  "wires": 52,
+  "classification": "Physical switched PMAREL with Fig. 4 piecewise nonlinear winding correction and adaptive FCS-MPC",
+  "references": [
+    "Eqs. (1)–(18), Figs. 3, 4 and 6, Table I"
+  ]
+}

@@ -1,0 +1,1194 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "Four interconnected DC microgrids · Fig. 6 current-reference tracking",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 55,
+      "y": 85,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "SOURCE",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 104,
+      "y": 120,
+      "rotate": 90,
+      "params": {
+        "v": 100
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "VC0",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 630,
+      "y": 340,
+      "rotate": 90,
+      "params": {
+        "c": 0.0022,
+        "esr": 0,
+        "v0": 47.8
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "ILOAD0",
+      "kind": "current",
+      "model": "current@1.0.0",
+      "x": 870,
+      "y": 300,
+      "rotate": 0,
+      "params": {
+        "i": 2
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "RLOAD0",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 1010,
+      "y": 300,
+      "rotate": 90,
+      "params": {
+        "r": 24
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BUCKC0",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 145,
+      "y": 300,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "ILC0",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 370,
+      "y": 300,
+      "rotate": 0,
+      "params": {
+        "l": 0.018,
+        "r": 0.2,
+        "i0": 1
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "KC0",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 510,
+      "y": 390,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00002,
+        "nin": 2,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=(t<Ts/2)?1.2667628670009752:state[0]+Ts*(((t>=1.5)?2.5:1)-in[1]);\nout[0]=(t<Ts/2)?0.48:clamp((-0.01*in[0]+-2.7015*in[1]+40.4018*state[0])/100,0,1);"
+    },
+    {
+      "id": "BUCKV0",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 145,
+      "y": 376,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "ILV0",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 370,
+      "y": 376,
+      "rotate": 0,
+      "params": {
+        "l": 0.0018,
+        "r": 0.1,
+        "i0": 2.9916666666666663
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "KV0",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 510,
+      "y": 466,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00002,
+        "nin": 2,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=(t<Ts/2)?2.326680359490975:state[0]+Ts*(47.8-in[0]);\nout[0]=(t<Ts/2)?0.4809916666666666:clamp((-0.48*in[0]+-0.108*in[1]+30.673*state[0])/100,0,1);"
+    },
+    {
+      "id": "VC1",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 630,
+      "y": 565,
+      "rotate": 90,
+      "params": {
+        "c": 0.0022,
+        "esr": 0,
+        "v0": 47.9
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "ILOAD1",
+      "kind": "current",
+      "model": "current@1.0.0",
+      "x": 870,
+      "y": 525,
+      "rotate": 0,
+      "params": {
+        "i": 2
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "RLOAD1",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 1010,
+      "y": 525,
+      "rotate": 90,
+      "params": {
+        "r": 24
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BUCKC1",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 145,
+      "y": 525,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "ILC1",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 370,
+      "y": 525,
+      "rotate": 0,
+      "params": {
+        "l": 0.018,
+        "r": 0.2,
+        "i0": 2
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "KC1",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 510,
+      "y": 615,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00002,
+        "nin": 2,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=(t<Ts/2)?1.3410788628229433:state[0]+Ts*(((t>=2.5)?3.5:2)-in[1]);\nout[0]=(t<Ts/2)?0.483:clamp((-0.01*in[0]+-2.7015*in[1]+40.4018*state[0])/100,0,1);"
+    },
+    {
+      "id": "BUCKV1",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 145,
+      "y": 601,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "ILV1",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 370,
+      "y": 601,
+      "rotate": 0,
+      "params": {
+        "l": 0.0018,
+        "r": 0.1,
+        "i0": 1.9958333333333336
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "KV1",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 510,
+      "y": 691,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00002,
+        "nin": 2,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=(t<Ts/2)?2.3247524967669717:state[0]+Ts*(47.9-in[0]);\nout[0]=(t<Ts/2)?0.48099583333333334:clamp((-0.48*in[0]+-0.108*in[1]+30.673*state[0])/100,0,1);"
+    },
+    {
+      "id": "VC2",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 630,
+      "y": 790,
+      "rotate": 90,
+      "params": {
+        "c": 0.0022,
+        "esr": 0,
+        "v0": 48
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "ILOAD2",
+      "kind": "current",
+      "model": "current@1.0.0",
+      "x": 870,
+      "y": 750,
+      "rotate": 0,
+      "params": {
+        "i": 2
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "RLOAD2",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 1010,
+      "y": 750,
+      "rotate": 90,
+      "params": {
+        "r": 24
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BUCKC2",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 145,
+      "y": 750,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "ILC2",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 370,
+      "y": 750,
+      "rotate": 0,
+      "params": {
+        "l": 0.018,
+        "r": 0.2,
+        "i0": 3
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "KC2",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 510,
+      "y": 840,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00002,
+        "nin": 2,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=(t<Ts/2)?1.4153948586449119:state[0]+Ts*(((t>=3.5)?1.5:3)-in[1]);\nout[0]=(t<Ts/2)?0.486:clamp((-0.01*in[0]+-2.7015*in[1]+40.4018*state[0])/100,0,1);"
+    },
+    {
+      "id": "BUCKV2",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 145,
+      "y": 826,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "ILV2",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 370,
+      "y": 826,
+      "rotate": 0,
+      "params": {
+        "l": 0.0018,
+        "r": 0.1,
+        "i0": 1
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "KV2",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 510,
+      "y": 916,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00002,
+        "nin": 2,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=(t<Ts/2)?2.322824634042969:state[0]+Ts*(48-in[0]);\nout[0]=(t<Ts/2)?0.48100000000000004:clamp((-0.48*in[0]+-0.108*in[1]+30.673*state[0])/100,0,1);"
+    },
+    {
+      "id": "VC3",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 630,
+      "y": 1015,
+      "rotate": 90,
+      "params": {
+        "c": 0.0022,
+        "esr": 0,
+        "v0": 48.2
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "ILOAD3",
+      "kind": "current",
+      "model": "current@1.0.0",
+      "x": 870,
+      "y": 975,
+      "rotate": 0,
+      "params": {
+        "i": 2
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "RLOAD3",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 1010,
+      "y": 975,
+      "rotate": 90,
+      "params": {
+        "r": 24
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BUCKC3",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 145,
+      "y": 975,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "ILC3",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 370,
+      "y": 975,
+      "rotate": 0,
+      "params": {
+        "l": 0.018,
+        "r": 0.2,
+        "i0": 4
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "KC3",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 510,
+      "y": 1065,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00002,
+        "nin": 2,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=(t<Ts/2)?1.4922107430857041:state[0]+Ts*(((t>=4.5)?5.5:4)-in[1]);\nout[0]=(t<Ts/2)?0.49:clamp((-0.01*in[0]+-2.7015*in[1]+40.4018*state[0])/100,0,1);"
+    },
+    {
+      "id": "BUCKV3",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 145,
+      "y": 1051,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "ILV3",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 370,
+      "y": 1051,
+      "rotate": 0,
+      "params": {
+        "l": 0.0018,
+        "r": 0.1,
+        "i0": 0.00833333333333286
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "KV3",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 510,
+      "y": 1141,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00002,
+        "nin": 2,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=(t<Ts/2)?2.3257501168236994:state[0]+Ts*(48.2-in[0]);\nout[0]=(t<Ts/2)?0.48200833333333337:clamp((-0.48*in[0]+-0.108*in[1]+30.673*state[0])/100,0,1);"
+    },
+    {
+      "id": "FEED0",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1000,
+      "y": 220,
+      "rotate": 0,
+      "params": {
+        "l": 0.0018,
+        "r": 0.3,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "SW0",
+      "kind": "switch",
+      "model": "switch@1.0.0",
+      "x": 1140,
+      "y": 220,
+      "rotate": 0,
+      "params": {
+        "ron": 0.000001,
+        "roff": 1000000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "FEED1",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1000,
+      "y": 420,
+      "rotate": 0,
+      "params": {
+        "l": 0.0054,
+        "r": 0.6,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "SW1",
+      "kind": "switch",
+      "model": "switch@1.0.0",
+      "x": 1140,
+      "y": 420,
+      "rotate": 0,
+      "params": {
+        "ron": 0.000001,
+        "roff": 1000000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "FEED2",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1000,
+      "y": 620,
+      "rotate": 0,
+      "params": {
+        "l": 0.0072,
+        "r": 0.8,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "SW2",
+      "kind": "switch",
+      "model": "switch@1.0.0",
+      "x": 1140,
+      "y": 620,
+      "rotate": 0,
+      "params": {
+        "ron": 0.000001,
+        "roff": 1000000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "FEED3",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1000,
+      "y": 820,
+      "rotate": 0,
+      "params": {
+        "l": 0.0036,
+        "r": 0.7,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "SW3",
+      "kind": "switch",
+      "model": "switch@1.0.0",
+      "x": 1140,
+      "y": 820,
+      "rotate": 0,
+      "params": {
+        "ron": 0.000001,
+        "roff": 1000000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "TIE",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 1020,
+      "y": 1050,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00002,
+        "nin": 0,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=(t>=0.5)?1:0;"
+    }
+  ],
+  "wires": [
+    {
+      "a": "VC0.y",
+      "b": "KC0.u0",
+      "via": []
+    },
+    {
+      "a": "ILC0.y",
+      "b": "KC0.u1",
+      "via": []
+    },
+    {
+      "a": "KC0.y0",
+      "b": "BUCKC0.g",
+      "via": []
+    },
+    {
+      "a": "VC0.y",
+      "b": "KV0.u0",
+      "via": []
+    },
+    {
+      "a": "ILV0.y",
+      "b": "KV0.u1",
+      "via": []
+    },
+    {
+      "a": "KV0.y0",
+      "b": "BUCKV0.g",
+      "via": []
+    },
+    {
+      "a": "VC1.y",
+      "b": "KC1.u0",
+      "via": []
+    },
+    {
+      "a": "ILC1.y",
+      "b": "KC1.u1",
+      "via": []
+    },
+    {
+      "a": "KC1.y0",
+      "b": "BUCKC1.g",
+      "via": []
+    },
+    {
+      "a": "VC1.y",
+      "b": "KV1.u0",
+      "via": []
+    },
+    {
+      "a": "ILV1.y",
+      "b": "KV1.u1",
+      "via": []
+    },
+    {
+      "a": "KV1.y0",
+      "b": "BUCKV1.g",
+      "via": []
+    },
+    {
+      "a": "VC2.y",
+      "b": "KC2.u0",
+      "via": []
+    },
+    {
+      "a": "ILC2.y",
+      "b": "KC2.u1",
+      "via": []
+    },
+    {
+      "a": "KC2.y0",
+      "b": "BUCKC2.g",
+      "via": []
+    },
+    {
+      "a": "VC2.y",
+      "b": "KV2.u0",
+      "via": []
+    },
+    {
+      "a": "ILV2.y",
+      "b": "KV2.u1",
+      "via": []
+    },
+    {
+      "a": "KV2.y0",
+      "b": "BUCKV2.g",
+      "via": []
+    },
+    {
+      "a": "VC3.y",
+      "b": "KC3.u0",
+      "via": []
+    },
+    {
+      "a": "ILC3.y",
+      "b": "KC3.u1",
+      "via": []
+    },
+    {
+      "a": "KC3.y0",
+      "b": "BUCKC3.g",
+      "via": []
+    },
+    {
+      "a": "VC3.y",
+      "b": "KV3.u0",
+      "via": []
+    },
+    {
+      "a": "ILV3.y",
+      "b": "KV3.u1",
+      "via": []
+    },
+    {
+      "a": "KV3.y0",
+      "b": "BUCKV3.g",
+      "via": []
+    },
+    {
+      "a": "TIE.y0",
+      "b": "SW0.g",
+      "via": []
+    },
+    {
+      "a": "TIE.y0",
+      "b": "SW1.g",
+      "via": []
+    },
+    {
+      "a": "TIE.y0",
+      "b": "SW2.g",
+      "via": []
+    },
+    {
+      "a": "TIE.y0",
+      "b": "SW3.g",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "SOURCE.n",
+      "via": []
+    },
+    {
+      "a": "SOURCE.n",
+      "b": "BUCKC0.b",
+      "via": []
+    },
+    {
+      "a": "BUCKC0.b",
+      "b": "BUCKC0.n",
+      "via": []
+    },
+    {
+      "a": "BUCKC0.n",
+      "b": "BUCKV0.b",
+      "via": []
+    },
+    {
+      "a": "BUCKV0.b",
+      "b": "BUCKV0.n",
+      "via": []
+    },
+    {
+      "a": "BUCKV0.n",
+      "b": "BUCKC1.b",
+      "via": []
+    },
+    {
+      "a": "BUCKC1.b",
+      "b": "BUCKC1.n",
+      "via": []
+    },
+    {
+      "a": "BUCKC1.n",
+      "b": "BUCKV1.b",
+      "via": []
+    },
+    {
+      "a": "BUCKV1.b",
+      "b": "BUCKV1.n",
+      "via": []
+    },
+    {
+      "a": "BUCKV1.n",
+      "b": "BUCKC2.b",
+      "via": []
+    },
+    {
+      "a": "BUCKC2.b",
+      "b": "BUCKC2.n",
+      "via": []
+    },
+    {
+      "a": "BUCKC2.n",
+      "b": "BUCKV2.b",
+      "via": []
+    },
+    {
+      "a": "BUCKV2.b",
+      "b": "BUCKV2.n",
+      "via": []
+    },
+    {
+      "a": "BUCKV2.n",
+      "b": "BUCKC3.b",
+      "via": []
+    },
+    {
+      "a": "BUCKC3.b",
+      "b": "BUCKC3.n",
+      "via": []
+    },
+    {
+      "a": "BUCKC3.n",
+      "b": "BUCKV3.b",
+      "via": []
+    },
+    {
+      "a": "BUCKV3.b",
+      "b": "BUCKV3.n",
+      "via": []
+    },
+    {
+      "a": "BUCKV0.n",
+      "b": "VC0.n",
+      "via": []
+    },
+    {
+      "a": "VC0.n",
+      "b": "VC1.n",
+      "via": []
+    },
+    {
+      "a": "VC1.n",
+      "b": "VC2.n",
+      "via": []
+    },
+    {
+      "a": "VC2.n",
+      "b": "VC3.n",
+      "via": []
+    },
+    {
+      "a": "VC0.n",
+      "b": "ILOAD0.n",
+      "via": []
+    },
+    {
+      "a": "ILOAD0.n",
+      "b": "RLOAD0.n",
+      "via": []
+    },
+    {
+      "a": "ILOAD0.n",
+      "b": "ILOAD1.n",
+      "via": []
+    },
+    {
+      "a": "ILOAD1.n",
+      "b": "RLOAD1.n",
+      "via": []
+    },
+    {
+      "a": "ILOAD1.n",
+      "b": "ILOAD2.n",
+      "via": []
+    },
+    {
+      "a": "ILOAD2.n",
+      "b": "RLOAD2.n",
+      "via": []
+    },
+    {
+      "a": "ILOAD2.n",
+      "b": "ILOAD3.n",
+      "via": []
+    },
+    {
+      "a": "ILOAD3.n",
+      "b": "RLOAD3.n",
+      "via": []
+    },
+    {
+      "a": "SOURCE.p",
+      "b": "BUCKC0.p",
+      "via": []
+    },
+    {
+      "a": "BUCKC0.p",
+      "b": "BUCKV0.p",
+      "via": []
+    },
+    {
+      "a": "BUCKV0.p",
+      "b": "BUCKC1.p",
+      "via": []
+    },
+    {
+      "a": "BUCKC1.p",
+      "b": "BUCKV1.p",
+      "via": []
+    },
+    {
+      "a": "BUCKV1.p",
+      "b": "BUCKC2.p",
+      "via": []
+    },
+    {
+      "a": "BUCKC2.p",
+      "b": "BUCKV2.p",
+      "via": []
+    },
+    {
+      "a": "BUCKV2.p",
+      "b": "BUCKC3.p",
+      "via": []
+    },
+    {
+      "a": "BUCKC3.p",
+      "b": "BUCKV3.p",
+      "via": []
+    },
+    {
+      "a": "VC0.p",
+      "b": "ILOAD0.p",
+      "via": []
+    },
+    {
+      "a": "ILOAD0.p",
+      "b": "FEED0.p",
+      "via": []
+    },
+    {
+      "a": "FEED0.p",
+      "b": "RLOAD0.p",
+      "via": []
+    },
+    {
+      "a": "VC0.p",
+      "b": "ILC0.n",
+      "via": []
+    },
+    {
+      "a": "ILC0.n",
+      "b": "ILV0.n",
+      "via": []
+    },
+    {
+      "a": "RLOAD0.p",
+      "b": "SW3.n",
+      "via": []
+    },
+    {
+      "a": "BUCKC0.a",
+      "b": "ILC0.p",
+      "via": []
+    },
+    {
+      "a": "BUCKV0.a",
+      "b": "ILV0.p",
+      "via": []
+    },
+    {
+      "a": "VC1.p",
+      "b": "ILOAD1.p",
+      "via": []
+    },
+    {
+      "a": "VC1.p",
+      "b": "ILC1.n",
+      "via": []
+    },
+    {
+      "a": "ILC1.n",
+      "b": "ILV1.n",
+      "via": []
+    },
+    {
+      "a": "ILOAD1.p",
+      "b": "RLOAD1.p",
+      "via": []
+    },
+    {
+      "a": "RLOAD1.p",
+      "b": "FEED1.p",
+      "via": []
+    },
+    {
+      "a": "FEED1.p",
+      "b": "SW0.n",
+      "via": []
+    },
+    {
+      "a": "BUCKC1.a",
+      "b": "ILC1.p",
+      "via": []
+    },
+    {
+      "a": "BUCKV1.a",
+      "b": "ILV1.p",
+      "via": []
+    },
+    {
+      "a": "VC2.p",
+      "b": "ILOAD2.p",
+      "via": []
+    },
+    {
+      "a": "VC2.p",
+      "b": "ILC2.n",
+      "via": []
+    },
+    {
+      "a": "ILC2.n",
+      "b": "ILV2.n",
+      "via": []
+    },
+    {
+      "a": "ILOAD2.p",
+      "b": "RLOAD2.p",
+      "via": []
+    },
+    {
+      "a": "RLOAD2.p",
+      "b": "FEED2.p",
+      "via": []
+    },
+    {
+      "a": "FEED2.p",
+      "b": "SW1.n",
+      "via": []
+    },
+    {
+      "a": "BUCKC2.a",
+      "b": "ILC2.p",
+      "via": []
+    },
+    {
+      "a": "BUCKV2.a",
+      "b": "ILV2.p",
+      "via": []
+    },
+    {
+      "a": "VC3.p",
+      "b": "ILOAD3.p",
+      "via": []
+    },
+    {
+      "a": "VC3.p",
+      "b": "ILC3.n",
+      "via": []
+    },
+    {
+      "a": "ILC3.n",
+      "b": "ILV3.n",
+      "via": []
+    },
+    {
+      "a": "ILOAD3.p",
+      "b": "RLOAD3.p",
+      "via": []
+    },
+    {
+      "a": "RLOAD3.p",
+      "b": "FEED3.p",
+      "via": []
+    },
+    {
+      "a": "FEED3.p",
+      "b": "SW2.n",
+      "via": []
+    },
+    {
+      "a": "BUCKC3.a",
+      "b": "ILC3.p",
+      "via": []
+    },
+    {
+      "a": "BUCKV3.a",
+      "b": "ILV3.p",
+      "via": []
+    },
+    {
+      "a": "FEED0.n",
+      "b": "SW0.p",
+      "via": []
+    },
+    {
+      "a": "FEED1.n",
+      "b": "SW1.p",
+      "via": []
+    },
+    {
+      "a": "FEED2.n",
+      "b": "SW2.p",
+      "via": []
+    },
+    {
+      "a": "FEED3.n",
+      "b": "SW3.p",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 0.00002,
+    "stop": 5.500000000000001,
+    "stride": 10,
+    "method": "trap",
+    "align": false
+  },
+  "paper": null
+}

@@ -1,0 +1,228 @@
+{
+  "id": "2020_pmarel_rls_switching_prediction",
+  "doi": "10.1109/tie.2019.2956407",
+  "source": "https://www.research.unipd.it/bitstream/11577/3356197/1/ALL_19-TIE-1847.pdf",
+  "paper_parameters": {
+    "doi": "10.1109/TIE.2019.2956407",
+    "pub": {
+      "p": 2,
+      "R": 4.6,
+      "Ld": 0.16,
+      "Lq": 0.45,
+      "pm": 0.12,
+      "rated_current_A": 6,
+      "rated_speed_rpm": 700,
+      "Vdc": 300,
+      "mtpa_DQ": [
+        -4.42,
+        4.05
+      ],
+      "f": [
+        0.9,
+        0.94,
+        0.98
+      ]
+    },
+    "study": {
+      "sample_s": 0.0001,
+      "sample_scan_s": [
+        5e-05,
+        0.0001,
+        0.0002
+      ],
+      "Lq_scale": [
+        0.6,
+        1.0
+      ],
+      "duration_s": 0.6,
+      "step_d_s": 0.1,
+      "step_q_s": 0.3
+    },
+    "assumptions": {
+      "machine": "Original Table I motor, voltage, speed and current normalization. Use its published unsaturated L values. For sensitivity use independently declared q-axis inductance 0.6× Table I, because raw Fig. 4 flux-current data are unavailable. FPGA/HIL timing not measured. Plant integrates each stationary VSI vector exactly in the rotating motor frame.",
+      "control": "Published RLS two-sample block and previous differing vector selection, initialized with identity Q and zero coefficients. Use two deterministic start vectors to avoid a tie at zero knowledge, save a no-excitation sensitivity. Evaluate both original 0.9/0.94/0.98 factors at a declared 100 µs, and sample sensitivity. Use physical zero voltage in addition to six active vectors. Apply computed command at the next sample per published Eq. 18.",
+      "measurement": "Exact, noise-free sampled currents. The d-step at rated speed is the paper's Fig. 6 configuration, with the named target selected from Table I MTPA references. The later simultaneous rated d-q target is an added voltage-headroom test for the unsaturated model."
+    },
+    "source_verification": {
+      "pages": 8,
+      "page_checks": [
+        {
+          "page": 1,
+          "contains": [
+            "Self-Commissioning Model",
+            "Recursive Least Square"
+          ]
+        },
+        {
+          "page": 2,
+          "contains": [
+            "voltage balance",
+            "(3)",
+            "(7)"
+          ]
+        },
+        {
+          "page": 3,
+          "contains": [
+            "forgetting factor",
+            "(11)",
+            "(15)"
+          ]
+        },
+        {
+          "page": 4,
+          "contains": [
+            "0.160 H",
+            "0.450 H",
+            "700 rpm",
+            "300 V"
+          ]
+        },
+        {
+          "page": 6,
+          "contains": [
+            "0.94",
+            "0.98"
+          ]
+        }
+      ],
+      "readback": {
+        "pairs": 2,
+        "Rs": 4.6,
+        "Ld_H": 0.16,
+        "Lq_H": 0.45,
+        "pm_Wb": 0.12,
+        "rated_speed_rpm": 700,
+        "Vdc": 300,
+        "f_values": [
+          0.9,
+          0.94,
+          0.98
+        ]
+      },
+      "notes": "University of Padova exact author manuscript, Tables I, Figs. 1–4 and 6, Eqs. (1)–(18)."
+    },
+    "figures": [
+      {
+        "name": "pmarel_rls_tracking_and_rank.png",
+        "layout": [
+          2,
+          2
+        ],
+        "panels": [
+          {
+            "axes": {
+              "xlabel": "Time (s)",
+              "ylabel": "d-axis current (A)"
+            },
+            "series": [
+              {
+                "trace": "nominal",
+                "x": 0,
+                "y": 1,
+                "label": "RLS estimate based MPC"
+              },
+              {
+                "trace": "oracle",
+                "x": 0,
+                "y": 1,
+                "label": "Known exact plant MPC"
+              },
+              {
+                "trace": "nominal",
+                "x": 0,
+                "y": 3,
+                "label": "Command"
+              }
+            ]
+          },
+          {
+            "axes": {
+              "xlabel": "Time (s)",
+              "ylabel": "q-axis current (A)"
+            },
+            "series": [
+              {
+                "trace": "nominal",
+                "x": 0,
+                "y": 2,
+                "label": "RLS estimate based MPC"
+              },
+              {
+                "trace": "oracle",
+                "x": 0,
+                "y": 2,
+                "label": "Known exact plant MPC"
+              },
+              {
+                "trace": "nominal",
+                "x": 0,
+                "y": 4,
+                "label": "Command"
+              }
+            ]
+          },
+          {
+            "axes": {
+              "xlabel": "Time (s)",
+              "ylabel": "Absolute one-sample prediction error (A)"
+            },
+            "series": [
+              {
+                "trace": "nominal",
+                "x": 0,
+                "y": 5,
+                "label": "f=.94"
+              },
+              {
+                "trace": "f090",
+                "x": 0,
+                "y": 5,
+                "label": "f=.90"
+              },
+              {
+                "trace": "f098",
+                "x": 0,
+                "y": 5,
+                "label": "f=.98"
+              }
+            ]
+          },
+          {
+            "axes": {
+              "xlabel": "Electrical angle (degree)",
+              "ylabel": "σmin of two selected regressors"
+            },
+            "series": [
+              {
+                "trace": "rank",
+                "x": 0,
+                "y": 1,
+                "label": "d projection, V1 and V2"
+              },
+              {
+                "trace": "rank",
+                "x": 0,
+                "y": 2,
+                "label": "q projection, V1 and V2"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "source_targets": [
+    {
+      "metric": "300 V 母线下的联合电流边界算例可达",
+      "source": {
+        "pdf_page": 4,
+        "location": "Sec. IV",
+        "readout": "正文工作台母线；独立求所需 dq 电压"
+      },
+      "source_value": true,
+      "unit": "",
+      "tolerance_abs": null
+    }
+  ]
+}

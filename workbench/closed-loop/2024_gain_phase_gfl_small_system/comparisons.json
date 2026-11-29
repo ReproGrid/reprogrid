@@ -1,0 +1,520 @@
+{
+  "registered_gates": {
+    "critical_Xnet": {
+      "source_location": "Example 2, Fig. 17, p. 11",
+      "source_value": 0.295,
+      "tolerance_abs": 0.005,
+      "unit": "pu",
+      "unit_emf_within": false,
+      "voltage_anchor_within": true,
+      "meaning": "Local small-disturbance transition under the declared working-point hypothesis. The 0.1→0.295-pu trajectory is evaluated separately."
+    },
+    "stable_after_step_0p2": {
+      "source_value": true,
+      "both_conditions_both_steps": true
+    },
+    "stable_after_step_0p25": {
+      "source_value": true,
+      "both_conditions_both_steps": true
+    },
+    "network_gain_certificate": {
+      "source_location": "Fig. 7, p. 6",
+      "source_value": 4,
+      "tolerance_abs": 0.15,
+      "unit_emf_within": false
+    },
+    "waveform": {
+      "source_location": "Fig. 17 (a)–(c)",
+      "tolerance_abs": null,
+      "published_0p295_outcome": "marginal, near-constant oscillation around 10.1 Hz",
+      "native_outcome": "growing oscillations followed by loss of a bounded response on both integration grids; late trajectories are not converged",
+      "classification": "source waveform differs"
+    }
+  },
+  "replay": {
+    "primary": {
+      "unit_emf": {
+        "Fig17": {
+          "0p200": {
+            "pre_frequency_Hz": 49.99999692346055,
+            "pre_P_pu": 1.0000000625918593,
+            "pre_Q_pu": -6.476080574361402e-07,
+            "pre_capacitor_V_pu": 0.9817610620807403,
+            "early_frequency_span_Hz": 0.2265966868086835,
+            "late_frequency_span_Hz": 1.208456900769761e-06,
+            "tail_to_early_ratio": 5.3330740082270755e-06,
+            "first_4_Hz_excursion_s": null,
+            "envelope_decays": true
+          },
+          "0p250": {
+            "pre_frequency_Hz": 49.99999692346135,
+            "pre_P_pu": 1.0000000625918046,
+            "pre_Q_pu": -6.476075650470514e-07,
+            "pre_capacitor_V_pu": 0.9817610620807498,
+            "early_frequency_span_Hz": 0.6751627834281066,
+            "late_frequency_span_Hz": 0.006780412385253953,
+            "tail_to_early_ratio": 0.010042633497697748,
+            "first_4_Hz_excursion_s": null,
+            "envelope_decays": true
+          },
+          "0p295": {
+            "pre_frequency_Hz": 49.99999692346173,
+            "pre_P_pu": 1.000000062591779,
+            "pre_Q_pu": -6.476073375824467e-07,
+            "pre_capacitor_V_pu": 0.9817610620807541,
+            "early_frequency_span_Hz": 1.7061817699814696,
+            "late_frequency_span_Hz": 113.867333360485,
+            "tail_to_early_ratio": 66.73810221388175,
+            "first_4_Hz_excursion_s": 1.0772000000000002,
+            "envelope_decays": false
+          }
+        },
+        "small_signal_common_bracket": {
+          "lower": {
+            "x_pu": 0.28546875,
+            "growth_rate_per_s": -0.05080984344126478
+          },
+          "upper": {
+            "x_pu": 0.286875,
+            "growth_rate_per_s": 0.09891724188347703
+          }
+        }
+      },
+      "voltage_anchor": {
+        "Fig17": {
+          "0p200": {
+            "pre_frequency_Hz": 49.999997357257115,
+            "pre_P_pu": 0.9999999378089047,
+            "pre_Q_pu": -6.539592898863513e-07,
+            "pre_capacitor_V_pu": 1.013499904465209,
+            "early_frequency_span_Hz": 0.19971074423654755,
+            "late_frequency_span_Hz": 5.240526803618195e-07,
+            "tail_to_early_ratio": 2.6240585220648163e-06,
+            "first_4_Hz_excursion_s": null,
+            "envelope_decays": true
+          },
+          "0p250": {
+            "pre_frequency_Hz": 49.99999735725786,
+            "pre_P_pu": 0.9999999378088481,
+            "pre_Q_pu": -6.539588131398101e-07,
+            "pre_capacitor_V_pu": 1.0134999044652178,
+            "early_frequency_span_Hz": 0.5803264579670113,
+            "late_frequency_span_Hz": 0.0028463685010322592,
+            "tail_to_early_ratio": 0.004904771205854724,
+            "first_4_Hz_excursion_s": null,
+            "envelope_decays": true
+          },
+          "0p295": {
+            "pre_frequency_Hz": 49.99999735725821,
+            "pre_P_pu": 0.9999999378088222,
+            "pre_Q_pu": -6.53958593187583e-07,
+            "pre_capacitor_V_pu": 1.0134999044652215,
+            "early_frequency_span_Hz": 1.4318708182286741,
+            "late_frequency_span_Hz": 162.88255588671424,
+            "tail_to_early_ratio": 113.75506352466316,
+            "first_4_Hz_excursion_s": 1.6268,
+            "envelope_decays": false
+          }
+        },
+        "small_signal_common_bracket": {
+          "lower": {
+            "x_pu": 0.29179687499999996,
+            "growth_rate_per_s": -0.07120986331358795
+          },
+          "upper": {
+            "x_pu": 0.293203125,
+            "growth_rate_per_s": 0.07654937999548456
+          }
+        }
+      },
+      "Fig7": {
+        "required_gSCR": 4.657776716950454,
+        "failed_phase_intervals_Hz": [
+          [
+            0.03814697265625,
+            16.17431640625
+          ],
+          [
+            41.50390625,
+            51.0406494140625
+          ]
+        ],
+        "band_maximum_gain": [
+          4.500534121316973,
+          4.657776716950454
+        ]
+      }
+    },
+    "fine": {
+      "unit_emf": {
+        "Fig17": {
+          "0p200": {
+            "pre_frequency_Hz": 49.99999847308967,
+            "pre_P_pu": 1.0000000307888384,
+            "pre_Q_pu": -3.1690889390879007e-07,
+            "pre_capacitor_V_pu": 0.9817611814414133,
+            "early_frequency_span_Hz": 0.22565183879171968,
+            "late_frequency_span_Hz": 1.153717725799197e-06,
+            "tail_to_early_ratio": 5.112822177638434e-06,
+            "first_4_Hz_excursion_s": null,
+            "envelope_decays": true
+          },
+          "0p250": {
+            "pre_frequency_Hz": 49.999998473090486,
+            "pre_P_pu": 1.0000000307887835,
+            "pre_Q_pu": -3.1690840160463104e-07,
+            "pre_capacitor_V_pu": 0.9817611814414225,
+            "early_frequency_span_Hz": 0.6714392316754001,
+            "late_frequency_span_Hz": 0.006436654065495873,
+            "tail_to_early_ratio": 0.009586353852804957,
+            "first_4_Hz_excursion_s": null,
+            "envelope_decays": true
+          },
+          "0p295": {
+            "pre_frequency_Hz": 49.999998473090855,
+            "pre_P_pu": 1.0000000307887582,
+            "pre_Q_pu": -3.1690817427907554e-07,
+            "pre_capacitor_V_pu": 0.9817611814414269,
+            "early_frequency_span_Hz": 1.694872099438527,
+            "late_frequency_span_Hz": 121.30462337585345,
+            "tail_to_early_ratio": 71.57155009870004,
+            "first_4_Hz_excursion_s": 1.122,
+            "envelope_decays": false
+          }
+        },
+        "small_signal_common_bracket": {
+          "lower": {
+            "x_pu": 0.28546875,
+            "growth_rate_per_s": -0.09354237663130065
+          },
+          "upper": {
+            "x_pu": 0.286875,
+            "growth_rate_per_s": 0.056143535232545956
+          }
+        }
+      },
+      "voltage_anchor": {
+        "Fig17": {
+          "0p200": {
+            "pre_frequency_Hz": 49.99999868934596,
+            "pre_P_pu": 0.9999999683543679,
+            "pre_Q_pu": -3.2030052359590596e-07,
+            "pre_capacitor_V_pu": 1.0135000117268835,
+            "early_frequency_span_Hz": 0.19890368855792673,
+            "late_frequency_span_Hz": 5.096875028698378e-07,
+            "tail_to_early_ratio": 2.5624839165383374e-06,
+            "first_4_Hz_excursion_s": null,
+            "envelope_decays": true
+          },
+          "0p250": {
+            "pre_frequency_Hz": 49.9999986893467,
+            "pre_P_pu": 0.9999999683543116,
+            "pre_Q_pu": -3.2030004706761783e-07,
+            "pre_capacitor_V_pu": 1.013500011726892,
+            "early_frequency_span_Hz": 0.5772441355776152,
+            "late_frequency_span_Hz": 0.0027045869756960883,
+            "tail_to_early_ratio": 0.004685343356480812,
+            "first_4_Hz_excursion_s": null,
+            "envelope_decays": true
+          },
+          "0p295": {
+            "pre_frequency_Hz": 49.99999868934705,
+            "pre_P_pu": 0.9999999683542855,
+            "pre_Q_pu": -3.202998269571034e-07,
+            "pre_capacitor_V_pu": 1.013500011726896,
+            "early_frequency_span_Hz": 1.4227242431937057,
+            "late_frequency_span_Hz": 107.8034347227825,
+            "tail_to_early_ratio": 75.77254358215426,
+            "first_4_Hz_excursion_s": 1.7156,
+            "envelope_decays": false
+          }
+        },
+        "small_signal_common_bracket": {
+          "lower": {
+            "x_pu": 0.29179687499999996,
+            "growth_rate_per_s": -0.11398564361714758
+          },
+          "upper": {
+            "x_pu": 0.293203125,
+            "growth_rate_per_s": 0.03370040220799638
+          }
+        }
+      },
+      "Fig7": {
+        "required_gSCR": 4.652009160448164,
+        "failed_phase_intervals_Hz": [
+          [
+            0.03814697265625,
+            16.17431640625
+          ],
+          [
+            41.54205322265625,
+            51.0406494140625
+          ]
+        ],
+        "band_maximum_gain": [
+          4.495600984658751,
+          4.652009160448164
+        ]
+      }
+    }
+  },
+  "critical_scan": {
+    "unit_emf": {
+      "primary": {
+        "pre_event_step_pu": 0.0002,
+        "lower": 0.28546875,
+        "upper": 0.28617187499999996,
+        "history": [
+          {
+            "before_pu": 0.26980000000000004,
+            "after_pu": 0.27,
+            "regression_rate_per_s": -1.766819258319152,
+            "observed_cycles": 7,
+            "trace_sha256": "fd9785b02c7d81b41cfdd65a9faae184ada9aa51a233bfbdbae49f654379bbc6"
+          },
+          {
+            "before_pu": 0.3148,
+            "after_pu": 0.315,
+            "regression_rate_per_s": 2.8723524601295156,
+            "observed_cycles": 7,
+            "trace_sha256": "dcdf55571d03af294a8ef72d0f77d218cca9f14540eedfbc795fd0fbae918f4c"
+          },
+          {
+            "before_pu": 0.2923,
+            "after_pu": 0.2925,
+            "regression_rate_per_s": 0.6869108334027634,
+            "observed_cycles": 7,
+            "trace_sha256": "3d4b7c8034acebb43f8c56fc1566a06d9e9ee82881a780e6664b09ad7c5cdbf2"
+          },
+          {
+            "before_pu": 0.28105,
+            "after_pu": 0.28125,
+            "regression_rate_per_s": -0.5061090422678316,
+            "observed_cycles": 7,
+            "trace_sha256": "eb2c8323be86ef660721b9df3b55e3193ee373915a2c2f8f7fcc25c6503dc9a3"
+          },
+          {
+            "before_pu": 0.286675,
+            "after_pu": 0.286875,
+            "regression_rate_per_s": 0.09891724188347786,
+            "observed_cycles": 7,
+            "trace_sha256": "18a66e6bd3e3d15c417a1d21c72d8dd0ba9dfccc84ddf254bdf8543bdd6fd680"
+          },
+          {
+            "before_pu": 0.2838625,
+            "after_pu": 0.2840625,
+            "regression_rate_per_s": -0.20146482055571288,
+            "observed_cycles": 7,
+            "trace_sha256": "d613a71b7fee13aac54589101f9046d4f77ddb27645f2dcebaed276fc7ec2b44"
+          },
+          {
+            "before_pu": 0.28526875,
+            "after_pu": 0.28546875,
+            "regression_rate_per_s": -0.05080984344126437,
+            "observed_cycles": 7,
+            "trace_sha256": "5caae7974feb95ac11832126c673d05c8bab1b5d535d92878d7920b0b870c096"
+          },
+          {
+            "before_pu": 0.285971875,
+            "after_pu": 0.28617187499999996,
+            "regression_rate_per_s": 0.024215852270006263,
+            "observed_cycles": 7,
+            "trace_sha256": "576a1f988515f262cf6d55c02a4fc3abf7a698934a5fb2fbe4324559d7516a14"
+          }
+        ]
+      },
+      "fine": {
+        "pre_event_step_pu": 0.0002,
+        "lower": 0.28617187499999996,
+        "upper": 0.286875,
+        "history": [
+          {
+            "before_pu": 0.26980000000000004,
+            "after_pu": 0.27,
+            "regression_rate_per_s": -1.8077326122060349,
+            "observed_cycles": 7,
+            "trace_sha256": "59efd288d6759c4c9f04a5baf5413cdf9ca7c03b14e447e22dc957ef94ed34c4"
+          },
+          {
+            "before_pu": 0.3148,
+            "after_pu": 0.315,
+            "regression_rate_per_s": 2.8242340318698775,
+            "observed_cycles": 7,
+            "trace_sha256": "b7490d3ed42aeb049637b70aaa7f1a5fbf74795af34a33941f1a8323b6fe2276"
+          },
+          {
+            "before_pu": 0.2923,
+            "after_pu": 0.2925,
+            "regression_rate_per_s": 0.6438722492651684,
+            "observed_cycles": 7,
+            "trace_sha256": "ce051d7ade5041434afddcefcf5ddc64b7200217e44148642f6ad0957e773527"
+          },
+          {
+            "before_pu": 0.28105,
+            "after_pu": 0.28125,
+            "regression_rate_per_s": -0.5485148503281901,
+            "observed_cycles": 7,
+            "trace_sha256": "43c51c686b61e577104a4205816a84b0645541c6ae6a6b97de36275eac4ef5c9"
+          },
+          {
+            "before_pu": 0.286675,
+            "after_pu": 0.286875,
+            "regression_rate_per_s": 0.05614353523254958,
+            "observed_cycles": 7,
+            "trace_sha256": "53cb6a5b0745099ca8af75daae6d85d8832a2ed762a85fea48ab30759031b902"
+          },
+          {
+            "before_pu": 0.2838625,
+            "after_pu": 0.2840625,
+            "regression_rate_per_s": -0.244070994019261,
+            "observed_cycles": 7,
+            "trace_sha256": "51ef42043651bc279ba74dc45b19e9cd406a4e55ef5b75f7f408de2a40a8a6ea"
+          },
+          {
+            "before_pu": 0.28526875,
+            "after_pu": 0.28546875,
+            "regression_rate_per_s": -0.09354237663129707,
+            "observed_cycles": 7,
+            "trace_sha256": "255a38e581b7510df17623aeaadc1374eb1b27ff81fa625bf89d2240f13fbc16"
+          },
+          {
+            "before_pu": 0.285971875,
+            "after_pu": 0.28617187499999996,
+            "regression_rate_per_s": -0.01858179879525638,
+            "observed_cycles": 7,
+            "trace_sha256": "f0f9c402ea64b7705b5ae0c5fd06038323fdf55cbdc0103bb114de96ea6fa60d"
+          }
+        ]
+      }
+    },
+    "voltage_anchor": {
+      "primary": {
+        "pre_event_step_pu": 0.0002,
+        "lower": 0.29179687499999996,
+        "upper": 0.2925,
+        "history": [
+          {
+            "before_pu": 0.26980000000000004,
+            "after_pu": 0.27,
+            "regression_rate_per_s": -2.4880918805142294,
+            "observed_cycles": 8,
+            "trace_sha256": "8ca00e227563fea00d57f8b2397b5e68cf7c2cb6d817c91756355262ee7bdc9c"
+          },
+          {
+            "before_pu": 0.3148,
+            "after_pu": 0.315,
+            "regression_rate_per_s": 2.2442948646823115,
+            "observed_cycles": 7,
+            "trace_sha256": "57585d3c3c3630379f0dfcb1e182d979143f50b2e391482e38b5241051cefe83"
+          },
+          {
+            "before_pu": 0.2923,
+            "after_pu": 0.2925,
+            "regression_rate_per_s": 0.0028016458093741495,
+            "observed_cycles": 7,
+            "trace_sha256": "6f7ba9f2140bc8a52e848d7dca295c389d73a85f7e5e886b5a19dd9488da1578"
+          },
+          {
+            "before_pu": 0.28105,
+            "after_pu": 0.28125,
+            "regression_rate_per_s": -1.210743650237882,
+            "observed_cycles": 8,
+            "trace_sha256": "abb6b602aefc80d3d6f063031146bdbe68a79b6bda3579970cee3476b96a9d97"
+          },
+          {
+            "before_pu": 0.286675,
+            "after_pu": 0.286875,
+            "regression_rate_per_s": -0.596182267325908,
+            "observed_cycles": 8,
+            "trace_sha256": "4fb886ab7838ea41e99901f599e8ddee88f5d2a16e119564924c7b31852895a8"
+          },
+          {
+            "before_pu": 0.2894875,
+            "after_pu": 0.2896875,
+            "regression_rate_per_s": -0.2946644985837259,
+            "observed_cycles": 7,
+            "trace_sha256": "8b01cc62d5e932b25e8e0ad68c6c859a8fc967a8a260718606c11621e7a34e91"
+          },
+          {
+            "before_pu": 0.29089375,
+            "after_pu": 0.29109375,
+            "regression_rate_per_s": -0.14536157710873449,
+            "observed_cycles": 7,
+            "trace_sha256": "8882906764e59d9c71523f3f0e3b1913427fa9715fa42e193556c5ed8fba3afd"
+          },
+          {
+            "before_pu": 0.291596875,
+            "after_pu": 0.29179687499999996,
+            "regression_rate_per_s": -0.07120986331358867,
+            "observed_cycles": 7,
+            "trace_sha256": "54efd0b8abf6bd9256ce4679c7a849c65f3fcf6fc30b56350e60e47f835f8b70"
+          }
+        ]
+      },
+      "fine": {
+        "pre_event_step_pu": 0.0002,
+        "lower": 0.2925,
+        "upper": 0.293203125,
+        "history": [
+          {
+            "before_pu": 0.26980000000000004,
+            "after_pu": 0.27,
+            "regression_rate_per_s": -2.5243954144114724,
+            "observed_cycles": 8,
+            "trace_sha256": "f28e6cd4d4e10191ed8a75ba88f95c46fba8d6d4ff6368729b515ad8da8471c1"
+          },
+          {
+            "before_pu": 0.3148,
+            "after_pu": 0.315,
+            "regression_rate_per_s": 2.1983738699579605,
+            "observed_cycles": 8,
+            "trace_sha256": "95bcb7d9c834bcfe76fdcda9945b670be89fc913cd18266f46f314402583e9fa"
+          },
+          {
+            "before_pu": 0.2923,
+            "after_pu": 0.2925,
+            "regression_rate_per_s": -0.040039213475976616,
+            "observed_cycles": 7,
+            "trace_sha256": "f3c4561763b61299772e55f8a35081b935f88fbe54510cf51f1adfbe3dffe513"
+          },
+          {
+            "before_pu": 0.30355,
+            "after_pu": 0.30374999999999996,
+            "regression_rate_per_s": 1.1101631283547742,
+            "observed_cycles": 7,
+            "trace_sha256": "3d3388a543dc11544945cafcbd77b7d7b628dee62d2091a295a8133a820f5dc4"
+          },
+          {
+            "before_pu": 0.297925,
+            "after_pu": 0.298125,
+            "regression_rate_per_s": 0.5427934944064076,
+            "observed_cycles": 7,
+            "trace_sha256": "0d2107bd6d45fdf96759e98536f844462036db47ead3052400882d50637ac149"
+          },
+          {
+            "before_pu": 0.2951125,
+            "after_pu": 0.2953125,
+            "regression_rate_per_s": 0.2534271655089953,
+            "observed_cycles": 7,
+            "trace_sha256": "a7a1a912d600452928aa5c0627d962ca30c160eb11868dcac7ab118fc423d17b"
+          },
+          {
+            "before_pu": 0.29370625,
+            "after_pu": 0.29390625,
+            "regression_rate_per_s": 0.10714271104203205,
+            "observed_cycles": 7,
+            "trace_sha256": "f4efccb14520e986ba5fa9d14b90033ec2446f848564b82beefde7bab29ff325"
+          },
+          {
+            "before_pu": 0.29300312500000003,
+            "after_pu": 0.293203125,
+            "regression_rate_per_s": 0.03370040220799343,
+            "observed_cycles": 7,
+            "trace_sha256": "630d11b36b3869ed2a5298db1fe1368ae25e9aacd00ee293b4f2b2c62c43fcf9"
+          }
+        ]
+      }
+    }
+  }
+}

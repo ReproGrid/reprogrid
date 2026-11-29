@@ -1,0 +1,21 @@
+{
+  "id": "vsc_lcl",
+  "doi": "10.1109/tpel.2020.2990496",
+  "physical_power_circuit": true,
+  "feedback_controller": true,
+  "full_paper": false,
+  "conditions": "Fig. 18, 350 V DC, 110 V rms grid, 50 Hz, two 1.2 mH inductors and a 6 µF capacitor, 12 kHz sampling. Measure the 50 Hz least-squares amplitude over 60–100 ms and 160–200 ms.",
+  "scope_zh": "图 18 的三相两电平开关桥、LCL 滤波器、离散 PR 控制及一拍延迟均在工作台求解。电流阶跃前后 A 相基波幅值分别为 12.861 和 6.431 A，原图为 12.86 和 6.43 A，各容差 ±0.65 A。",
+  "scope_en": "The three-phase switched VSI, LCL filter, discrete PR controller and one-sample delay reproduce the Fig. 18 phase-A current step. Fundamental amplitudes are 12.861 and 6.431 A versus 12.86 and 6.43 A in the paper, each within ±0.65 A.",
+  "gaps_zh": "本工况直接反馈电气状态，PR 截止取假设 10 rad/s。仅用电网电流的观测器实现、弱网鲁棒性、台架采样和瞬时电流误差仍待核验。",
+  "gaps_en": "This circuit feeds back the electrical states directly and uses an assumed 10 rad/s PR cutoff. The grid-current-only observer, weak-grid robustness and pointwise bench currents remain open.",
+  "source": "https://doi.org/10.1109/TPEL.2020.2990496",
+  "project_files": [
+    "fig18_lcl/fig18_lcl.peproj.json"
+  ],
+  "receipts": [
+    "fig18_lcl/receipt.json"
+  ],
+  "figure": "native.png",
+  "registered_pass": true
+}

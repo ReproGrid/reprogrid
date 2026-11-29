@@ -1,0 +1,766 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "Fig. 7 terminal excitation q -0.0001",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 50,
+      "y": 100,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DC",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 130,
+      "y": 245,
+      "rotate": 90,
+      "params": {
+        "v": 3
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "STAR_REF",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 990,
+      "y": 660,
+      "rotate": 90,
+      "params": {
+        "r": 1000000000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "PLL_PQ_CURRENT",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 460,
+      "y": 795,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000008333333333333334,
+        "nin": 6,
+        "nout": 5
+      },
+      "record": false,
+      "unit": "",
+      "code": "// Fig. 2. Samples come from the physical converter-side currents and capacitor voltages.\n// dq references rotate with the measured PLL phase. The nominal frequency is the initial PI output.\nstate[0]=314.1592653589793*t+state[1];\nstate[2]=cos(state[0]+(0));\nstate[3]=cos(state[0]+(-2.0943951023931953));\nstate[4]=cos(state[0]+(2.0943951023931953));\nstate[5]=sin(state[0]+(0));\nstate[6]=sin(state[0]+(-2.0943951023931953));\nstate[7]=sin(state[0]+(2.0943951023931953));\nstate[8]=(2/3)*(in[0]*state[2]+in[1]*state[3]+in[2]*state[4]);\nstate[9]=-(2/3)*(in[0]*state[5]+in[1]*state[6]+in[2]*state[7]);\nstate[10]=(2/3)*(in[3]*state[2]+in[4]*state[3]+in[5]*state[4]);\nstate[11]=-(2/3)*(in[3]*state[5]+in[4]*state[6]+in[5]*state[7]);\nstate[12]=1-(state[8]*state[10]+state[9]*state[11]);\nstate[13]=state[11]*state[8]-state[10]*state[9];\nstate[14]=1.053156808576975+.5*state[12]+40*state[20]-state[8];\nstate[15]=.5*state[13]+40*state[21]-state[9];\nstate[16]=0.9495262166620748+state[26]+.3*state[14]+10*state[22]-.05*state[9];\nstate[17]=state[27]+.3*state[15]+10*state[23]+.05*state[8];\nstate[18]=27.995464353277907*state[11]+384.7257088816813*state[25];\nstate[19]=state[0]+.5*314.1592653589793*Ts;\nout[0]=(t<Ts/2)?0.8165087388873582:.5+(state[16]*cos(state[19]+(0))-state[17]*sin(state[19]+(0)))/3;\nout[1]=(t<Ts/2)?0.35694663972959106:.5+(state[16]*cos(state[19]+(-2.0943951023931953))-state[17]*sin(state[19]+(-2.0943951023931953)))/3;\nout[2]=(t<Ts/2)?0.32654462138305085:.5+(state[16]*cos(state[19]+(2.0943951023931953))-state[17]*sin(state[19]+(2.0943951023931953)))/3;\nout[3]=50+state[18]/6.283185307179586;\nout[4]=(t<.5)?1:0;\nstate[20]=state[20]+((t<Ts/2)?0:Ts*state[12]);\nstate[21]=state[21]+((t<Ts/2)?0:Ts*state[13]);\nstate[22]=state[22]+((t<Ts/2)?0:Ts*state[14]);\nstate[23]=state[23]+((t<Ts/2)?0:Ts*state[15]);\nstate[1]=state[1]+((t<Ts/2)?0:Ts*state[18]);\nstate[25]=state[25]+((t<Ts/2)?0:Ts*state[11]);\nstate[26]=state[26]+((t<Ts/2)?0:Ts*(state[10]-0.9495262166620748-state[26])/.02);\nstate[27]=state[27]+((t<Ts/2)?0:Ts*(state[11]-state[27])/.02);"
+    },
+    {
+      "id": "FREQ",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 775,
+      "y": 795,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "Hz"
+    },
+    {
+      "id": "PULSE",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 1120,
+      "y": 795,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000008333333333333334,
+        "nin": 0,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=(t>=.5)?1:0;"
+    },
+    {
+      "id": "BRIDGEA",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 235,
+      "y": 140,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LFA",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 340,
+      "y": 140,
+      "rotate": 0,
+      "params": {
+        "l": 0.00015915494309189535,
+        "r": 0,
+        "i0": 1.053156808576975
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "IA",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 440,
+      "y": 140,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "CA",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 540,
+      "y": 202,
+      "rotate": 90,
+      "params": {
+        "c": 0.0001909859317102744,
+        "esr": 0,
+        "v0": 0.9495262166620748
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "TRANSFORMERA",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 665,
+      "y": 140,
+      "rotate": 0,
+      "params": {
+        "l": 0.00047746482927568597,
+        "r": 0,
+        "i0": 1.053156808576975
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "GA",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 755,
+      "y": 140,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "BASEA",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 875,
+      "y": 140,
+      "rotate": 0,
+      "params": {
+        "amp": 0.954148782166008,
+        "f": 50,
+        "phase": 80.46994938732715
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DELTAA",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 1095,
+      "y": 208,
+      "rotate": 0,
+      "params": {
+        "amp": 0.0001,
+        "f": 50,
+        "phase": 360
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "INJECTA",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 985,
+      "y": 140,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BRIDGEB",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 235,
+      "y": 320,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LFB",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 340,
+      "y": 320,
+      "rotate": 0,
+      "params": {
+        "l": 0.00015915494309189535,
+        "r": 0,
+        "i0": -0.5265784042884872
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "IB",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 440,
+      "y": 320,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "CB",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 540,
+      "y": 382,
+      "rotate": 90,
+      "params": {
+        "c": 0.0001909859317102744,
+        "esr": 0,
+        "v0": -0.4747631083310372
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "TRANSFORMERB",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 665,
+      "y": 320,
+      "rotate": 0,
+      "params": {
+        "l": 0.00047746482927568597,
+        "r": 0,
+        "i0": -0.5759172337998083
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "GB",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 755,
+      "y": 320,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "BASEB",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 875,
+      "y": 320,
+      "rotate": 0,
+      "params": {
+        "amp": 0.954148782166008,
+        "f": 50,
+        "phase": -39.53005061267285
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DELTAB",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 1095,
+      "y": 388,
+      "rotate": 0,
+      "params": {
+        "amp": 0.0001,
+        "f": 50,
+        "phase": 240.00000000000003
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "INJECTB",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 985,
+      "y": 320,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BRIDGEC",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 235,
+      "y": 500,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LFC",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 340,
+      "y": 500,
+      "rotate": 0,
+      "params": {
+        "l": 0.00015915494309189535,
+        "r": 0,
+        "i0": -0.5265784042884872
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "IC",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 440,
+      "y": 500,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "CC",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 540,
+      "y": 562,
+      "rotate": 90,
+      "params": {
+        "c": 0.0001909859317102744,
+        "esr": 0,
+        "v0": -0.4747631083310372
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "TRANSFORMERC",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 665,
+      "y": 500,
+      "rotate": 0,
+      "params": {
+        "l": 0.00047746482927568597,
+        "r": 0,
+        "i0": -0.4772395747771662
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "GC",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 755,
+      "y": 500,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "BASEC",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 875,
+      "y": 500,
+      "rotate": 0,
+      "params": {
+        "amp": 0.954148782166008,
+        "f": 50,
+        "phase": 200.46994938732715
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DELTAC",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 1095,
+      "y": 568,
+      "rotate": 0,
+      "params": {
+        "amp": 0.0001,
+        "f": 50,
+        "phase": 480
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "INJECTC",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 985,
+      "y": 500,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    }
+  ],
+  "wires": [
+    {
+      "a": "PLL_PQ_CURRENT.y3",
+      "b": "FREQ.u",
+      "via": []
+    },
+    {
+      "a": "PLL_PQ_CURRENT.y0",
+      "b": "BRIDGEA.g",
+      "via": []
+    },
+    {
+      "a": "IA.y",
+      "b": "PLL_PQ_CURRENT.u0",
+      "via": []
+    },
+    {
+      "a": "CA.y",
+      "b": "PLL_PQ_CURRENT.u3",
+      "via": []
+    },
+    {
+      "a": "PULSE.y0",
+      "b": "INJECTA.g",
+      "via": []
+    },
+    {
+      "a": "PLL_PQ_CURRENT.y1",
+      "b": "BRIDGEB.g",
+      "via": []
+    },
+    {
+      "a": "IB.y",
+      "b": "PLL_PQ_CURRENT.u1",
+      "via": []
+    },
+    {
+      "a": "CB.y",
+      "b": "PLL_PQ_CURRENT.u4",
+      "via": []
+    },
+    {
+      "a": "PULSE.y0",
+      "b": "INJECTB.g",
+      "via": []
+    },
+    {
+      "a": "PLL_PQ_CURRENT.y2",
+      "b": "BRIDGEC.g",
+      "via": []
+    },
+    {
+      "a": "IC.y",
+      "b": "PLL_PQ_CURRENT.u2",
+      "via": []
+    },
+    {
+      "a": "CC.y",
+      "b": "PLL_PQ_CURRENT.u5",
+      "via": []
+    },
+    {
+      "a": "PULSE.y0",
+      "b": "INJECTC.g",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "BRIDGEA.b",
+      "via": []
+    },
+    {
+      "a": "BRIDGEA.b",
+      "b": "BRIDGEA.n",
+      "via": []
+    },
+    {
+      "a": "BRIDGEA.n",
+      "b": "BRIDGEB.b",
+      "via": []
+    },
+    {
+      "a": "BRIDGEB.b",
+      "b": "BRIDGEB.n",
+      "via": []
+    },
+    {
+      "a": "BRIDGEB.n",
+      "b": "BRIDGEC.b",
+      "via": []
+    },
+    {
+      "a": "BRIDGEC.b",
+      "b": "BRIDGEC.n",
+      "via": []
+    },
+    {
+      "a": "BRIDGEB.b",
+      "b": "DC.n",
+      "via": []
+    },
+    {
+      "a": "BRIDGEC.n",
+      "b": "STAR_REF.n",
+      "via": []
+    },
+    {
+      "a": "DC.p",
+      "b": "BRIDGEA.p",
+      "via": []
+    },
+    {
+      "a": "BRIDGEA.p",
+      "b": "BRIDGEB.p",
+      "via": []
+    },
+    {
+      "a": "BRIDGEB.p",
+      "b": "BRIDGEC.p",
+      "via": []
+    },
+    {
+      "a": "STAR_REF.p",
+      "b": "INJECTC.n",
+      "via": []
+    },
+    {
+      "a": "INJECTC.n",
+      "b": "BASEC.n",
+      "via": []
+    },
+    {
+      "a": "INJECTC.n",
+      "b": "DELTAC.n",
+      "via": []
+    },
+    {
+      "a": "INJECTC.n",
+      "b": "INJECTB.n",
+      "via": []
+    },
+    {
+      "a": "INJECTB.n",
+      "b": "BASEB.n",
+      "via": []
+    },
+    {
+      "a": "INJECTB.n",
+      "b": "DELTAB.n",
+      "via": []
+    },
+    {
+      "a": "INJECTB.n",
+      "b": "INJECTA.n",
+      "via": []
+    },
+    {
+      "a": "INJECTA.n",
+      "b": "BASEA.n",
+      "via": []
+    },
+    {
+      "a": "INJECTA.n",
+      "b": "DELTAA.n",
+      "via": []
+    },
+    {
+      "a": "BASEC.n",
+      "b": "CB.n",
+      "via": []
+    },
+    {
+      "a": "CB.n",
+      "b": "CA.n",
+      "via": []
+    },
+    {
+      "a": "CB.n",
+      "b": "CC.n",
+      "via": []
+    },
+    {
+      "a": "BRIDGEA.a",
+      "b": "LFA.p",
+      "via": []
+    },
+    {
+      "a": "LFA.n",
+      "b": "IA.p",
+      "via": []
+    },
+    {
+      "a": "IA.n",
+      "b": "CA.p",
+      "via": []
+    },
+    {
+      "a": "CA.p",
+      "b": "TRANSFORMERA.p",
+      "via": []
+    },
+    {
+      "a": "TRANSFORMERA.n",
+      "b": "GA.p",
+      "via": []
+    },
+    {
+      "a": "GA.n",
+      "b": "INJECTA.a",
+      "via": []
+    },
+    {
+      "a": "BASEA.p",
+      "b": "INJECTA.b",
+      "via": []
+    },
+    {
+      "a": "DELTAA.p",
+      "b": "INJECTA.p",
+      "via": []
+    },
+    {
+      "a": "BRIDGEB.a",
+      "b": "LFB.p",
+      "via": []
+    },
+    {
+      "a": "LFB.n",
+      "b": "IB.p",
+      "via": []
+    },
+    {
+      "a": "IB.n",
+      "b": "CB.p",
+      "via": []
+    },
+    {
+      "a": "CB.p",
+      "b": "TRANSFORMERB.p",
+      "via": []
+    },
+    {
+      "a": "TRANSFORMERB.n",
+      "b": "GB.p",
+      "via": []
+    },
+    {
+      "a": "GB.n",
+      "b": "INJECTB.a",
+      "via": []
+    },
+    {
+      "a": "BASEB.p",
+      "b": "INJECTB.b",
+      "via": []
+    },
+    {
+      "a": "DELTAB.p",
+      "b": "INJECTB.p",
+      "via": []
+    },
+    {
+      "a": "BRIDGEC.a",
+      "b": "LFC.p",
+      "via": []
+    },
+    {
+      "a": "LFC.n",
+      "b": "IC.p",
+      "via": []
+    },
+    {
+      "a": "IC.n",
+      "b": "CC.p",
+      "via": []
+    },
+    {
+      "a": "CC.p",
+      "b": "TRANSFORMERC.p",
+      "via": []
+    },
+    {
+      "a": "TRANSFORMERC.n",
+      "b": "GC.p",
+      "via": []
+    },
+    {
+      "a": "GC.n",
+      "b": "INJECTC.a",
+      "via": []
+    },
+    {
+      "a": "BASEC.p",
+      "b": "INJECTC.b",
+      "via": []
+    },
+    {
+      "a": "DELTAC.p",
+      "b": "INJECTC.p",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 0.000008333333333333334,
+    "stop": 2,
+    "stride": 12,
+    "method": "trap",
+    "align": false
+  },
+  "paper": null
+}

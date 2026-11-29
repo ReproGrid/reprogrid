@@ -1,0 +1,486 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "IEEE · 瞬时功率反馈三相 VSI · d 轴阶跃",
+  "parts": [
+    {
+      "id": "DC",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 123,
+      "y": 431,
+      "rotate": 90,
+      "params": {
+        "v": 730
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DCR",
+      "kind": "localReference",
+      "model": "localReference@1.0.0",
+      "x": 122,
+      "y": 539,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "PQ",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 976,
+      "y": 117,
+      "rotate": 0,
+      "params": {
+        "ts": 0.0001,
+        "nin": 4,
+        "nout": 4
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=in[0]; state[1]=0.5773502691896258*(in[0]+2*in[1]);state[2]=in[2]; state[3]=0.5773502691896258*(in[2]+2*in[3]);out[0]=state[0];out[1]=state[1];out[2]=1.5*(state[0]*state[2]+state[1]*state[3]);out[3]=1.5*(state[1]*state[2]-state[0]*state[3]);"
+    },
+    {
+      "id": "DPC",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 593,
+      "y": 121,
+      "rotate": 0,
+      "params": {
+        "ts": 0.0001,
+        "nin": 4,
+        "nout": 3
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]= (t<0.1?1166.7261889578035:2333.452377915607)-in[2]; state[1]=-in[3];state[2]=state[2]+394784.17604357435*Ts*state[0];state[3]=state[3]+394784.17604357435*Ts*state[1];state[4]=0.000027548209366391185*(0.005*(1256.6370614359173*state[0]+state[2]+314.1592653589793*in[3]));state[5]=0.000027548209366391185*(0.005*(1256.6370614359173*state[1]+state[3]-314.1592653589793*in[2]));state[6]=in[0]*(1+state[4])+in[1]*state[5];state[7]=in[1]*(1+state[4])-in[0]*state[5];out[0]=fmax(0,fmin(1,.5+state[6]/730));out[1]=fmax(0,fmin(1,.5+(-.5*state[6]+.8660254037844386*state[7])/730));out[2]=fmax(0,fmin(1,.5+(-.5*state[6]-.8660254037844386*state[7])/730));"
+    },
+    {
+      "id": "GRID0",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 1016,
+      "y": 278,
+      "rotate": 90,
+      "params": {
+        "amp": 155.56349186104046,
+        "f": 50,
+        "phase": 90
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "HBP0",
+      "kind": "half",
+      "model": "half@1.0.0",
+      "x": 344,
+      "y": 278,
+      "rotate": 0,
+      "params": {
+        "ron": 0.00001,
+        "roff": 1000000000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "G0",
+      "kind": "triPwm",
+      "model": "triPwm@1.0.0",
+      "x": 504,
+      "y": 184,
+      "rotate": 0,
+      "params": {
+        "f": 10000,
+        "phase": 0,
+        "sampling": 0,
+        "dead": 0,
+        "low": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "I0",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 664,
+      "y": 278,
+      "rotate": 0,
+      "params": {
+        "l": 0.005,
+        "r": 0.15,
+        "i0": 5
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "VE0",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 902,
+      "y": 406,
+      "rotate": 90,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "GRID1",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 1016,
+      "y": 510,
+      "rotate": 90,
+      "params": {
+        "amp": 155.56349186104046,
+        "f": 50,
+        "phase": -30
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "HBP1",
+      "kind": "half",
+      "model": "half@1.0.0",
+      "x": 344,
+      "y": 510,
+      "rotate": 0,
+      "params": {
+        "ron": 0.00001,
+        "roff": 1000000000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "G1",
+      "kind": "triPwm",
+      "model": "triPwm@1.0.0",
+      "x": 504,
+      "y": 416,
+      "rotate": 0,
+      "params": {
+        "f": 10000,
+        "phase": 0,
+        "sampling": 0,
+        "dead": 0,
+        "low": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "I1",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 664,
+      "y": 510,
+      "rotate": 0,
+      "params": {
+        "l": 0.005,
+        "r": 0.15,
+        "i0": -2.4999999999999996
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "VE1",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 902,
+      "y": 638,
+      "rotate": 90,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "GRID2",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 1016,
+      "y": 742,
+      "rotate": 90,
+      "params": {
+        "amp": 155.56349186104046,
+        "f": 50,
+        "phase": -150
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "HBP2",
+      "kind": "half",
+      "model": "half@1.0.0",
+      "x": 344,
+      "y": 742,
+      "rotate": 0,
+      "params": {
+        "ron": 0.00001,
+        "roff": 1000000000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "G2",
+      "kind": "triPwm",
+      "model": "triPwm@1.0.0",
+      "x": 504,
+      "y": 648,
+      "rotate": 0,
+      "params": {
+        "f": 10000,
+        "phase": 0,
+        "sampling": 0,
+        "dead": 0,
+        "low": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "I2",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 664,
+      "y": 742,
+      "rotate": 0,
+      "params": {
+        "l": 0.005,
+        "r": 0.15,
+        "i0": -2.4999999999999996
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "VE2",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 902,
+      "y": 870,
+      "rotate": 90,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 1079,
+      "y": 864,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    }
+  ],
+  "wires": [
+    {
+      "a": "PQ.y0",
+      "b": "DPC.u0",
+      "via": []
+    },
+    {
+      "a": "PQ.y1",
+      "b": "DPC.u1",
+      "via": []
+    },
+    {
+      "a": "PQ.y2",
+      "b": "DPC.u2",
+      "via": []
+    },
+    {
+      "a": "PQ.y3",
+      "b": "DPC.u3",
+      "via": []
+    },
+    {
+      "a": "DPC.y0",
+      "b": "G0.d",
+      "via": []
+    },
+    {
+      "a": "G0.y",
+      "b": "HBP0.g",
+      "via": []
+    },
+    {
+      "a": "VE0.y",
+      "b": "PQ.u0",
+      "via": []
+    },
+    {
+      "a": "I0.y",
+      "b": "PQ.u2",
+      "via": []
+    },
+    {
+      "a": "DPC.y1",
+      "b": "G1.d",
+      "via": []
+    },
+    {
+      "a": "G1.y",
+      "b": "HBP1.g",
+      "via": []
+    },
+    {
+      "a": "VE1.y",
+      "b": "PQ.u1",
+      "via": []
+    },
+    {
+      "a": "I1.y",
+      "b": "PQ.u3",
+      "via": []
+    },
+    {
+      "a": "DPC.y2",
+      "b": "G2.d",
+      "via": []
+    },
+    {
+      "a": "G2.y",
+      "b": "HBP2.g",
+      "via": []
+    },
+    {
+      "a": "DC.p",
+      "b": "HBP1.p",
+      "via": []
+    },
+    {
+      "a": "HBP1.p",
+      "b": "HBP0.p",
+      "via": []
+    },
+    {
+      "a": "HBP1.p",
+      "b": "HBP2.p",
+      "via": []
+    },
+    {
+      "a": "DC.n",
+      "b": "DCR.g",
+      "via": []
+    },
+    {
+      "a": "DCR.g",
+      "b": "HBP1.n",
+      "via": []
+    },
+    {
+      "a": "HBP1.n",
+      "b": "HBP0.n",
+      "via": []
+    },
+    {
+      "a": "HBP1.n",
+      "b": "HBP2.n",
+      "via": []
+    },
+    {
+      "a": "GRID0.p",
+      "b": "VE0.p",
+      "via": []
+    },
+    {
+      "a": "VE0.p",
+      "b": "I0.n",
+      "via": []
+    },
+    {
+      "a": "GRID0.n",
+      "b": "GRID1.n",
+      "via": []
+    },
+    {
+      "a": "GRID1.n",
+      "b": "VE0.n",
+      "via": []
+    },
+    {
+      "a": "GRID1.n",
+      "b": "GRID2.n",
+      "via": []
+    },
+    {
+      "a": "GRID2.n",
+      "b": "GND.g",
+      "via": []
+    },
+    {
+      "a": "GRID2.n",
+      "b": "VE1.n",
+      "via": []
+    },
+    {
+      "a": "VE1.n",
+      "b": "VE2.n",
+      "via": []
+    },
+    {
+      "a": "HBP0.sw",
+      "b": "I0.p",
+      "via": []
+    },
+    {
+      "a": "GRID1.p",
+      "b": "VE1.p",
+      "via": []
+    },
+    {
+      "a": "VE1.p",
+      "b": "I1.n",
+      "via": []
+    },
+    {
+      "a": "HBP1.sw",
+      "b": "I1.p",
+      "via": []
+    },
+    {
+      "a": "GRID2.p",
+      "b": "VE2.p",
+      "via": []
+    },
+    {
+      "a": "VE2.p",
+      "b": "I2.n",
+      "via": []
+    },
+    {
+      "a": "HBP2.sw",
+      "b": "I2.p",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 4.1666666666666667e-7,
+    "stop": 0.18,
+    "stride": 12,
+    "method": "trap",
+    "align": true
+  },
+  "paper": null,
+  "ieeeEvidence": {
+    "doi": "10.1109/tpel.2018.2883507",
+    "caseKey": "vcc_dpc",
+    "condition": "d_step",
+    "protocolSha256": "c5ad9ab203fc3d6d7c3a93c85fde41a75bc50a9150b68c8c4089bf880e8f86c4"
+  }
+}

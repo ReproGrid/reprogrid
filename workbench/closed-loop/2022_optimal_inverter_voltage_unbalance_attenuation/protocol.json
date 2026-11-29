@@ -1,0 +1,81 @@
+{
+  "conditions": "Table I, Fig. 5 and Figs. 6–10. 250 kW, 250 V line-line, 480 V DC, 60 Hz, SCR 20 to 10 and R/X=2. Rated active power before the 2 s sag. The controller samples at 24 kHz and measures the negative sequence in the third cycle before selecting O1 or O2. Unreported filter R/X modeled as 0.005/0.06 pu, baseline current-loop bandwidth 500 Hz. Post-fault measurement window 2.25–2.40 s.",
+  "source": {
+    "doi": "10.1109/tste.2022.3163074",
+    "title": "On the Optimality of Voltage Unbalance Attenuation by Inverters",
+    "parameters": {
+      "rated_W": 250000,
+      "grid_rms_ll_primary_V": 250,
+      "grid_rms_ll_secondary_V": 25000,
+      "dc_V": 480,
+      "f_Hz": 60,
+      "scr_pre": 20,
+      "scr_post": 10,
+      "r_over_x": 2,
+      "max_current_pu": 1.5,
+      "measure_cycles": 3,
+      "promotion_cycles": 20,
+      "sag_time_s": 2,
+      "positive_post_pu": 0.5,
+      "negative_angle_deg": 50,
+      "cases": [
+        [
+          "A1",
+          0.1,
+          0
+        ],
+        [
+          "A2",
+          0.1,
+          0.3
+        ],
+        [
+          "B",
+          0.3,
+          0.3
+        ],
+        [
+          "C",
+          0.3,
+          0.1
+        ],
+        [
+          "D",
+          0.3,
+          0.19
+        ]
+      ]
+    },
+    "registered": [
+      {
+        "metric": "Case B 剩余负序电压",
+        "source": {
+          "pdf_page": 8,
+          "location": "最优负序方法 B/C",
+          "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+        },
+        "source_value": 0.15,
+        "unit": "pu",
+        "tolerance_abs": 0.006
+      },
+      {
+        "metric": "Case C 剩余负序电压",
+        "source": {
+          "pdf_page": 8,
+          "location": "最优负序方法 B/C",
+          "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+        },
+        "source_value": 0.169,
+        "unit": "pu",
+        "tolerance_abs": 0.006
+      }
+    ]
+  },
+  "implementation": {
+    "prefault_power_pu": 1.001374674572628,
+    "power_bases": "250 kW / peak phase voltage and current",
+    "sampled_PCC_feedback": true,
+    "current_positive_residual_pu": 0.012766092958297061,
+    "O3": "DC-link regulator and lossy controlled-power storage are outside these O1/O2 circuits."
+  }
+}

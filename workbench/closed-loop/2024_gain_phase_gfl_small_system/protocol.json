@@ -1,0 +1,57 @@
+{
+  "source": "https://arxiv.org/pdf/2309.08037",
+  "doi": "10.1109/TPWRS.2024.3380528",
+  "locations": {
+    "controller": "Fig. 2, p. 3",
+    "port": "Fig. 6, p. 6",
+    "gain": "Fig. 7, p. 6",
+    "switching": "p. 10 and Fig. 17, p. 11",
+    "parameters": "Appendix D, p. 15"
+  },
+  "source_settings": {
+    "f_Hz": 50,
+    "Lfilter_pu": 0.05,
+    "Cfilter_pu": 0.06,
+    "transformer_X_pu": 0.15,
+    "PI_current": [
+      0.3,
+      10
+    ],
+    "PI_PQ": [
+      0.5,
+      40
+    ],
+    "voltage_feedforward_s": 0.02,
+    "PLL_bandwidth_rad_s": 40,
+    "Xnet_before": 0.1,
+    "Xnet_after": [
+      0.2,
+      0.25,
+      0.295
+    ],
+    "event_s": 0.5,
+    "active_power_pu": 1
+  },
+  "inferences": {
+    "Q_reference_pu": 0,
+    "PLL_damping": 0.7071067811865475,
+    "PLL_bandwidth_convention": "Closed-loop -3 dB phase bandwidth. PI gains use the inferred pre-event capacitor voltage as a constant design point; the running PLL has no voltage normalization. Fig. 2 omits the nominal frequency feed-forward; the nominal frequency corresponds to the steady integrator bias. Nominal current decoupling uses Lfilter and the nominal synchronous angular velocity.",
+    "voltage_feedforward": "Filtered dq capacitor voltage. PQ and inner loop use capacitor voltage and converter-side physical currents.",
+    "power_unit": "Positive-sequence voltage-current product; three-phase power base is 1.5 times phase peak voltage times phase peak current.",
+    "base_case": "1-pu remote emf, Q=0. The inferred pre-event capacitor voltage is 0.98176 pu.",
+    "second_case": "Use only the original pre-event voltage (1.0135 pu) as a capacitor-voltage reference when solving the remote-emf magnitude. Fig. 17 does not identify the voltage sensing point. Primary source late-event curves did not enter any input.",
+    "bridge": "Averaged ideal three-leg bridge and 3-pu DC supply with unipolar leg duties. DC rating, exact PWM, voltage limiter, original PI initialization and gating are unspecified. No hardware.",
+    "reactor_event": "A shorted auxiliary reactor is inserted by opening a bypass on each phase. It starts with the corresponding line current at the switching phase (25 cycles), preventing a flux-redistribution impulse. Bypass Ron/Roff = 1e-7/1e4 in the normalized impedance base. Original breaker/line representation is not provided."
+  },
+  "numerics": {
+    "primary_dt_s": 8.333333333333334e-06,
+    "fine_dt_s": 4.166666666666667e-06,
+    "fixed_controller_Ts_s": 8.333333333333334e-06,
+    "transient_record_Hz": 2500,
+    "identification_record_Hz": 10000,
+    "terminal_impulse": "Symmetric ±0.0001 pu d / q terminal voltage steps; original Xnet=.20 op point, external network removed at the Fig. 6 split, transformer retained. Differentiate the step response, FFT into 0.038–999.985 Hz, evaluate both 2×2 singular gain and numerical-range ellipse versus negative-real ray. The 0.038-Hz bin spacing uses zero padding; the electrical impulse record is 1.5 s and its transient has settled. No proof over unmeasured frequencies.",
+    "small_perturbation": "Each bracket uses a 0.0002 pu reactor change near an equilibrium matched to its initial X. Fit log peak-to-trough amplitude from 0.78 to 1.62 s. This sensitivity is distinct from the source full finite reactor step.",
+    "finite_time": "Report original 0.1→post-X events to 2 s. Decay flag compares frequency spans over 0.55–0.75 and 1.65–1.95 s. An excursion >4 Hz from 50 Hz marks a departure from the plotted regime, with no author tolerance assigned."
+  },
+  "reanalysis": "With NumPy installed and REBUILDIEEE_EMT_STUDIO set to the installed workbench, run python analyze_release.py."
+}

@@ -1,0 +1,545 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "Two boost synchronverters · decentralized ripple-frequency droop · Case I",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 55,
+      "y": 85,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "INITIAL",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 925,
+      "y": 110,
+      "rotate": 90,
+      "params": {
+        "r": 200
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LOAD0",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 900,
+      "y": 305,
+      "rotate": 90,
+      "params": {
+        "r": 50
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "K0",
+      "kind": "switch",
+      "model": "switch@1.0.0",
+      "x": 1120,
+      "y": 305,
+      "rotate": 0,
+      "params": {
+        "ron": 0.000001,
+        "roff": 10000000000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LOAD1",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 900,
+      "y": 605,
+      "rotate": 90,
+      "params": {
+        "r": 80
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "K1",
+      "kind": "switch",
+      "model": "switch@1.0.0",
+      "x": 1120,
+      "y": 605,
+      "rotate": 0,
+      "params": {
+        "ron": 0.000001,
+        "roff": 10000000000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "SCHEDULE",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 1010,
+      "y": 820,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00001,
+        "nin": 0,
+        "nout": 2
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=(t>=0.7)?1:0;\nout[1]=(t>=1.7)?1:0;"
+    },
+    {
+      "id": "IN0",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 70,
+      "y": 250,
+      "rotate": 90,
+      "params": {
+        "v": 200
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "IL0",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 238,
+      "y": 250,
+      "rotate": 0,
+      "params": {
+        "l": 0.002,
+        "r": 0,
+        "i0": 2
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "BOOST0",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 413,
+      "y": 250,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "V0",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 540,
+      "y": 250,
+      "rotate": 90,
+      "params": {
+        "c": 0.0005,
+        "esr": 0,
+        "v0": 400
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "IO0",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 698,
+      "y": 250,
+      "rotate": 0,
+      "params": {
+        "l": 0.0001909859317102744,
+        "r": 1,
+        "i0": 1
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "F0",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 900,
+      "y": 380,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "Hz"
+    },
+    {
+      "id": "Q0",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1050,
+      "y": 380,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "var"
+    },
+    {
+      "id": "SYNC0",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 490,
+      "y": 391,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00001,
+        "nin": 3,
+        "nout": 3
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[8]=50-0.15*(state[2]+1);\nstate[7]=6.28318530718*state[8];\nstate[0]=state[0]+Ts*state[7];\nstate[0]=(state[0]>=6.28318530718)?state[0]-6.28318530718:state[0];\nstate[3]=in[0]-400-state[20]-state[22];\nstate[4]=in[1]-1-state[23]-state[2];\nstate[21]=state[21]+Ts*state[7]*state[20];\nstate[24]=state[24]+Ts*state[7]*state[23];\nstate[20]=state[20]+Ts*state[7]*(0.2*state[3]-state[21]);\nstate[23]=state[23]+Ts*state[7]*(0.2*state[4]-state[24]);\nstate[22]=state[22]+Ts*0.1*state[7]*state[3];\nstate[2]=state[2]+Ts*0.1*state[7]*state[4];\nstate[11]=0.5*(state[21]*state[23]-state[20]*state[24]);\nstate[12]=state[12]+Ts*35*(state[11]-state[12]);\nstate[13]=400-15*state[12]+2.5*sin(state[0]);\nstate[14]=state[13]-in[0];\nstate[15]=(t<Ts/2)?2:state[15]+Ts*4836.106156533784*state[14];\nstate[16]=3.109548408523177*state[14]+state[15]-in[2];\nstate[17]=state[17]+Ts*1233.7005501361698*state[16];\nout[0]=clamp(200/clamp(state[13],260,550)-0.1110553003043992*state[16]-state[17],0,1);\nout[1]=state[8];\nout[2]=state[12];"
+    },
+    {
+      "id": "IN1",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 70,
+      "y": 590,
+      "rotate": 90,
+      "params": {
+        "v": 200
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "IL1",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 238,
+      "y": 590,
+      "rotate": 0,
+      "params": {
+        "l": 0.002,
+        "r": 0,
+        "i0": 2
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "BOOST1",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 413,
+      "y": 590,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "V1",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 540,
+      "y": 590,
+      "rotate": 90,
+      "params": {
+        "c": 0.0005,
+        "esr": 0,
+        "v0": 400
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "IO1",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 698,
+      "y": 590,
+      "rotate": 0,
+      "params": {
+        "l": 0.00025464790894703254,
+        "r": 1.5,
+        "i0": 1
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "F1",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 900,
+      "y": 720,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "Hz"
+    },
+    {
+      "id": "Q1",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1050,
+      "y": 720,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "var"
+    },
+    {
+      "id": "SYNC1",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 490,
+      "y": 731,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00001,
+        "nin": 3,
+        "nout": 3
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[8]=50-0.15*(state[2]+1);\nstate[7]=6.28318530718*state[8];\nstate[0]=state[0]+Ts*state[7];\nstate[0]=(state[0]>=6.28318530718)?state[0]-6.28318530718:state[0];\nstate[3]=in[0]-400-state[20]-state[22];\nstate[4]=in[1]-1-state[23]-state[2];\nstate[21]=state[21]+Ts*state[7]*state[20];\nstate[24]=state[24]+Ts*state[7]*state[23];\nstate[20]=state[20]+Ts*state[7]*(0.2*state[3]-state[21]);\nstate[23]=state[23]+Ts*state[7]*(0.2*state[4]-state[24]);\nstate[22]=state[22]+Ts*0.1*state[7]*state[3];\nstate[2]=state[2]+Ts*0.1*state[7]*state[4];\nstate[11]=0.5*(state[21]*state[23]-state[20]*state[24]);\nstate[12]=state[12]+Ts*35*(state[11]-state[12]);\nstate[13]=400-15*state[12]+2.5*sin(state[0]);\nstate[14]=state[13]-in[0];\nstate[15]=(t<Ts/2)?2:state[15]+Ts*4836.106156533784*state[14];\nstate[16]=3.109548408523177*state[14]+state[15]-in[2];\nstate[17]=state[17]+Ts*1233.7005501361698*state[16];\nout[0]=clamp(200/clamp(state[13],260,550)-0.1110553003043992*state[16]-state[17],0,1);\nout[1]=state[8];\nout[2]=state[12];"
+    },
+    {
+      "id": "VPCC",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 850,
+      "y": 710,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    }
+  ],
+  "wires": [
+    {
+      "a": "SCHEDULE.y0",
+      "b": "K0.g",
+      "via": []
+    },
+    {
+      "a": "SCHEDULE.y1",
+      "b": "K1.g",
+      "via": []
+    },
+    {
+      "a": "V0.y",
+      "b": "SYNC0.u0",
+      "via": []
+    },
+    {
+      "a": "IO0.y",
+      "b": "SYNC0.u1",
+      "via": []
+    },
+    {
+      "a": "IL0.y",
+      "b": "SYNC0.u2",
+      "via": []
+    },
+    {
+      "a": "SYNC0.y0",
+      "b": "BOOST0.g",
+      "via": []
+    },
+    {
+      "a": "SYNC0.y1",
+      "b": "F0.u",
+      "via": []
+    },
+    {
+      "a": "SYNC0.y2",
+      "b": "Q0.u",
+      "via": []
+    },
+    {
+      "a": "V1.y",
+      "b": "SYNC1.u0",
+      "via": []
+    },
+    {
+      "a": "IO1.y",
+      "b": "SYNC1.u1",
+      "via": []
+    },
+    {
+      "a": "IL1.y",
+      "b": "SYNC1.u2",
+      "via": []
+    },
+    {
+      "a": "SYNC1.y0",
+      "b": "BOOST1.g",
+      "via": []
+    },
+    {
+      "a": "SYNC1.y1",
+      "b": "F1.u",
+      "via": []
+    },
+    {
+      "a": "SYNC1.y2",
+      "b": "Q1.u",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "IN0.n",
+      "via": []
+    },
+    {
+      "a": "IN0.n",
+      "b": "IN1.n",
+      "via": []
+    },
+    {
+      "a": "IN0.n",
+      "b": "BOOST0.n",
+      "via": []
+    },
+    {
+      "a": "BOOST0.n",
+      "b": "BOOST0.b",
+      "via": []
+    },
+    {
+      "a": "BOOST0.n",
+      "b": "V0.n",
+      "via": []
+    },
+    {
+      "a": "BOOST0.n",
+      "b": "BOOST1.b",
+      "via": []
+    },
+    {
+      "a": "BOOST1.b",
+      "b": "BOOST1.n",
+      "via": []
+    },
+    {
+      "a": "BOOST1.n",
+      "b": "V1.n",
+      "via": []
+    },
+    {
+      "a": "V1.n",
+      "b": "VPCC.n",
+      "via": []
+    },
+    {
+      "a": "VPCC.n",
+      "b": "K1.n",
+      "via": []
+    },
+    {
+      "a": "K1.n",
+      "b": "K0.n",
+      "via": []
+    },
+    {
+      "a": "K0.n",
+      "b": "INITIAL.n",
+      "via": []
+    },
+    {
+      "a": "INITIAL.p",
+      "b": "LOAD0.p",
+      "via": []
+    },
+    {
+      "a": "LOAD0.p",
+      "b": "IO0.n",
+      "via": []
+    },
+    {
+      "a": "LOAD0.p",
+      "b": "LOAD1.p",
+      "via": []
+    },
+    {
+      "a": "LOAD1.p",
+      "b": "IO1.n",
+      "via": []
+    },
+    {
+      "a": "IO1.n",
+      "b": "VPCC.p",
+      "via": []
+    },
+    {
+      "a": "LOAD0.n",
+      "b": "K0.p",
+      "via": []
+    },
+    {
+      "a": "LOAD1.n",
+      "b": "K1.p",
+      "via": []
+    },
+    {
+      "a": "IN0.p",
+      "b": "IL0.p",
+      "via": []
+    },
+    {
+      "a": "IL0.n",
+      "b": "BOOST0.a",
+      "via": []
+    },
+    {
+      "a": "BOOST0.p",
+      "b": "V0.p",
+      "via": []
+    },
+    {
+      "a": "V0.p",
+      "b": "IO0.p",
+      "via": []
+    },
+    {
+      "a": "IN1.p",
+      "b": "IL1.p",
+      "via": []
+    },
+    {
+      "a": "IL1.n",
+      "b": "BOOST1.a",
+      "via": []
+    },
+    {
+      "a": "BOOST1.p",
+      "b": "V1.p",
+      "via": []
+    },
+    {
+      "a": "V1.p",
+      "b": "IO1.p",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 0.000005,
+    "stop": 2.5,
+    "stride": 40,
+    "method": "trap",
+    "align": false
+  },
+  "paper": null
+}

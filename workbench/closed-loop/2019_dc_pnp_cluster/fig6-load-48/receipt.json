@@ -1,0 +1,108 @@
+{
+  "id": "2019_dc_pnp_cluster",
+  "doi": "10.1109/TPWRS.2018.2884876",
+  "project": "fig6-load-48.peproj.json",
+  "sha256": "737faa207245dc38e6ce70d82343815a0e995e9abebf90f155183b6fa0c3357a",
+  "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+  "parts": 47,
+  "wires": 101,
+  "samples": 27501,
+  "signals": [
+    "VC0.y",
+    "ILC0.y",
+    "ILV0.y",
+    "VC1.y",
+    "ILC1.y",
+    "ILV1.y",
+    "VC2.y",
+    "ILC2.y",
+    "ILV2.y",
+    "VC3.y",
+    "ILC3.y",
+    "ILV3.y",
+    "FEED0.y",
+    "FEED1.y",
+    "FEED2.y",
+    "FEED3.y"
+  ],
+  "dt_s": 2e-05,
+  "identical": true,
+  "trace_sha256": "98ce41da27b526295e01bc876676dcdf67646116b10590ffb8275734904dc0a6",
+  "observations": {
+    "by_bus_peak_V": [
+      0.05274765344982768,
+      0.05215544143478468,
+      0.056698719454246316,
+      0.05737965318844118
+    ],
+    "final_current_references_A": [
+      2.5,
+      3.5,
+      1.5,
+      5.5
+    ],
+    "final_currents_A": [
+      2.499998084368802,
+      3.50000153330199,
+      1.499998848031124,
+      5.500001597209077
+    ],
+    "workpoint_valid": true,
+    "source_event": "Current-reference steps at the four converters (Fig. 6 caption and p. 28), fixed local loads.",
+    "comparisons": [
+      {
+        "metric": "图 6 电流给定值阶跃后四节点电压最大偏差",
+        "source": {
+          "pdf_page": 28,
+          "location": "Fig. 6(a) 文字",
+          "readout": "正文描述；复算在相同负载阶跃取峰值"
+        },
+        "reference": 0.05,
+        "measured": 0.05737965318844118,
+        "error": 0.007379653188441179,
+        "tolerance_abs": 0.02,
+        "unit": "V",
+        "pass": true
+      }
+    ]
+  },
+  "halfStep": {
+    "by_bus_peak_V": [
+      0.052745510939686824,
+      0.05215329393659118,
+      0.05669601625680798,
+      0.057378221319524414
+    ],
+    "final_current_references_A": [
+      2.5,
+      3.5,
+      1.5,
+      5.5
+    ],
+    "final_currents_A": [
+      2.4999980840515152,
+      3.500001533490646,
+      1.499998847803768,
+      5.5000015976651575
+    ],
+    "workpoint_valid": true,
+    "source_event": "Current-reference steps at the four converters (Fig. 6 caption and p. 28), fixed local loads.",
+    "comparisons": [
+      {
+        "metric": "图 6 电流给定值阶跃后四节点电压最大偏差",
+        "source": {
+          "pdf_page": 28,
+          "location": "Fig. 6(a) 文字",
+          "readout": "正文描述；复算在相同负载阶跃取峰值"
+        },
+        "reference": 0.05,
+        "measured": 0.057378221319524414,
+        "error": 0.007378221319524411,
+        "tolerance_abs": 0.02,
+        "unit": "V",
+        "pass": true
+      }
+    ]
+  },
+  "half_trace_sha256": "31fe21acc9e54544ea2d4f2fbaab31b6900f6d859e33286d7ebf6b1dc745e488"
+}
