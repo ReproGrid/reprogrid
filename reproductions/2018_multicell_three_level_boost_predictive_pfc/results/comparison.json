@@ -1,0 +1,60 @@
+{
+  "reference": "Fig. 15 and Section VII; semiconductor and magnetic hardware are described in Table II.",
+  "paper_point": {
+    "modules": 1,
+    "legs": 2,
+    "input_V_RMS": 500,
+    "DC_link_total_V": 1100,
+    "load_W": 7850,
+    "fundamental_Hz": 60,
+    "switching_Hz": 10000,
+    "controller_inductance_H": 0.0006,
+    "reported_computation_us": 3
+  },
+  "frozen_gate": {
+    "metric": "single-module grid-current THD",
+    "paper_pct": 1.97,
+    "absolute_tolerance_percentage_points": 0.45
+  },
+  "archived_mismatched_point": {
+    "modules": 3,
+    "legs": 6,
+    "input_V_RMS": 2400,
+    "DC_link_total_V": 4800,
+    "load_W": 15000,
+    "computed_THD_pct": 3.1230105576299905
+  },
+  "matched_point_timing_tests": [
+    {
+      "timing": "Immediate",
+      "computed_THD_pct": 0.3492200190228079,
+      "inside_numeric_band": false
+    },
+    {
+      "timing": "1 µs edge window",
+      "computed_THD_pct": 0.35063022894478374,
+      "inside_numeric_band": false
+    },
+    {
+      "timing": "3 µs edge window",
+      "computed_THD_pct": 0.5190020087893235,
+      "inside_numeric_band": false
+    },
+    {
+      "timing": "Half updated",
+      "computed_THD_pct": 0.9560511152210321,
+      "inside_numeric_band": false
+    },
+    {
+      "timing": "One update late",
+      "computed_THD_pct": 1.655400692518316,
+      "inside_numeric_band": true
+    }
+  ],
+  "source_graph_check": {
+    "method": "Quadrature sum of approximate displayed bar heights for orders 2 through 33 in Fig. 15(b), excluding fundamental and DC.",
+    "approximate_percent": 1.94,
+    "classification": "Source spectrum cross-check; excluded from model validation."
+  },
+  "resolved": false
+}
