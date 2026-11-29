@@ -1,0 +1,75 @@
+{
+  "doi": "10.1109/TPEL.2017.2784685",
+  "table_v": {
+    "rated_va": 10000,
+    "grid_hz": 50,
+    "dc_v": 700,
+    "switching_hz": 10000,
+    "grid_v_ll": 300
+  },
+  "table_vi": [
+    {
+      "label": "I",
+      "l1_h": 0.0032,
+      "l2_h": 0.0008,
+      "c_f": 3e-06,
+      "lg_h": 0.0015,
+      "sampling_hz": 20000,
+      "printed_resonance_hz": 2510
+    },
+    {
+      "label": "II",
+      "l1_h": 0.0015,
+      "l2_h": 0.0008,
+      "c_f": 6e-06,
+      "lg_h": 0.0008,
+      "sampling_hz": 10000,
+      "printed_resonance_hz": 2340
+    },
+    {
+      "label": "III",
+      "l1_h": 0.0008,
+      "l2_h": 0.0008,
+      "c_f": 3e-06,
+      "lg_h": 0.0008,
+      "sampling_hz": 10000,
+      "printed_resonance_hz": 3980
+    }
+  ],
+  "analysis": {
+    "grid_inductance_sweep_h": [
+      0,
+      0.01
+    ],
+    "figure_5_resonance_ratios": [
+      0.15,
+      0.24,
+      0.36
+    ],
+    "pcc_feedforward_gain": [
+      0,
+      1
+    ],
+    "original_sample_delay_ticks": 1
+  },
+  "assumptions": {
+    "example_proportional_gain_ohm": 5,
+    "gain_sweep_ohm": [
+      0.5,
+      2.5,
+      5,
+      10,
+      20
+    ],
+    "pr_resonant_gain_sweep_ohm_per_s": [
+      0,
+      50,
+      200
+    ],
+    "extra_computational_delay_sweep": [
+      1,
+      2
+    ],
+    "note": "Eq. (12) is proportional-only. Controller gain and actual sample instants in the lab are not given. The declared gains and extra tick are transport sensitivity inputs. Original paper ideal inductors are retained."
+  }
+}

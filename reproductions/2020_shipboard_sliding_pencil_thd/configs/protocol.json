@@ -1,0 +1,175 @@
+{
+  "doi": "10.1109/TTE.2020.3020820",
+  "source_case": {
+    "dt_s": 0.0001,
+    "fundamental_hz": [
+      60,
+      64
+    ],
+    "frequency_switch_s": 0.27,
+    "amplitude_switch_s": 0.16,
+    "others_hz": [
+      180,
+      300,
+      330,
+      420,
+      570,
+      660,
+      780,
+      900
+    ],
+    "comparison_horizon_s": 0.45,
+    "published_interharmonic_tolerance": 0.1
+  },
+  "assumptions": {
+    "amplitudes_rel": [
+      0.09,
+      0.06,
+      0.05,
+      0.04,
+      0.03,
+      0.025,
+      0.02,
+      0.015
+    ],
+    "noise_snr_db": [
+      25,
+      35,
+      45
+    ],
+    "seed": 132,
+    "fundamental_amplitude_after": 1.5,
+    "harmonic_amplitude_after": 2,
+    "window_cycles": [
+      0.5,
+      1
+    ],
+    "note": "Figures and full-text list frequencies and step times. Absolute amplitudes and phases, Gaussian seed and SNR are unreported. Use declared independent values; test SNR and window length. The interpolation doubles the sample-grid rate but does not provide new measurements."
+  },
+  "figures": [
+    {
+      "name": "matrix_pencil_and_shared_sample_information.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Window center (s)",
+            "ylabel": "Fundamental frequency estimation (Hz)"
+          },
+          "series": [
+            {
+              "trace": "one",
+              "x": 0,
+              "y": 1,
+              "label": "Traditional MPM"
+            },
+            {
+              "trace": "one",
+              "x": 0,
+              "y": 2,
+              "label": "Enhanced MPM"
+            },
+            {
+              "trace": "one",
+              "x": 0,
+              "y": 3,
+              "label": "True frequency",
+              "style": "--"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Window center (s)",
+            "ylabel": "Total waveform distortion (%)"
+          },
+          "series": [
+            {
+              "trace": "one",
+              "x": 0,
+              "y": 4,
+              "label": "Traditional MPM"
+            },
+            {
+              "trace": "one",
+              "x": 0,
+              "y": 5,
+              "label": "Enhanced MPM"
+            },
+            {
+              "trace": "one",
+              "x": 0,
+              "y": 6,
+              "label": "True TWD",
+              "style": "--"
+            },
+            {
+              "trace": "one",
+              "x": 0,
+              "y": 7,
+              "label": "One-cycle FFT"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Estimated frequency (Hz)",
+            "ylabel": "Abs. modal amplitude",
+            "yscale": "log"
+          },
+          "series": [
+            {
+              "trace": "sans",
+              "x": 0,
+              "y": 1,
+              "label": "Original Hankel",
+              "scatter": true
+            },
+            {
+              "trace": "enh",
+              "x": 0,
+              "y": 1,
+              "label": "Interpolated Hankel",
+              "scatter": true
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "SNR (dB)",
+            "ylabel": "Fundamental error away from steps (Hz)"
+          },
+          "series": [
+            {
+              "trace": "sens",
+              "x": 0,
+              "y": 1,
+              "label": "Half cycle original"
+            },
+            {
+              "trace": "sens",
+              "x": 0,
+              "y": 2,
+              "label": "Half cycle enhanced"
+            },
+            {
+              "trace": "sens",
+              "x": 0,
+              "y": 3,
+              "label": "One cycle original"
+            },
+            {
+              "trace": "sens",
+              "x": 0,
+              "y": 4,
+              "label": "One cycle enhanced"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

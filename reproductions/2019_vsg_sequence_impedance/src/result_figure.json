@@ -1,0 +1,87 @@
+{
+  "title": "Sequence impedance and Nyquist trajectories",
+  "doi": "10.1109/tpel.2018.2841371",
+  "panels": [
+    {
+      "axes": {
+        "xlabel": "Stationary-frame frequency (Hz)",
+        "ylabel": "Magnitude (dBΩ)",
+        "xscale": "log",
+        "xlim": [
+          10,
+          10000
+        ],
+        "ylim": [
+          -20,
+          60
+        ]
+      },
+      "series": [
+        {
+          "trace": "bode_vsg_positive",
+          "label": "Positive sequence",
+          "x": 0,
+          "y": 1,
+          "imag_col": 2,
+          "values": "db"
+        },
+        {
+          "trace": "bode_vsg_negative",
+          "label": "Negative sequence",
+          "x": 0,
+          "y": 1,
+          "imag_col": 2,
+          "values": "db"
+        },
+        {
+          "trace": "tab_i_grid",
+          "label": "Grid branch",
+          "x": 0,
+          "y": 1,
+          "imag_col": 2,
+          "values": "db"
+        }
+      ]
+    },
+    {
+      "axes": {
+        "xlabel": "Real part of Zv / Zg",
+        "ylabel": "Imaginary part of Zv / Zg",
+        "xlim": [
+          -2.1,
+          0.45
+        ],
+        "ylim": [
+          -0.72,
+          0.8
+        ]
+      },
+      "series": [
+        {
+          "trace": "nyquist_vsg_scr1",
+          "label": "SCR 1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "trace": "nyquist_vsg_scr4",
+          "label": "SCR 4",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "trace": "nyquist_vsg_scr11",
+          "label": "SCR 11",
+          "x": 1,
+          "y": 2
+        }
+      ],
+      "horizontal": [
+        0
+      ],
+      "vertical": [
+        -1
+      ]
+    }
+  ]
+}

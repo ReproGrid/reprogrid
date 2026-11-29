@@ -1,0 +1,165 @@
+{
+  "doi": "10.1109/TSG.2019.2956515",
+  "table_II": {
+    "bus_v": 48,
+    "source_v": 100,
+    "fs": 1250,
+    "line_l_h": 0.01,
+    "port_c_f": 0.0022,
+    "line_r_ohm": [
+      0.01,
+      0.01,
+      0.01,
+      0.01
+    ],
+    "droop_v_a": [
+      6,
+      3,
+      2,
+      2
+    ],
+    "voltage_pi": [
+      4,
+      800
+    ],
+    "current_pi": [
+      5,
+      110
+    ],
+    "alpha": 50,
+    "beta": 50,
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        0
+      ]
+    ]
+  },
+  "cases": {
+    "stage_times_s": [
+      0,
+      2,
+      4,
+      6,
+      8
+    ],
+    "fig4_load_resistance_ohm": [
+      5,
+      5,
+      2.5,
+      5
+    ],
+    "fig5_load_power_w": [
+      500,
+      500,
+      700,
+      500
+    ]
+  },
+  "assumptions": {
+    "filter_tau_s": [
+      0,
+      0.001,
+      0.01,
+      0.03
+    ],
+    "note": "Use the paper's inner voltage tracking approximation, while keeping the downstream series L-R branches drawn in Fig. 3. Positive filter settings illustrate untabled separate identical first-order filters on u and voltage reference. Bus capacitance and CPL dynamics are unspecified. The port C is upstream of line L and is supplied by the ideal inner voltage source."
+  },
+  "figures": [
+    {
+      "name": "dc_secondary_plateaux_and_line_dynamics.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "DC bus voltage (V)"
+          },
+          "series": [
+            {
+              "trace": "resistive",
+              "x": 0,
+              "y": 1,
+              "label": "Eq. 12 ideal voltage tracking"
+            },
+            {
+              "trace": "resistive",
+              "x": 0,
+              "y": 2,
+              "label": "Illustrative 10 ms filters"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Stage time (s)",
+            "ylabel": "CPL equilibrium bus voltage (V)"
+          },
+          "series": [
+            {
+              "trace": "cpl_equilibrium",
+              "x": 0,
+              "y": 1,
+              "label": "Original equilibrium equations"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Feeder current (A)"
+          },
+          "series": [
+            {
+              "trace": "resistive",
+              "x": 0,
+              "y": 3,
+              "label": "I1"
+            },
+            {
+              "trace": "resistive",
+              "x": 0,
+              "y": 4,
+              "label": "I2"
+            },
+            {
+              "trace": "resistive",
+              "x": 0,
+              "y": 5,
+              "label": "I3=I4"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Uniform feeder resistance (Ω)",
+            "ylabel": "Relative error in I1/I3 (%)"
+          },
+          "series": [
+            {
+              "trace": "ratios",
+              "x": 0,
+              "y": 1,
+              "label": "Eq. 4 comparison"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

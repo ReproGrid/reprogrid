@@ -1,0 +1,36 @@
+{
+  "doi": "10.1109/TPWRS.2021.3089025",
+  "published_case": {
+    "grid_reactance_pu": 0.5,
+    "active_current_pu": 1.0,
+    "reactive_current_pu": 0.0,
+    "kp_normalized_per_s": 20.0,
+    "ki_normalized_per_s2": 200.0,
+    "prefault_grid_voltage_pu": 1.0,
+    "fault_grid_voltage_pu": 0.2,
+    "durations_ms": [
+      80,
+      110,
+      130,
+      140
+    ],
+    "original_switching_model_delay_us": 200
+  },
+  "assumptions": {
+    "grid_hz": 50.0,
+    "sample_s": 0.0005,
+    "fault_clear_horizon_s": 2.0,
+    "fault_levels_pu": [
+      0.1,
+      0.2,
+      0.3,
+      0.4
+    ],
+    "line_x_pu": [
+      0.4,
+      0.5,
+      0.6
+    ],
+    "sensitivity_note": "Sweep the grid reactance and voltage separately about the published input. Hold the ideal current and the unity voltage base as used in Eq. (2)."
+  }
+}

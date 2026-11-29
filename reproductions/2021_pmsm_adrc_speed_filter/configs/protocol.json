@@ -1,0 +1,83 @@
+{
+  "doi": "10.1109/TPEL.2021.3098723",
+  "scope": "Public DR-NTU manuscript, Eq. (1)–(31), Table II, Figs. 2, 4, 5, 7, 9, 10 and model-level tests from Figs. 13–16. One servo motor and load inertia.",
+  "table_ii": {
+    "rated_power_w": 750,
+    "rated_voltage_v": 220,
+    "rated_speed_rpm": 3000,
+    "rated_torque_nm": 2.4,
+    "motor_peak_current_a": 10,
+    "resistance_ohm": 1.1,
+    "pole_pairs": 4,
+    "ld_h": 0.008,
+    "lq_h": 0.008,
+    "torque_constant_nm_per_a": 0.553,
+    "motor_inertia_kg_m2": 0.000162,
+    "system_inertia_kg_m2": 0.000444
+  },
+  "source_conditions": {
+    "speed_error_gain_rad_s": 300,
+    "wo2_rad_s": 800,
+    "fig5_wo2_rad_s": 500,
+    "fig7_fig9_wo3_rad_s": 800,
+    "fig2_fig4_filter_taus_s": [
+      0,
+      0.0005,
+      0.001,
+      0.002
+    ],
+    "fig7_fig9_general_filter_omega_rad_s": [
+      0,
+      1000,
+      2000,
+      4000
+    ],
+    "bench_current_bw_rad_s": 2000,
+    "dc_bus_v": 150,
+    "iq_reference_limit_a": 9,
+    "bench_filter_bw_rad_s": [
+      2000,
+      500
+    ],
+    "bench_eso_text_wo3_rad_s": 1000,
+    "bench_eso_fig13_header_wo3_rad_s": 2000,
+    "bench_pllo_wo3_rad_s": 300,
+    "bench_step_rpm": [
+      -1000,
+      1000
+    ],
+    "bench_sine": [
+      [
+        100,
+        20
+      ],
+      [
+        50,
+        100
+      ]
+    ]
+  },
+  "assumptions": {
+    "continuous_primary": "Keep the paper's continuous mechanical model and ideal inner current tracking in the transfer-function calculation. Speed is mechanical rad/s. Use the total system inertia for torque conversion.",
+    "finite_loop": "Independently add a first-order torque actuator with the stated 2000 rad/s current-loop bandwidth; the observer still sees the capped torque command. This is a bandwidth sensitivity. Original PI implementation and digital timing are not available.",
+    "step": "Disable derivative feedforward for the step as described in the manuscript, clamp torque according to 9 A q-axis command and the Table II motor torque constant. Start from a consistent steady state.",
+    "load": "For separate disturbance timings, use the Table II 2.4 N m step and a ramp of this load. The original loading drive torque command and timing traces are unavailable.",
+    "reversal_bandwidth": "The Fig. 13 panel and its explanatory text list different ESO bandwidths. Preserve both; Fig. 14 uses the text value."
+  },
+  "numerics": {
+    "freq_rad_s": [
+      1,
+      100000
+    ],
+    "freq_points": 701,
+    "trace_dt_s": 0.0001,
+    "step_end_s": 0.25,
+    "post_band_fraction": 0.02,
+    "diagnostic_load_timing_s": [
+      0.1,
+      0.35,
+      0.5,
+      0.65
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "title": "Current-loop steps and LCL stability",
+  "doi": "10.1109/tpel.2019.2963200",
+  "panels": [
+    {
+      "axes": {
+        "xlabel": "Time (ms)",
+        "ylabel": "Normalized inner step"
+      },
+      "horizontal": [
+        1
+      ],
+      "series": [
+        {
+          "trace": "step",
+          "x": 0,
+          "y": 1,
+          "x_multiplier": 1000,
+          "label": "Loop 3 Eq. 14"
+        },
+        {
+          "trace": "step",
+          "x": 0,
+          "y": 2,
+          "x_multiplier": 1000,
+          "label": "Loop 2 Eq. 18"
+        },
+        {
+          "trace": "step",
+          "x": 0,
+          "y": 3,
+          "x_multiplier": 1000,
+          "label": "Loop 1 Eq. 12"
+        }
+      ]
+    },
+    {
+      "axes": {
+        "xlabel": "Total grid-side L (mH)",
+        "ylabel": "Maximum pole modulus"
+      },
+      "horizontal": [
+        1
+      ],
+      "series": [
+        {
+          "trace": "lt",
+          "x": 0,
+          "y": 1,
+          "x_multiplier": 1000,
+          "label": "First-order delay map"
+        },
+        {
+          "trace": "lt",
+          "x": 0,
+          "y": 2,
+          "x_multiplier": 1000,
+          "label": "Exact sampled, 1 period"
+        },
+        {
+          "trace": "lt",
+          "x": 0,
+          "y": 3,
+          "x_multiplier": 1000,
+          "label": "Exact sampled, zero extra delay"
+        }
+      ]
+    }
+  ]
+}

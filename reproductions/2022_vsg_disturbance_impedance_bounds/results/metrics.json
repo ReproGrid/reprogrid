@@ -1,0 +1,178 @@
+{
+  "checks": {
+    "current_waveform_phasor_consistency": true,
+    "independent_swing_energy_dissipation": true,
+    "type_II_margin_brackets_boundary": true,
+    "stable_side_of_type_II_analytical_boundary": true,
+    "exact_published_clearance_state_and_virtual_impedances": true
+  },
+  "source_cases": {
+    "fig11": {
+      "zero_phase_reference": [
+        {
+          "impedance_ohm": 2.51,
+          "peak_current_a": 50.87788234354204,
+          "meets_current_limit": true
+        },
+        {
+          "impedance_ohm": 2.1,
+          "peak_current_a": 60.811183182043095,
+          "meets_current_limit": false
+        }
+      ],
+      "steady_swing": [
+        {
+          "impedance_ohm": 2.51,
+          "peak_current_a": 61.21540298380638,
+          "meets_current_limit": false
+        },
+        {
+          "impedance_ohm": 2.1,
+          "peak_current_a": 73.16698166159713,
+          "meets_current_limit": false
+        }
+      ]
+    },
+    "fig12": [
+      {
+        "z_ohm": 6.2,
+        "has_equilibrium": true,
+        "energy_margin_j": -588.2113767271621,
+        "simulations": {
+          "undamped": {
+            "crossed_right_bound": true,
+            "integration_time_s": 0.5933312804006295,
+            "max_delta_rad": 1.3533268741451583
+          },
+          "numeric_D15": {
+            "crossed_right_bound": true,
+            "integration_time_s": 0.5986373925224986,
+            "max_delta_rad": 1.3533268741451583
+          },
+          "numeric_D45": {
+            "crossed_right_bound": true,
+            "integration_time_s": 0.6097498498729274,
+            "max_delta_rad": 1.3533268741451585
+          },
+          "SI_from_15_pu": {
+            "crossed_right_bound": true,
+            "integration_time_s": 1.057167525370779,
+            "max_delta_rad": 1.3533268741451585
+          },
+          "SI_from_45_pu": {
+            "crossed_right_bound": false,
+            "integration_time_s": 5.0,
+            "max_delta_rad": 0.9295357554241186
+          }
+        }
+      },
+      {
+        "z_ohm": 6.5,
+        "has_equilibrium": false,
+        "energy_margin_j": null,
+        "simulations": {
+          "undamped": {
+            "crossed_right_bound": true,
+            "integration_time_s": 0.9161955503733216,
+            "max_delta_rad": 3.141592653589793
+          },
+          "numeric_D15": {
+            "crossed_right_bound": true,
+            "integration_time_s": 0.9245124791958533,
+            "max_delta_rad": 3.141592653589793
+          },
+          "numeric_D45": {
+            "crossed_right_bound": true,
+            "integration_time_s": 0.9416364651984227,
+            "max_delta_rad": 3.1415926535897927
+          },
+          "SI_from_15_pu": {
+            "crossed_right_bound": true,
+            "integration_time_s": 1.2918664160131461,
+            "max_delta_rad": 3.1415926535897936
+          },
+          "SI_from_45_pu": {
+            "crossed_right_bound": false,
+            "integration_time_s": 5.0,
+            "max_delta_rad": 1.547269990893709
+          }
+        }
+      }
+    ],
+    "fig13": [
+      {
+        "z_ohm": 5,
+        "has_equilibrium": true,
+        "energy_margin_j": 51.42285044451273,
+        "simulations": {
+          "undamped": {
+            "crossed_right_bound": false,
+            "integration_time_s": 5.0,
+            "max_delta_rad": 1.7015153601799613
+          },
+          "numeric_D15": {
+            "crossed_right_bound": false,
+            "integration_time_s": 5.0,
+            "max_delta_rad": 1.6808883482412897
+          },
+          "numeric_D45": {
+            "crossed_right_bound": false,
+            "integration_time_s": 5.0,
+            "max_delta_rad": 1.649869808948824
+          },
+          "SI_from_15_pu": {
+            "crossed_right_bound": false,
+            "integration_time_s": 5.0,
+            "max_delta_rad": 1.464002598770406
+          },
+          "SI_from_45_pu": {
+            "crossed_right_bound": false,
+            "integration_time_s": 5.0,
+            "max_delta_rad": 1.3143907652805202
+          }
+        }
+      },
+      {
+        "z_ohm": 5.4,
+        "has_equilibrium": true,
+        "energy_margin_j": -806.8234707588217,
+        "simulations": {
+          "undamped": {
+            "crossed_right_bound": true,
+            "integration_time_s": 0.23949711051635653,
+            "max_delta_rad": 1.732701517719052
+          },
+          "numeric_D15": {
+            "crossed_right_bound": true,
+            "integration_time_s": 0.24213922562092233,
+            "max_delta_rad": 1.732701517719052
+          },
+          "numeric_D45": {
+            "crossed_right_bound": true,
+            "integration_time_s": 0.24776065187864602,
+            "max_delta_rad": 1.7327015177190521
+          },
+          "SI_from_15_pu": {
+            "crossed_right_bound": false,
+            "integration_time_s": 5.0,
+            "max_delta_rad": 1.6255715529774766
+          },
+          "SI_from_45_pu": {
+            "crossed_right_bound": false,
+            "integration_time_s": 5.0,
+            "max_delta_rad": 1.365521780346796
+          }
+        }
+      }
+    ]
+  },
+  "fig13_critical_z_ohm": 5.021888651111665,
+  "current_peak_crosscheck_a": 2.471153948135907e-09,
+  "max_dissipation_residual_j": 2.8124163691245485e-05,
+  "pre_fault_delta_rad": 0.35454970218385834,
+  "fig13_restored_pcc_sensitivity_ohm": {
+    "0.95": 4.983800596426744,
+    "1": 5.021888651111665,
+    "1.05": 5.038557880501955
+  }
+}

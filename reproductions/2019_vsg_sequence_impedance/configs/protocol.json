@@ -1,0 +1,82 @@
+{
+  "doi": "10.1109/TPEL.2018.2841371",
+  "table_i": {
+    "vdc_v": 700,
+    "v_phase_rms_v": 220,
+    "internal_e_rms_v": 220,
+    "fundamental_hz": 50,
+    "Lf_h": 0.003,
+    "Cf_f": 2e-05,
+    "Rf_ohm": 1.5,
+    "Lg_h": 0.004,
+    "Rg_ohm": 0.2,
+    "Lline_h": 2.4e-05,
+    "Rline_ohm": 0.05,
+    "p_set_w": 10000,
+    "q_set_var": 0,
+    "rated_va": 10000,
+    "Ddam": 5,
+    "Qdam": 321,
+    "K": 7.1,
+    "J_kg_m2": 0.057,
+    "switching_hz": 20000,
+    "measurement_filter_hz": 4000
+  },
+  "table_ii": {
+    "kp_pll": 0.2659,
+    "ki_pll": 10.9988,
+    "kp_i": 0.0343,
+    "ki_i": 45.7143,
+    "Kf": 0.0029,
+    "Kd": 0.0027
+  },
+  "figures": {
+    "scr": [
+      1,
+      2,
+      4,
+      11
+    ],
+    "n_tgci": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_vsg": [
+      1,
+      2,
+      3,
+      10
+    ],
+    "pll_label_hz": [
+      20,
+      100,
+      200,
+      400
+    ],
+    "bode_hz": [
+      10,
+      10000
+    ],
+    "target_weak_scr": 4
+  },
+  "assumptions": {
+    "vsg_operating_point": "Use V1 and I1 as phase peaks, I1 = sqrt(2)*P/(3*V_rms) at zero Q. The paper does not give measured fundamental V1 or I1. Primary phi_vir uses the literal arcsin in Eq. (14) and Em from Table I. Sensitivity derives power angle from independent per-phase KVL.",
+    "grid": "Single-inverter Bode uses exact Table I Rg,Lg,Rline,Lline and the Rf-Cf branch. SCR comparisons vary Lg, keep Rg fixed and use the three-phase short-circuit capacity at PCC. For Num, hold grid impedance fixed and retain each line and Rf-Cf branch. The published SCR baseline for Num is unspecified, so include Table I and SCR=4 separately.",
+    "tgci_delay": "Reconstruct the scalar model from Fig. 11, Table II and Eqs. (33)-(35) of reference [3]. Assume the same 20 kHz hardware and 4 kHz measurement poles as the VSG, K_m=0.5, and a shared delay of 1.5 sample periods as in Eq. (15). Test 1 and 2 periods separately.",
+    "pll": "Run the exact Table II gains for the nominal 20 Hz curve. Larger labelled PLL bandwidth cases scale Kp in proportion to frequency and Ki to its square, preserving damping. These are sensitivities because the changed gains were not published.",
+    "sequence": "Replicate the uncoupled sequence approximation. Use a complete signed-frequency argument principle and an independent Pade test. The negative sequence is the conjugate of the positive sequence under frequency reversal. The higher-bandwidth PLL extension does not restore mirror-frequency coupling."
+  },
+  "numerics": {
+    "contour_hz": [
+      12000,
+      24000
+    ],
+    "pade_orders": [
+      4,
+      6,
+      8
+    ]
+  }
+}

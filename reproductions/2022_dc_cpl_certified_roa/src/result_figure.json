@@ -1,0 +1,66 @@
+{
+  "title": "Load trajectories and bus-voltage recovery",
+  "doi": "10.1109/tpwrs.2022.3167315",
+  "panels": [
+    {
+      "axes": {
+        "xlabel": "Inductor current (A)",
+        "ylabel": "Bus voltage (V)"
+      },
+      "series": [
+        {
+          "trace": "safe",
+          "x": 0,
+          "y": 1,
+          "label": "Numerically converged",
+          "scatter": true
+        },
+        {
+          "trace": "fail",
+          "x": 0,
+          "y": 1,
+          "label": "Voltage collapse",
+          "scatter": true
+        },
+        {
+          "trace": "ellipse",
+          "x": 0,
+          "y": 1,
+          "label": "Verified certificate"
+        },
+        {
+          "trace": "box",
+          "x": 0,
+          "y": 1,
+          "label": "Original ±20 A/V"
+        }
+      ]
+    },
+    {
+      "axes": {
+        "xlabel": "Time (ms)",
+        "ylabel": "Voltage from low-current, low-voltage corner (V)"
+      },
+      "series": [
+        {
+          "trace": "time",
+          "x": 0,
+          "y": 1,
+          "label": "Source 64.8 V"
+        },
+        {
+          "trace": "time",
+          "x": 0,
+          "y": 2,
+          "label": "Source 59.4 V"
+        },
+        {
+          "trace": "time",
+          "x": 0,
+          "y": 3,
+          "label": "Source 59 V"
+        }
+      ]
+    }
+  ]
+}

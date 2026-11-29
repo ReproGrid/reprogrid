@@ -1,0 +1,63 @@
+{
+  "doi": "10.1109/TSG.2019.2911213",
+  "table_i": {
+    "voltage_v": 400,
+    "ac_peak_v": 2.5,
+    "frequency_hz": 50,
+    "droop_hz_per_a": [
+      0.6,
+      0.3
+    ],
+    "dq": [
+      25,
+      25,
+      10
+    ],
+    "r_ohm": [
+      [
+        0.2,
+        0.2
+      ],
+      [
+        0.2,
+        0.2
+      ],
+      [
+        0.1,
+        0.1
+      ]
+    ],
+    "x_ohm": [
+      [
+        0.032,
+        0.032
+      ],
+      [
+        0.2,
+        0.2
+      ],
+      [
+        0.4,
+        0.4
+      ]
+    ],
+    "load_w": [
+      1200,
+      1800
+    ],
+    "step_s": 2,
+    "case_ii_virtual_r_ohm": 1
+  },
+  "assumptions": {
+    "power_lpf_rad_s": [
+      20,
+      50,
+      100
+    ],
+    "comparison_case_ii_r_ohm": [
+      0.2,
+      0.1
+    ],
+    "note": "Freeze fast inner boost loops for the outer sharing analysis. Original filter cutoff is missing. Test both resistive and constant-power DC linearizations, and both active-power polarities."
+  }
+}

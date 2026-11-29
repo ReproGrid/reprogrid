@@ -1,0 +1,64 @@
+{
+  "title": "Voltage-vector limits and phase-current sampling",
+  "doi": "10.1109/tie.2017.2767542",
+  "panels": [
+    {
+      "axes": {
+        "xlabel": "Local sector angle (°)",
+        "ylabel": "Maximum voltage vector (V)"
+      },
+      "series": [
+        {
+          "trace": "radial_limit",
+          "label": "5 µs minimum dwell",
+          "x_trace": "sector_angle_deg",
+          "y_row": 0,
+          "y_multiplier": 360.0
+        },
+        {
+          "trace": "radial_limit",
+          "label": "10 µs minimum dwell",
+          "x_trace": "sector_angle_deg",
+          "y_row": 1,
+          "y_multiplier": 360.0
+        },
+        {
+          "trace": "radial_limit",
+          "label": "15 µs minimum dwell",
+          "x_trace": "sector_angle_deg",
+          "y_row": 2,
+          "y_multiplier": 360.0
+        }
+      ],
+      "horizontal": [
+        311.7691453623979
+      ]
+    },
+    {
+      "axes": {
+        "xlabel": "Injected-current phase (rad)",
+        "ylabel": "Phase C (A)"
+      },
+      "series": [
+        {
+          "trace": "timing_part_1_1000hz",
+          "label": "Period centre",
+          "y": 8,
+          "x_trace": "test_phase_rad"
+        },
+        {
+          "trace": "timing_part_1_1000hz",
+          "label": "Independent sampling",
+          "y": 2,
+          "x_trace": "test_phase_rad"
+        },
+        {
+          "trace": "timing_part_1_1000hz",
+          "label": "From phases A and B",
+          "y": 5,
+          "x_trace": "test_phase_rad"
+        }
+      ]
+    }
+  ]
+}

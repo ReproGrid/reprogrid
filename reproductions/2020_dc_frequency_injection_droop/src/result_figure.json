@@ -1,0 +1,80 @@
+{
+  "title": "Injected-frequency droop dynamics",
+  "doi": "10.1109/tsg.2019.2911213",
+  "panels": [
+    {
+      "axes": {
+        "xlabel": "Time after load increase (s)",
+        "ylabel": "Phase error (rad)"
+      },
+      "series": [
+        {
+          "trace": "phase_1",
+          "label": "I · Q",
+          "x_trace": "t_s"
+        },
+        {
+          "trace": "phase_2",
+          "label": "II · Q + Rv",
+          "x_trace": "t_s"
+        },
+        {
+          "trace": "phase_3",
+          "label": "III · +P",
+          "x_trace": "t_s"
+        }
+      ]
+    },
+    {
+      "axes": {
+        "xlabel": "Low-pass cutoff (rad/s)",
+        "ylabel": "Rightmost pole (s⁻¹)"
+      },
+      "series": [
+        {
+          "trace": "gain_scan",
+          "label": "I · Q",
+          "x_data": [
+            20,
+            50,
+            100
+          ],
+          "y_row": 0
+        },
+        {
+          "trace": "gain_scan",
+          "label": "II · Q + Rv",
+          "x_data": [
+            20,
+            50,
+            100
+          ],
+          "y_row": 1
+        },
+        {
+          "trace": "gain_scan",
+          "label": "III · +P",
+          "x_data": [
+            20,
+            50,
+            100
+          ],
+          "y_row": 2
+        },
+        {
+          "trace": "gain_scan",
+          "label": "III · −P",
+          "x_data": [
+            20,
+            50,
+            100
+          ],
+          "y_row": 3
+        }
+      ],
+      "horizontal": [
+        0
+      ]
+    }
+  ]
+}

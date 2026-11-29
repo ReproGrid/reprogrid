@@ -1,0 +1,174 @@
+{
+  "doi": "10.1109/TPEL.2019.2963200",
+  "table_I": {
+    "l1_h": 0.0012,
+    "lt_h": 0.0012,
+    "c_f": 6e-06,
+    "r1_phys_ohm": 0.1,
+    "r2_phys_ohm": 0.1,
+    "f_sw_hz": 10000,
+    "f_grid_hz": 50,
+    "damping_gain": [
+      8,
+      0.02,
+      4
+    ],
+    "l_grid_cases_h": [
+      0,
+      0.0048
+    ],
+    "reference_a": 12.86,
+    "experimental_kw": 3,
+    "grid_v": 110
+  },
+  "cases": {
+    "l1_h_range": [
+      0.0008,
+      0.0016
+    ],
+    "c_f_range": [
+      4e-06,
+      8e-06
+    ],
+    "lt_h_range": [
+      0.0008,
+      0.006
+    ],
+    "combined_l1_lt_h": [
+      0.002,
+      0.006
+    ]
+  },
+  "assumptions": {
+    "step_band": [
+      0.02,
+      0.05
+    ],
+    "derived_delay_periods": [
+      0,
+      1
+    ],
+    "note": "The analytical design uses the source's decoupled lossless approximation, rate 1.5 Ts and full-settling envelope. The separate exact sampled ZOH calculation includes either zero or one computational period and the reported winding resistance. The source does not disclose the observer-gain vector, state differentiation realization or full DSP phases."
+  },
+  "figures": [
+    {
+      "name": "lcl_pbc_gain_design_and_poles.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Time (ms)",
+            "ylabel": "Normalized inner step"
+          },
+          "horizontal": [
+            1
+          ],
+          "series": [
+            {
+              "trace": "step",
+              "x": 0,
+              "y": 1,
+              "x_multiplier": 1000,
+              "label": "Loop 3 Eq. 14"
+            },
+            {
+              "trace": "step",
+              "x": 0,
+              "y": 2,
+              "x_multiplier": 1000,
+              "label": "Loop 2 Eq. 18"
+            },
+            {
+              "trace": "step",
+              "x": 0,
+              "y": 3,
+              "x_multiplier": 1000,
+              "label": "Loop 1 Eq. 12"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Outer damping gain r1",
+            "ylabel": "Rightmost continuous pole (s⁻¹)"
+          },
+          "horizontal": [
+            0
+          ],
+          "series": [
+            {
+              "trace": "r1",
+              "x": 0,
+              "y": 1,
+              "label": "Eq. 12"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Re(z)",
+            "ylabel": "Im(z)",
+            "xlim": [
+              -1.15,
+              1.15
+            ],
+            "ylim": [
+              -1.15,
+              1.15
+            ]
+          },
+          "series": [
+            {
+              "trace": "unit",
+              "x": 0,
+              "y": 1,
+              "label": "Unit circle"
+            },
+            {
+              "trace": "sampled",
+              "x": 0,
+              "y": 1,
+              "label": "Exact ZOH+1 sample",
+              "scatter": true
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Total grid-side L (mH)",
+            "ylabel": "Maximum pole modulus"
+          },
+          "horizontal": [
+            1
+          ],
+          "series": [
+            {
+              "trace": "lt",
+              "x": 0,
+              "y": 1,
+              "x_multiplier": 1000,
+              "label": "First-order delay map"
+            },
+            {
+              "trace": "lt",
+              "x": 0,
+              "y": 2,
+              "x_multiplier": 1000,
+              "label": "Exact sampled, 1 period"
+            },
+            {
+              "trace": "lt",
+              "x": 0,
+              "y": 3,
+              "x_multiplier": 1000,
+              "label": "Exact sampled, zero extra delay"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

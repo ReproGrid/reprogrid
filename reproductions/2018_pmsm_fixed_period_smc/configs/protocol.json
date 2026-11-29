@@ -1,0 +1,52 @@
+{
+  "doi": "10.1109/TIE.2017.2745469",
+  "published_table_i": {
+    "rated_power_w": 2540.0,
+    "rated_torque_nm": 8.1,
+    "rated_rpm": 3000,
+    "pole_pairs": 3,
+    "torque_constant_nm_per_a": 0.93,
+    "back_emf_constant_v_per_krpm": 57.0,
+    "phase_resistance_ohm": 0.36,
+    "phase_inductance_h": 0.0015,
+    "phase_inductance_tolerance_h": 0.00025,
+    "inertia_kg_m2": 0.00457,
+    "friction_nm_s": 0.00875,
+    "bus_half_voltage_v": 175.0
+  },
+  "published_switching": {
+    "target_period_us": 80.0,
+    "adc_and_predictor_sample_us": 5.0,
+    "band_update_us": 125.0,
+    "printed_band_scaled": 224,
+    "surface_scalar": 68000,
+    "normalized_equivalent_max": 0.6
+  },
+  "published_simulation_electrical_speed_rad_s": 600.0,
+  "modeling_conventions": [
+    "Implement the three-wire Fig. 1 star motor, with exact neutral KCL and the original two-level bridge rails. Replicate the motor-phase slope and switching periods.",
+    "Use the original electrical speed and rated torque for a fixed-speed torque reversal. Adopt sinusoidal back EMF and peak-current dq, treating the printed KT as N m per peak ampere to obtain the flux. Compare the alternative phase-peak Ke convention separately.",
+    "The prediction is one-sample-ahead with a within-sample edge. The equivalent-control estimator is modeled by its ideal instantaneous averaged value first; delayed variants and inductance mismatch are separate.",
+    "The actual DSP estimator, dead time, load trajectory, and hysteresis software bounds are not reported. The chosen band floor applies only to the separate practical replay."
+  ],
+  "sensitivity": {
+    "reversal_s": 0.015,
+    "duration_s": 0.03,
+    "minimum_band_volt_s": 5e-05,
+    "sample_us": [
+      2.5,
+      5,
+      10
+    ],
+    "feedback_age_us": [
+      0,
+      25,
+      125
+    ],
+    "electrical_speed_rad_s": [
+      300,
+      600,
+      900
+    ]
+  }
+}

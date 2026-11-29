@@ -1,0 +1,186 @@
+{
+  "doi": "10.1109/TPEL.2018.2885513",
+  "table_I": {
+    "vdc_v": 400,
+    "lc_h": 0.002,
+    "lg_h": 0.005,
+    "cdc_f": 0.00282,
+    "vd_v": 155,
+    "nominal_va": 1000,
+    "f_nom_hz": 50,
+    "fs_hz": 10000,
+    "kp_pll": 3,
+    "ki_pll": 300,
+    "kp_i": 15,
+    "ki_i": 300,
+    "kp_v": 0.2,
+    "ki_v": 2,
+    "inertia_gain_v_per_rad_s": 14.32,
+    "delay_samples": 1.5,
+    "published_inertia_s": 2.5
+  },
+  "figure_conditions": {
+    "km_to_kp": [
+      0,
+      0.5,
+      1
+    ],
+    "conventional_v_per_rad_s": [
+      5,
+      10,
+      15
+    ],
+    "lg_grid_h": [
+      0,
+      0.002,
+      0.005,
+      0.01,
+      0.02
+    ],
+    "reported_damping_margins": {
+      "no_virtual_inertia_gain_margin_db": 44,
+      "conventional_gm_db": -13.3,
+      "conventional_pm_deg": -67,
+      "proposed_gm_db": 4.35,
+      "proposed_pm_deg": 34.1
+    }
+  },
+  "assumptions": {
+    "frequencies": "Use 50 Hz fundamental, physical seconds and explicit Table I gains. Use the exact first-order delay approximation Eq. (9). Frequency sweeps are 1 millihertz to 1 MHz to isolate physical open-loop crossings, figure range narrowed to 10 Hz–10 kHz. Gain limits and delay sensitivities use no digitized fitting.",
+    "topology": "Physical converter and grid sides have 2/5 mH. Use the paper's unity-PF small-signal coupling and the DC power-balance approximation, with steady grid voltage perturbation held zero for loop quantities. Empirical switching/PWM data are outside the SISO reproduction."
+  },
+  "figures": [
+    {
+      "name": "virtual_inertia_weak_grid_stability.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Frequency (Hz)",
+            "ylabel": "Loop gain (dB)",
+            "xscale": "log",
+            "xlim": [
+              10,
+              10000
+            ]
+          },
+          "horizontal": [
+            0
+          ],
+          "series": [
+            {
+              "trace": "bode",
+              "x": 0,
+              "y": 1,
+              "label": "No inertia"
+            },
+            {
+              "trace": "bode",
+              "x": 0,
+              "y": 2,
+              "label": "Conventional"
+            },
+            {
+              "trace": "bode",
+              "x": 0,
+              "y": 3,
+              "label": "Compensated"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Frequency (Hz)",
+            "ylabel": "Loop phase (deg)",
+            "xscale": "log",
+            "xlim": [
+              10,
+              10000
+            ]
+          },
+          "horizontal": [
+            -180
+          ],
+          "series": [
+            {
+              "trace": "phase",
+              "x": 0,
+              "y": 1,
+              "label": "No inertia"
+            },
+            {
+              "trace": "phase",
+              "x": 0,
+              "y": 2,
+              "label": "Conventional"
+            },
+            {
+              "trace": "phase",
+              "x": 0,
+              "y": 3,
+              "label": "Compensated"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Pole real part (1/s)",
+            "ylabel": "Pole imaginary part (rad/s)"
+          },
+          "vertical": [
+            0
+          ],
+          "series": [
+            {
+              "trace": "no_poles",
+              "x": 0,
+              "y": 1,
+              "label": "No inertia",
+              "scatter": true
+            },
+            {
+              "trace": "conventional_poles",
+              "x": 0,
+              "y": 1,
+              "label": "Conventional",
+              "scatter": true
+            },
+            {
+              "trace": "improved_poles",
+              "x": 0,
+              "y": 1,
+              "label": "Modified",
+              "scatter": true
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Grid inductance (mH)",
+            "ylabel": "Rightmost pole (1/s)"
+          },
+          "horizontal": [
+            0
+          ],
+          "series": [
+            {
+              "trace": "l_sweep",
+              "x": 0,
+              "y": 1,
+              "label": "Conventional"
+            },
+            {
+              "trace": "l_sweep",
+              "x": 0,
+              "y": 2,
+              "label": "Modified"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "doi": "10.1109/TPEL.2022.3153563",
+  "table_I": {
+    "p_w": 10000,
+    "voltage_phase_rms_v": 220,
+    "emf_rms_v": 222.3,
+    "line_inductance_h": 0.008,
+    "filter_inductance_h": 0.003,
+    "dc_v": 700,
+    "base_hz": 50,
+    "J": 1,
+    "D_pu": [
+      15,
+      45
+    ],
+    "steady_z_pu": [
+      0.1,
+      0.3
+    ],
+    "current_ceiling_peak_a": 51
+  },
+  "case_study": {
+    "fig11": {
+      "terminal_pu": 0.6,
+      "ratio_r_x": 1,
+      "z_ohm": [
+        2.51,
+        2.1
+      ]
+    },
+    "fig12": {
+      "terminal_pu": 0.6,
+      "ratio_r_x": 0.5,
+      "z_ohm": [
+        6.2,
+        6.5
+      ]
+    },
+    "fig13": {
+      "sag_terminal_pu": 0.225,
+      "post_terminal_pu": 1,
+      "ratio_r_x": 0.5,
+      "z_ohm": [
+        5,
+        5.4
+      ],
+      "clearing_state": [
+        0.9668,
+        4.819
+      ],
+      "source_boundary_ohm": 5.05
+    }
+  },
+  "assumptions": {
+    "onset_angle_branches": [
+      "steady_swing",
+      "zero_phase_reference"
+    ],
+    "restored_pcc_voltage_sweep_pu": [
+      0.95,
+      1,
+      1.05
+    ],
+    "simulation_damping_scale": [
+      "undamped_energy_boundary",
+      "numeric_SI_D",
+      "literal_per_unit_D"
+    ],
+    "type_I_frozen_sag_duration_s": 5,
+    "note": "The paper's switched double line induces PCC voltage sag; in Eq. (10)/(16)–(34) the specified PCC sag/recovery is the boundary input. The short-circuit raw waveforms, sag duration and unit mapping for D are absent. Control/protection hardware is outside the numerical scope."
+  }
+}

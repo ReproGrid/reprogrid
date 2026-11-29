@@ -1,0 +1,67 @@
+{
+  "title": "Switching period and torque reversal",
+  "doi": "10.1109/tie.2017.2745469",
+  "panels": [
+    {
+      "axes": {
+        "xlabel": "Equivalent control magnitude",
+        "ylabel": "Local period (µs)",
+        "xlim": [
+          0,
+          0.82
+        ],
+        "ylim": [
+          60,
+          220
+        ]
+      },
+      "series": [
+        {
+          "trace": "ideal_switched_period",
+          "label": "Fixed band",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "trace": "ideal_switched_period",
+          "label": "Adaptive band",
+          "x": 0,
+          "y": 2
+        }
+      ]
+    },
+    {
+      "axes": {
+        "xlabel": "Time (ms)",
+        "ylabel": "Torque (N·m)",
+        "xlim": [
+          13.7,
+          16.4
+        ]
+      },
+      "series": [
+        {
+          "trace": "trajectory_fixed",
+          "label": "Fixed, sampled",
+          "x": 0,
+          "y": 4,
+          "x_multiplier": 1000
+        },
+        {
+          "trace": "trajectory_sampled",
+          "label": "Adaptive, sampled",
+          "x": 0,
+          "y": 4,
+          "x_multiplier": 1000
+        },
+        {
+          "trace": "trajectory_predicted",
+          "label": "Predictive switching",
+          "x": 0,
+          "y": 4,
+          "x_multiplier": 1000
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "doi": "10.1109/TPEL.2016.2632441",
+  "pub": {
+    "V": 400,
+    "A": 2.5,
+    "f": 50,
+    "p0_pole": 2500,
+    "pole_r": [
+      2.5,
+      1.5
+    ],
+    "df": 0.15,
+    "kQ": 15,
+    "omega_c": 35,
+    "C": 0.0005,
+    "L": 0.002,
+    "simulation_R": [
+      1,
+      1.5
+    ],
+    "simulation_X": [
+      0.06,
+      0.08
+    ],
+    "load_increments": [
+      3200,
+      2000
+    ],
+    "load_steps_s": [
+      0.7,
+      1.7
+    ],
+    "xi": [
+      1,
+      2
+    ],
+    "test_claim_df_Hz": 0.6
+  },
+  "study": {
+    "initial_load_W_graph": 800,
+    "dc_step": 2.5,
+    "low_A": [
+      1.25,
+      2.5,
+      5
+    ],
+    "load_range": [
+      500,
+      2500,
+      5000
+    ],
+    "df_range": [
+      0.05,
+      0.15,
+      0.3
+    ],
+    "AC_model_X_scales": [
+      0,
+      1,
+      2
+    ]
+  },
+  "assumptions": {
+    "poles": "Use original Eq.(17) for Table I 400 V, 2500 W. Resistances 2.5/1.5 Ω in Table I differ from Table II simulation 1/1.5 Ω. For poles compute Z from active-only circuit, and derive a separate exact DC constant power relationship.",
+    "step": "Use original Table II equal-magnitude boosts and switch times. Initial baseline 800 W read from 1 A per branch in Fig.6. Convert shunt resistive load steps to fixed resistance at 400 V. Ignore current PI and internal switched converter dead-time, since their gains are unlisted.",
+    "ripple": "Harmonic calculation compares exact original sinusoidal port with the sin delta transfer approximation. The physical loads are preserved, real line X is scanned from zero to twice source, and the 2.5 V injection amplitude is unchanged in nominal run."
+  },
+  "figures": [
+    {
+      "name": "dc_boost_synchronverter_sharing.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "DC line current (A)"
+          },
+          "vertical": [
+            0.7,
+            1.7
+          ],
+          "series": [
+            {
+              "trace": "step",
+              "x": 0,
+              "y": 1,
+              "label": "Branch 1"
+            },
+            {
+              "trace": "step",
+              "x": 0,
+              "y": 2,
+              "label": "Branch 2"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Injected ripple frequency (Hz)"
+          },
+          "vertical": [
+            0.7,
+            1.7
+          ],
+          "series": [
+            {
+              "trace": "step",
+              "x": 0,
+              "y": 3,
+              "label": "Branch 1"
+            },
+            {
+              "trace": "step",
+              "x": 0,
+              "y": 4,
+              "label": "Branch 2"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Frequency droop (Hz/A)",
+            "ylabel": "Dominant pole real part (1/s)"
+          },
+          "horizontal": [
+            0
+          ],
+          "series": [
+            {
+              "trace": "poles",
+              "x": 0,
+              "y": 1,
+              "label": "xi=1"
+            },
+            {
+              "trace": "poles",
+              "x": 0,
+              "y": 2,
+              "label": "xi=2"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "AC ripple amplitude (V)",
+            "ylabel": "Steady sharing error delta from target (A)"
+          },
+          "series": [
+            {
+              "trace": "sens",
+              "x": 0,
+              "y": 1,
+              "label": "Original X"
+            },
+            {
+              "trace": "sens",
+              "x": 0,
+              "y": 2,
+              "label": "2x original X"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

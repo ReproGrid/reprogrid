@@ -1,0 +1,143 @@
+{
+  "doi": "10.1109/TPEL.2017.2759256",
+  "table_I": {
+    "Vb_ref_v": 250,
+    "Lb_h": 0.0056,
+    "Udc_v": 400,
+    "Cdc_f": 0.00376,
+    "Lci_h": 0.001,
+    "Ccf_f": 5e-05,
+    "Pref_w": 1000,
+    "f0_hz": 50,
+    "Rd": 0.05,
+    "Tg_s": 0.1,
+    "Fhp": 0.3,
+    "Trh_s": 7,
+    "Tch_s": 0.2,
+    "H_s": 5,
+    "D": 1,
+    "Kfv": 16.6,
+    "Hc_s": 0.3,
+    "max_delta_f_hz": 0.2,
+    "max_delta_v_v": 27
+  },
+  "original_case": {
+    "load_step_pu": 0.03,
+    "duration_s": 24,
+    "design_dc_headroom_pu": 0.15
+  },
+  "assumptions": {
+    "load_step_sweep_pu": [
+      0.01,
+      0.03,
+      0.05,
+      0.08,
+      0.1,
+      0.15
+    ],
+    "note": "Study the published swing/governor model and UC energy law. Direct voltage command tracking is assumed for the nonlinear model. Select H for the source's ideal linear result and derive physical small-signal H from the original Cdc and Kfv. Report excursions against the paper's 15 percent headroom without introducing current-limit or charge-controller settings."
+  },
+  "figures": [
+    {
+      "name": "battery_ultracapacitor_split.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Frequency (Hz)"
+          },
+          "horizontal": [
+            49.83
+          ],
+          "series": [
+            {
+              "trace": "time",
+              "x": 0,
+              "y": 1,
+              "label": "Published swing equation"
+            },
+            {
+              "trace": "time",
+              "x": 0,
+              "y": 5,
+              "label": "Finite capacitor energy",
+              "style": "--"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "DC voltage (V)"
+          },
+          "horizontal": [
+            377
+          ],
+          "series": [
+            {
+              "trace": "time",
+              "x": 0,
+              "y": 2,
+              "label": "Published linear model"
+            },
+            {
+              "trace": "time",
+              "x": 0,
+              "y": 6,
+              "label": "Finite capacitor energy",
+              "style": "--"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Incremental power (W)"
+          },
+          "series": [
+            {
+              "trace": "time",
+              "x": 0,
+              "y": 3,
+              "label": "Battery"
+            },
+            {
+              "trace": "time",
+              "x": 0,
+              "y": 4,
+              "label": "Ultracapacitor"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Load step (pu)",
+            "ylabel": "Minimum DC voltage (V)"
+          },
+          "horizontal": [
+            340
+          ],
+          "series": [
+            {
+              "trace": "sweep",
+              "x": 0,
+              "y": 1,
+              "label": "Linear model"
+            },
+            {
+              "trace": "sweep",
+              "x": 0,
+              "y": 2,
+              "label": "Finite capacitor energy",
+              "style": "--"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

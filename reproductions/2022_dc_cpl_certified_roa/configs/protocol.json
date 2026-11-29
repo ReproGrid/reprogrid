@@ -1,0 +1,154 @@
+{
+  "doi": "10.1109/TPWRS.2022.3167315",
+  "table_I": {
+    "r": 0.5,
+    "l": 0.001,
+    "c": 0.0005,
+    "power_w": 300,
+    "shunt_s": 0
+  },
+  "table_II": {
+    "state_ranges_a_v": [
+      [
+        20,
+        20
+      ],
+      [
+        10,
+        20
+      ],
+      [
+        20,
+        10
+      ]
+    ],
+    "published_source_v": [
+      64.8,
+      56.2,
+      59.7
+    ],
+    "published_nominal_numerical_borderline_v": 59.4,
+    "nominal_equilibrium_bound_v": 62.3
+  },
+  "assumptions": {
+    "h_bisection_steps": 20,
+    "solver_regularization": 1e-05,
+    "trajectory_step_s": 2e-05,
+    "trajectory_duration_s": 0.17,
+    "collapse_v": 2,
+    "nominal_certificate_scaling": 0.99,
+    "actual_roa_grid_side": 39,
+    "note": "Reconstruct the printed Co-Design using dimensionless two-state coordinates and the symmetric lower block of the Lyapunov inequality. A slightly interior margin is explicitly set, and eigenvalues of the recovered certificate are recomputed. Numerical ROA is classified by convergence after finite time, with unresolved points kept distinct."
+  },
+  "figures": [
+    {
+      "name": "one_bus_roa_certificate_and_trajectory.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Inductor current (A)",
+            "ylabel": "Bus voltage (V)"
+          },
+          "series": [
+            {
+              "trace": "safe",
+              "x": 0,
+              "y": 1,
+              "label": "Numerically converged",
+              "scatter": true
+            },
+            {
+              "trace": "fail",
+              "x": 0,
+              "y": 1,
+              "label": "Voltage collapse",
+              "scatter": true
+            },
+            {
+              "trace": "ellipse",
+              "x": 0,
+              "y": 1,
+              "label": "Verified certificate"
+            },
+            {
+              "trace": "box",
+              "x": 0,
+              "y": 1,
+              "label": "Original ±20 A/V"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (ms)",
+            "ylabel": "Voltage from low-current, low-voltage corner (V)"
+          },
+          "series": [
+            {
+              "trace": "time",
+              "x": 0,
+              "y": 1,
+              "label": "Source 64.8 V"
+            },
+            {
+              "trace": "time",
+              "x": 0,
+              "y": 2,
+              "label": "Source 59.4 V"
+            },
+            {
+              "trace": "time",
+              "x": 0,
+              "y": 3,
+              "label": "Source 59 V"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Operating-range case",
+            "ylabel": "Command voltage (V)"
+          },
+          "series": [
+            {
+              "trace": "study",
+              "x": 0,
+              "y": 1,
+              "label": "Published certificate"
+            },
+            {
+              "trace": "study",
+              "x": 0,
+              "y": 2,
+              "label": "Verified calculator"
+            },
+            {
+              "trace": "study",
+              "x": 0,
+              "y": 3,
+              "label": "Numerical grid boundary"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Sector upper bound h (S)",
+            "ylabel": "Minimum certified source command (V)"
+          },
+          "series": [
+            {
+              "trace": "search",
+              "x": 0,
+              "y": 1,
+              "label": "Fixed h co-design"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

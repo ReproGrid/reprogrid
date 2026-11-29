@@ -1,0 +1,84 @@
+{
+  "title": "PLL phase trajectories after clearing",
+  "doi": "10.1109/tpwrs.2021.3089025",
+  "panels": [
+    {
+      "axes": {
+        "xlabel": "PLL angle (rad)",
+        "ylabel": "Normalized integral state",
+        "xlim": [
+          -3.3,
+          3
+        ],
+        "ylim": [
+          -2.8,
+          2.8
+        ]
+      },
+      "series": [
+        {
+          "trace": "stable_manifold_upper",
+          "label": "Upper manifold",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "trace": "stable_manifold_lower",
+          "label": "Lower manifold",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "trace": "on_fault",
+          "label": "During sag",
+          "x": 1,
+          "y": 2
+        }
+      ]
+    },
+    {
+      "axes": {
+        "xlabel": "Time since sag (ms)",
+        "ylabel": "Unwrapped PLL angle (rad)",
+        "xlim": [
+          70,
+          550
+        ],
+        "ylim": [
+          0,
+          7
+        ]
+      },
+      "series": [
+        {
+          "trace": "post_80_ms",
+          "label": "80 ms clearing",
+          "x": 0,
+          "y": 1,
+          "x_multiplier": 1000
+        },
+        {
+          "trace": "post_110_ms",
+          "label": "110 ms clearing",
+          "x": 0,
+          "y": 1,
+          "x_multiplier": 1000
+        },
+        {
+          "trace": "post_130_ms",
+          "label": "130 ms clearing",
+          "x": 0,
+          "y": 1,
+          "x_multiplier": 1000
+        },
+        {
+          "trace": "post_140_ms",
+          "label": "140 ms clearing",
+          "x": 0,
+          "y": 1,
+          "x_multiplier": 1000
+        }
+      ]
+    }
+  ]
+}

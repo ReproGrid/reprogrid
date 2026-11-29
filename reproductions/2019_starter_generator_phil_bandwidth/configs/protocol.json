@@ -1,0 +1,40 @@
+{
+  "doi": "10.1109/TTE.2018.2881052",
+  "table_i": {
+    "rated_kw": 3.8,
+    "rated_rpm": 2500,
+    "rated_torque_nm": 15,
+    "rated_i_a": 16.5,
+    "max_i_a": 49.5,
+    "rotor_inertia_kgm2": 0.0123,
+    "pole_pairs": 4,
+    "flux_wb": 0.113,
+    "ldq_h": 0.000716,
+    "stator_r_ohm": 0.186,
+    "interface_l_h": 0.001513,
+    "interface_r_ohm": 0.038,
+    "cut_switch_hz": 5000,
+    "isge_switch_hz": 20000
+  },
+  "sections_iii_iv": {
+    "current_filter_us": 9.952,
+    "cut_design_bandwidth_hz": 350,
+    "figure_11_emulator_hz": [
+      350,
+      400,
+      600,
+      800,
+      1000
+    ],
+    "hardware_design_emulator_hz": 1100
+  },
+  "assumptions": {
+    "extra_emulator_transport_us": [
+      0,
+      25,
+      50,
+      100
+    ],
+    "note": "Use the linear current branch with mechanical speed/back-EMF frozen, Eqs. (3)–(9), exact analytical delay, and the Table I sampling and switching period. Extra delay is only a sensitivity."
+  }
+}

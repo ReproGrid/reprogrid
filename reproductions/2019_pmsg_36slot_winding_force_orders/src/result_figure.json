@@ -1,0 +1,78 @@
+{
+  "title": "Winding harmonics and force excitation",
+  "doi": "10.1109/tte.2018.2886429",
+  "panels": [
+    {
+      "axes": {
+        "xlabel": "Mechanical spatial order",
+        "ylabel": "MMF amplitude / fundamental",
+        "xlim": [
+          0,
+          75
+        ],
+        "yscale": "log"
+      },
+      "series": [
+        {
+          "trace": "harmonics",
+          "x": 0,
+          "y": 1,
+          "label": "20 poles",
+          "scatter": true
+        },
+        {
+          "trace": "harmonics",
+          "x": 0,
+          "y": 4,
+          "label": "40 poles",
+          "scatter": true
+        },
+        {
+          "trace": "harmonics",
+          "x": 0,
+          "y": 5,
+          "label": "42 poles",
+          "scatter": true
+        }
+      ]
+    },
+    {
+      "axes": {
+        "xlabel": "Mechanical speed (rpm)",
+        "ylabel": "Force excitation frequency (Hz)"
+      },
+      "series": [
+        {
+          "trace": "campbell",
+          "x": 0,
+          "y": 1,
+          "label": "M1 r = ±4, low time order"
+        },
+        {
+          "trace": "campbell",
+          "x": 0,
+          "y": 2,
+          "label": "M1 r = ±4, higher time order"
+        },
+        {
+          "trace": "campbell",
+          "x": 0,
+          "y": 3,
+          "label": "M1 r = ±8, higher time order"
+        },
+        {
+          "trace": "campbell",
+          "x": 0,
+          "y": 4,
+          "label": "M1 rotor mode 4"
+        },
+        {
+          "trace": "campbell",
+          "x": 0,
+          "y": 5,
+          "label": "M1 rotor mode 8"
+        }
+      ]
+    }
+  ]
+}

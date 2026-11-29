@@ -1,0 +1,51 @@
+{
+  "title": "LCL gain and sampled-pole limits",
+  "doi": "10.1109/tpel.2017.2784685",
+  "panels": [
+    {
+      "axes": {
+        "xlabel": "Resonance / sampling frequency",
+        "ylabel": "Proportional gain limit (Ω)"
+      },
+      "series": [
+        {
+          "trace": "p_gain_limit_ohm",
+          "label": "No PCC feedforward",
+          "x_trace": "resonance_ratio"
+        }
+      ],
+      "horizontal": [
+        0
+      ],
+      "vertical": [
+        0.16666666666666666
+      ]
+    },
+    {
+      "axes": {
+        "xlabel": "Grid inductance (mH)",
+        "ylabel": "Maximum pole modulus"
+      },
+      "series": [
+        {
+          "trace": "I_rho_0",
+          "label": "No feedforward",
+          "x_trace": "grid_inductance_h",
+          "x_multiplier": 1000
+        },
+        {
+          "trace": "I_rho_1",
+          "label": "With feedforward",
+          "x_trace": "grid_inductance_h",
+          "x_multiplier": 1000
+        }
+      ],
+      "horizontal": [
+        1
+      ],
+      "vertical": [
+        1.5
+      ]
+    }
+  ]
+}

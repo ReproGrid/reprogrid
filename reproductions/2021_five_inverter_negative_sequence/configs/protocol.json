@@ -1,0 +1,179 @@
+{
+  "doi": "10.1109/TPEL.2020.3039337",
+  "source": {
+    "f_hz": 60,
+    "grid_r": 0.5,
+    "grid_l": 0.002,
+    "load_r": 24,
+    "design_load_l": 0.03,
+    "design_load_c": 2.2e-05,
+    "sogi_xi": 0.78,
+    "kv": [
+      1.2,
+      1.8
+    ],
+    "k_alt": [
+      2,
+      0
+    ],
+    "kc": 0.8,
+    "grid_abc_rms": [
+      110,
+      105,
+      100
+    ],
+    "experiment_negative_grid_peak_v": 5,
+    "inverters": 5,
+    "three_phase_va": 3300,
+    "first_on_s": 5,
+    "interval_s": 10
+  },
+  "study": {
+    "dt": 0.02,
+    "end_s": 60,
+    "monitor_bias_peak_v": [
+      -0.005,
+      -0.0025,
+      0,
+      0.0025,
+      0.005
+    ],
+    "grid_r_scales": [
+      0.5,
+      1,
+      2
+    ],
+    "grid_l_scales": [
+      0.5,
+      1,
+      2
+    ]
+  },
+  "assumptions": {
+    "design": "Keep original Fig. 4 PCC, transformer and feeder structure. Because perfect controlled current ports are assumed, the currents through the transformer and feeder branches enter PCC independently of their series impedances. Original RLC design and the resistive 24 ohm experiment are calculated separately.",
+    "sampling": "Run continuous resonant controller (9) and SOGI (16), exact ZOH state transitions in the -60 Hz frame. Hardware communication at 10 Hz, asymmetric branch parasitics and switching current loops were not supplied. A deterministic receiver bias is an extra stress test, not measurement fitting.",
+    "source_voltage": "Use measured 5 V peak negative-sequence amplitude for control-loop replay. Independently calculate Fortescue components from the source's 110/105/100 V RMS magnitudes assuming 120 degree phase separation. Original source phase settings are unreported."
+  },
+  "figures": [
+    {
+      "name": "negative_sequence_sharing.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "PCC negative-sequence peak voltage (V)"
+          },
+          "series": [
+            {
+              "trace": "single",
+              "x": 0,
+              "y": 1,
+              "label": "Single inverter, design Kv"
+            },
+            {
+              "trace": "alternate",
+              "x": 0,
+              "y": 1,
+              "label": "Single inverter, alternate Kv"
+            },
+            {
+              "trace": "shared",
+              "x": 0,
+              "y": 1,
+              "label": "Five sequentially enabled"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Negative-sequence current magnitude (A peak)"
+          },
+          "series": [
+            {
+              "trace": "shared",
+              "x": 0,
+              "y": 2,
+              "label": "Inverter 1"
+            },
+            {
+              "trace": "shared",
+              "x": 0,
+              "y": 3,
+              "label": "Inverter 2"
+            },
+            {
+              "trace": "shared",
+              "x": 0,
+              "y": 6,
+              "label": "Inverter 5"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Current mismatch (A peak)"
+          },
+          "series": [
+            {
+              "trace": "shared",
+              "x": 0,
+              "y": 7,
+              "label": "Shared, exact voltage"
+            },
+            {
+              "trace": "biased",
+              "x": 0,
+              "y": 7,
+              "label": "Shared, receiver bias"
+            },
+            {
+              "trace": "open",
+              "x": 0,
+              "y": 7,
+              "label": "Sharing disabled, same bias"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Real pole (1/s)",
+            "ylabel": "Imaginary pole (rad/s)",
+            "xlim": [
+              -14,
+              2
+            ],
+            "ylim": [
+              -385,
+              -369
+            ]
+          },
+          "vertical": [
+            0
+          ],
+          "series": [
+            {
+              "trace": "pole_candidates",
+              "x": 0,
+              "y": 1,
+              "label": "Exact RLC root near carrier",
+              "scatter": true
+            },
+            {
+              "trace": "pole_candidates",
+              "x": 2,
+              "y": 3,
+              "label": "Article's RL approximation",
+              "scatter": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

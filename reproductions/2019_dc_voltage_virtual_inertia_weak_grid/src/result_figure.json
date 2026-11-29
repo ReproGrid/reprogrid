@@ -1,0 +1,63 @@
+{
+  "title": "Virtual inertia and weak-grid stability",
+  "doi": "10.1109/tpel.2018.2885513",
+  "panels": [
+    {
+      "axes": {
+        "xlabel": "Frequency (Hz)",
+        "ylabel": "Loop gain (dB)",
+        "xscale": "log",
+        "xlim": [
+          10,
+          10000
+        ]
+      },
+      "horizontal": [
+        0
+      ],
+      "series": [
+        {
+          "trace": "bode",
+          "x": 0,
+          "y": 1,
+          "label": "No inertia"
+        },
+        {
+          "trace": "bode",
+          "x": 0,
+          "y": 2,
+          "label": "Conventional"
+        },
+        {
+          "trace": "bode",
+          "x": 0,
+          "y": 3,
+          "label": "Compensated"
+        }
+      ]
+    },
+    {
+      "axes": {
+        "xlabel": "Grid inductance (mH)",
+        "ylabel": "Rightmost pole (1/s)"
+      },
+      "horizontal": [
+        0
+      ],
+      "series": [
+        {
+          "trace": "l_sweep",
+          "x": 0,
+          "y": 1,
+          "label": "Conventional"
+        },
+        {
+          "trace": "l_sweep",
+          "x": 0,
+          "y": 2,
+          "label": "Modified"
+        }
+      ]
+    }
+  ]
+}
