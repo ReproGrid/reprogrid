@@ -1,0 +1,720 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "ASD diode front end · LC DC link · magnitude3 grid",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 55,
+      "y": 85,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "VG0",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 70,
+      "y": 180,
+      "rotate": 0,
+      "params": {
+        "amp": 296.56058402963805,
+        "f": 50,
+        "phase": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LG0",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 210,
+      "y": 180,
+      "rotate": 0,
+      "params": {
+        "l": 0.0001,
+        "r": 0.05,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "DP0",
+      "kind": "diode",
+      "model": "diode@1.0.0",
+      "x": 365,
+      "y": 153,
+      "rotate": 0,
+      "params": {
+        "ron": 0.001,
+        "roff": 100000000,
+        "vf": 0.8
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DN0",
+      "kind": "diode",
+      "model": "diode@1.0.0",
+      "x": 365,
+      "y": 207,
+      "rotate": 0,
+      "params": {
+        "ron": 0.001,
+        "roff": 100000000,
+        "vf": 0.8
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "VG1",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 70,
+      "y": 285,
+      "rotate": 0,
+      "params": {
+        "amp": 325.2691193458119,
+        "f": 50,
+        "phase": -120
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LG1",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 210,
+      "y": 285,
+      "rotate": 0,
+      "params": {
+        "l": 0.0001,
+        "r": 0.05,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "DP1",
+      "kind": "diode",
+      "model": "diode@1.0.0",
+      "x": 365,
+      "y": 258,
+      "rotate": 0,
+      "params": {
+        "ron": 0.001,
+        "roff": 100000000,
+        "vf": 0.8
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DN1",
+      "kind": "diode",
+      "model": "diode@1.0.0",
+      "x": 365,
+      "y": 312,
+      "rotate": 0,
+      "params": {
+        "ron": 0.001,
+        "roff": 100000000,
+        "vf": 0.8
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "VG2",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 70,
+      "y": 390,
+      "rotate": 0,
+      "params": {
+        "amp": 325.2691193458119,
+        "f": 50,
+        "phase": 120
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LG2",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 210,
+      "y": 390,
+      "rotate": 0,
+      "params": {
+        "l": 0.0001,
+        "r": 0.05,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "DP2",
+      "kind": "diode",
+      "model": "diode@1.0.0",
+      "x": 365,
+      "y": 363,
+      "rotate": 0,
+      "params": {
+        "ron": 0.001,
+        "roff": 100000000,
+        "vf": 0.8
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DN2",
+      "kind": "diode",
+      "model": "diode@1.0.0",
+      "x": 365,
+      "y": 417,
+      "rotate": 0,
+      "params": {
+        "ron": 0.001,
+        "roff": 100000000,
+        "vf": 0.8
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LPLUS",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 505,
+      "y": 145,
+      "rotate": 0,
+      "params": {
+        "l": 0.00125,
+        "r": 0.003,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "LMINUS",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 505,
+      "y": 435,
+      "rotate": 0,
+      "params": {
+        "l": 0.00125,
+        "r": 0.003,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "IC0",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 630,
+      "y": 180,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "CT0",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 630,
+      "y": 258,
+      "rotate": 90,
+      "params": {
+        "c": 0.00068,
+        "esr": 0.15,
+        "v0": 267.5
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "CB0",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 630,
+      "y": 380,
+      "rotate": 90,
+      "params": {
+        "c": 0.00068,
+        "esr": 0.15,
+        "v0": 267.5
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "IC1",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 775,
+      "y": 180,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "CT1",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 775,
+      "y": 258,
+      "rotate": 90,
+      "params": {
+        "c": 0.00068,
+        "esr": 0.15,
+        "v0": 267.5
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "CB1",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 775,
+      "y": 380,
+      "rotate": 90,
+      "params": {
+        "c": 0.00068,
+        "esr": 0.15,
+        "v0": 267.5
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "VBUS",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 820,
+      "y": 330,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "LEG0",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 945,
+      "y": 165,
+      "rotate": 0,
+      "params": {
+        "average": 0,
+        "ron": 0.001
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LEG1",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 945,
+      "y": 270,
+      "rotate": 0,
+      "params": {
+        "average": 0,
+        "ron": 0.001
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LEG2",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 945,
+      "y": 375,
+      "rotate": 0,
+      "params": {
+        "average": 0,
+        "ron": 0.001
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "IM",
+      "kind": "inductionMotor",
+      "model": "inductionMotor@1.0.0",
+      "x": 1120,
+      "y": 270,
+      "rotate": 0,
+      "params": {
+        "rs": 0.435,
+        "lls": 0.002,
+        "lm": 0.0693,
+        "rr": 0.816,
+        "llr": 0.002,
+        "pairs": 2,
+        "j": 0.02,
+        "b": 0,
+        "w0": 146.60765716752366,
+        "wound": 0,
+        "neutral": 0,
+        "angle": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DYNO",
+      "kind": "speedSource",
+      "model": "speedSource@1.0.0",
+      "x": 1290,
+      "y": 345,
+      "rotate": 0,
+      "params": {
+        "value": 146.60765716752366
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "FRAME",
+      "kind": "mechRef",
+      "model": "mechRef@1.0.0",
+      "x": 1410,
+      "y": 401,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "SHAFTW",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 740,
+      "y": 638,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "W"
+    },
+    {
+      "id": "MOD",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 905,
+      "y": 638,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "AMP",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1070,
+      "y": 638,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "DRIVE",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 830,
+      "y": 515,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000002,
+        "nin": 2,
+        "nout": 6
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=(t<Ts/2)?0:state[0]+0.0001*(in[1]*146.60765716752366-state[0]);\nstate[1]=5000-state[0];\nstate[2]=(t<Ts/2)?195:clamp(state[2]+Ts*0.22*state[1],85,315);\nstate[3]=clamp(state[2]+0.005*state[1],85,315);\nstate[4]=clamp(2*state[3]/clamp(in[0],300,800),0,0.98);\nstate[5]=fabs(2*(5000*t-floor(5000*t))-1);\nout[0]=(state[5]<0.5+0.5*state[4]*sin(314.1592653589793*t+0))?1:0;\nout[1]=(state[5]<0.5+0.5*state[4]*sin(314.1592653589793*t+-2.0943951023931953))?1:0;\nout[2]=(state[5]<0.5+0.5*state[4]*sin(314.1592653589793*t+-4.1887902047863905))?1:0;\nout[3]=in[1]*146.60765716752366;\nout[4]=state[4];\nout[5]=state[3];"
+    }
+  ],
+  "wires": [
+    {
+      "a": "VBUS.y",
+      "b": "DRIVE.u0",
+      "via": []
+    },
+    {
+      "a": "IM.torque",
+      "b": "DRIVE.u1",
+      "via": []
+    },
+    {
+      "a": "DRIVE.y0",
+      "b": "LEG0.g",
+      "via": []
+    },
+    {
+      "a": "DRIVE.y1",
+      "b": "LEG1.g",
+      "via": []
+    },
+    {
+      "a": "DRIVE.y2",
+      "b": "LEG2.g",
+      "via": []
+    },
+    {
+      "a": "DRIVE.y3",
+      "b": "SHAFTW.u",
+      "via": []
+    },
+    {
+      "a": "DRIVE.y4",
+      "b": "MOD.u",
+      "via": []
+    },
+    {
+      "a": "DRIVE.y5",
+      "b": "AMP.u",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "VG0.n",
+      "via": []
+    },
+    {
+      "a": "VG0.n",
+      "b": "VG1.n",
+      "via": []
+    },
+    {
+      "a": "VG1.n",
+      "b": "VG2.n",
+      "via": []
+    },
+    {
+      "a": "VG0.p",
+      "b": "LG0.p",
+      "via": []
+    },
+    {
+      "a": "LG0.n",
+      "b": "DP0.p",
+      "via": []
+    },
+    {
+      "a": "DP0.p",
+      "b": "DN0.n",
+      "via": []
+    },
+    {
+      "a": "DP0.n",
+      "b": "LPLUS.p",
+      "via": []
+    },
+    {
+      "a": "DP0.n",
+      "b": "DP1.n",
+      "via": []
+    },
+    {
+      "a": "DP1.n",
+      "b": "DP2.n",
+      "via": []
+    },
+    {
+      "a": "DN0.p",
+      "b": "DN1.p",
+      "via": []
+    },
+    {
+      "a": "DN1.p",
+      "b": "DN2.p",
+      "via": []
+    },
+    {
+      "a": "DN2.p",
+      "b": "LMINUS.n",
+      "via": []
+    },
+    {
+      "a": "VG1.p",
+      "b": "LG1.p",
+      "via": []
+    },
+    {
+      "a": "LG1.n",
+      "b": "DP1.p",
+      "via": []
+    },
+    {
+      "a": "DP1.p",
+      "b": "DN1.n",
+      "via": []
+    },
+    {
+      "a": "VG2.p",
+      "b": "LG2.p",
+      "via": []
+    },
+    {
+      "a": "LG2.n",
+      "b": "DP2.p",
+      "via": []
+    },
+    {
+      "a": "DP2.p",
+      "b": "DN2.n",
+      "via": []
+    },
+    {
+      "a": "LPLUS.n",
+      "b": "IC0.p",
+      "via": []
+    },
+    {
+      "a": "IC0.p",
+      "b": "IC1.p",
+      "via": []
+    },
+    {
+      "a": "IC1.p",
+      "b": "LEG0.p",
+      "via": []
+    },
+    {
+      "a": "LEG0.p",
+      "b": "LEG1.p",
+      "via": []
+    },
+    {
+      "a": "LEG1.p",
+      "b": "LEG2.p",
+      "via": []
+    },
+    {
+      "a": "LEG1.p",
+      "b": "VBUS.p",
+      "via": []
+    },
+    {
+      "a": "LMINUS.p",
+      "b": "CB0.n",
+      "via": []
+    },
+    {
+      "a": "CB0.n",
+      "b": "CB1.n",
+      "via": []
+    },
+    {
+      "a": "CB1.n",
+      "b": "VBUS.n",
+      "via": []
+    },
+    {
+      "a": "VBUS.n",
+      "b": "LEG2.b",
+      "via": []
+    },
+    {
+      "a": "LEG2.b",
+      "b": "LEG2.n",
+      "via": []
+    },
+    {
+      "a": "LEG2.b",
+      "b": "LEG1.n",
+      "via": []
+    },
+    {
+      "a": "LEG1.n",
+      "b": "LEG1.b",
+      "via": []
+    },
+    {
+      "a": "LEG1.b",
+      "b": "LEG0.n",
+      "via": []
+    },
+    {
+      "a": "LEG0.n",
+      "b": "LEG0.b",
+      "via": []
+    },
+    {
+      "a": "IC0.n",
+      "b": "CT0.p",
+      "via": []
+    },
+    {
+      "a": "CT0.n",
+      "b": "CB0.p",
+      "via": []
+    },
+    {
+      "a": "IC1.n",
+      "b": "CT1.p",
+      "via": []
+    },
+    {
+      "a": "CT1.n",
+      "b": "CB1.p",
+      "via": []
+    },
+    {
+      "a": "LEG0.a",
+      "b": "IM.a",
+      "via": []
+    },
+    {
+      "a": "LEG1.a",
+      "b": "IM.b",
+      "via": []
+    },
+    {
+      "a": "LEG2.a",
+      "b": "IM.c",
+      "via": []
+    },
+    {
+      "a": "IM.shaft",
+      "b": "DYNO.a",
+      "via": []
+    },
+    {
+      "a": "DYNO.b",
+      "b": "FRAME.g",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 0.000002,
+    "stop": 0.72,
+    "stride": 4,
+    "method": "be",
+    "align": false
+  },
+  "paper": null
+}

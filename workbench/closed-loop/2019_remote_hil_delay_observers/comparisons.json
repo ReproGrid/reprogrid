@@ -1,0 +1,251 @@
+{
+  "registered_physical_pole_gates": [
+    {
+      "source": "Sec. IV-C, zero-delay pole placement interpreted in physical coordinates",
+      "reference": -1.0,
+      "recomputed_real": -0.28395566804573463,
+      "recomputed_imaginary": 2.2530107388118927,
+      "tolerance_abs": 0.015,
+      "pass_original": false
+    },
+    {
+      "source": "Sec. IV-C, zero-delay pole placement interpreted in physical coordinates",
+      "reference": -1.01,
+      "recomputed_real": -0.28395566804573463,
+      "recomputed_imaginary": -2.2530107388118927,
+      "tolerance_abs": 0.015,
+      "pass_original": false
+    },
+    {
+      "source": "Sec. IV-C, zero-delay pole placement interpreted in physical coordinates",
+      "reference": -1.02,
+      "recomputed_real": -2.496044331954267,
+      "recomputed_imaginary": 1.2441907969819588,
+      "tolerance_abs": 0.015,
+      "pass_original": false
+    },
+    {
+      "source": "Sec. IV-C, zero-delay pole placement interpreted in physical coordinates",
+      "reference": -1.03,
+      "recomputed_real": -2.496044331954267,
+      "recomputed_imaginary": -1.2441907969819588,
+      "tolerance_abs": 0.015,
+      "pass_original": false
+    },
+    {
+      "source": "Sec. IV-C, four reported real poles",
+      "reference": true,
+      "recomputed": false,
+      "pass_original": false
+    }
+  ],
+  "source_figure_crosscheck": {
+    "source": "https://www.osti.gov/servlets/purl/1433472",
+    "equations": "Symmetry of Fig. 3 with Table I. No modal/gain tuning. For each step, v double-dot + v dot + v = common e and i = v dot. Both blue traces start at zero.",
+    "table1": {
+      "C1_F": 1,
+      "C2_F": 1,
+      "R_ohm": 0.5,
+      "L_H": 1,
+      "source_alpha_per_s": -1,
+      "source_eta": -1
+    },
+    "figure6": {
+      "digitized_steps": 30,
+      "amplitude_range_V": [
+        0.9036019234918775,
+        8.548852789165974
+      ]
+    },
+    "ideal_full_60s_panel_fit_RMS": {
+      "exact": {
+        "upper": {
+          "voltage": 0.0025038673115156647,
+          "current": 5.282477509493057
+        },
+        "lower": {
+          "voltage": 5.28195864982007,
+          "current": 0.0016498324104640572
+        }
+      },
+      "native": {
+        "upper": {
+          "voltage": 0.002420378752870425,
+          "current": 5.2824213975473535
+        },
+        "lower": {
+          "voltage": 5.2820225663091,
+          "current": 0.0014228248197547067
+        }
+      }
+    },
+    "t1_s": {
+      "exact_voltage_V": 2.053716375172973,
+      "exact_current_A": 3.219726584657616,
+      "source_upper_printed_i": 2.054349425725671,
+      "source_lower_printed_v": 3.2193272259779726
+    },
+    "vector_readback_scope": "Against the path coordinates of the accepted manuscript under both candidate assignments. Reversing the labels changes the quantities assigned to the paths, not their numeric scales.",
+    "raw_fidelity": {
+      "native_vs_exact_voltage_rms_V": 0.0002773980959564143,
+      "native_vs_exact_current_rms_A": 0.0003519908984506429,
+      "max_abs_line_A": 2.1181117067039385e-12
+    },
+    "source_first_plateau_V": 6.035019984998407,
+    "error_gain_observable_coordinates": [
+      4.06,
+      6.18,
+      4.18,
+      1.06
+    ],
+    "error_gain_physical_coordinates": [
+      15.509999999999998,
+      11.329999999999998,
+      6.18,
+      4.06
+    ],
+    "physical_poles": [
+      [
+        -0.28395566804573463,
+        2.2530107388118927
+      ],
+      [
+        -0.28395566804573463,
+        -2.2530107388118927
+      ],
+      [
+        -2.496044331954267,
+        1.2441907969819588
+      ],
+      [
+        -2.496044331954267,
+        -1.2441907969819588
+      ]
+    ],
+    "desired_poles": [
+      -1.0,
+      -1.01,
+      -1.02,
+      -1.03
+    ],
+    "target_polynomial": [
+      1.0,
+      4.06,
+      6.1811,
+      4.182206,
+      1.061106
+    ],
+    "physical_sum": -5.56,
+    "target_sum": -4.06,
+    "claimed_res_x4": 0.015,
+    "trace_check": "For the reported zero-delay injection, the four physical poles sum to -5.56/s (or [-5.565,-5.555] if the first gain was rounded). The reported four real locations sum to -4.06/s with the sum interval [-4.12,-4.00] under the four original tolerances. The integrator-chain characteristic coefficients are consistent with rounded target gains. This distinction depends on which matrix the placement statement applies to.",
+    "source_instruction": "No disclosure of delay-buffer history, randomizer seed, a dimensionally defined decay rate, or author implementation. Source gives 4 ms for rho in exp(-rho*delay). Hardware network excluded."
+  },
+  "observer_rms_window_s": [
+    30,
+    60
+  ],
+  "nominal_native": {
+    "project": "printed-200ms-rho0p004.peproj.json",
+    "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+    "sha256": "b903a338f70411a41147a7c38ecd83d457c8bfb63a1b43aef999b759b5d1a9cb",
+    "identical": true,
+    "trace_sha256": "57add91c458cdcf395e91af235f8eef7d080e3102434ffd0c25ef78b4709388c",
+    "half_trace_sha256": "b47e30adb7e3ca34fc127139dca34b24ccacea1603fc15d48243a67d7addcbde",
+    "observations": {
+      "raw_current_RMS_A": 0.33075361892639643,
+      "corrected_current_RMS_A": 0.002100309187447581,
+      "raw_voltage_RMS_V": 0.4105258367720066,
+      "corrected_voltage_RMS_V": 0.0026395110911276807,
+      "peak_sensor": 9.230627246514459,
+      "peak_observer_command": 8.530444062916219,
+      "sampled_command_limit_hits": 0
+    },
+    "halfStep": {
+      "raw_current_RMS_A": 0.33049532583049973,
+      "corrected_current_RMS_A": 0.001998624005997694,
+      "raw_voltage_RMS_V": 0.4102185290546391,
+      "corrected_voltage_RMS_V": 0.0025594658506814263,
+      "peak_sensor": 9.23016230453693,
+      "peak_observer_command": 8.530268125709354,
+      "sampled_command_limit_hits": 0
+    },
+    "delay_s": 0.2,
+    "rho_per_s": 0.004,
+    "gain_branch": "printed"
+  },
+  "observations_by_case": {
+    "printed-200ms-rho0p004": {
+      "raw_current_RMS_A": 0.33075361892639643,
+      "corrected_current_RMS_A": 0.002100309187447581,
+      "raw_voltage_RMS_V": 0.4105258367720066,
+      "corrected_voltage_RMS_V": 0.0026395110911276807,
+      "peak_sensor": 9.230627246514459,
+      "peak_observer_command": 8.530444062916219,
+      "sampled_command_limit_hits": 0
+    },
+    "printed-15ms-rho0p004": {
+      "raw_current_RMS_A": 0.02183657359717142,
+      "corrected_current_RMS_A": 0.0021969614642454037,
+      "raw_voltage_RMS_V": 0.027532788004811307,
+      "corrected_voltage_RMS_V": 0.0027646475091176403,
+      "peak_sensor": 8.57891456958358,
+      "peak_observer_command": 8.530643643495589,
+      "sampled_command_limit_hits": 0
+    },
+    "printed-500ms-rho0p004": {
+      "raw_current_RMS_A": 1.1383703038511543,
+      "corrected_current_RMS_A": 13.129233152622357,
+      "raw_voltage_RMS_V": 1.2979363005937794,
+      "corrected_voltage_RMS_V": 3.4990312833992077,
+      "peak_sensor": 28.139431653860058,
+      "peak_observer_command": 9.159533457178382e+28,
+      "sampled_command_limit_hits": 5800
+    },
+    "printed-100ms-rho0p004": {
+      "raw_current_RMS_A": 0.14600812707862243,
+      "corrected_current_RMS_A": 0.00215410615567912,
+      "raw_voltage_RMS_V": 0.18379413316735224,
+      "corrected_voltage_RMS_V": 0.0027097868077167585,
+      "peak_sensor": 8.866307442688186,
+      "peak_observer_command": 8.530571426525613,
+      "sampled_command_limit_hits": 0
+    },
+    "printed-200ms-rho4": {
+      "raw_current_RMS_A": 0.33075361892639643,
+      "corrected_current_RMS_A": 0.6232806590755466,
+      "raw_voltage_RMS_V": 0.4105258367720066,
+      "corrected_voltage_RMS_V": 0.07853111363577434,
+      "peak_sensor": 9.230627246514459,
+      "peak_observer_command": 10.452169134499657,
+      "sampled_command_limit_hits": 0
+    },
+    "printed-200ms-rho250": {
+      "raw_current_RMS_A": 0.33075361892639643,
+      "corrected_current_RMS_A": 0.003966097894018934,
+      "raw_voltage_RMS_V": 0.4105258367720066,
+      "corrected_voltage_RMS_V": 0.0029920954307134672,
+      "peak_sensor": 9.230627246514459,
+      "peak_observer_command": 8.534405280648048,
+      "sampled_command_limit_hits": 0
+    },
+    "placed-200ms-rho0p004": {
+      "raw_current_RMS_A": 0.33075361892639643,
+      "corrected_current_RMS_A": 0.002835180825203163,
+      "raw_voltage_RMS_V": 0.4105258367720066,
+      "corrected_voltage_RMS_V": 0.002845609414368013,
+      "peak_sensor": 9.230627246514459,
+      "peak_observer_command": 8.531790673489922,
+      "sampled_command_limit_hits": 0
+    },
+    "printed-300ms-rho0p004": {
+      "raw_current_RMS_A": 0.5575120654994873,
+      "corrected_current_RMS_A": 10.47281479667434,
+      "raw_voltage_RMS_V": 0.6726677995349386,
+      "corrected_voltage_RMS_V": 2.3572901764610497,
+      "peak_sensor": 21.91130415437651,
+      "peak_observer_command": 12162.352014264223,
+      "sampled_command_limit_hits": 4425
+    }
+  }
+}

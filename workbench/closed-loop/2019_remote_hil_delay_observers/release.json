@@ -1,0 +1,38 @@
+{
+  "id": "2019_remote_hil_delay_observers",
+  "doi": "10.1109/tie.2018.2821618",
+  "physical_power_circuit": true,
+  "feedback_controller": true,
+  "full_paper": false,
+  "conditions": "Accepted manuscript, Figs. 3, 4, 6 and 7, Table I and Eqs. (12), (34) and (35). Two 1 F capacitors, a 1 H / 0.5 Ω tie, both sources with α=η=−1, a common two-second input schedule, and a 200 ms one-way nominal delay. The ideal/uncut, raw-delayed, and observer-corrected circuits run on the same workbench grid.",
+  "scope_zh": "在作者接受稿的图 7 中，蓝色理想响应的上图标作电流，下图标作电压。按表 I 搭建未分割电路，并用独立解析解逐段计算图 6 的 30 个输入阶梯。按所印标签比对，60 s 的两路均方根差分别为 5.2825 和 5.2820 个纵轴单位。上图对应电压、下图对应电流时，均方根差分别为 0.0025 V 和 0.0016 A。两种工作台步长都支持后一种对应。",
+  "scope_en": "The accepted manuscript labels the upper blue ideal trace in Fig. 7 as current and the lower trace as voltage. We replayed all 30 Fig. 6 steps in the uncut Table I circuit and solved each step analytically. With the printed assignments the 60 s RMS distances are 5.2825 and 5.2820 in plot-axis units. Assigning voltage to the upper trace and current to the lower gives 0.0025 V and 0.0016 A. Both workbench integration grids favor this assignment.",
+  "gaps_zh": "在 200 ms 单程延迟、ρ=0.004/s 的独立实现中，30–60 s 电流误差从 0.331 A 降到 0.0021 A；取 4/s 时升到 0.623 A。原表把 ρ 写成 4 ms。若把四个报告极点解释为物理状态观测器的极点，五项登记对照均未通过；所印增益接近积分链的目标多项式系数。图中信号标签的发现不构成对补偿方法或 115 km 硬件试验的否定。",
+  "gaps_en": "At 200 ms one way and ρ=0.004/s, the independent observer reduces the 30–60 s physical current error from 0.331 A to 0.0021 A. With ρ=4/s that error rises to 0.623 A. Table I reports 4 ms. All five original comparisons fail under the physical observer pole interpretation. The printed gains instead closely match the target integrator-chain polynomial coefficients. The figure finding is limited to the signal labels. The 115 km hardware experiment remains outside the replay.",
+  "source": "https://www.osti.gov/servlets/purl/1433472",
+  "project_files": [
+    "printed-200ms-rho0p004/printed-200ms-rho0p004.peproj.json",
+    "placed-200ms-rho0p004/placed-200ms-rho0p004.peproj.json",
+    "printed-100ms-rho0p004/printed-100ms-rho0p004.peproj.json",
+    "printed-15ms-rho0p004/printed-15ms-rho0p004.peproj.json",
+    "printed-200ms-rho250/printed-200ms-rho250.peproj.json",
+    "printed-200ms-rho4/printed-200ms-rho4.peproj.json",
+    "printed-300ms-rho0p004/printed-300ms-rho0p004.peproj.json",
+    "printed-500ms-rho0p004/printed-500ms-rho0p004.peproj.json"
+  ],
+  "receipts": [
+    "printed-200ms-rho0p004/receipt.json",
+    "placed-200ms-rho0p004/receipt.json",
+    "printed-100ms-rho0p004/receipt.json",
+    "printed-15ms-rho0p004/receipt.json",
+    "printed-200ms-rho250/receipt.json",
+    "printed-200ms-rho4/receipt.json",
+    "printed-300ms-rho0p004/receipt.json",
+    "printed-500ms-rho0p004/receipt.json"
+  ],
+  "figure": "native.png",
+  "registered_pass": false,
+  "method_verified": false,
+  "verification_kind": "source_figure_crosscheck",
+  "proof_protocol": "remote_hil_figure7"
+}

@@ -1,0 +1,201 @@
+{
+  "doi": "10.1109/TSG.2017.2717869",
+  "source": "https://doi.org/10.1109/TSG.2017.2717869",
+  "Table_II_poles": [
+    [
+      -6.0,
+      181.0
+    ],
+    [
+      -30.0,
+      193.0
+    ],
+    [
+      6.5,
+      221.0
+    ],
+    [
+      -18.0,
+      99.0
+    ],
+    [
+      -44.0,
+      103.0
+    ],
+    [
+      -44.0,
+      103.0
+    ]
+  ],
+  "absolute_tolerances": [
+    1.5,
+    4
+  ],
+  "source_location": "Accepted manuscript pp. 7\u20138, Table II. The six pairs explicitly belong to the reduced closed-loop F6. Figs. 10\u201314 and 16\u201317 are experimental output powers. Fig. 15 compares full and reduced models. The previously deposited locator \u201cTable IV\u201d points to a nonexistent table; all original numeric targets and tolerances are retained.",
+  "Fig10_17": {
+    "phase_voltage_ref_pu": 1.0025,
+    "frequency_ref_pu": 1.0008,
+    "reported_initial_id_pu": 0.08,
+    "reported_initial_iq_pu": -0.04,
+    "voltage_step_pu": 0.01,
+    "frequency_step_pu": 0.001,
+    "grid_voltage_pu": 1
+  },
+  "sensitivity": {
+    "method": "Fit continuous Jacobian to the six reduced-model targets using one common pair of current-loop bandwidth scale and voltage-loop integral gain; bounds are 0.75\u20131.25 times stated crossover for conversion from crossover to PI and 600\u20131160 from source text. The current/voltage pair is selected only by this inverse calculation. Nearest oscillatory branch is used only for inverse sensitivity. This cannot validate the nominal six cases.",
+    "common": {
+      "current_bandwidth_scale": 1.1800881230606706,
+      "voltage_Ki": 693.9512610795675,
+      "tested_poles": [
+        [
+          -6.369008175994691,
+          200.40853576772275
+        ],
+        [
+          -32.87935576492756,
+          213.2949084107549
+        ],
+        [
+          6.910621963980066,
+          248.16105583876174
+        ],
+        [
+          -17.658438673111622,
+          102.05026360392833
+        ],
+        [
+          -37.507817383376306,
+          94.07863618034149
+        ],
+        [
+          -21.210955918998696,
+          94.21282128666101
+        ]
+      ],
+      "comparison_pass": [
+        [
+          true,
+          false
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ]
+      ]
+    },
+    "individually": [
+      {
+        "current_bandwidth_scale": 1.1719332409035077,
+        "voltage_Ki": 600.0000000000001,
+        "tested_poles": [
+          [
+            -5.812991498900743,
+            182.91739436447918
+          ]
+        ],
+        "comparison_pass": [
+          [
+            true,
+            true
+          ]
+        ]
+      },
+      {
+        "current_bandwidth_scale": 1.173437531127378,
+        "voltage_Ki": 600.0000000000001,
+        "tested_poles": [
+          [
+            -29.97105301161573,
+            193.8738077751395
+          ]
+        ],
+        "comparison_pass": [
+          [
+            true,
+            true
+          ]
+        ]
+      },
+      {
+        "current_bandwidth_scale": 1.161987170741883,
+        "voltage_Ki": 600.0000000000001,
+        "tested_poles": [
+          [
+            7.242298489109384,
+            226.15347961376253
+          ]
+        ],
+        "comparison_pass": [
+          [
+            true,
+            false
+          ]
+        ]
+      },
+      {
+        "current_bandwidth_scale": 1.2394945588735486,
+        "voltage_Ki": 663.4708960664306,
+        "tested_poles": [
+          [
+            -17.999999991535233,
+            99.00000000836313
+          ]
+        ],
+        "comparison_pass": [
+          [
+            true,
+            true
+          ]
+        ]
+      },
+      {
+        "current_bandwidth_scale": 1.178853159480926,
+        "voltage_Ki": 804.983205321912,
+        "tested_poles": [
+          [
+            -44.00000001878376,
+            103.00000016136055
+          ]
+        ],
+        "comparison_pass": [
+          [
+            true,
+            true
+          ]
+        ]
+      },
+      {
+        "current_bandwidth_scale": 1.2499999999999998,
+        "voltage_Ki": 1036.795861388295,
+        "tested_poles": [
+          [
+            -41.743357933686354,
+            116.3702281880621
+          ]
+        ],
+        "comparison_pass": [
+          [
+            false,
+            false
+          ]
+        ]
+      }
+    ]
+  }
+}

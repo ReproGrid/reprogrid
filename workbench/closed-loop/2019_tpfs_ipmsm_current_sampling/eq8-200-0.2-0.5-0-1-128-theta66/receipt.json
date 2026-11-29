@@ -1,0 +1,86 @@
+{
+  "project": "eq8-200-0.2-0.5-0-1-128-theta66.peproj.json",
+  "sha256": "ad8616dace440a254dff57c23e624e6d9069c67d2e43a3ae9cf16d5f351be87a",
+  "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+  "samples": 46081,
+  "signals": [
+    "IP.y",
+    "IN.y",
+    "Ia.y",
+    "Ib.y",
+    "Ic.y",
+    "AHAT.y",
+    "BHAT.y",
+    "CHAT.y",
+    "ID.y",
+    "IQ.y",
+    "SENSOR.y",
+    "SAMPLE1.y",
+    "SAMPLE2.y",
+    "TORQUE.y"
+  ],
+  "observations": {
+    "mode": "eq8",
+    "rpm": 200,
+    "flux": 0.2,
+    "split": 0.5,
+    "shift": 0,
+    "dead": 1,
+    "N": 128,
+    "stop": 0.36,
+    "mean_physical_and_estimated_THD_percent": [
+      14.130517204048546,
+      11.969456996880401,
+      14.302509223391766,
+      14.399870784871695,
+      12.072198185416402,
+      13.89054890129868
+    ],
+    "thd_harmonics": "2 through 40 divided by fundamental",
+    "complete_electrical_cycles": 3,
+    "estimate_rmse_A": [
+      0.08502306174757363,
+      0.16713523644120223,
+      0.10502107107269898
+    ],
+    "mean_estimated_iq_A": 5.855230779744863,
+    "mean_torque_Nm": 5.292740953131905
+  },
+  "halfStep": {
+    "mode": "eq8",
+    "rpm": 200,
+    "flux": 0.2,
+    "split": 0.5,
+    "shift": 0,
+    "dead": 1,
+    "N": 128,
+    "stop": 0.36,
+    "mean_physical_and_estimated_THD_percent": [
+      14.112425819313506,
+      12.003666273234705,
+      14.325996341547755,
+      14.380403270926791,
+      12.101187669257136,
+      13.907335522801212
+    ],
+    "thd_harmonics": "2 through 40 divided by fundamental",
+    "complete_electrical_cycles": 3,
+    "estimate_rmse_A": [
+      0.08515607196727586,
+      0.16717507887314634,
+      0.10496316802062557
+    ],
+    "mean_estimated_iq_A": 5.8552988381078395,
+    "mean_torque_Nm": 5.293069084322561
+  },
+  "identical": true,
+  "trace_sha256": "3609e1071539d48a15b21c6d020beaba343f28dac6a43e4f4b36df418d19bed6",
+  "half_trace_sha256": "3d532abb406d578693bc51d055ef58368756673954ca7a857f88a2bf31cc0892",
+  "half_samples": 46081,
+  "parts": 29,
+  "wires": 42,
+  "classification": "Physical split-bus four-switch IPMSM. The current controller receives the same two samples from the differential DC-rail sensor as in Fig. 1 and Fig. 3.",
+  "references": [
+    "Table I, Figs. 1–4, Eqs. (1), (2), (8), (9). 200 rpm is reported for Fig. 4 only."
+  ]
+}

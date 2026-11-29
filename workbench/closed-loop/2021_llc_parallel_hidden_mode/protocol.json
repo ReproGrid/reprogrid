@@ -1,0 +1,74 @@
+{
+  "id": "2021_llc_parallel_hidden_mode",
+  "doi": "10.1109/TPEL.2020.3040621",
+  "source": "https://www.osti.gov/servlets/purl/2458196",
+  "source_version": "OSTI public author manuscript, 12 PDF pages",
+  "source_sha256": "1202a2da3307919761aa806eb9ce1107f477d2b7494cb0cd07829711c056adb5",
+  "verification_kind": "method_counterexample",
+  "proof_protocol": "llc_local_impedance_roots",
+  "method_verified": true,
+  "source_anchors": {
+    "tank": "Fig. 1 and Table I, pp. 1 and 4",
+    "controller": "Figs. 3 and 4, p. 2; Eqs. (21)–(24), pp. 5–6",
+    "FHA_and_terminal_transfers": "Eqs. (1)–(4), pp. 2–3",
+    "interconnection": "Fig. 5 and Eqs. (15)–(20), p. 4",
+    "claim": "Sec. IV-B immediately after Eq. (20), bottom of p. 4 and top of p. 5",
+    "registered_cases": "Fig. 7, charge gain 1, and Fig. 8, frequency gain 10, p. 5"
+  },
+  "published_parameters": {
+    "vin": 270,
+    "vo": 56,
+    "power_per_module_w": 1000,
+    "n": 5,
+    "cf_f": 6e-05,
+    "esr_ohm": 0.002,
+    "modules": [
+      {
+        "lr_h": 2.29e-05,
+        "lm_h": 0.0001058,
+        "cr_f": 2.59e-08,
+        "rc_ohm": 0.01,
+        "lc_h": 1.2e-06
+      },
+      {
+        "lr_h": 2.31e-05,
+        "lm_h": 0.0001057,
+        "cr_f": 2.74e-08,
+        "rc_ohm": 0.012,
+        "lc_h": 1.4e-06
+      }
+    ]
+  },
+  "registered_targets": [
+    {
+      "metric": "charge_roots 网络 RHP 根的目标振荡频率",
+      "source": {
+        "pdf_page": 5,
+        "location": "Figs. 7–8",
+        "readout": "原文报告隐藏模式；复算选同频带核对相应分支"
+      },
+      "source_value": 15.0,
+      "unit": "kHz",
+      "tolerance_abs": 0.4
+    },
+    {
+      "metric": "freq_roots 网络 RHP 根的目标振荡频率",
+      "source": {
+        "pdf_page": 5,
+        "location": "Figs. 7–8",
+        "readout": "原文报告隐藏模式；复算选同频带核对相应分支"
+      },
+      "source_value": 3.8,
+      "unit": "kHz",
+      "tolerance_abs": 0.4
+    }
+  ],
+  "command": "python3 theorem_check.py --check",
+  "source_condition": "Sec. IV-B constant-current common load, no incremental load disturbance. Numerical example uses half of total nominal current and k_v=2 inside the Fig. 8 gain sweep.",
+  "choices": {
+    "port": "Le=Lr as in the near-resonance discussion. Differentiate Eq. (1) at constant load to fix the DC scaling of Eq. (2). Use the complete Eq. (2) and Eq. (4) for dynamics.",
+    "hardware": "Two independent 270 V full bridges, unequal Lr/Cr/Lm and cables, ideal 5:1 transformers, four diodes each, output capacitor ESR 2 mΩ, independent 0.1 mΩ conducting-device approximation. Switch loss, deadtime, DSP and magnetic nonlinearity not reported.",
+    "experiment": "Constant load 125/7 A. The native circuits settle at low gain for 6 ms before changing gain. Apply 0.05 V to only reference 1 for 10 µs at 6.05 ms. All controller clocks stay at 10 ns for both 10 and 5 ns electrical steps. The charge comparator and the oscillator are digital realizations of Figs. 3 and 4. Charge threshold and switching frequency have independent protective limits."
+  },
+  "misconduct_inference": false
+}

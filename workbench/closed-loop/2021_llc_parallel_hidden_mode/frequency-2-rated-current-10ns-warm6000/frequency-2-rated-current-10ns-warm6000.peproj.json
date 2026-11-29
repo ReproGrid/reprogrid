@@ -1,0 +1,809 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "Parallel tank converters · frequency control · gain 2",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 55,
+      "y": 85,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "VIN",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 75,
+      "y": 135,
+      "rotate": 90,
+      "params": {
+        "v": 270
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LOAD",
+      "kind": "current",
+      "model": "current@1.0.0",
+      "x": 1245,
+      "y": 540,
+      "rotate": 0,
+      "params": {
+        "i": 17.857142857142858
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BUS",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 1210,
+      "y": 260,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "BR0",
+      "kind": "bipolarBridge",
+      "model": "bipolarBridge@1.0.0",
+      "x": 215,
+      "y": 230,
+      "rotate": 0,
+      "params": {
+        "ratio": 1,
+        "ron": 0.0001
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LR0",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 356,
+      "y": 230,
+      "rotate": 0,
+      "params": {
+        "l": 0.0000229,
+        "r": 0,
+        "i0": -2.5560949359973963
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "CR0",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 495,
+      "y": 230,
+      "rotate": 0,
+      "params": {
+        "c": 2.59e-8,
+        "esr": 0,
+        "v0": -69.05753820875071
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "LM0",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 640,
+      "y": 310,
+      "rotate": 90,
+      "params": {
+        "l": 0.0001058,
+        "r": 0,
+        "i0": -2.5560949359973963
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "TX0",
+      "kind": "idealTx",
+      "model": "idealTx@1.0.0",
+      "x": 727,
+      "y": 230,
+      "rotate": 0,
+      "params": {
+        "ratio": 5
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DH10",
+      "kind": "diode",
+      "model": "diode@1.0.0",
+      "x": 871,
+      "y": 202,
+      "rotate": 0,
+      "params": {
+        "ron": 0.0001,
+        "roff": 1000000000,
+        "vf": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DL10",
+      "kind": "diode",
+      "model": "diode@1.0.0",
+      "x": 871,
+      "y": 287,
+      "rotate": 0,
+      "params": {
+        "ron": 0.0001,
+        "roff": 1000000000,
+        "vf": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DH20",
+      "kind": "diode",
+      "model": "diode@1.0.0",
+      "x": 936,
+      "y": 202,
+      "rotate": 0,
+      "params": {
+        "ron": 0.0001,
+        "roff": 1000000000,
+        "vf": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DL20",
+      "kind": "diode",
+      "model": "diode@1.0.0",
+      "x": 936,
+      "y": 287,
+      "rotate": 0,
+      "params": {
+        "ron": 0.0001,
+        "roff": 1000000000,
+        "vf": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "VF0",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 975,
+      "y": 282,
+      "rotate": 90,
+      "params": {
+        "c": 0.00006,
+        "esr": 0.002,
+        "v0": 51.535714285714285
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "CABLE0",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1097,
+      "y": 230,
+      "rotate": 0,
+      "params": {
+        "l": 0.0000012,
+        "r": 0.01,
+        "i0": 8.928571428571429
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "CMD0",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 310,
+      "y": 450,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": ""
+    },
+    {
+      "id": "GATE0",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 470,
+      "y": 450,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "FILTERI0",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 630,
+      "y": 450,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "ERR0",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 790,
+      "y": 450,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "CONTROL0",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 410,
+      "y": 365,
+      "rotate": 0,
+      "params": {
+        "ts": 1e-8,
+        "nin": 3,
+        "nout": 5
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=(t<Ts/2)?51.535714285714285:state[0]+0.0015687681947290644*(in[0]-state[0]);\nstate[1]=(t<Ts/2)?51.535714285714285:state[1]+0.0009295676840282985*(state[0]-state[1]);\nstate[2]=(t<Ts/2)?8.928571428571429:state[2]+0.0011293617904148956*(in[1]-state[2]);\nstate[3]=(t<Ts/2)?8.928571428571429:state[3]+0.0003099519549647489*(state[2]-state[3]);\nstate[4]=56-state[1]-0.5*state[3]+((t>=0.00605 && t<0.00606)?0.05:0);\nstate[5]=(t<0.006)?1:2;\nstate[6]=state[6]+Ts*state[5]*state[4];\nstate[9]=state[9]+Ts*(state[4]-2.3e-6*state[9]-state[10])/2.6e-12;\nstate[10]=state[10]+Ts*state[9];\nstate[7]=clamp(238207.628314-7500000*state[6]-state[5]*(0.0054505*state[9]+87.75*state[10]),90000,380000);\nstate[11]=state[11]+Ts*state[7];\nstate[8]=(state[11]-floor(state[11])<0.5)?1:0;\nout[0]=state[8];\nout[1]=state[7];\nout[2]=state[8];\nout[3]=state[3];\nout[4]=state[4];"
+    },
+    {
+      "id": "BR1",
+      "kind": "bipolarBridge",
+      "model": "bipolarBridge@1.0.0",
+      "x": 215,
+      "y": 615,
+      "rotate": 0,
+      "params": {
+        "ratio": 1,
+        "ron": 0.0001
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LR1",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 356,
+      "y": 615,
+      "rotate": 0,
+      "params": {
+        "l": 0.0000231,
+        "r": 0,
+        "i0": -2.645718927905178
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "CR1",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 495,
+      "y": 615,
+      "rotate": 0,
+      "params": {
+        "c": 2.74e-8,
+        "esr": 0,
+        "v0": -67.5019529118819
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "LM1",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 640,
+      "y": 695,
+      "rotate": 90,
+      "params": {
+        "l": 0.0001057,
+        "r": 0,
+        "i0": -2.645718927905178
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "TX1",
+      "kind": "idealTx",
+      "model": "idealTx@1.0.0",
+      "x": 727,
+      "y": 615,
+      "rotate": 0,
+      "params": {
+        "ratio": 5
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DH11",
+      "kind": "diode",
+      "model": "diode@1.0.0",
+      "x": 871,
+      "y": 587,
+      "rotate": 0,
+      "params": {
+        "ron": 0.0001,
+        "roff": 1000000000,
+        "vf": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DL11",
+      "kind": "diode",
+      "model": "diode@1.0.0",
+      "x": 871,
+      "y": 672,
+      "rotate": 0,
+      "params": {
+        "ron": 0.0001,
+        "roff": 1000000000,
+        "vf": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DH21",
+      "kind": "diode",
+      "model": "diode@1.0.0",
+      "x": 936,
+      "y": 587,
+      "rotate": 0,
+      "params": {
+        "ron": 0.0001,
+        "roff": 1000000000,
+        "vf": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DL21",
+      "kind": "diode",
+      "model": "diode@1.0.0",
+      "x": 936,
+      "y": 672,
+      "rotate": 0,
+      "params": {
+        "ron": 0.0001,
+        "roff": 1000000000,
+        "vf": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "VF1",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 975,
+      "y": 667,
+      "rotate": 90,
+      "params": {
+        "c": 0.00006,
+        "esr": 0.002,
+        "v0": 51.535714285714285
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "CABLE1",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1097,
+      "y": 615,
+      "rotate": 0,
+      "params": {
+        "l": 0.0000014,
+        "r": 0.012,
+        "i0": 8.928571428571429
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "CMD1",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 310,
+      "y": 835,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": ""
+    },
+    {
+      "id": "GATE1",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 470,
+      "y": 835,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "FILTERI1",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 630,
+      "y": 835,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "ERR1",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 790,
+      "y": 835,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "CONTROL1",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 410,
+      "y": 750,
+      "rotate": 0,
+      "params": {
+        "ts": 1e-8,
+        "nin": 3,
+        "nout": 5
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=(t<Ts/2)?51.535714285714285:state[0]+0.0015687681947290644*(in[0]-state[0]);\nstate[1]=(t<Ts/2)?51.535714285714285:state[1]+0.0009295676840282985*(state[0]-state[1]);\nstate[2]=(t<Ts/2)?8.928571428571429:state[2]+0.0011293617904148956*(in[1]-state[2]);\nstate[3]=(t<Ts/2)?8.928571428571429:state[3]+0.0003099519549647489*(state[2]-state[3]);\nstate[4]=56-state[1]-0.5*state[3];\nstate[5]=(t<0.006)?1:2;\nstate[6]=state[6]+Ts*state[5]*state[4];\nstate[9]=state[9]+Ts*(state[4]-2.3e-6*state[9]-state[10])/2.6e-12;\nstate[10]=state[10]+Ts*state[9];\nstate[7]=clamp(230356.04904-7500000*state[6]-state[5]*(0.0054505*state[9]+87.75*state[10]),90000,380000);\nstate[11]=state[11]+Ts*state[7];\nstate[8]=(state[11]-floor(state[11])<0.5)?1:0;\nout[0]=state[8];\nout[1]=state[7];\nout[2]=state[8];\nout[3]=state[3];\nout[4]=state[4];"
+    }
+  ],
+  "wires": [
+    {
+      "a": "VF0.y",
+      "b": "CONTROL0.u0",
+      "via": []
+    },
+    {
+      "a": "CABLE0.y",
+      "b": "CONTROL0.u1",
+      "via": []
+    },
+    {
+      "a": "CR0.y",
+      "b": "CONTROL0.u2",
+      "via": []
+    },
+    {
+      "a": "CONTROL0.y0",
+      "b": "BR0.g",
+      "via": []
+    },
+    {
+      "a": "CONTROL0.y1",
+      "b": "CMD0.u",
+      "via": []
+    },
+    {
+      "a": "CONTROL0.y2",
+      "b": "GATE0.u",
+      "via": []
+    },
+    {
+      "a": "CONTROL0.y3",
+      "b": "FILTERI0.u",
+      "via": []
+    },
+    {
+      "a": "CONTROL0.y4",
+      "b": "ERR0.u",
+      "via": []
+    },
+    {
+      "a": "VF1.y",
+      "b": "CONTROL1.u0",
+      "via": []
+    },
+    {
+      "a": "CABLE1.y",
+      "b": "CONTROL1.u1",
+      "via": []
+    },
+    {
+      "a": "CR1.y",
+      "b": "CONTROL1.u2",
+      "via": []
+    },
+    {
+      "a": "CONTROL1.y0",
+      "b": "BR1.g",
+      "via": []
+    },
+    {
+      "a": "CONTROL1.y1",
+      "b": "CMD1.u",
+      "via": []
+    },
+    {
+      "a": "CONTROL1.y2",
+      "b": "GATE1.u",
+      "via": []
+    },
+    {
+      "a": "CONTROL1.y3",
+      "b": "FILTERI1.u",
+      "via": []
+    },
+    {
+      "a": "CONTROL1.y4",
+      "b": "ERR1.u",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "VIN.n",
+      "via": []
+    },
+    {
+      "a": "VIN.n",
+      "b": "BR0.b",
+      "via": []
+    },
+    {
+      "a": "BR0.b",
+      "b": "BR0.n",
+      "via": []
+    },
+    {
+      "a": "BR0.b",
+      "b": "BR1.b",
+      "via": []
+    },
+    {
+      "a": "BR1.b",
+      "b": "BR1.n",
+      "via": []
+    },
+    {
+      "a": "BR0.n",
+      "b": "TX0.n1",
+      "via": []
+    },
+    {
+      "a": "TX0.n1",
+      "b": "LM0.n",
+      "via": []
+    },
+    {
+      "a": "TX0.n1",
+      "b": "DL10.p",
+      "via": []
+    },
+    {
+      "a": "DL10.p",
+      "b": "DL20.p",
+      "via": []
+    },
+    {
+      "a": "DL20.p",
+      "b": "VF0.n",
+      "via": []
+    },
+    {
+      "a": "LM0.n",
+      "b": "TX1.n1",
+      "via": []
+    },
+    {
+      "a": "TX1.n1",
+      "b": "LM1.n",
+      "via": []
+    },
+    {
+      "a": "TX1.n1",
+      "b": "DL11.p",
+      "via": []
+    },
+    {
+      "a": "DL11.p",
+      "b": "DL21.p",
+      "via": []
+    },
+    {
+      "a": "DL21.p",
+      "b": "VF1.n",
+      "via": []
+    },
+    {
+      "a": "VF0.n",
+      "b": "BUS.n",
+      "via": []
+    },
+    {
+      "a": "BUS.n",
+      "b": "LOAD.n",
+      "via": []
+    },
+    {
+      "a": "VIN.p",
+      "b": "BR0.p",
+      "via": []
+    },
+    {
+      "a": "BR0.p",
+      "b": "BR1.p",
+      "via": []
+    },
+    {
+      "a": "LOAD.p",
+      "b": "CABLE1.n",
+      "via": []
+    },
+    {
+      "a": "LOAD.p",
+      "b": "BUS.p",
+      "via": []
+    },
+    {
+      "a": "BUS.p",
+      "b": "CABLE0.n",
+      "via": []
+    },
+    {
+      "a": "BR0.a",
+      "b": "LR0.p",
+      "via": []
+    },
+    {
+      "a": "LR0.n",
+      "b": "CR0.p",
+      "via": []
+    },
+    {
+      "a": "CR0.n",
+      "b": "LM0.p",
+      "via": []
+    },
+    {
+      "a": "LM0.p",
+      "b": "TX0.p1",
+      "via": []
+    },
+    {
+      "a": "TX0.p2",
+      "b": "DH10.p",
+      "via": []
+    },
+    {
+      "a": "DH10.p",
+      "b": "DL10.n",
+      "via": []
+    },
+    {
+      "a": "TX0.n2",
+      "b": "DH20.p",
+      "via": []
+    },
+    {
+      "a": "DH20.p",
+      "b": "DL20.n",
+      "via": []
+    },
+    {
+      "a": "DH10.n",
+      "b": "DH20.n",
+      "via": []
+    },
+    {
+      "a": "DH20.n",
+      "b": "VF0.p",
+      "via": []
+    },
+    {
+      "a": "VF0.p",
+      "b": "CABLE0.p",
+      "via": []
+    },
+    {
+      "a": "BR1.a",
+      "b": "LR1.p",
+      "via": []
+    },
+    {
+      "a": "LR1.n",
+      "b": "CR1.p",
+      "via": []
+    },
+    {
+      "a": "CR1.n",
+      "b": "LM1.p",
+      "via": []
+    },
+    {
+      "a": "LM1.p",
+      "b": "TX1.p1",
+      "via": []
+    },
+    {
+      "a": "TX1.p2",
+      "b": "DH11.p",
+      "via": []
+    },
+    {
+      "a": "DH11.p",
+      "b": "DL11.n",
+      "via": []
+    },
+    {
+      "a": "TX1.n2",
+      "b": "DH21.p",
+      "via": []
+    },
+    {
+      "a": "DH21.p",
+      "b": "DL21.n",
+      "via": []
+    },
+    {
+      "a": "DH11.n",
+      "b": "DH21.n",
+      "via": []
+    },
+    {
+      "a": "DH21.n",
+      "b": "VF1.p",
+      "via": []
+    },
+    {
+      "a": "VF1.p",
+      "b": "CABLE1.p",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 1e-8,
+    "stop": 0.009000000000000001,
+    "stride": 10,
+    "method": "be",
+    "align": false
+  },
+  "paper": null
+}

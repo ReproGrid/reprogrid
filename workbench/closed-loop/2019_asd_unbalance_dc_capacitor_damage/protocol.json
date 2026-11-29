@@ -1,0 +1,284 @@
+{
+  "id": "2019_asd_unbalance_dc_capacitor_damage",
+  "doi": "10.1109/TPEL.2018.2863701",
+  "source": "https://vbn.aau.dk/ws/files/288373282/ASD.pdf",
+  "source_version": "Aalborg University public author manuscript, 16 PDF pages",
+  "author_manuscript_sha256": "1a3d5f65dda7e3c215862c2887a4e95ea3cb28d69cc3d9e9c79cf7f10f230d44",
+  "verification_kind": "method_counterexample",
+  "proof_protocol": "capacitor_damage_temperature_inverse",
+  "source_anchors": {
+    "hardware": "Table I and Fig. 1, PDF p. 4",
+    "voltage_phasors": "Table II, PDF p. 5",
+    "reference_life": "Eq. (4), PDF p. 5",
+    "damage": "Eqs. (5)–(7), PDF pp. 6–7",
+    "inverse": "Fig. 4 and Eq. (10), PDF p. 7",
+    "thermography": "Fig. 10(a–c), PDF p. 10"
+  },
+  "electrical_source_values": {
+    "phase_RMS_V": 230,
+    "grid_Hz": 50,
+    "dc_reference_V": 535,
+    "ambient_C": 45,
+    "each_dc_choke_H": 0.00125,
+    "phase_a_amplitude_RMS_V": [
+      209.7,
+      196.7,
+      165.5
+    ],
+    "phase_c_angles_deg": [
+      125.2,
+      128.6,
+      102.9
+    ],
+    "loads_kW": [
+      1,
+      3,
+      5
+    ],
+    "switching_Hz": 5000,
+    "doubling_temperature_C": 10,
+    "filters": {
+      "conventional": {
+        "equiv_C_F": 0.00068,
+        "ESR_bank_ohm_100Hz": 0.15,
+        "voltage_series_count": 2,
+        "parts": 4,
+        "series_chokes": 2,
+        "Rth_C_W": 6,
+        "rated_V": 450,
+        "L0_h": 5000,
+        "T0_C": 105,
+        "p1": 4,
+        "ESR_digitized_ratio": [
+          [
+            30,
+            1.42
+          ],
+          [
+            100,
+            1.0
+          ],
+          [
+            300,
+            0.76
+          ],
+          [
+            1000,
+            0.64
+          ],
+          [
+            5000,
+            0.55
+          ],
+          [
+            20000,
+            0.5
+          ]
+        ]
+      },
+      "slim": {
+        "equiv_C_F": 3e-05,
+        "ESR_bank_ohm_100Hz": 0.015,
+        "voltage_series_count": 1,
+        "parts": 1,
+        "series_chokes": 0,
+        "Rth_C_W": 13,
+        "rated_V": 1000,
+        "L0_h": 100000,
+        "T0_C": 70,
+        "p1": 9,
+        "ESR_digitized_ratio": [
+          [
+            30,
+            1.0
+          ],
+          [
+            100,
+            1.0
+          ],
+          [
+            300,
+            0.53
+          ],
+          [
+            1000,
+            0.2
+          ],
+          [
+            5000,
+            0.106
+          ],
+          [
+            20000,
+            0.093
+          ]
+        ]
+      }
+    }
+  },
+  "thermal_stress_computations": [
+    {
+      "case": "LC-balanced",
+      "shaft_power_W": 5003.53679313362,
+      "bus_V": 534.9463100079139,
+      "single_element_measured_rms_A": 4.80633422092445,
+      "voltage_grid_s": 8e-06,
+      "analysed_window_s": [
+        0.64,
+        0.72
+      ],
+      "estimated_hotspot_rise_C": 12.277449788668378,
+      "single_element_100_Hz_Arms": 0.03004148622282691,
+      "single_element_300_Hz_Arms": 2.567421641025961,
+      "single_element_5000_Hz_Arms": 0.01464114562178136
+    },
+    {
+      "case": "LC-magnitude3",
+      "shaft_power_W": 5002.166297312576,
+      "bus_V": 528.1884763565812,
+      "single_element_measured_rms_A": 6.591995093596241,
+      "voltage_grid_s": 8e-06,
+      "analysed_window_s": [
+        0.64,
+        0.72
+      ],
+      "estimated_hotspot_rise_C": 30.96716615026199,
+      "single_element_100_Hz_Arms": 4.644568570295935,
+      "single_element_300_Hz_Arms": 1.9269534904247048,
+      "single_element_5000_Hz_Arms": 0.008817503967378583
+    },
+    {
+      "case": "LC-phase3",
+      "shaft_power_W": 5003.797069168035,
+      "bus_V": 544.6605855212665,
+      "single_element_measured_rms_A": 6.440648603223958,
+      "voltage_grid_s": 8e-06,
+      "analysed_window_s": [
+        0.64,
+        0.72
+      ],
+      "estimated_hotspot_rise_C": 29.36261658146151,
+      "single_element_100_Hz_Arms": 4.590870512213023,
+      "single_element_300_Hz_Arms": 1.7405336382378196,
+      "single_element_5000_Hz_Arms": 0.022293491626738413
+    },
+    {
+      "case": "film-balanced",
+      "shaft_power_W": 5004.716486270126,
+      "bus_V": 535.003757523564,
+      "single_element_measured_rms_A": 10.528340431453762,
+      "voltage_grid_s": 8e-06,
+      "analysed_window_s": [
+        0.64,
+        0.72
+      ],
+      "estimated_hotspot_rise_C": 2.715074355363607,
+      "single_element_100_Hz_Arms": 0.027119170021930906,
+      "single_element_300_Hz_Arms": 1.3200048583149282,
+      "single_element_5000_Hz_Arms": 0.054806847434215225
+    },
+    {
+      "case": "film-magnitude3",
+      "shaft_power_W": 5009.990563472436,
+      "bus_V": 519.2406035627238,
+      "single_element_measured_rms_A": 9.851438446495743,
+      "voltage_grid_s": 8e-06,
+      "analysed_window_s": [
+        0.64,
+        0.72
+      ],
+      "estimated_hotspot_rise_C": 2.308348359076706,
+      "single_element_100_Hz_Arms": 0.25430255810256935,
+      "single_element_300_Hz_Arms": 1.251602003186028,
+      "single_element_5000_Hz_Arms": 0.06826867059860428
+    },
+    {
+      "case": "film-phase3",
+      "shaft_power_W": 5004.149698124704,
+      "bus_V": 534.6397613513649,
+      "single_element_measured_rms_A": 9.846161257740912,
+      "voltage_grid_s": 8e-06,
+      "analysed_window_s": [
+        0.64,
+        0.72
+      ],
+      "estimated_hotspot_rise_C": 2.2945489672879473,
+      "single_element_100_Hz_Arms": 0.2366284361594392,
+      "single_element_300_Hz_Arms": 1.2815371629798522,
+      "single_element_5000_Hz_Arms": 0.025888206140900885
+    }
+  ],
+  "original_registered_targets": [
+    {
+      "metric": "幅值不平衡 3% 温升",
+      "source": {
+        "pdf_page": 10,
+        "location": "Fig. 10 电容温升同箱体假设",
+        "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+      },
+      "source_value": 8.0,
+      "unit": "°C",
+      "tolerance_abs": 2.0
+    },
+    {
+      "metric": "幅值不平衡 5% 温升",
+      "source": {
+        "pdf_page": 10,
+        "location": "Fig. 10 电容温升同箱体假设",
+        "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+      },
+      "source_value": 15.0,
+      "unit": "°C",
+      "tolerance_abs": 2.0
+    },
+    {
+      "metric": "幅值不平衡 10% 温升",
+      "source": {
+        "pdf_page": 10,
+        "location": "Fig. 10 电容温升同箱体假设",
+        "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+      },
+      "source_value": 18.0,
+      "unit": "°C",
+      "tolerance_abs": 2.0
+    }
+  ],
+  "registered_source_condition_conflict": true,
+  "original_thermography": [
+    {
+      "case": "balanced",
+      "measured_case_rise_C": 8
+    },
+    {
+      "case": "3% phase-A magnitude unbalance",
+      "measured_case_rise_C": 15
+    },
+    {
+      "case": "3% phase-C angle unbalance",
+      "measured_case_rise_C": 18
+    }
+  ],
+  "measurement_scope": "Fig. 10 gives infrared case temperatures. The historical registry assigns the three numbers to amplitude-unbalance 3%, 5%, 10%. Verified panel captions give balanced, magnitude 3%, phase-angle 3%, respectively. The simulated hotspot uses frequency-dependent ESR read from Fig. 8, a constant thermal resistance and measured per-element current. No registered thermal pass is claimed.",
+  "motor_scope": "The paper supplies no motor per-phase circuit, speed controller, shaft speed or PWM implementation. The public circuit uses a declared generic squirrel-cage machine at 1400 r/min, a dynamometer and an independent slow shaft-power regulator to establish 5 kW. Three legs use a 5 kHz carrier. The three-phase diode bridge includes commutation overlap from declared 100 µH / 0.05 Ω grid branches. Each of the four LC configuration capacitors is individually connected. The film case has one 30 µF capacitor.",
+  "declared_variables": {
+    "induction_machine": {
+      "rs_Ohm": 0.435,
+      "Lls_H": 0.002,
+      "Lm_H": 0.0693,
+      "rr_ohm": 0.816,
+      "Llr_H": 0.002,
+      "pole_pairs": 2
+    },
+    "electrical_step_s": [
+      2e-06,
+      1e-06
+    ],
+    "PWM_clock_s": 2e-06,
+    "wave_sample_s": 8e-06,
+    "load_power_target_W": 5000,
+    "diagnostic_power_tolerance_W": 50,
+    "grid_L_per_phase_H": 0.0001,
+    "grid_R_per_phase_ohm": 0.05
+  },
+  "misconduct_inference": false
+}

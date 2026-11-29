@@ -1,0 +1,38 @@
+{
+  "doi": "10.1109/TSG.2017.2717869",
+  "source": "https://doi.org/10.1109/TSG.2017.2717869",
+  "source_conditions": {
+    "Table I": {
+      "S_VA": 2400,
+      "U_line_rms_V": 200,
+      "I_rated_A": 7,
+      "f_Hz": 50,
+      "filter_r_l_c_pu": [
+        0.0073,
+        0.045,
+        0.052
+      ],
+      "feeder_r_l_pu": [
+        0.049,
+        0.024
+      ],
+      "current_crossover_rad_s": 2199.114857512855,
+      "voltage_crossover_rad_s": 219.9114857512855,
+      "current_feedforward_Hi": 0.9,
+      "voltage_PI": [
+        1.41,
+        733
+      ],
+      "power_filter_s": 0.1
+    },
+    "experiment": "Figs. 10–17 feature a 0.01 pu voltage-command step, 0.001 pu frequency step, or both. No-load source frequency reference 1.0008 pu and voltage reference 1.0025 pu. Initial source id≈0.08 pu and iq≈−0.04 pu. Reported m=.01, n=.017, Rv=−0.75Rt, Lv=Lt. Case 2 raises current bandwidth 50%; Cases 3/4 set reactive droop derivative time to +2/−2.2 Tp; Cases 5/6 additionally multiply voltage PI integral time by 2.5. Case 6 active derivative time +0.4Tp."
+  },
+  "independent_design": {
+    "plant": "Three 420-V DC-fed average bridge legs feed physical three-phase L-C filters and R-L network. The ideal grid has 200 V line RMS and fixed frequency. The source does not specify DC bus, ADC/hold, capacitor series damping or modulation implementation. Nominal uses no extra capacitor damping. P and Q come from instantaneous measured output current and capacitor voltage. The 7 A printed nominal and the 2.4 kVA / 200 V bases differ slightly; normalization uses the latter pair.",
+    "controller": "Fig. 2 current feedforward, capacitor cross-coupling, virtual resistance and inductance, current and voltage PI, filtered P,Q and droop derivatives are implemented. The voltage bias and initial integrator currents are solved together. Current PI derived from 350 Hz crossover using L/R cancellation. The paper gives current crossover and voltage PI, but not current PI coefficients. Use 25 µs control sampling and 12.5/6.25 µs integration with midpoint hold compensation. At increased voltage integral time the primary holds Ki at 733 and raises Kp, with alternatives Ki 600/1160 at same time constant. The Eq. (7) alternative omits the separately drawn Fig. 2 capacitor-current cross term.",
+    "timing": "Figs. 10–14/16–17 are read from their 10 s plots; reference insertion/removal times are approximate. The paper gives no Fig. 10–14 trace for unstable Case 3, for which an independent earlier 25 ms step is used. Report the exact replay switching times individually. Rest-of-grid droop treated as negligible per experiment.",
+    "linear_measurement": "For each of six conditions, separately subtract a native unperturbed project from a 0.0001 pu voltage-reference perturbation at 12.5 ms. The positive-imaginary oscillatory mode with the largest residue in the 60–400 rad/s band is selected from the reactive-power difference. Fit by matrix pencil after first differencing; order/window alternatives 6 and 10 reported beside nominal 8. Numerical source comparisons remain at original tolerances ±1.5/s real and ±4 rad/s imaginary. Amplitude/P–Q comparisons use reported scope and no retrospective tolerance. The full continuous-state Jacobian uses a central finite difference independently of any transient fit.",
+    "sensitivity": "R_v=0, exact R/L=625/s, capacitor cross-feed omitted, 0.001 pu vs 0.01 pu, gain bounds and tripled line impedance are separate engineering alternatives. A constrained inverse fit scans two shared uncertain quantities for all 12 comparisons.",
+    "analysis": "Set REBUILDIEEE_EMT_STUDIO; run python analyze_release.py with NumPy."
+  }
+}

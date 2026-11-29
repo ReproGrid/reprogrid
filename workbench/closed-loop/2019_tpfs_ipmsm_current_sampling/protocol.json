@@ -1,0 +1,337 @@
+{
+  "id": "2019_tpfs_ipmsm_current_sampling",
+  "doi": "10.1109/tie.2018.2838114",
+  "source": "https://eprints.whiterose.ac.uk/id/eprint/162733/1/ALL_17_TIE_3309.pdf",
+  "source_targets": [
+    {
+      "metric": "印刷斜率 A 相周期平均",
+      "source": {
+        "pdf_page": 4,
+        "location": "Fig. 3 / 双采样和逐段斜率",
+        "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+      },
+      "source_value": -5.2,
+      "unit": "A",
+      "tolerance_abs": 0.02
+    },
+    {
+      "metric": "印刷斜率 B 相周期平均",
+      "source": {
+        "pdf_page": 4,
+        "location": "Fig. 3 / 双采样和逐段斜率",
+        "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+      },
+      "source_value": 4.61,
+      "unit": "A",
+      "tolerance_abs": 0.02
+    },
+    {
+      "metric": "印刷斜率 C 相周期平均",
+      "source": {
+        "pdf_page": 4,
+        "location": "Fig. 3 / 双采样和逐段斜率",
+        "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+      },
+      "source_value": 0.59,
+      "unit": "A",
+      "tolerance_abs": 0.02
+    },
+    {
+      "metric": "物理三线斜率 A 相周期平均",
+      "source": {
+        "pdf_page": 4,
+        "location": "Fig. 3 / 双采样和逐段斜率",
+        "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+      },
+      "source_value": -5.2,
+      "unit": "A",
+      "tolerance_abs": 0.02
+    },
+    {
+      "metric": "物理三线斜率 B 相周期平均",
+      "source": {
+        "pdf_page": 4,
+        "location": "Fig. 3 / 双采样和逐段斜率",
+        "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+      },
+      "source_value": 4.61,
+      "unit": "A",
+      "tolerance_abs": 0.02
+    },
+    {
+      "metric": "物理三线斜率 C 相周期平均",
+      "source": {
+        "pdf_page": 4,
+        "location": "Fig. 3 / 双采样和逐段斜率",
+        "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+      },
+      "source_value": 0.59,
+      "unit": "A",
+      "tolerance_abs": 0.02
+    }
+  ],
+  "paper_parameters": {
+    "doi": "10.1109/TIE.2018.2838114",
+    "pub": {
+      "pole_pairs": 3,
+      "L_H": [
+        0.0042,
+        0.0101
+      ],
+      "R_ohm": 0.18,
+      "Vdc_V": 540,
+      "fs_Hz": 8000,
+      "deadtime_us": 4,
+      "angle_deg": 66,
+      "durations_us": [
+        26.18,
+        31.47,
+        36.91,
+        30.44
+      ],
+      "samples_A": [
+        4.14,
+        5.0
+      ],
+      "uncorrected_A": [
+        -5.0,
+        4.57,
+        0.43
+      ],
+      "measured_average_A": [
+        -5.2,
+        4.61,
+        0.59
+      ],
+      "claimed_compensated_A": [
+        -5.24,
+        4.65,
+        0.61
+      ],
+      "table_slopes_A_s": [
+        [
+          22237,
+          -2987,
+          -19251
+        ],
+        [
+          19330,
+          49824,
+          -66153
+        ],
+        [
+          -21749,
+          2921,
+          18828
+        ],
+        [
+          -15841,
+          -49889,
+          65731
+        ]
+      ]
+    },
+    "study": {
+      "speeds_rpm": [
+        200,
+        600,
+        1200,
+        1800,
+        2400,
+        3000
+      ],
+      "flux_Wb": [
+        0.1,
+        0.2,
+        0.28
+      ],
+      "nominal_flux_Wb": 0.2,
+      "split_positive_fraction": [
+        0.46,
+        0.5,
+        0.54
+      ],
+      "sample_shift_us": [
+        -4,
+        -2,
+        0,
+        2,
+        4
+      ]
+    },
+    "assumptions": {
+      "plant": "Table I 5 kW machine, original 540 V split link and 8 kHz four-state modulation. Independent phase voltages use the midpoint topology, power/amplitude-invariant Clarke forms agree after inverse scaling.",
+      "gaps": "No original magnet linkage, exact Fig. 3 speed, link imbalance, on-time dead-time state or raw ADC series. Evaluate sensitivity to flux, fixed-speed operating point, measured rail split and ±4 us sample shift. Motor state and PWM duty of the synthetic stress sweep are held fixed for one cycle.",
+      "replay": "The Table II current reconstruction uses its disclosed per-phase slope vector literally. The independent solver uses the winding KCL and integrates the full rotating circuit through each switch interval."
+    },
+    "source_verification": {
+      "pages": 5,
+      "page_checks": [
+        {
+          "page": 2,
+          "contains": [
+            "Topology of the IPMSM drive fed by TPFS"
+          ]
+        },
+        {
+          "page": 3,
+          "contains": [
+            "CURRENT RECONSTRUCTION",
+            "action vectors",
+            "(2)"
+          ]
+        },
+        {
+          "page": 4,
+          "contains": [
+            "22237 A/s",
+            "19330 A/s",
+            "-66153 A/s",
+            "26.18 us",
+            "4.14 A",
+            "5.00 A",
+            "4.2 mH",
+            "540 V",
+            "6.49%",
+            "2.49%"
+          ]
+        }
+      ],
+      "readback": {
+        "table_I": "5 kW, 4.2/10.1 mH, 0.18 ohm, three pole pairs, 540 V, 8 kHz and 4 us",
+        "table_II": "Printed slopes and times transcribed as two separate source arrays, including the nonzero printed P10 sum.",
+        "figure_3": "B-C sampled in 10, -A sampled in 11 at each interval midpoint. Results and raw samples given in article body.",
+        "figure_4": "Reported 200 rpm current THD values 1.36, 6.49, and 2.49 percent."
+      },
+      "notes": "Manuscript physical pp. 2–4, columns, figure labels and the source Table II entries. No experimental trace digitized."
+    },
+    "figures": [
+      {
+        "name": "current_reconstruction.png",
+        "layout": [
+          1,
+          2
+        ],
+        "panels": [
+          {
+            "axes": {
+              "title": "Switched winding replay, 200 rpm",
+              "xlabel": "Time (us)",
+              "ylabel": "Current (A)"
+            },
+            "series": [
+              {
+                "trace": "cycle",
+                "x": 0,
+                "y": 1,
+                "label": "Phase A",
+                "style": "-"
+              },
+              {
+                "trace": "cycle",
+                "x": 0,
+                "y": 2,
+                "label": "Phase B",
+                "style": "-"
+              },
+              {
+                "trace": "cycle",
+                "x": 0,
+                "y": 3,
+                "label": "Phase C",
+                "style": "-"
+              }
+            ]
+          },
+          {
+            "axes": {
+              "title": "Source Fig. 3 error per phase",
+              "xlabel": "Phase index",
+              "ylabel": "Error (A)",
+              "xticks": [
+                1,
+                2,
+                3
+              ],
+              "xticklabels": [
+                "A",
+                "B",
+                "C"
+              ]
+            },
+            "series": [
+              {
+                "trace": "source",
+                "x": 0,
+                "y": 1,
+                "label": "Before",
+                "style": "o-"
+              },
+              {
+                "trace": "source",
+                "x": 0,
+                "y": 2,
+                "label": "Table II slopes",
+                "style": "s--"
+              },
+              {
+                "trace": "source",
+                "x": 0,
+                "y": 3,
+                "label": "Physical slopes",
+                "style": "^-"
+              },
+              {
+                "trace": "source",
+                "x": 0,
+                "y": 4,
+                "label": "Published corrected",
+                "style": "x:"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "speed_sensitivity.png",
+        "layout": [
+          1,
+          1
+        ],
+        "panels": [
+          {
+            "axes": {
+              "title": "One-cycle reconstruction, 0.20 Wb",
+              "xlabel": "Speed (rpm)",
+              "ylabel": "RMSE (A)"
+            },
+            "series": [
+              {
+                "trace": "speed",
+                "x": 0,
+                "y": 2,
+                "label": "No compensation",
+                "style": "-"
+              },
+              {
+                "trace": "speed",
+                "x": 0,
+                "y": 3,
+                "label": "Eq. (8) slopes",
+                "style": "-"
+              },
+              {
+                "trace": "speed",
+                "x": 0,
+                "y": 4,
+                "label": "Full winding slopes",
+                "style": "-"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "locations": "Accepted manuscript pp. 2–4. Fig. 1 shunt polarity and two switch legs; Eq. (1) current transport; Eqs. (2), (7)–(9) averaging and physical slope; Table II and Fig. 3 sample and dwell values; Fig. 4 bench THD at 200 rpm."
+}

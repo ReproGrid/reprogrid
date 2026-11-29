@@ -1,0 +1,40 @@
+{
+  "conditions": "Figs. 1–2, Fig. 5 and Table I. Initially locked at 50 Hz and 1 pu. At 20 ms, test 1 halves the balanced voltage and test 2 makes a phase-continuous 2 Hz frequency step. k=160, λ=12791, k′=−64 (complex) or 0 (real).",
+  "original_gains": {
+    "base_Hz": 50,
+    "k": 160,
+    "kprime": -64,
+    "lambda": 12791
+  },
+  "registered_gates": [
+    {
+      "source": "Table I, test 1, complex gain",
+      "metric": "peak_frequency_deviation_Hz",
+      "source_value": 1.74,
+      "tolerance_abs": 0.04,
+      "workbench": 1.733224373836606,
+      "half_step": 1.733224373836606,
+      "passed": true
+    },
+    {
+      "source": "Table I, test 1, complex gain",
+      "metric": "peak_phase_deviation_deg",
+      "source_value": 5.8,
+      "tolerance_abs": 0.15,
+      "workbench": 5.737738293816992,
+      "half_step": 5.737738293816992,
+      "passed": true
+    }
+  ],
+  "phase_definition": "Angle of measured three-phase PCC space vector relative to estimated fundamental, wrapped to ±π. The comparison against the ideal clock is stored separately.",
+  "independent_application": {
+    "dc_V": 700,
+    "phase_RMS_V": 120,
+    "peak_current_reference_A": 3,
+    "filter_H": 0.0015,
+    "filter_ohm": 0.12,
+    "current_bandwidth_per_s": 1500,
+    "optional_grid_H": 0.0008,
+    "optional_grid_ohm": 0.1
+  }
+}

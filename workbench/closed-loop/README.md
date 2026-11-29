@@ -18,6 +18,14 @@ Two averaged boost stages with 2 mH chokes, 500 µF capacitors and unequal R–L
 
 [Paper](https://doi.org/10.1109/tpel.2016.2632441) · [Results and limitations](2017_two_boost_dc_synchronverter/README.md) · [Editable circuit and results](2017_two_boost_dc_synchronverter/native-projects.zip)
 
+## 2018 derivative droop virtual impedance poles
+
+A three-phase bridge, LC filter, RL feeder and Fig. 2 feedback realize all six Table II cases. The native waveforms match 1 of the twelve reduced-pole components within the original tolerances. Independently evaluating the reduced Eq. (33) gives 11/12. Positive reactive derivative destabilizes Case 3 and negative derivative restores decay in Case 4.
+
+用三相平均桥、LC 滤波、RL 馈线和图 2 双环完成表 II 六工况。按原容差，把实测无功模态与原降阶根比较，12 个分量中 1 个通过；按原式 (33) 独立计算为 11/12。图示参数下，正无功导数使案例 3 不稳定，负导数使案例 4 衰减。
+
+[Paper](https://doi.org/10.1109/tsg.2017.2717869) · [Results and limitations](2018_derivative_droop_virtual_impedance_poles/README.md) · [Editable circuit and results](2018_derivative_droop_virtual_impedance_poles/native-projects.zip)
+
 ## 2018 ipmsm independent phase current
 
 The four original PWM subregions produce exactly 6, 6, 6 and 4 leg commutations, on both time steps. In a separate 500 rpm test, samples from a single DC-link shunt feed the HF sequence angle estimator and the current loop. Mean torque is 15.429 N·m and electrical angle RMS error is 0.176 rad.
@@ -58,6 +66,14 @@ Three average bridges, LCL filters and two feeders close the Table I PI and oute
 
 [Paper](https://doi.org/10.1109/tsg.2017.2647958) · [Results and limitations](2018_washout_secondary_equivalence/README.md) · [Editable circuit and results](2018_washout_secondary_equivalence/native-projects.zip)
 
+## 2019 asd unbalance dc capacitor damage
+
+For a constant 500 h exposure, the published lifetime and nonlinear-damage laws give damages of 1/1600 and 1/400 at 85 and 95 °C. The inverse in Eq. (10) maps this +10 °C change to −10 ln(4) °C, strictly between −13.863 and −13.862 °C. At a single unchanged temperature, doubling exposure also changes the printed inverse. Two exact tests isolate the temperature-recovery step of the workflow.
+
+同为 500 h 恒定应力，按原寿命式和非线性损伤式，85 与 95 °C 分别产生 1/1600 和 1/400 的损伤。式 (10) 将实际 +10 °C 的温差算成 −10 ln(4) °C，严格落在 −13.863 至 −13.862 °C。保持温度相同、仅将时长加倍，也会改变式 (10) 的回算温度。这两项严格检验定位到流程中的等效热点温度反解。
+
+[Paper](https://doi.org/10.1109/TPEL.2018.2863701) · [Results and limitations](2019_asd_unbalance_dc_capacitor_damage/README.md) · [Editable circuit and results](2019_asd_unbalance_dc_capacitor_damage/native-projects.zip)
+
 ## 2019 dc pnp cluster
 
 Eight averaged converters and four R–L links connect four microgrids. Local voltage/current feedback and integral states use the original gains. The four Fig. 6 current-reference steps produced a maximum node-voltage excursion of 0.05738 V at both steps, within the registered 0.05 ±0.02 V. Final current setpoints were 2.5, 3.5, 1.5 and 5.5 A.
@@ -90,6 +106,22 @@ Two voltage-sensing controlled source ports implement the elliptic droop law wit
 
 [Paper](https://doi.org/10.1109/tpel.2019.2893686) · [Results and limitations](2019_nonlinear_dc_droop_load_sharing/README.md) · [Editable circuit and results](2019_nonlinear_dc_droop_load_sharing/native-projects.zip)
 
+## 2019 remote hil delay observers
+
+The accepted manuscript labels the upper blue ideal trace in Fig. 7 as current and the lower trace as voltage. We replayed all 30 Fig. 6 steps in the uncut Table I circuit and solved each step analytically. With the printed assignments the 60 s RMS distances are 5.2825 and 5.2820 in plot-axis units. Assigning voltage to the upper trace and current to the lower gives 0.0025 V and 0.0016 A. Both workbench integration grids favor this assignment.
+
+在作者接受稿的图 7 中，蓝色理想响应的上图标作电流，下图标作电压。按表 I 搭建未分割电路，并用独立解析解逐段计算图 6 的 30 个输入阶梯。按所印标签比对，60 s 的两路均方根差分别为 5.2825 和 5.2820 个纵轴单位。上图对应电压、下图对应电流时，均方根差分别为 0.0025 V 和 0.0016 A。两种工作台步长都支持后一种对应。
+
+[Paper](https://doi.org/10.1109/tie.2018.2821618) · [Results and limitations](2019_remote_hil_delay_observers/README.md) · [Editable circuit and results](2019_remote_hil_delay_observers/native-projects.zip)
+
+## 2019 tpfs ipmsm current sampling
+
+With Fig. 3’s two original samples and effective voltage durations, physical three-wire slopes yield −5.2017, 4.6182 and 0.5835 A against −5.20, 4.61 and 0.59 A, all within ±0.02 A. The printed Table II slopes miss phase A. The independent 66° fixed-shaft four-switch realization also meets all three targets at 512 gate ticks per period and both EM integration steps.
+
+按图 3 原始两个采样值和有效作用时间，物理三线斜率给出三相 −5.2017、4.6182、0.5835 A，全部达到实测 −5.20、4.61、0.59 A 的 ±0.02 A。表 II 印刷斜率的 A 相超差。独立四开关电路在 66° 定轴和 512 格门信号下，也在两种积分步长达到三个原指标。
+
+[Paper](https://doi.org/10.1109/tie.2018.2838114) · [Results and limitations](2019_tpfs_ipmsm_current_sampling/README.md) · [Editable circuit and results](2019_tpfs_ipmsm_current_sampling/native-projects.zip)
+
 ## 2019 traction impedance spectral id
 
 A physical switch and 5-ohm load excite the three-section line. The 10 Hz, 0.5% gate has its envelope zero at 2000 Hz. The measured current valley also reaches 2000 Hz on both grids with a 16:1 ratio. A 1770 V four-quadrant rectifier with SOGI–PLL and cascaded feedback receives separate phase probes at all 150 frequencies. Independent 54/46 Hz injections predict an unseen mixed-sideband voltage with about 0.00019% relative error.
@@ -98,6 +130,14 @@ A physical switch and 5-ohm load excite the three-section line. The 10 Hz, 0.5% 
 
 [Paper](https://doi.org/10.1109/tpel.2018.2836660) · [Results and limitations](2019_traction_impedance_spectral_id/README.md) · [Editable circuit and results](2019_traction_impedance_spectral_id/native-projects.zip)
 
+## 2020 complex gain rogi fll
+
+Measured three-phase terminal voltages drive the paper’s ROGI frequency-locked loop. Its angle also controls an independent grid-following converter. When the balanced voltage halves, the complex gain gives a 1.733 Hz frequency excursion and 5.738° terminal phase error. Both integration grids meet the Table I comparisons of 1.74 ± 0.04 Hz and 5.8 ± 0.15°. The amplitude enters the specified 5% band in 16.4 ms.
+
+实测三相端电压进入论文的 ROGI 频率锁定环，再用估计角控制独立并网桥的三相电流。平衡电压跌至 0.5 pu 时，复增益产生 1.733 Hz 的频偏和 5.738° 的端电压相角误差，两种积分步长均满足表 I 的 1.74 ± 0.04 Hz 和 5.8 ± 0.15°。电压幅值进入原 5% 误差带用时 16.4 ms。
+
+[Paper](https://doi.org/10.1109/tie.2019.2903748) · [Results and limitations](2020_complex_gain_rogi_fll/README.md) · [Editable circuit and results](2020_complex_gain_rogi_fll/native-projects.zip)
+
 ## 2020 dc cpl hosm decoupling
 
 Three 20 kHz boost stages, independent inductors and capacitors, two higher-order sliding-mode observers per unit and the Fig. 2 energy controller run together. At 1,000 and 950 W, the switched model gave 600.75/399.64 W and 438.11/219.52/292.62 W. All five plateau readings met ±2 W at both steps and in the averaged model.
@@ -105,6 +145,14 @@ Three 20 kHz boost stages, independent inductors and capacitors, two higher-orde
 三个 20 kHz 升压桥、各自的电感和电容、两组高阶滑模观测器与能量坐标控制按图 2 搭建。对 1 kW、950 W 两个平台，开关模型五个端口功率分别为 600.75、399.64 W 和 438.11、219.52、292.62 W。主步长、半步长及平均模型均满足原容差 ±2 W。
 
 [Paper](https://doi.org/10.1109/TSG.2019.2923536) · [Results and limitations](2020_dc_cpl_hosm_decoupling/README.md) · [Editable circuit and results](2020_dc_cpl_hosm_decoupling/native-projects.zip)
+
+## 2020 dc quadratic modal roa
+
+Four original return/escape classifications are recovered in physical coordinates at two PV operating-point assumptions. The storage returns to 300 V after 295→300 V and 1→1.3 Ω. It loses admissible duty after 285→300 V and 1.3→1 Ω; with the Table I powers the terminal settles at 209.10 V and battery output power falls below 0.002 W. The two stable transitions settle at 34.35 and 19.10 kW. Physical event classifications are counted once each; no modal-coordinate reconstruction is claimed.
+
+两种光伏工作点假设下，物理电路均重得四种原文事件的回归或脱离分类。295→300 V、1→1.3 Ω 后储能端回到 300 V。285→300 V、1.3→1 Ω 后占空比越界触发闭锁；按表 I 功率，储能端降至 209.10 V，末段输出功率绝对值小于 0.002 W。两个稳定切换分别落在 34.35 kW 和 19.10 kW。按四个不同物理事件计数，模态变换坐标未在本电路复建。
+
+[Paper](https://doi.org/10.1109/TSG.2020.2964583) · [Results and limitations](2020_dc_quadratic_modal_roa/README.md) · [Editable circuit and results](2020_dc_quadratic_modal_roa/native-projects.zip)
 
 ## 2020 dc secondary virtual drop
 
@@ -169,6 +217,14 @@ An averaged three-phase bridge, DC-link capacitor, filter and weak grid close th
 原三相平均桥、直流电容、滤波支路和弱网闭合两个电压外环、电流 PI 和 PLL。1 s 提高直流电压给定 0.5%，实测弱网振荡 5.230 Hz，落在原登记的 5.0 ± 0.35 Hz 内，包络增长。另在原测试网分别对 d/q 轴施加 0.001 pu 电压阶跃，以 2.5 kHz 四通道电流重跑十阶 ERA。
 
 [Paper](https://doi.org/10.1109/tpwrs.2020.3040360) · [Results and limitations](2021_dq_admittance_event_era/README.md) · [Editable circuit and results](2021_dq_admittance_event_era/native-projects.zip)
+
+## 2021 llc parallel hidden mode
+
+The criterion following Eq. (20) predicts circulating-current instability from the zeros of the two individual port-plus-cable impedances. At κv=2 each impedance has two right-half-plane zeros. Kirchhoff’s current law gives a different denominator for the interconnected current response. Its degree-23 polynomial and both standalone reference denominators have zero right-half-plane roots. Exact outward rational intervals certify all five Routh counts. The result concerns unequal ports in the printed small-signal model.
+
+式 (20) 后的判据用两台变换器各自端口与电缆串联阻抗的零点判定环流稳定性。取 κv=2，两支阻抗各有两个右半平面零点。由公共节点电流平衡消元，互联环流响应的 23 阶分母没有右半平面根，两台单机参考传递分母也均稳定。有理区间向外取整，五个 Routh 判定的符号均已严格核验。反例适用于印刷小信号模型中的不等支路。
+
+[Paper](https://doi.org/10.1109/TPEL.2020.3040621) · [Results and limitations](2021_llc_parallel_hidden_mode/README.md) · [Editable circuit and results](2021_llc_parallel_hidden_mode/native-projects.zip)
 
 ## 2021 modular nine phase pmsm
 

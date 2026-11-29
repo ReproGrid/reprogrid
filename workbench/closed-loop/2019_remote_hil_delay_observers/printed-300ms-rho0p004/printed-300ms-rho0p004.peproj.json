@@ -1,0 +1,1033 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "Remote HIL · coupled electrical reference and partitioned observers",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 50,
+      "y": 60,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "POS",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 120,
+      "y": 105,
+      "rotate": 90,
+      "params": {
+        "v": 40
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "NEG",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 280,
+      "y": 105,
+      "rotate": 90,
+      "params": {
+        "v": 40
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "REF",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 150,
+      "y": 260,
+      "rotate": 0,
+      "params": {
+        "ts": 0.004,
+        "nin": 1,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=(t<2?6.03502:(t<4?4.82292:(t<6?4.4515:(t<8?4.01612:(t<10?7.27932:(t<12?4.69077:(t<14?2.0471:(t<16?5.88561:(t<18?5.19645:(t<20?3.25057:(t<22?6.44158:(t<24?4.06221:(t<26?4.62807:(t<28?8.54885:(t<30?6.59646:(t<32?6.49334:(t<34?5.99483:(t<36?5.84858:(t<38?6.86875:(t<40?0.9036:(t<42?4.55799:(t<44?3.19059:(t<46?3.10474:(t<48?7.72165:(t<50?3.52076:(t<52?6.08532:(t<54?4.54263:(t<56?4.66952:(t<58?4.53379:4.99169)))))))))))))))))))))))))))));"
+    },
+    {
+      "id": "ZERO",
+      "kind": "constant",
+      "model": "constant@1.0.0",
+      "x": 50,
+      "y": 300,
+      "rotate": 0,
+      "params": {
+        "v": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DRIVEAMP",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 350,
+      "y": 260,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DRIVEMOD",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 460,
+      "y": 330,
+      "rotate": 0,
+      "params": {
+        "ts": 0.004,
+        "nin": 1,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=fmin(1,fmax(0,0.5+in[0]/80));"
+    },
+    {
+      "id": "FI1",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 450,
+      "y": 520,
+      "rotate": 0,
+      "params": {
+        "l": 1,
+        "r": 1,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "FC1",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 620,
+      "y": 590,
+      "rotate": 90,
+      "params": {
+        "c": 1,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "FLINE",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 760,
+      "y": 520,
+      "rotate": 0,
+      "params": {
+        "l": 1,
+        "r": 0.5,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "FC2",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 940,
+      "y": 585,
+      "rotate": 90,
+      "params": {
+        "c": 1,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "FV2",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 1080,
+      "y": 540,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "FI2",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1140,
+      "y": 460,
+      "rotate": 0,
+      "params": {
+        "l": 1,
+        "r": 1,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "RI1",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 450,
+      "y": 810,
+      "rotate": 0,
+      "params": {
+        "l": 1,
+        "r": 1,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "RC1",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 620,
+      "y": 880,
+      "rotate": 90,
+      "params": {
+        "c": 1,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "RLINE",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 760,
+      "y": 810,
+      "rotate": 0,
+      "params": {
+        "l": 1,
+        "r": 0.5,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "RC2",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 940,
+      "y": 875,
+      "rotate": 90,
+      "params": {
+        "c": 1,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "RV2",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 1080,
+      "y": 830,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "SENDI",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 1200,
+      "y": 750,
+      "rotate": 0,
+      "params": {
+        "tau": 0.3,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "SENDV",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 1200,
+      "y": 920,
+      "rotate": 0,
+      "params": {
+        "tau": 0.3,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "RIVALAMP",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 1340,
+      "y": 780,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "RIVALMOD",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 1450,
+      "y": 850,
+      "rotate": 0,
+      "params": {
+        "ts": 0.004,
+        "nin": 1,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=fmin(1,fmax(0,0.5+in[0]/80));"
+    },
+    {
+      "id": "RINJECT",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 1530,
+      "y": 780,
+      "rotate": 0,
+      "params": {
+        "gm": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "RVPORTAMP",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 1340,
+      "y": 860,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "RVPORTMOD",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 1450,
+      "y": 930,
+      "rotate": 0,
+      "params": {
+        "ts": 0.004,
+        "nin": 1,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=fmin(1,fmax(0,0.5+in[0]/80));"
+    },
+    {
+      "id": "RI2",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1520,
+      "y": 880,
+      "rotate": 0,
+      "params": {
+        "l": 1,
+        "r": 1,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "OI1",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 450,
+      "y": 1110,
+      "rotate": 0,
+      "params": {
+        "l": 1,
+        "r": 1,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "OC1",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 620,
+      "y": 1180,
+      "rotate": 90,
+      "params": {
+        "c": 1,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "OLINE",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 760,
+      "y": 1110,
+      "rotate": 0,
+      "params": {
+        "l": 1,
+        "r": 0.5,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "OC2",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 940,
+      "y": 1175,
+      "rotate": 90,
+      "params": {
+        "c": 1,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "OV2",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 1080,
+      "y": 1130,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "OBSERVER",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 700,
+      "y": 1410,
+      "rotate": 0,
+      "params": {
+        "ts": 0.004,
+        "nin": 5,
+        "nout": 4
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[3]=state[15]==0?5:state[3];\nstate[4]=state[15]==0?5:state[4];\nstate[15]=1;\nout[0]=state[4];\nout[1]=state[3];\nout[2]=in[0]-state[4];\nout[3]=in[1]-state[3];\nstate[8]=-state[0]-state[1]+in[4]+(15.49139916273446)*in[2];\nstate[9]=state[0]-state[2]+(11.31641215433794)*in[2];\nstate[10]=state[1]-0.5*state[2]-state[3]+(6.172588447820694)*in[2];\nstate[11]=state[2]+in[0]+(4.05513092203107)*in[2];\nstate[12]=-state[4]-in[1]+in[4]+(0.9988007197120864)*in[3];\nstate[0]=state[0]+Ts*state[8];\nstate[1]=state[1]+Ts*state[9];\nstate[2]=state[2]+Ts*state[10];\nstate[3]=state[3]+Ts*state[11];\nstate[4]=state[4]+Ts*state[12];"
+    },
+    {
+      "id": "VERR",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 970,
+      "y": 1480,
+      "rotate": 0,
+      "params": {
+        "tau": 0.296,
+        "initial": -5,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "VERRREGISTER",
+      "kind": "delay",
+      "model": "delay@1.0.0",
+      "x": 1120,
+      "y": 1480,
+      "rotate": 0,
+      "params": {
+        "ts": 0.004,
+        "initial": -5
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "IERR",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 970,
+      "y": 1560,
+      "rotate": 0,
+      "params": {
+        "tau": 0.296,
+        "initial": -5,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "IERRREGISTER",
+      "kind": "delay",
+      "model": "delay@1.0.0",
+      "x": 1120,
+      "y": 1560,
+      "rotate": 0,
+      "params": {
+        "ts": 0.004,
+        "initial": -5
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "OIVALAMP",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 1340,
+      "y": 1080,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "OIVALMOD",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 1450,
+      "y": 1150,
+      "rotate": 0,
+      "params": {
+        "ts": 0.004,
+        "nin": 1,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=fmin(1,fmax(0,0.5+in[0]/80));"
+    },
+    {
+      "id": "OINJECT",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 1530,
+      "y": 1080,
+      "rotate": 0,
+      "params": {
+        "gm": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "OVPORTAMP",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 1340,
+      "y": 1160,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "OVPORTMOD",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 1450,
+      "y": 1230,
+      "rotate": 0,
+      "params": {
+        "ts": 0.004,
+        "nin": 1,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=fmin(1,fmax(0,0.5+in[0]/80));"
+    },
+    {
+      "id": "OI2",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1520,
+      "y": 1180,
+      "rotate": 0,
+      "params": {
+        "l": 1,
+        "r": 1,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "IHAT",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1350,
+      "y": 1470,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "VHAT",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1350,
+      "y": 1565,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    }
+  ],
+  "wires": [
+    {
+      "a": "ZERO.y",
+      "b": "REF.u0",
+      "via": []
+    },
+    {
+      "a": "REF.y0",
+      "b": "DRIVEMOD.u0",
+      "via": []
+    },
+    {
+      "a": "DRIVEMOD.y0",
+      "b": "DRIVEAMP.g",
+      "via": []
+    },
+    {
+      "a": "RI2.y",
+      "b": "SENDI.u",
+      "via": []
+    },
+    {
+      "a": "RV2.y",
+      "b": "SENDV.u",
+      "via": []
+    },
+    {
+      "a": "SENDI.y",
+      "b": "RIVALMOD.u0",
+      "via": []
+    },
+    {
+      "a": "RIVALMOD.y0",
+      "b": "RIVALAMP.g",
+      "via": []
+    },
+    {
+      "a": "SENDV.y",
+      "b": "RVPORTMOD.u0",
+      "via": []
+    },
+    {
+      "a": "RVPORTMOD.y0",
+      "b": "RVPORTAMP.g",
+      "via": []
+    },
+    {
+      "a": "OI2.y",
+      "b": "OBSERVER.u0",
+      "via": []
+    },
+    {
+      "a": "OV2.y",
+      "b": "OBSERVER.u1",
+      "via": []
+    },
+    {
+      "a": "REF.y0",
+      "b": "OBSERVER.u4",
+      "via": []
+    },
+    {
+      "a": "OBSERVER.y3",
+      "b": "VERR.u",
+      "via": []
+    },
+    {
+      "a": "VERR.y",
+      "b": "VERRREGISTER.u",
+      "via": []
+    },
+    {
+      "a": "VERRREGISTER.y",
+      "b": "OBSERVER.u2",
+      "via": []
+    },
+    {
+      "a": "OBSERVER.y2",
+      "b": "IERR.u",
+      "via": []
+    },
+    {
+      "a": "IERR.y",
+      "b": "IERRREGISTER.u",
+      "via": []
+    },
+    {
+      "a": "IERRREGISTER.y",
+      "b": "OBSERVER.u3",
+      "via": []
+    },
+    {
+      "a": "OBSERVER.y0",
+      "b": "OIVALMOD.u0",
+      "via": []
+    },
+    {
+      "a": "OIVALMOD.y0",
+      "b": "OIVALAMP.g",
+      "via": []
+    },
+    {
+      "a": "OBSERVER.y1",
+      "b": "OVPORTMOD.u0",
+      "via": []
+    },
+    {
+      "a": "OVPORTMOD.y0",
+      "b": "OVPORTAMP.g",
+      "via": []
+    },
+    {
+      "a": "OBSERVER.y0",
+      "b": "IHAT.u",
+      "via": []
+    },
+    {
+      "a": "OBSERVER.y1",
+      "b": "VHAT.u",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "POS.n",
+      "via": []
+    },
+    {
+      "a": "POS.n",
+      "b": "NEG.p",
+      "via": []
+    },
+    {
+      "a": "NEG.p",
+      "b": "FC1.n",
+      "via": []
+    },
+    {
+      "a": "FC1.n",
+      "b": "RC1.n",
+      "via": []
+    },
+    {
+      "a": "RC1.n",
+      "b": "OC1.n",
+      "via": []
+    },
+    {
+      "a": "FC1.n",
+      "b": "FC2.n",
+      "via": []
+    },
+    {
+      "a": "FC2.n",
+      "b": "FV2.n",
+      "via": []
+    },
+    {
+      "a": "FC2.n",
+      "b": "RC2.n",
+      "via": []
+    },
+    {
+      "a": "RC2.n",
+      "b": "RV2.n",
+      "via": []
+    },
+    {
+      "a": "RC2.n",
+      "b": "OC2.n",
+      "via": []
+    },
+    {
+      "a": "OC2.n",
+      "b": "OV2.n",
+      "via": []
+    },
+    {
+      "a": "RV2.n",
+      "b": "RINJECT.cn",
+      "via": []
+    },
+    {
+      "a": "RINJECT.cn",
+      "b": "RINJECT.p",
+      "via": []
+    },
+    {
+      "a": "RINJECT.cn",
+      "b": "OINJECT.cn",
+      "via": []
+    },
+    {
+      "a": "OINJECT.cn",
+      "b": "OINJECT.p",
+      "via": []
+    },
+    {
+      "a": "POS.p",
+      "b": "DRIVEAMP.p",
+      "via": []
+    },
+    {
+      "a": "DRIVEAMP.p",
+      "b": "RIVALAMP.p",
+      "via": []
+    },
+    {
+      "a": "RIVALAMP.p",
+      "b": "RVPORTAMP.p",
+      "via": []
+    },
+    {
+      "a": "RVPORTAMP.p",
+      "b": "OIVALAMP.p",
+      "via": []
+    },
+    {
+      "a": "OIVALAMP.p",
+      "b": "OVPORTAMP.p",
+      "via": []
+    },
+    {
+      "a": "NEG.n",
+      "b": "DRIVEAMP.b",
+      "via": []
+    },
+    {
+      "a": "DRIVEAMP.b",
+      "b": "DRIVEAMP.n",
+      "via": []
+    },
+    {
+      "a": "DRIVEAMP.n",
+      "b": "RIVALAMP.b",
+      "via": []
+    },
+    {
+      "a": "RIVALAMP.b",
+      "b": "RIVALAMP.n",
+      "via": []
+    },
+    {
+      "a": "RIVALAMP.n",
+      "b": "RVPORTAMP.b",
+      "via": []
+    },
+    {
+      "a": "RVPORTAMP.b",
+      "b": "RVPORTAMP.n",
+      "via": []
+    },
+    {
+      "a": "RVPORTAMP.n",
+      "b": "OIVALAMP.b",
+      "via": []
+    },
+    {
+      "a": "OIVALAMP.b",
+      "b": "OIVALAMP.n",
+      "via": []
+    },
+    {
+      "a": "OIVALAMP.n",
+      "b": "OVPORTAMP.b",
+      "via": []
+    },
+    {
+      "a": "OVPORTAMP.b",
+      "b": "OVPORTAMP.n",
+      "via": []
+    },
+    {
+      "a": "DRIVEAMP.a",
+      "b": "FI1.p",
+      "via": []
+    },
+    {
+      "a": "FI1.p",
+      "b": "RI1.p",
+      "via": []
+    },
+    {
+      "a": "RI1.p",
+      "b": "OI1.p",
+      "via": []
+    },
+    {
+      "a": "FI1.p",
+      "b": "FI2.p",
+      "via": []
+    },
+    {
+      "a": "FI2.p",
+      "b": "RI2.p",
+      "via": []
+    },
+    {
+      "a": "RI2.p",
+      "b": "OI2.p",
+      "via": []
+    },
+    {
+      "a": "FI1.n",
+      "b": "FC1.p",
+      "via": []
+    },
+    {
+      "a": "FC1.p",
+      "b": "FLINE.p",
+      "via": []
+    },
+    {
+      "a": "FLINE.n",
+      "b": "FC2.p",
+      "via": []
+    },
+    {
+      "a": "FC2.p",
+      "b": "FV2.p",
+      "via": []
+    },
+    {
+      "a": "FV2.p",
+      "b": "FI2.n",
+      "via": []
+    },
+    {
+      "a": "RI1.n",
+      "b": "RC1.p",
+      "via": []
+    },
+    {
+      "a": "RC1.p",
+      "b": "RLINE.p",
+      "via": []
+    },
+    {
+      "a": "RLINE.n",
+      "b": "RC2.p",
+      "via": []
+    },
+    {
+      "a": "RC2.p",
+      "b": "RV2.p",
+      "via": []
+    },
+    {
+      "a": "RV2.p",
+      "b": "RINJECT.n",
+      "via": []
+    },
+    {
+      "a": "RIVALAMP.a",
+      "b": "RINJECT.cp",
+      "via": []
+    },
+    {
+      "a": "RVPORTAMP.a",
+      "b": "RI2.n",
+      "via": []
+    },
+    {
+      "a": "OI1.n",
+      "b": "OC1.p",
+      "via": []
+    },
+    {
+      "a": "OC1.p",
+      "b": "OLINE.p",
+      "via": []
+    },
+    {
+      "a": "OLINE.n",
+      "b": "OC2.p",
+      "via": []
+    },
+    {
+      "a": "OC2.p",
+      "b": "OV2.p",
+      "via": []
+    },
+    {
+      "a": "OV2.p",
+      "b": "OINJECT.n",
+      "via": []
+    },
+    {
+      "a": "OIVALAMP.a",
+      "b": "OINJECT.cp",
+      "via": []
+    },
+    {
+      "a": "OVPORTAMP.a",
+      "b": "OI2.n",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 0.0005,
+    "stop": 60,
+    "stride": 20,
+    "method": "trap",
+    "align": false
+  },
+  "paper": null
+}

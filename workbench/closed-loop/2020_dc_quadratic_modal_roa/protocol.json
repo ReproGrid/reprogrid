@@ -1,0 +1,354 @@
+{
+  "id": "2020_dc_quadratic_modal_roa",
+  "doi": "10.1109/TSG.2020.2964583",
+  "source": "https://doi.org/10.1109/TSG.2020.2964583",
+  "source_targets": [
+    {
+      "metric": "v295 电压阶跃的模态轨迹",
+      "source": {
+        "pdf_page": 7,
+        "location": "Fig. 8",
+        "readout": "正文标签与积分轨迹的吸引域判断"
+      },
+      "source_value": "return",
+      "unit": "",
+      "tolerance_abs": null
+    },
+    {
+      "metric": "v285 电压阶跃的模态轨迹",
+      "source": {
+        "pdf_page": 7,
+        "location": "Fig. 8",
+        "readout": "正文标签与积分轨迹的吸引域判断"
+      },
+      "source_value": "escape",
+      "unit": "",
+      "tolerance_abs": null
+    },
+    {
+      "metric": "r13_eq20_table",
+      "source": {
+        "pdf_page": 8,
+        "location": "Fig. 11",
+        "readout": "正文与表中初始化条件"
+      },
+      "source_value": "return",
+      "unit": "",
+      "tolerance_abs": null
+    },
+    {
+      "metric": "r13_eq21_table",
+      "source": {
+        "pdf_page": 8,
+        "location": "Fig. 11",
+        "readout": "正文与表中初始化条件"
+      },
+      "source_value": "return",
+      "unit": "",
+      "tolerance_abs": null
+    },
+    {
+      "metric": "r10",
+      "source": {
+        "pdf_page": 8,
+        "location": "Fig. 11",
+        "readout": "正文与表中初始化条件"
+      },
+      "source_value": "escape",
+      "unit": "",
+      "tolerance_abs": null
+    }
+  ],
+  "conditions": "Figs. 2, 3 and 6 and Tables I and II. Each PV array has a local I–V source, input capacitor, controlled buck, physical choke, terminal capacitor and resistive feeder. The 100 V storage provides a bidirectional boost with the printed PI and current damping. Event time is shifted from 3 s to 0.02 s after initializing the pre-event equilibrium. As in the source, loss of admissible duty blocks the storage stage. The passive freewheeling diode, output capacitor and resistive feeder stay connected. MPPT is held at its operating point as prescribed by Sec. II-A for this fast model.",
+  "published_scope_checks": [
+    {
+      "metric": "v295 电压阶跃的模态轨迹",
+      "source": {
+        "pdf_page": 7,
+        "location": "Fig. 8",
+        "readout": "正文标签与积分轨迹的吸引域判断"
+      },
+      "reference": "return",
+      "tolerance_abs": null,
+      "unit": ""
+    },
+    {
+      "metric": "v285 电压阶跃的模态轨迹",
+      "source": {
+        "pdf_page": 7,
+        "location": "Fig. 8",
+        "readout": "正文标签与积分轨迹的吸引域判断"
+      },
+      "reference": "escape",
+      "tolerance_abs": null,
+      "unit": ""
+    },
+    {
+      "metric": "r13_eq20_table",
+      "source": {
+        "pdf_page": 8,
+        "location": "Fig. 11",
+        "readout": "正文与表中初始化条件"
+      },
+      "reference": "return",
+      "tolerance_abs": null,
+      "unit": ""
+    },
+    {
+      "metric": "r10",
+      "source": {
+        "pdf_page": 8,
+        "location": "Fig. 11",
+        "readout": "正文与表中初始化条件"
+      },
+      "reference": "escape",
+      "tolerance_abs": null,
+      "unit": ""
+    }
+  ],
+  "source_parameters_and_declared_assumptions": {
+    "table_I": {
+      "pv1": {
+        "rated_w": 25700,
+        "r_ohm": 0.2,
+        "c_pv_f": 0.0003,
+        "l_h": 0.0015,
+        "c_out_f": 0.0005,
+        "g_pv": -0.0686,
+        "kp": 0.02,
+        "ki": 1
+      },
+      "pv2": {
+        "rated_w": 21450,
+        "r_ohm": 0.1,
+        "c_pv_f": 0.0005,
+        "l_h": 0.003,
+        "c_out_f": 0.0008,
+        "g_pv": -0.0572,
+        "kp": 0.05,
+        "ki": 0.5
+      }
+    },
+    "table_II": {
+      "battery_v": 100,
+      "l_h": 0.003,
+      "c_out_f": 0.0015,
+      "r_ohm": 0.2,
+      "v_ref": 300,
+      "kp": 0.01,
+      "ki": 8.5,
+      "r_virtual": 0.02
+    },
+    "modal_1ohm": {
+      "eigs": [
+        [
+          -60,
+          412
+        ],
+        [
+          -2988,
+          2377
+        ]
+      ],
+      "complex_coeffs": [
+        [
+          [
+            1.0556,
+            1.6098
+          ],
+          [
+            -0.2816,
+            -1.3592
+          ],
+          [
+            -0.7145,
+            1.3517
+          ]
+        ],
+        [
+          [
+            -26.2118,
+            -34.1158
+          ],
+          [
+            3.1625,
+            -67.5694
+          ],
+          [
+            27.5359,
+            -31.1786
+          ]
+        ]
+      ],
+      "coeff19": [
+        [
+          0.0595,
+          -0.5162,
+          -0.6227
+        ],
+        [
+          1.6023,
+          3.5402,
+          -4.3207
+        ]
+      ],
+      "real_eigs": [
+        -10833,
+        -5963,
+        -4398,
+        -1894,
+        -779,
+        -98,
+        -48
+      ],
+      "real_coeffs": [
+        -0.0051,
+        -96.0525,
+        -1.3982,
+        -28.2769,
+        3.488,
+        0.0034,
+        0.0039
+      ]
+    },
+    "modal_1p3ohm": {
+      "eig20": [
+        -181,
+        273
+      ],
+      "complex20": [
+        [
+          0.0951,
+          0.6206
+        ],
+        [
+          -0.1382,
+          0.6118
+        ],
+        [
+          -0.3447,
+          0.4198
+        ]
+      ],
+      "eig21": [
+        -197,
+        218
+      ],
+      "coeff21": [
+        [
+          -0.4014,
+          -0.3116,
+          0.0354
+        ],
+        [
+          1.7282,
+          1.3972,
+          0.2474
+        ]
+      ]
+    },
+    "cases": {
+      "v295": [
+        -18.4189,
+        -7.4819
+      ],
+      "v285": [
+        -56.7157,
+        -24.0563
+      ],
+      "r13_table": [
+        132.8468,
+        -82.8978
+      ],
+      "r13_caption": [
+        -193.1882,
+        -191.6823
+      ],
+      "r10_from_r13": [
+        -141.3774,
+        -5.7894
+      ],
+      "real_v295": [
+        -0.3076,
+        0.2597,
+        1.3924,
+        -11.012,
+        2.4078,
+        -0.2457,
+        -0.5231
+      ],
+      "real_v285": [
+        0.0858,
+        0.0195,
+        -2.5209,
+        3.857,
+        3.8831,
+        -0.3564,
+        -1.3837
+      ]
+    },
+    "assumptions": {
+      "horizon_s": 0.3,
+      "escape_radius": 1200,
+      "velocity_mode": "Published 11-state normal form uses modal eigenvector normalizations already embedded in printed coefficients and initial points. Stage trajectories are computed in modal coordinates only. Both incompatible versions of 1.3 ohm dynamics and initial coordinates are tested explicitly."
+    },
+    "rated_module": {
+      "manufacturer": "Kyocera",
+      "model": "KC200GT",
+      "rated_power_W": 200,
+      "maximum_power_voltage_V": 26.3,
+      "maximum_power_current_A": 7.61,
+      "source": "https://reenergyhub.com/files/hersteller/Kyocera/pdf/Kyocera_KC200GT_EN.pdf",
+      "series": 20,
+      "parallel": [
+        6,
+        5
+      ],
+      "notes": "Source p. 5 gives 1000 W/m² and 298.16 K, 20 series and 6 or 5 parallel modules. The module data sheet gives standard-test-condition nominal values."
+    }
+  },
+  "solver_steps": [
+    {
+      "case": "295V-mpp-blocked",
+      "integration_s": 1e-06,
+      "half_step_s": 5e-07
+    },
+    {
+      "case": "285V-mpp-blocked",
+      "integration_s": 1e-06,
+      "half_step_s": 5e-07
+    },
+    {
+      "case": "1to1p3-mpp-blocked",
+      "integration_s": 1e-06,
+      "half_step_s": 5e-07
+    },
+    {
+      "case": "1p3to1-mpp-blocked",
+      "integration_s": 1e-06,
+      "half_step_s": 5e-07
+    },
+    {
+      "case": "295V-nameplate-blocked",
+      "integration_s": 1e-06,
+      "half_step_s": 5e-07
+    },
+    {
+      "case": "285V-nameplate-blocked",
+      "integration_s": 1e-06,
+      "half_step_s": 5e-07
+    },
+    {
+      "case": "1to1p3-nameplate-blocked",
+      "integration_s": 1e-06,
+      "half_step_s": 5e-07
+    },
+    {
+      "case": "1p3to1-nameplate-blocked",
+      "integration_s": 1e-06,
+      "half_step_s": 5e-07
+    }
+  ],
+  "gaps_en": "The paper does not supply the actual PV MPP reference or a full array I–V curve. The primary linearization infers MPP from printed array power and conductance. Independent Kyocera KC200GT nominal data give a different input operating point and 202.06 V after protection, with all four classifications unchanged. Exact blocking delay, switching energy, PWM frequency and modal eigenvector normalization are unavailable. The protection model prevents reverse current through the disabled power stage; its post-trip command is not a measured duty ratio.",
+  "gaps_zh": "论文缺实际光伏最大功率点电压参考和完整阵列 I–V 曲线。主算例从表 I 阵列功率及电导反求最大功率点，独立 KC200GT 额定数据给出另一输入工作点，闭锁后电压变为 202.06 V，四个定性分类均相同。缺实装闭锁延迟、开关损耗、PWM 频率及模态特征向量归一化。模型对已闭锁功率级实施反向电流隔离，闭锁后持续演算的控制指令不可解释为实测占空比。"
+}

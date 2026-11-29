@@ -1,0 +1,559 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "Derivative droop and virtual impedance · case-6",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 70,
+      "y": 620,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DC",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 95,
+      "y": 200,
+      "rotate": 90,
+      "params": {
+        "v": 420
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "NEUTRAL",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 975,
+      "y": 640,
+      "rotate": 90,
+      "params": {
+        "r": 100000000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "VSI",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 600,
+      "y": 800,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000025,
+        "nin": 6,
+        "nout": 8
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=314.1592653589793*t+state[1];\nstate[2]=cos(state[0]+(0));\nstate[5]=sin(state[0]+(0));\nstate[3]=cos(state[0]+(-2.0943951023931953));\nstate[6]=sin(state[0]+(-2.0943951023931953));\nstate[4]=cos(state[0]+(2.0943951023931953));\nstate[7]=sin(state[0]+(2.0943951023931953));\nstate[8]=(2/3)*(in[0]*(state[2]-state[4])+in[1]*(state[3]-state[4]))/163.2993161855452;\nstate[9]=-(2/3)*(in[0]*(state[5]-state[7])+in[1]*(state[6]-state[7]))/163.2993161855452;\nstate[10]=(2/3)*(in[2]*(state[2]-state[4])+in[3]*(state[3]-state[4]))/9.797958971132713;\nstate[11]=-(2/3)*(in[2]*(state[5]-state[7])+in[3]*(state[6]-state[7]))/9.797958971132713;\nstate[12]=(2/3)*(in[4]*(state[2]-state[4])+in[5]*(state[3]-state[4]))/9.797958971132713;\nstate[13]=-(2/3)*(in[4]*(state[5]-state[7])+in[5]*(state[6]-state[7]))/9.797958971132713;\nstate[14]=state[8]*state[12]+state[9]*state[13];\nstate[15]=state[9]*state[12]-state[8]*state[13];\nstate[16]=(t<Ts/2)?0.08:state[16];\nstate[17]=(t<Ts/2)?(0.023474237155200004):state[17];\nstate[18]=.0008+.001*0-.01*(state[16]+(0.4)*(state[14]-state[16]));\nstate[19]=1.0025+((t>=2&&t<6)?1:0)*0.01-.017*(state[17]+(-2.2)*(state[15]-state[17]));\nstate[20]=state[19]-(-0.036750000000000005)*state[12]+(1+state[18])*(0.024)*state[13]-state[8];\nstate[21]=-(-0.036750000000000005)*state[13]-(1+state[18])*(0.024)*state[12]-state[9];\nstate[22]=(0.007957962249960303)+.9*state[12]-(0.052)*(1+state[18])*state[9]+3.525*state[20]+733*state[28]-state[10];\nstate[23]=(-0.0023590021713506618)+.9*state[13]+(0.052)*(1+state[18])*state[8]+3.525*state[21]+733*state[29]-state[11];\nstate[24]=(0.0005819853343198325)+state[8]-(0.045)*(1+state[18])*state[11]+0.31499999999999995*state[22]+16.053538459843843*state[30];\nstate[25]=(0.00020908560261812955)+state[9]+(0.045)*(1+state[18])*state[10]+0.31499999999999995*state[23]+16.053538459843843*state[31];\nstate[26]=state[0]+.5*314.1592653589793*Ts;\nout[0]=.5+0.3888078956798695*(state[24]*cos(state[26]+(0))-state[25]*sin(state[26]+(0)));\nout[1]=.5+0.3888078956798695*(state[24]*cos(state[26]+(-2.0943951023931953))-state[25]*sin(state[26]+(-2.0943951023931953)));\nout[2]=.5+0.3888078956798695*(state[24]*cos(state[26]+(2.0943951023931953))-state[25]*sin(state[26]+(2.0943951023931953)));\nout[3]=state[14];\nout[4]=state[15];\nout[5]=state[18]*50;\nout[6]=state[12];\nout[7]=state[13];\nstate[1]=state[1]+((t<Ts/2)?0:Ts*314.1592653589793*state[18]);\nstate[16]=state[16]+((t<Ts/2)?0:10*Ts*(state[14]-state[16]));\nstate[17]=state[17]+((t<Ts/2)?0:10*Ts*(state[15]-state[17]));\nstate[28]=state[28]+((t<Ts/2)?0:Ts*state[20]);\nstate[29]=state[29]+((t<Ts/2)?0:Ts*state[21]);\nstate[30]=state[30]+((t<Ts/2)?0:Ts*state[22]);\nstate[31]=state[31]+((t<Ts/2)?0:Ts*state[23]);"
+    },
+    {
+      "id": "BRA",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 238,
+      "y": 140,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LFA",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 390,
+      "y": 140,
+      "rotate": 0,
+      "params": {
+        "l": 0.0023873241463784295,
+        "r": 0.12166666666666665,
+        "i0": 0.7811326612968047
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "CA",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 515,
+      "y": 205,
+      "rotate": 90,
+      "params": {
+        "c": 0.000009931268448934269,
+        "esr": 0,
+        "v0": 164.02752149234206
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "LTA",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 650,
+      "y": 140,
+      "rotate": 0,
+      "params": {
+        "l": 0.0012732395447351624,
+        "r": 0.8166666666666665,
+        "i0": 0.7797178761893403
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "GRIDA",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 805,
+      "y": 140,
+      "rotate": 90,
+      "params": {
+        "amp": 163.2993161855452,
+        "f": 50,
+        "phase": 89.79769711380129
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BRB",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 238,
+      "y": 290,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LFB",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 390,
+      "y": 290,
+      "rotate": 0,
+      "params": {
+        "l": 0.0023873241463784295,
+        "r": 0.12166666666666665,
+        "i0": -0.14753206085154433
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "CB",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 515,
+      "y": 355,
+      "rotate": 90,
+      "params": {
+        "c": 0.000009931268448934269,
+        "esr": 0,
+        "v0": -82.40646582436331
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "LTB",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 650,
+      "y": 290,
+      "rotate": 0,
+      "params": {
+        "l": 0.0012732395447351624,
+        "r": 0.8166666666666665,
+        "i0": -0.5900269099581708
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "GRIDB",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 805,
+      "y": 290,
+      "rotate": 90,
+      "params": {
+        "amp": 163.2993161855452,
+        "f": 50,
+        "phase": -30.20230288619871
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BRC",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 238,
+      "y": 440,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LFC",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 390,
+      "y": 440,
+      "rotate": 0,
+      "params": {
+        "l": 0.0023873241463784295,
+        "r": 0.12166666666666665,
+        "i0": -0.63360060044526
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "CC",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 515,
+      "y": 505,
+      "rotate": 90,
+      "params": {
+        "c": 0.000009931268448934269,
+        "esr": 0,
+        "v0": -81.62105566797867
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "LTC",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 650,
+      "y": 440,
+      "rotate": 0,
+      "params": {
+        "l": 0.0012732395447351624,
+        "r": 0.8166666666666665,
+        "i0": -0.18969096623116916
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "GRIDC",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 805,
+      "y": 440,
+      "rotate": 90,
+      "params": {
+        "amp": 163.2993161855452,
+        "f": 50,
+        "phase": 209.7976971138013
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "P",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 405,
+      "y": 920,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "Q",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 515,
+      "y": 920,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "F",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 625,
+      "y": 920,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "Hz"
+    },
+    {
+      "id": "ID",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 735,
+      "y": 920,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "IQ",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 845,
+      "y": 920,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    }
+  ],
+  "wires": [
+    {
+      "a": "VSI.y0",
+      "b": "BRA.g",
+      "via": []
+    },
+    {
+      "a": "CA.y",
+      "b": "VSI.u0",
+      "via": []
+    },
+    {
+      "a": "LFA.y",
+      "b": "VSI.u2",
+      "via": []
+    },
+    {
+      "a": "LTA.y",
+      "b": "VSI.u4",
+      "via": []
+    },
+    {
+      "a": "VSI.y1",
+      "b": "BRB.g",
+      "via": []
+    },
+    {
+      "a": "CB.y",
+      "b": "VSI.u1",
+      "via": []
+    },
+    {
+      "a": "LFB.y",
+      "b": "VSI.u3",
+      "via": []
+    },
+    {
+      "a": "LTB.y",
+      "b": "VSI.u5",
+      "via": []
+    },
+    {
+      "a": "VSI.y2",
+      "b": "BRC.g",
+      "via": []
+    },
+    {
+      "a": "VSI.y3",
+      "b": "P.u",
+      "via": []
+    },
+    {
+      "a": "VSI.y4",
+      "b": "Q.u",
+      "via": []
+    },
+    {
+      "a": "VSI.y5",
+      "b": "F.u",
+      "via": []
+    },
+    {
+      "a": "VSI.y6",
+      "b": "ID.u",
+      "via": []
+    },
+    {
+      "a": "VSI.y7",
+      "b": "IQ.u",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "BRC.n",
+      "via": []
+    },
+    {
+      "a": "BRC.n",
+      "b": "BRC.b",
+      "via": []
+    },
+    {
+      "a": "BRC.b",
+      "b": "BRB.n",
+      "via": []
+    },
+    {
+      "a": "BRB.n",
+      "b": "BRB.b",
+      "via": []
+    },
+    {
+      "a": "BRB.b",
+      "b": "BRA.n",
+      "via": []
+    },
+    {
+      "a": "BRA.n",
+      "b": "BRA.b",
+      "via": []
+    },
+    {
+      "a": "BRB.b",
+      "b": "DC.n",
+      "via": []
+    },
+    {
+      "a": "BRC.n",
+      "b": "NEUTRAL.n",
+      "via": []
+    },
+    {
+      "a": "DC.p",
+      "b": "BRA.p",
+      "via": []
+    },
+    {
+      "a": "BRA.p",
+      "b": "BRB.p",
+      "via": []
+    },
+    {
+      "a": "BRB.p",
+      "b": "BRC.p",
+      "via": []
+    },
+    {
+      "a": "NEUTRAL.p",
+      "b": "GRIDC.n",
+      "via": []
+    },
+    {
+      "a": "GRIDC.n",
+      "b": "GRIDB.n",
+      "via": []
+    },
+    {
+      "a": "GRIDB.n",
+      "b": "GRIDA.n",
+      "via": []
+    },
+    {
+      "a": "GRIDC.n",
+      "b": "CC.n",
+      "via": []
+    },
+    {
+      "a": "CC.n",
+      "b": "CB.n",
+      "via": []
+    },
+    {
+      "a": "CB.n",
+      "b": "CA.n",
+      "via": []
+    },
+    {
+      "a": "BRA.a",
+      "b": "LFA.p",
+      "via": []
+    },
+    {
+      "a": "LFA.n",
+      "b": "CA.p",
+      "via": []
+    },
+    {
+      "a": "CA.p",
+      "b": "LTA.p",
+      "via": []
+    },
+    {
+      "a": "LTA.n",
+      "b": "GRIDA.p",
+      "via": []
+    },
+    {
+      "a": "BRB.a",
+      "b": "LFB.p",
+      "via": []
+    },
+    {
+      "a": "LFB.n",
+      "b": "CB.p",
+      "via": []
+    },
+    {
+      "a": "CB.p",
+      "b": "LTB.p",
+      "via": []
+    },
+    {
+      "a": "LTB.n",
+      "b": "GRIDB.p",
+      "via": []
+    },
+    {
+      "a": "BRC.a",
+      "b": "LFC.p",
+      "via": []
+    },
+    {
+      "a": "LFC.n",
+      "b": "CC.p",
+      "via": []
+    },
+    {
+      "a": "CC.p",
+      "b": "LTC.p",
+      "via": []
+    },
+    {
+      "a": "LTC.n",
+      "b": "GRIDC.p",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 0.0000125,
+    "stop": 10,
+    "stride": 10,
+    "method": "trap",
+    "align": false
+  },
+  "paper": null
+}

@@ -1,0 +1,65 @@
+{
+  "proof_protocol": "capacitor_damage_temperature_inverse",
+  "doi": "10.1109/TPEL.2018.2863701",
+  "source_version": "Aalborg University public author manuscript, PDF pp. 4–7",
+  "source_equations": {
+    "lifetime": "Eq. (4), PDF p. 5",
+    "damage": "Eqs. (6)–(7), PDF pp. 6–7",
+    "claimed_inverse": "Eq. (10) and Fig. 4, PDF p. 7"
+  },
+  "example": {
+    "electrolytic_L0_h": 5000,
+    "T0_C": 105,
+    "V0_V": 450,
+    "applied_V": 450,
+    "p1": 4,
+    "p2_C": 10,
+    "damage_exponent": 2,
+    "stress_duration_h": 500,
+    "rows": [
+      {
+        "hotspot_C": 85,
+        "lifetime_h": "20000",
+        "duration_h": 500,
+        "damage": "1/1600",
+        "printed_log_argument": "1/8000000",
+        "printed_temperature_greater_than_T0": true
+      },
+      {
+        "hotspot_C": 95,
+        "lifetime_h": "10000",
+        "duration_h": 500,
+        "damage": "1/400",
+        "printed_log_argument": "1/2000000",
+        "printed_temperature_greater_than_T0": true
+      }
+    ]
+  },
+  "exact_comparison": {
+    "true_warm_minus_cold_C": 10,
+    "ratio_of_printed_log_arguments": "4",
+    "printed_warm_minus_cold_C": "-10 ln(4)",
+    "strict_bounds_C": [
+      "-13.863",
+      "-13.862"
+    ],
+    "log2_natural_interval": [
+      "22987111943663231777251924799337937713453181696/33163392405482405274214624254469992184589538975",
+      "275845343323958781327023097602060695953557930927/397960708865788863290575491053639906215074467700"
+    ]
+  },
+  "constant_temperature_duration_test": {
+    "temperature_C": 85,
+    "durations_h": [
+      500,
+      1000
+    ],
+    "printed_difference_C": "-10 ln(4)",
+    "true_difference_C": 0
+  },
+  "inverse_for_fixed_q_and_duration": "T0-p2*log2((t/(D^(1/q)*L0))*(V/V0)^p1)",
+  "method_verified": true,
+  "registered_pass": false,
+  "full_paper": false,
+  "misconduct_inference": false
+}
