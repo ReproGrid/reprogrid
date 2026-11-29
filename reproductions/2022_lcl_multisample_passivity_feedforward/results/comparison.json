@@ -1,0 +1,50 @@
+{
+  "reference": "Accepted manuscript Table I p. 5 and Fig. 16 p. 9.",
+  "resonance": {
+    "published_Hz": 2516.0,
+    "calculated_Hz": 2516.4606052243516,
+    "frozen_tolerance_Hz": 2.0,
+    "within": true
+  },
+  "three_phase_cases": [
+    {
+      "samples_per_period": 8,
+      "feedforward": "off",
+      "source_Fig16_crossover_Hz": 2601.0,
+      "recomputed_crossover_Hz": 2597.250308118986,
+      "source_Fig16_phase_margin_deg": -4.6,
+      "recomputed_PM_deg": -5.4841432163834725,
+      "frozen_tolerance_deg": 2.0,
+      "within": true,
+      "PR_cutoff_Hz": 5.0
+    },
+    {
+      "samples_per_period": 8,
+      "feedforward": "PD",
+      "source_Fig16_crossover_Hz": 2662.0,
+      "recomputed_crossover_Hz": 2658.3920935909605,
+      "source_Fig16_phase_margin_deg": 25.7,
+      "recomputed_PM_deg": 24.890075450865567,
+      "frozen_tolerance_deg": 2.0,
+      "within": true,
+      "PR_cutoff_Hz": 5.0
+    },
+    {
+      "samples_per_period": 16,
+      "feedforward": "P",
+      "source_Fig16_crossover_Hz": 2679.0,
+      "recomputed_crossover_Hz": 2678.382057999635,
+      "source_Fig16_phase_margin_deg": 27.9,
+      "recomputed_PM_deg": 27.039649567229134,
+      "frozen_tolerance_deg": 2.0,
+      "within": true,
+      "PR_cutoff_Hz": 5.0
+    }
+  ],
+  "PD_reference_check": {
+    "previous_transcription_deg": 28.7,
+    "figure_16_label_deg": 25.7,
+    "figure_16_crossover_Hz": 2662.0,
+    "label_read_method": "Visual comparison and PDF vector text."
+  }
+}

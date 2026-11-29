@@ -1,0 +1,357 @@
+{
+  "reference": "Accepted manuscript Table I (PDF p. 6), Table II (PDF p. 8).",
+  "operating": {
+    "assumed_P_pu": 0.5,
+    "Q_reference_pu": 0,
+    "voltage_reference_pu": 1,
+    "line_X_over_R": 6,
+    "frequency_Hz": 50,
+    "omega_base_rad_s": 314.1592653589793,
+    "C_F": 0.0016,
+    "C_pu": 0.048,
+    "Lf_H": 3.2e-05,
+    "Lf_pu": 0.1,
+    "Lg_H": 6e-05,
+    "Lg_pu": 0.2
+  },
+  "basis": "B_C,pu=omega*C_SI*Z_base; L_SI=X_pu*Z_base/omega. No target poles are used in this conversion.",
+  "preferred_anchor": "shunt_capacitor",
+  "source_unrounded_base_known": false,
+  "frozen_real_tolerance_per_s": 0.12,
+  "frozen_imag_tolerance_rad_s": 0.4,
+  "anchors": {
+    "grid_inductor": {
+      "base_ohm": 0.09424777960769379,
+      "comparisons": [
+        {
+          "case": 1,
+          "kq": 4,
+          "Lgrid_uH": 60.0,
+          "source_real_and_imag": [
+            [
+              -2.9,
+              5786.2
+            ],
+            [
+              -2.2,
+              5158.7
+            ]
+          ],
+          "recomputed": [
+            [
+              -2.9473059821788583,
+              5786.157322260602
+            ],
+            [
+              -2.195528302126057,
+              5158.673678205639
+            ]
+          ],
+          "within": [
+            [
+              true,
+              true
+            ],
+            [
+              true,
+              true
+            ]
+          ]
+        },
+        {
+          "case": 2,
+          "kq": 11,
+          "Lgrid_uH": 60.0,
+          "source_real_and_imag": [
+            [
+              7.8,
+              5785.2
+            ],
+            [
+              9.9,
+              5159.9
+            ]
+          ],
+          "recomputed": [
+            [
+              7.838142443848741,
+              5785.216749331656
+            ],
+            [
+              9.884774565877834,
+              5159.879311076782
+            ]
+          ],
+          "within": [
+            [
+              true,
+              true
+            ],
+            [
+              true,
+              true
+            ]
+          ]
+        },
+        {
+          "case": 3,
+          "kq": 4,
+          "Lgrid_uH": 150.0,
+          "source_real_and_imag": [
+            [
+              3.2,
+              5176.0
+            ],
+            [
+              4.3,
+              4548.8
+            ]
+          ],
+          "recomputed": [
+            [
+              3.1295806142197,
+              5181.659425954139
+            ],
+            [
+              4.193607019437215,
+              4554.4508495109
+            ]
+          ],
+          "within": [
+            [
+              true,
+              false
+            ],
+            [
+              true,
+              false
+            ]
+          ]
+        }
+      ],
+      "total_within": 10
+    },
+    "shunt_capacitor": {
+      "base_ohm": 0.0954929658551372,
+      "comparisons": [
+        {
+          "case": 1,
+          "kq": 4,
+          "Lgrid_uH": 60.0,
+          "source_real_and_imag": [
+            [
+              -2.9,
+              5786.2
+            ],
+            [
+              -2.2,
+              5158.7
+            ]
+          ],
+          "recomputed": [
+            [
+              -2.947070843732433,
+              5786.161620381043
+            ],
+            [
+              -2.195278153323648,
+              5158.668857779552
+            ]
+          ],
+          "within": [
+            [
+              true,
+              true
+            ],
+            [
+              true,
+              true
+            ]
+          ]
+        },
+        {
+          "case": 2,
+          "kq": 11,
+          "Lgrid_uH": 60.0,
+          "source_real_and_imag": [
+            [
+              7.8,
+              5785.2
+            ],
+            [
+              9.9,
+              5159.9
+            ]
+          ],
+          "recomputed": [
+            [
+              7.838721924797996,
+              5785.228593518908
+            ],
+            [
+              9.885553297575772,
+              5159.86604798167
+            ]
+          ],
+          "within": [
+            [
+              true,
+              true
+            ],
+            [
+              true,
+              true
+            ]
+          ]
+        },
+        {
+          "case": 3,
+          "kq": 4,
+          "Lgrid_uH": 151.98177546350664,
+          "source_real_and_imag": [
+            [
+              3.2,
+              5176.0
+            ],
+            [
+              4.3,
+              4548.8
+            ]
+          ],
+          "recomputed": [
+            [
+              3.196690199705772,
+              5176.0804993445445
+            ],
+            [
+              4.264404447135979,
+              4548.863521057724
+            ]
+          ],
+          "within": [
+            [
+              true,
+              true
+            ],
+            [
+              true,
+              true
+            ]
+          ]
+        }
+      ],
+      "total_within": 12
+    },
+    "converter_inductor": {
+      "base_ohm": 0.10053096491487337,
+      "comparisons": [
+        {
+          "case": 1,
+          "kq": 4,
+          "Lgrid_uH": 60.0,
+          "source_real_and_imag": [
+            [
+              -2.9,
+              5786.2
+            ],
+            [
+              -2.2,
+              5158.7
+            ]
+          ],
+          "recomputed": [
+            [
+              -2.9462063432247065,
+              5786.177922240411
+            ],
+            [
+              -2.194360012536975,
+              5158.650574792031
+            ]
+          ],
+          "within": [
+            [
+              true,
+              true
+            ],
+            [
+              true,
+              true
+            ]
+          ]
+        },
+        {
+          "case": 2,
+          "kq": 11,
+          "Lgrid_uH": 60.0,
+          "source_real_and_imag": [
+            [
+              7.8,
+              5785.2
+            ],
+            [
+              9.9,
+              5159.9
+            ]
+          ],
+          "recomputed": [
+            [
+              7.840844533421411,
+              5785.273515139731
+            ],
+            [
+              9.88842280830928,
+              5159.815742366618
+            ]
+          ],
+          "within": [
+            [
+              true,
+              true
+            ],
+            [
+              true,
+              true
+            ]
+          ]
+        },
+        {
+          "case": 3,
+          "kq": 4,
+          "Lgrid_uH": 160.0,
+          "source_real_and_imag": [
+            [
+              3.2,
+              5176.0
+            ],
+            [
+              4.3,
+              4548.8
+            ]
+          ],
+          "recomputed": [
+            [
+              3.4540177200202096,
+              5154.860723210476
+            ],
+            [
+              4.535916603648213,
+              4527.611541299988
+            ]
+          ],
+          "within": [
+            [
+              false,
+              false
+            ],
+            [
+              false,
+              false
+            ]
+          ]
+        }
+      ],
+      "total_within": 8
+    }
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "figure": "Fig. 11(a), accepted PDF p. 6. Events described on p. 7.",
+  "current_order": [
+    "id_A",
+    "id_B",
+    "iq_A",
+    "iq_B"
+  ],
+  "readout": "Per-color pixel median in a small interior plateau window. Limits are the 5th and 95th percentiles of those ordinate pixels, combining line width and displayed ripple. They are not acquisition confidence intervals.",
+  "criterion": "Absolute 2 percentage points for the new plateau comparison. Source labels report the mean of an instantaneous ratio; applying the ratio to current medians is an approximation.",
+  "plateaux": [
+    {
+      "case": "B_half_speed",
+      "figure_mean_percent": 81.39,
+      "mechanical_rad_s": 157,
+      "loaded_motor": "B",
+      "current_centre_A": [
+        0.462,
+        -0.327,
+        0.617,
+        3.07
+      ],
+      "color_band_5_95_A": [
+        [
+          0.237,
+          0.8
+        ],
+        [
+          -0.777,
+          0.124
+        ],
+        [
+          0.364,
+          0.956
+        ],
+        [
+          2.892,
+          3.239
+        ]
+      ]
+    },
+    {
+      "case": "B_full_speed",
+      "figure_mean_percent": 76.77,
+      "mechanical_rad_s": 314,
+      "loaded_motor": "B",
+      "current_centre_A": [
+        0.687,
+        -1.228,
+        0.786,
+        5.776
+      ],
+      "color_band_5_95_A": [
+        [
+          0.462,
+          1.025
+        ],
+        [
+          -1.566,
+          -0.89
+        ],
+        [
+          0.617,
+          1.04
+        ],
+        [
+          5.522,
+          5.945
+        ]
+      ]
+    },
+    {
+      "case": "A_full_speed",
+      "figure_mean_percent": 75.28,
+      "mechanical_rad_s": 314,
+      "loaded_motor": "A",
+      "current_centre_A": [
+        -1.341,
+        0.913,
+        5.776,
+        0.702
+      ],
+      "color_band_5_95_A": [
+        [
+          -1.679,
+          -1.003
+        ],
+        [
+          0.575,
+          1.138
+        ],
+        [
+          5.607,
+          6.03
+        ],
+        [
+          0.448,
+          0.956
+        ]
+      ]
+    }
+  ],
+  "readback_procedure": {
+    "pdf_page_one_based": 6,
+    "crop_points": [
+      62,
+      396,
+      315,
+      744
+    ],
+    "pixels_per_pdf_point": 2.6,
+    "coordinate_reference": "top left of cropped RGB bitmap rendered by PyMuPDF",
+    "x_windows_pixels_halfopen": [
+      [
+        208,
+        250
+      ],
+      [
+        305,
+        358
+      ],
+      [
+        448,
+        497
+      ]
+    ],
+    "y_cells_by_axis": {
+      "d": {
+        "halfopen": [
+          49,
+          179
+        ],
+        "zero_y_px": 115.1,
+        "pixels_per_A": 8.875
+      },
+      "q": {
+        "halfopen": [
+          196,
+          330
+        ],
+        "zero_y_px": 288.3,
+        "pixels_per_A": 11.825
+      }
+    },
+    "blue_mask": "B > G+25 and B > R+45",
+    "green_mask": "G > B+20 and G > R+30",
+    "conversion": "current_A = (zero_y_px - y_px) / pixels_per_A. Round median amperes to 3 decimal places."
+  }
+}
