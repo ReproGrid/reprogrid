@@ -1,0 +1,148 @@
+{
+  "project": "mos-152-100-0-100-5-512-0.045.peproj.json",
+  "sha256": "6a1e4b93f82b4f1fff5a72ed410887605e563b6d11d120a5bea1b788b974494d",
+  "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+  "samples": 57601,
+  "signals": [
+    "BATPOWER.y",
+    "BATOFFSET.y",
+    "BATL.y",
+    "UCPOWER.y",
+    "UCOFFSET.y",
+    "UCL.y",
+    "BUSVS.y",
+    "BUSPOWER.y",
+    "BUSOFFSET.y",
+    "BUSL.y"
+  ],
+  "observations": {
+    "conditions": {
+      "mode": "mos",
+      "link": 0.00015199999999999998,
+      "sourceL": 9.999999999999999e-05,
+      "initial": 0,
+      "final": 100,
+      "storageF": 5,
+      "clock": 9.765625e-08,
+      "event": 0.0135,
+      "stop": 0.045,
+      "ticks": 512
+    },
+    "before": {
+      "vdc_V": 99.96460559807275,
+      "power_W": [
+        0.01685021105790379,
+        -1.711891210727858,
+        1.7339129773720583
+      ],
+      "frequency_offsets_Hz": [
+        -0.003370042211580762,
+        -0.0004301512148305521,
+        -0.0701455310042985
+      ],
+      "winding_RMS_A": [
+        0.3739816686305414,
+        0.2295041796683347,
+        0.1525991597632709
+      ]
+    },
+    "after": {
+      "vdc_V": 96.67681356415657,
+      "power_W": [
+        13.008119413260252,
+        62.596564353561014,
+        -74.7894865293827
+      ],
+      "frequency_offsets_Hz": [
+        -2.6016238826520484,
+        -0.7434375495622229,
+        -6.776697886512784
+      ],
+      "winding_RMS_A": [
+        0.269562582696969,
+        0.7834837227848593,
+        0.9874523914323886
+      ]
+    },
+    "vdc_range_V": [
+      93.46323502680966,
+      104.6365788443994
+    ],
+    "main_registered": {
+      "target_storage_W": 0,
+      "abs_tol_W": 1,
+      "at_last_window_W": 62.596564353561014,
+      "within": false
+    }
+  },
+  "halfStep": {
+    "conditions": {
+      "mode": "mos",
+      "link": 0.00015199999999999998,
+      "sourceL": 9.999999999999999e-05,
+      "initial": 0,
+      "final": 100,
+      "storageF": 5,
+      "clock": 9.765625e-08,
+      "event": 0.0135,
+      "stop": 0.045,
+      "ticks": 512
+    },
+    "before": {
+      "vdc_V": 99.9611917002394,
+      "power_W": [
+        0.06309865333612318,
+        -1.8080621065945914,
+        1.7812490867301711
+      ],
+      "frequency_offsets_Hz": [
+        -0.012619730667224658,
+        -0.00037848791095785033,
+        -0.076971379155268
+      ],
+      "winding_RMS_A": [
+        0.10657063313593589,
+        0.06634201488455947,
+        0.08821230165479249
+      ]
+    },
+    "after": {
+      "vdc_V": 96.67280266637428,
+      "power_W": [
+        13.05344250940099,
+        62.6912290170095,
+        -74.92661438114679
+      ],
+      "frequency_offsets_Hz": [
+        -2.610688501880194,
+        -0.7414969629396185,
+        -6.784993273910315
+      ],
+      "winding_RMS_A": [
+        0.2781889905135918,
+        0.820872843993028,
+        1.0272556747855202
+      ]
+    },
+    "vdc_range_V": [
+      93.4678565897579,
+      104.62844777883723
+    ],
+    "main_registered": {
+      "target_storage_W": 0,
+      "abs_tol_W": 1,
+      "at_last_window_W": 62.6912290170095,
+      "within": false
+    }
+  },
+  "identical": true,
+  "trace_sha256": "537b5ac21fe30835e6fdc48f575a510c64e92f9768e719af0b945405f5646b8f",
+  "half_trace_sha256": "503542d7c818e884c49612e42be12122db0870dcdba5ff9e0cffa66fe1f04649",
+  "half_samples": 57601,
+  "parts": 44,
+  "wires": 77,
+  "classification": "Switched three-port star leakage circuit, fully independent local power and voltage feedback.",
+  "references": [
+    "Figs. 1, 4 and 9–12, Eqs. (1),(7)–(10), Table I."
+  ]
+}

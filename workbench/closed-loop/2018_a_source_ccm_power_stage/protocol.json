@@ -1,0 +1,137 @@
+{
+  "doi": "10.1109/tpel.2017.2756626",
+  "source": "https://www.osti.gov/servlets/purl/1474486",
+  "source_sha256": "dc9c7cf0be035aaea4798cbd4b25ead94f29a181dae81026a2347c5a5a5cd8b9",
+  "table_I": {
+    "V_i": 50,
+    "rating_w": 400,
+    "desired_peak_v": 200,
+    "C1_f": 0.0001,
+    "C2_f": 0.00022,
+    "C1_esr": 0.5,
+    "C2_esr": 0.5,
+    "L_h": 0.0012,
+    "L_esr": 0.5,
+    "R_load": 200,
+    "N1": 20,
+    "N2": 20,
+    "fs_hz": 30000
+  },
+  "registered_targets": [
+    {
+      "metric": "C1 稳态电压",
+      "source": {
+        "pdf_page": 10,
+        "location": "Sec. V / Table I 工作点",
+        "readout": "正文给定量；复算由开关导通区间和伏秒平衡"
+      },
+      "source_value": 150.0,
+      "unit": "V",
+      "tolerance_abs": 0.5
+    },
+    {
+      "metric": "C2 稳态电压",
+      "source": {
+        "pdf_page": 10,
+        "location": "Sec. V / Table I 工作点",
+        "readout": "正文给定量；复算由开关导通区间和伏秒平衡"
+      },
+      "source_value": 100.0,
+      "unit": "V",
+      "tolerance_abs": 0.5
+    },
+    {
+      "metric": "输出方波峰值",
+      "source": {
+        "pdf_page": 10,
+        "location": "Sec. V / Table I 工作点",
+        "readout": "正文给定量；复算由开关导通区间和伏秒平衡"
+      },
+      "source_value": 200.0,
+      "unit": "V",
+      "tolerance_abs": 0.5
+    },
+    {
+      "metric": "L1,L2 电流峰峰纹波",
+      "source": {
+        "pdf_page": 10,
+        "location": "Sec. V / Table I 工作点",
+        "readout": "正文给定量；复算由开关导通区间和伏秒平衡"
+      },
+      "source_value": 2.77,
+      "unit": "A",
+      "tolerance_abs": 0.02
+    },
+    {
+      "metric": "最小电感",
+      "source": {
+        "pdf_page": 10,
+        "location": "Sec. V",
+        "readout": "正文值；按负荷与边界电流求解"
+      },
+      "source_value": 1.11,
+      "unit": "mH",
+      "tolerance_abs": 0.005
+    },
+    {
+      "metric": "100 Hz 相对 10 Hz 的增益变化",
+      "source": {
+        "pdf_page": 12,
+        "location": "Fig. 13(a) 分析曲线",
+        "readout": "两条曲线各减去自身 10 Hz 增益"
+      },
+      "source_value": 0.3943804703856486,
+      "unit": "dB",
+      "tolerance_abs": 1.5
+    },
+    {
+      "metric": "1000 Hz 相对 10 Hz 的增益变化",
+      "source": {
+        "pdf_page": 12,
+        "location": "Fig. 13(a) 分析曲线",
+        "readout": "两条曲线各减去自身 10 Hz 增益"
+      },
+      "source_value": -11.074184657739405,
+      "unit": "dB",
+      "tolerance_abs": 1.5
+    },
+    {
+      "metric": "10000 Hz 相对 10 Hz 的增益变化",
+      "source": {
+        "pdf_page": 12,
+        "location": "Fig. 13(a) 分析曲线",
+        "readout": "两条曲线各减去自身 10 Hz 增益"
+      },
+      "source_value": -38.72399317566476,
+      "unit": "dB",
+      "tolerance_abs": 1.5
+    },
+    {
+      "metric": "主谐振频率",
+      "source": {
+        "pdf_page": 11,
+        "location": "Sec. V 小信号试验",
+        "readout": "正文报告约 450 Hz；复算直接取未调参频响峰"
+      },
+      "source_value": 450.0,
+      "unit": "Hz",
+      "tolerance_abs": 30.0
+    },
+    {
+      "metric": "低频绝对增益（占空比作输入）",
+      "source": {
+        "pdf_page": 11,
+        "location": "Sec. V",
+        "readout": "实验测量含调制器；按单位 PWM 斜率报告差异"
+      },
+      "source_value": 42.9,
+      "unit": "dB",
+      "tolerance_abs": 0.75
+    }
+  ],
+  "schematic": "Fig. 1 dotted L1 from C1+ to the switch node; dotted L2 from the switch node to C2+. The MOSFET and its body diode, D0, physical capacitors, source choke, and series RL load set their own terminal voltages. Each gate uses the 30 kHz applied PWM from the experiment. There is no closed-loop regulator to reconstruct in this study.",
+  "initialization": "The ideal coupled winding requires DC ampere-turns at load. A separate magnetizing branch is initialized by mean input current; 1 H approximates the large-Lm assumption over the boundary window. Finite Lm is swept separately. Diode and MOSFET on-state resistances default to 50 µΩ for conductivity; the device sensitivity uses the quoted 41 mΩ transistor value and assumes 1.5 V forward diode voltage.",
+  "source_step": "Fig. 15 at 50 V and 120 Ω specifies a 0.1 change but not the initial duty. Starting at 0.10 and 0.15 are separate. Inverting the ideal gain at the textual 77 V gives D≈0.149; the oscilloscope annotation reads 75 V, and 140 V at the final plateau. Neither initial duty nor actual gate waveform was read from a hardware trace.",
+  "frequency": "Carrier-period-averaged C1 terminal voltage following opposite duty changes ±0.0125 around 0.10. The difference divided by 0.025 suppresses even-order terms. Discrete differences and a Fourier sum give the sampled transfer; high-frequency values include carrier averaging and sampling. Native full and half integration steps use identical acquisition and gating. Use python3 analyze_release.py inside the unzipped package with NumPy installed.",
+  "scope": "The derivation concerns ideal two-interval CCM and its boundary. The original hardware model of the autotransformer, load inductance, modulator ramp and raw data were unavailable."
+}

@@ -1,0 +1,23 @@
+{
+  "doi": "10.1109/tpel.2026.3669191",
+  "source": "https://vbn.aau.dk/ws/files/824127304/Accepted_Author_Manuscript.pdf",
+  "source_sha256": "86a58c64b4abf9e0ba605d9217e7b46f2cad05812223e65c23276ab85e674898",
+  "table_I": {
+    "Vdc": 100.0,
+    "C": 0.00047,
+    "H": 1.67,
+    "D": 5.0,
+    "kp": 2.0,
+    "ki": 5.0,
+    "f_switch": 20000.0,
+    "link_L_H": [
+      0.000152,
+      0.00011
+    ]
+  },
+  "controlled_quantities": "Each controller sees only its own port voltage and measured outgoing current. The battery uses negative active-power droop, the ultracap integrates its active power, and the load-side bridge integrates measured DC voltage error. These independent oscillator frequencies select the four gates on each of three physical bridges.",
+  "measured_power": "A 100 Hz first-order measurement filter follows Sec. IV. Using the plotted measurement filter in the local sampled power feedback is an assumption. Samples, carrier clock, filter and DC load steps remain explicit in each project.",
+  "experiment": "The Fig. 9 and 10 graticules give increments about 100 W; initial absolute loading is uncertain. Native cases use 0 to 100 W and 100 to 0 W at 100 V, with parallel resistance switching. The originally registered independent 30 to 60 W sensitivity remains. Nominal port supplies set to 100 V, external winding leakage 50/100/150 µH, 1:1:1. The reported 152/110 µH values are treated as the DC-side star leakage. An ideal storage-voltage source and a separate 5 F storage-voltage sensitivity are included. These quantities and physical losses, dead time and primary-source impedance are not uniquely specified by the source.",
+  "levels": "Six-second cycle-averaged runs use bilateral Eq. (1) port currents with the instantaneous physical terminal voltages. The short runs couple 12 individual MOSFETs and 3 transformers/leakages to the actual bus capacitor. The 100 W switched plateau initializes DC voltage, phases, controller integrators and the zero-mean winding currents from the operating point; it is separate from a six-second switched step. The short switched step starts at zero load and is used to check the fast winding-current response. A separate switched bipolar bridge model checks the polarity convention.",
+  "source_analyzer": "Run python3 analyze_release.py manuscript.pdf with NumPy, SciPy and PyMuPDF and the author version identified by the manifest hash. Original images are not distributed."
+}

@@ -1,0 +1,130 @@
+{
+  "project": "ideal-design-coupled-1.peproj.json",
+  "sha256": "0eff0ab5b835d29478c7d16310a4cf927c3f2386a3adf9941169f6a342e18a0e",
+  "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+  "samples": 28801,
+  "signals": [
+    "CHOKE.y",
+    "C2.y",
+    "MAG.y",
+    "C1.y",
+    "OUTPUT.y",
+    "VL.y",
+    "DIODE.y",
+    "GATE.y"
+  ],
+  "observations": {
+    "conditions": {
+      "vi": 50,
+      "L": 0.0012,
+      "duty": 0.25,
+      "turns": 1,
+      "load": 200,
+      "loadL": 0,
+      "esr": 0,
+      "drop": 0,
+      "step": 0,
+      "ticks": 160,
+      "cycles": 180,
+      "event": 0.02,
+      "ron": 5e-05,
+      "mosRon": 5e-05,
+      "lm": 1,
+      "boundary": false,
+      "capScale": 1,
+      "stride": 1
+    },
+    "last_period_mean": {
+      "c1": 150.17510619204074,
+      "c2": 99.5582411197364,
+      "off_v": 199.98708465385425,
+      "ripple": 2.081309439651843,
+      "min_i": 1.9883907193039339,
+      "max_v": 200.200032261526,
+      "current": 3.027606371948925,
+      "magnetizing_current_A": 3.0008437137364417,
+      "observed_gate_duty": 0.25
+    },
+    "last_period_count": 24,
+    "registered_targets_at_design": {
+      "c1": [
+        150,
+        0.5
+      ],
+      "c2": [
+        100,
+        0.5
+      ],
+      "off_v": [
+        200,
+        0.5
+      ],
+      "ripple": [
+        2.77,
+        0.02
+      ]
+    }
+  },
+  "halfStep": {
+    "conditions": {
+      "vi": 50,
+      "L": 0.0012,
+      "duty": 0.25,
+      "turns": 1,
+      "load": 200,
+      "loadL": 0,
+      "esr": 0,
+      "drop": 0,
+      "step": 0,
+      "ticks": 160,
+      "cycles": 180,
+      "event": 0.02,
+      "ron": 5e-05,
+      "mosRon": 5e-05,
+      "lm": 1,
+      "boundary": false,
+      "capScale": 1,
+      "stride": 1
+    },
+    "last_period_mean": {
+      "c1": 150.10089854235284,
+      "c2": 99.73368009829115,
+      "off_v": 200.00093933230082,
+      "ripple": 2.082031946089135,
+      "min_i": 1.9886293168727835,
+      "max_v": 200.21197893063228,
+      "current": 3.0290583995193434,
+      "magnetizing_current_A": 3.0007513096012235,
+      "observed_gate_duty": 0.25
+    },
+    "last_period_count": 24,
+    "registered_targets_at_design": {
+      "c1": [
+        150,
+        0.5
+      ],
+      "c2": [
+        100,
+        0.5
+      ],
+      "off_v": [
+        200,
+        0.5
+      ],
+      "ripple": [
+        2.77,
+        0.02
+      ]
+    }
+  },
+  "identical": true,
+  "trace_sha256": "c0ba12212e2196aa3e7c3319503c94ac9baa40b52619c52ba4ebc4790d10b756",
+  "half_trace_sha256": "e35313005ceb7a5940ad8ae6443321b011c499445158e8b94de635a4d979edef",
+  "half_samples": 28801,
+  "parts": 15,
+  "wires": 23,
+  "classification": "Open-loop power stage of Fig. 1. The original experiment prescribes the PWM shoot-through duty and measures capacitor voltage. No feedback regulator is specified in the paper.",
+  "references": [
+    "Figs. 1–5 and 12–15; Table I; Eqs. (1),(4),(5),(7),(12),(13),(19)."
+  ]
+}

@@ -18,6 +18,14 @@ Two averaged boost stages with 2 mH chokes, 500 µF capacitors and unequal R–L
 
 [Paper](https://doi.org/10.1109/tpel.2016.2632441) · [Results and limitations](2017_two_boost_dc_synchronverter/README.md) · [Editable circuit and results](2017_two_boost_dc_synchronverter/native-projects.zip)
 
+## 2018 a source ccm power stage
+
+The Fig. 1 autotransformer dots, MOSFET, diode and two storage capacitors are wired explicitly. At the design point the choke sees +300 V for 8⅓ µs and −100 V for 25 µs. Both intervals give 2.0833 A ripple; Eq. (19) gives 2.7778 A. Two rational calculations check the boundary current, device conduction and capacitor charge balance. The ideal power stage meets the 150, 100 and 200 V voltage checks on both integration grids.
+
+按图 1 的同名端接线搭建自耦绕组、MOSFET、二极管和两只储能电容。设计点一个周期内，电感先承受 +300 V 共 8⅓ µs，随后承受 −100 V 共 25 µs。两段均给出 2.0833 A 纹波；式 (19) 给出 2.7778 A。两套有理数计算验证了边界电流、器件导通和电容电荷平衡。原参数的理想功率级在两种步长均通过 150、100 和 200 V 的三个电压对照。
+
+[Paper](https://doi.org/10.1109/tpel.2017.2756626) · [Results and limitations](2018_a_source_ccm_power_stage/README.md) · [Editable circuit and results](2018_a_source_ccm_power_stage/native-projects.zip)
+
 ## 2018 derivative droop virtual impedance poles
 
 A three-phase bridge, LC filter, RL feeder and Fig. 2 feedback realize all six Table II cases. The native waveforms match 1 of the twelve reduced-pole components within the original tolerances. Independently evaluating the reduced Eq. (33) gives 11/12. Positive reactive derivative destabilizes Case 3 and negative derivative restores decay in Case 4.
@@ -417,6 +425,14 @@ At 96 V, 3,600 rpm and 53 N·m command, the normalized voltage integrals decreas
 在 96 V、3600 rpm、53 N·m 指令下，四组载波均验证调制度从 0.6 到 0.9 时两项归一化电压积分下降。10 kHz 下涡流项从 2.129 降到 1.418，附加损耗项从 1.480 降到 1.208。半步长及第二组独立绕组参数同方向。
 
 [Paper](https://doi.org/10.1109/tte.2026.3677090) · [Results and limitations](2026_ipmsm_pwm_material_loss_factors/README.md) · [Editable circuit and results](2026_ipmsm_pwm_material_loss_factors/native-projects.zip)
+
+## 2026 magnetic router hybrid storage power share
+
+Each port adjusts its switching frequency using its own voltage and current. Scope graticules in Figs. 9 and 10 give load increments of about 100.2 and 100.3 W. After the full step the cycle-averaged circuits settle to about 0.074 W of net ultracapacitor power. Separate 12-MOSFET runs initialized at 100 W give 0.335/0.291 W at 152/110 µH with 2048 gate ticks per carrier. Both refined runs also meet 0 ± 1 W.
+
+三个端口仅凭各自测得的电压、电流调节开关频率。按图 9、10 的示波格线独立读得负载增量约 100.2、100.3 W。周期平均模型经历完整阶跃后，储能电容的净功率均约 0.074 W。12 管开关电路另从 100 W 工作点复跑，2048 格载波下，152/110 µH 的残余功率分别为 0.335/0.291 W，步长减半仍通过 0 ± 1 W。
+
+[Paper](https://doi.org/10.1109/tpel.2026.3669191) · [Results and limitations](2026_magnetic_router_hybrid_storage_power_share/README.md) · [Editable circuit and results](2026_magnetic_router_hybrid_storage_power_share/native-projects.zip)
 
 ## 2026 passivity relative degree wall
 

@@ -1,0 +1,125 @@
+{
+  "project": "sps-110-100-0-100-0-256-6.peproj.json",
+  "sha256": "e4aa9220c9ca9ca527ab8655052d081d502ad64b436b23761b7132cfa5d950b5",
+  "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+  "samples": 60001,
+  "signals": [
+    "BATPOWER.y",
+    "BATOFFSET.y",
+    "UCPOWER.y",
+    "UCOFFSET.y",
+    "BUSVS.y",
+    "BUSPOWER.y",
+    "BUSOFFSET.y"
+  ],
+  "observations": {
+    "conditions": {
+      "mode": "sps",
+      "link": 0.00010999999999999999,
+      "sourceL": 9.999999999999999e-05,
+      "initial": 0,
+      "final": 100,
+      "storageF": 0,
+      "clock": 5e-05,
+      "event": 0.3,
+      "stop": 6,
+      "ticks": 256
+    },
+    "before": {
+      "vdc_V": 99.99997955801055,
+      "power_W": [
+        0.0002737568746958648,
+        0.0007246023943785483,
+        -0.0009983592690742183
+      ],
+      "frequency_offsets_Hz": [
+        -5.4751374939172955e-05,
+        -5.5156730609567954e-05,
+        -5.498159983838092e-05
+      ]
+    },
+    "after": {
+      "vdc_V": 99.99127129342696,
+      "power_W": [
+        99.9095398451832,
+        0.07446045707055483,
+        -99.98400083652132
+      ],
+      "frequency_offsets_Hz": [
+        -19.981907969036673,
+        -19.981952512788517,
+        -19.98193508859653
+      ]
+    },
+    "vdc_range_V": [
+      94.13829987284379,
+      103.74179813831095
+    ],
+    "main_registered": {
+      "target_storage_W": 0,
+      "abs_tol_W": 1,
+      "at_last_window_W": 0.07446045707055483,
+      "within": true
+    }
+  },
+  "halfStep": {
+    "conditions": {
+      "mode": "sps",
+      "link": 0.00010999999999999999,
+      "sourceL": 9.999999999999999e-05,
+      "initial": 0,
+      "final": 100,
+      "storageF": 0,
+      "clock": 5e-05,
+      "event": 0.3,
+      "stop": 6,
+      "ticks": 256
+    },
+    "before": {
+      "vdc_V": 99.99997955800966,
+      "power_W": [
+        0.0002737568843246853,
+        0.0007246024202578663,
+        -0.0009983593045517721
+      ],
+      "frequency_offsets_Hz": [
+        -5.475137686493713e-05,
+        -5.51567325553029e-05,
+        -5.498160175998938e-05
+      ]
+    },
+    "after": {
+      "vdc_V": 99.99127125545336,
+      "power_W": [
+        99.90953922434183,
+        0.07446086993097802,
+        -99.98400062854226
+      ],
+      "frequency_offsets_Hz": [
+        -19.98190784486844,
+        -19.981952388839787,
+        -19.98193496461824
+      ]
+    },
+    "vdc_range_V": [
+      94.13758241941304,
+      103.74199586045354
+    ],
+    "main_registered": {
+      "target_storage_W": 0,
+      "abs_tol_W": 1,
+      "at_last_window_W": 0.07446086993097802,
+      "within": true
+    }
+  },
+  "identical": true,
+  "trace_sha256": "64d70c41876521dafc3ed2205e15f903d1a5e87b8c9c1dd726ee7fb460650ebd",
+  "half_trace_sha256": "0fefdb377844b2ccc1c72be08657c7ce01432b540c751bbf73c4a82168a74564",
+  "half_samples": 60001,
+  "parts": 40,
+  "wires": 92,
+  "classification": "Cycle-averaged three-port: bilateral controlled port currents, measured DC power and independent local oscillators.",
+  "references": [
+    "Figs. 1, 4 and 9–12, Eqs. (1),(7)–(10), Table I."
+  ]
+}

@@ -1,0 +1,333 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "A-source · dotted autotransformer and single shoot-through MOSFET",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 55,
+      "y": 780,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "SUPPLY",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 60,
+      "y": 330,
+      "rotate": 90,
+      "params": {
+        "v": 50
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CHOKE",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 220,
+      "y": 180,
+      "rotate": 0,
+      "params": {
+        "l": 0.0012,
+        "r": 0,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "C2",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 390,
+      "y": 180,
+      "rotate": 90,
+      "params": {
+        "c": 0.00022,
+        "esr": 0,
+        "v0": 14.285714285714286
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "AUTOTX",
+      "kind": "idealTx",
+      "model": "idealTx@1.0.0",
+      "x": 570,
+      "y": 235,
+      "rotate": 0,
+      "params": {
+        "ratio": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "MAG",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 595,
+      "y": 315,
+      "rotate": 0,
+      "params": {
+        "l": 0.002,
+        "r": 0,
+        "i0": 0.17857142857142863
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "D0",
+      "kind": "diode",
+      "model": "diode@1.0.0",
+      "x": 380,
+      "y": 400,
+      "rotate": 0,
+      "params": {
+        "ron": 0.00005,
+        "roff": 1000000000,
+        "vf": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "C1",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 545,
+      "y": 505,
+      "rotate": 90,
+      "params": {
+        "c": 0.0001,
+        "esr": 0,
+        "v0": 64.28571428571429
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "SHOOT",
+      "kind": "mos",
+      "model": "mos@1.0.0",
+      "x": 760,
+      "y": 400,
+      "rotate": 0,
+      "params": {
+        "ron": 0.00005,
+        "roff": 1000000000,
+        "vf": 0.7
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CURRENTLOAD",
+      "kind": "current",
+      "model": "current@1.0.0",
+      "x": 940,
+      "y": 515,
+      "rotate": 0,
+      "params": {
+        "i": 0.13888888888888895
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "OUTPUT",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 1085,
+      "y": 370,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "VL",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 212,
+      "y": 292,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "DIODE",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 390,
+      "y": 490,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "PWM",
+      "kind": "clockSquare",
+      "model": "clockSquare@1.0.0",
+      "x": 740,
+      "y": 145,
+      "rotate": 0,
+      "params": {
+        "f": 30000,
+        "offset": 0,
+        "delay": 0,
+        "duty": 0.1,
+        "clock": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "GATE",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 780,
+      "y": 75,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": ""
+    }
+  ],
+  "wires": [
+    {
+      "a": "PWM.y",
+      "b": "SHOOT.g",
+      "via": []
+    },
+    {
+      "a": "PWM.y",
+      "b": "GATE.u",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "SUPPLY.n",
+      "via": []
+    },
+    {
+      "a": "SUPPLY.n",
+      "b": "C1.n",
+      "via": []
+    },
+    {
+      "a": "C1.n",
+      "b": "SHOOT.n",
+      "via": []
+    },
+    {
+      "a": "SHOOT.n",
+      "b": "CURRENTLOAD.n",
+      "via": []
+    },
+    {
+      "a": "CURRENTLOAD.n",
+      "b": "OUTPUT.n",
+      "via": []
+    },
+    {
+      "a": "SUPPLY.p",
+      "b": "VL.p",
+      "via": []
+    },
+    {
+      "a": "VL.p",
+      "b": "CHOKE.p",
+      "via": []
+    },
+    {
+      "a": "CHOKE.n",
+      "b": "VL.n",
+      "via": []
+    },
+    {
+      "a": "CHOKE.n",
+      "b": "C2.n",
+      "via": []
+    },
+    {
+      "a": "VL.n",
+      "b": "D0.p",
+      "via": []
+    },
+    {
+      "a": "D0.p",
+      "b": "DIODE.p",
+      "via": []
+    },
+    {
+      "a": "C2.p",
+      "b": "AUTOTX.n2",
+      "via": []
+    },
+    {
+      "a": "AUTOTX.p1",
+      "b": "MAG.p",
+      "via": []
+    },
+    {
+      "a": "MAG.p",
+      "b": "C1.p",
+      "via": []
+    },
+    {
+      "a": "C1.p",
+      "b": "DIODE.n",
+      "via": []
+    },
+    {
+      "a": "DIODE.n",
+      "b": "D0.n",
+      "via": []
+    },
+    {
+      "a": "AUTOTX.n1",
+      "b": "AUTOTX.p2",
+      "via": []
+    },
+    {
+      "a": "AUTOTX.p2",
+      "b": "MAG.n",
+      "via": []
+    },
+    {
+      "a": "MAG.n",
+      "b": "SHOOT.p",
+      "via": []
+    },
+    {
+      "a": "SHOOT.p",
+      "b": "CURRENTLOAD.p",
+      "via": []
+    },
+    {
+      "a": "CURRENTLOAD.p",
+      "b": "OUTPUT.p",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 1.0416666666666667e-7,
+    "stop": 0.0006666666666666666,
+    "stride": 1,
+    "method": "be",
+    "align": false
+  },
+  "paper": null
+}

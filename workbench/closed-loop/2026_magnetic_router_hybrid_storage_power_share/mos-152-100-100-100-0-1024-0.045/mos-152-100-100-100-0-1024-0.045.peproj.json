@@ -1,0 +1,1002 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "Three-port magnetic router · independent local frequency control",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 40,
+      "y": 40,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BATSOURCE",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 110,
+      "y": 100,
+      "rotate": 90,
+      "params": {
+        "v": 100
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BATVS",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 155,
+      "y": 235,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "BATIS",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 220,
+      "y": 320,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BATREG",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 350,
+      "y": 320,
+      "rotate": 0,
+      "params": {
+        "ts": 4.8828125e-8,
+        "nin": 2,
+        "nout": 3
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=(t<Ts*.5)?100:state[0]+0.000030679145143114076*(in[0]*in[1]-state[0]);\nstate[1]=(t<Ts*.5)?-20:state[1]-Ts*state[0]/3.34;\nstate[2]=(t<Ts*.5)?-20:state[2]+Ts*5*(in[0]-100);\nstate[3]=-state[0]/5;\nstate[4]=(t<Ts*.5)?0.34838624290272724:state[4]+Ts*6.283185307179586*state[3];\nout[0]=state[4];\nout[1]=state[0];\nout[2]=state[3];"
+    },
+    {
+      "id": "BATPOWER",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 465,
+      "y": 295,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "W"
+    },
+    {
+      "id": "BATOFFSET",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 465,
+      "y": 360,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "Hz"
+    },
+    {
+      "id": "BATGATE",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 245,
+      "y": 425,
+      "rotate": 0,
+      "params": {
+        "ts": 4.8828125e-8,
+        "nin": 1,
+        "nout": 2
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=20000*t+in[0]/6.283185307179586;\nstate[1]=state[0]-floor(state[0]);\nout[0]=state[1]<.5?1:0;\nout[1]=state[1]<.5?0:1;"
+    },
+    {
+      "id": "BATUPa",
+      "kind": "mos",
+      "model": "mos@1.0.0",
+      "x": 110,
+      "y": 545,
+      "rotate": 0,
+      "params": {
+        "ron": 0.002,
+        "roff": 1000000000,
+        "vf": 0.7
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BATDNa",
+      "kind": "mos",
+      "model": "mos@1.0.0",
+      "x": 110,
+      "y": 630,
+      "rotate": 0,
+      "params": {
+        "ron": 0.002,
+        "roff": 1000000000,
+        "vf": 0.7
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BATUPb",
+      "kind": "mos",
+      "model": "mos@1.0.0",
+      "x": 230,
+      "y": 545,
+      "rotate": 0,
+      "params": {
+        "ron": 0.002,
+        "roff": 1000000000,
+        "vf": 0.7
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BATDNb",
+      "kind": "mos",
+      "model": "mos@1.0.0",
+      "x": 230,
+      "y": 630,
+      "rotate": 0,
+      "params": {
+        "ron": 0.002,
+        "roff": 1000000000,
+        "vf": 0.7
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BATTX",
+      "kind": "idealTx",
+      "model": "idealTx@1.0.0",
+      "x": 340,
+      "y": 580,
+      "rotate": 0,
+      "params": {
+        "ratio": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BATL",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 455,
+      "y": 540,
+      "rotate": 0,
+      "params": {
+        "l": 0.00009999999999999999,
+        "r": 0.002,
+        "i0": 1.093755983963373
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "UCSOURCE",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 590,
+      "y": 100,
+      "rotate": 90,
+      "params": {
+        "v": 100
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "UCVS",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 635,
+      "y": 235,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "UCIS",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 700,
+      "y": 320,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "UCREG",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 830,
+      "y": 320,
+      "rotate": 0,
+      "params": {
+        "ts": 4.8828125e-8,
+        "nin": 2,
+        "nout": 3
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=(t<Ts*.5)?0:state[0]+0.000030679145143114076*(in[0]*in[1]-state[0]);\nstate[1]=(t<Ts*.5)?-20:state[1]-Ts*state[0]/3.34;\nstate[2]=(t<Ts*.5)?-20:state[2]+Ts*5*(in[0]-100);\nstate[3]=state[1];\nstate[4]=(t<Ts*.5)?0.21227223200403914:state[4]+Ts*6.283185307179586*state[3];\nout[0]=state[4];\nout[1]=state[0];\nout[2]=state[3];"
+    },
+    {
+      "id": "UCPOWER",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 945,
+      "y": 295,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "W"
+    },
+    {
+      "id": "UCOFFSET",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 945,
+      "y": 360,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "Hz"
+    },
+    {
+      "id": "UCGATE",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 725,
+      "y": 425,
+      "rotate": 0,
+      "params": {
+        "ts": 4.8828125e-8,
+        "nin": 1,
+        "nout": 2
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=20000*t+in[0]/6.283185307179586;\nstate[1]=state[0]-floor(state[0]);\nout[0]=state[1]<.5?1:0;\nout[1]=state[1]<.5?0:1;"
+    },
+    {
+      "id": "UCUPa",
+      "kind": "mos",
+      "model": "mos@1.0.0",
+      "x": 590,
+      "y": 545,
+      "rotate": 0,
+      "params": {
+        "ron": 0.002,
+        "roff": 1000000000,
+        "vf": 0.7
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "UCDNa",
+      "kind": "mos",
+      "model": "mos@1.0.0",
+      "x": 590,
+      "y": 630,
+      "rotate": 0,
+      "params": {
+        "ron": 0.002,
+        "roff": 1000000000,
+        "vf": 0.7
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "UCUPb",
+      "kind": "mos",
+      "model": "mos@1.0.0",
+      "x": 710,
+      "y": 545,
+      "rotate": 0,
+      "params": {
+        "ron": 0.002,
+        "roff": 1000000000,
+        "vf": 0.7
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "UCDNb",
+      "kind": "mos",
+      "model": "mos@1.0.0",
+      "x": 710,
+      "y": 630,
+      "rotate": 0,
+      "params": {
+        "ron": 0.002,
+        "roff": 1000000000,
+        "vf": 0.7
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "UCTX",
+      "kind": "idealTx",
+      "model": "idealTx@1.0.0",
+      "x": 820,
+      "y": 580,
+      "rotate": 0,
+      "params": {
+        "ratio": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "UCL",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 935,
+      "y": 540,
+      "rotate": 0,
+      "params": {
+        "l": 0.00009999999999999999,
+        "r": 0.002,
+        "i0": 0.01059510103384891
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "LINKC",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 1070,
+      "y": 110,
+      "rotate": 90,
+      "params": {
+        "c": 0.00047,
+        "esr": 0,
+        "v0": 100
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "BASELOAD",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 1160,
+      "y": 110,
+      "rotate": 90,
+      "params": {
+        "r": 100
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LOADDELTA",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 1260,
+      "y": 110,
+      "rotate": 90,
+      "params": {
+        "r": 10000000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LOADSW",
+      "kind": "switch",
+      "model": "switch@1.0.0",
+      "x": 1260,
+      "y": 230,
+      "rotate": 0,
+      "params": {
+        "ron": 0.00001,
+        "roff": 10000000000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LOADCLOCK",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 1350,
+      "y": 155,
+      "rotate": 0,
+      "params": {
+        "ts": 4.8828125e-8,
+        "nin": 0,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=t>=0.0135?0:1;"
+    },
+    {
+      "id": "BUSVS",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 1115,
+      "y": 235,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "BUSIS",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 1180,
+      "y": 320,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BUSREG",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 1310,
+      "y": 320,
+      "rotate": 0,
+      "params": {
+        "ts": 4.8828125e-8,
+        "nin": 2,
+        "nout": 3
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=(t<Ts*.5)?0:state[0]+0.000030679145143114076*(in[0]*in[1]-state[0]);\nstate[1]=(t<Ts*.5)?-20:state[1]-Ts*state[0]/3.34;\nstate[2]=(t<Ts*.5)?-20:state[2]+Ts*5*(in[0]-100);\nstate[3]=state[2]+2*(in[0]-100);\nstate[4]=(t<Ts*.5)?0:state[4]+Ts*6.283185307179586*state[3];\nout[0]=state[4];\nout[1]=state[0];\nout[2]=state[3];"
+    },
+    {
+      "id": "BUSPOWER",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1425,
+      "y": 295,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "W"
+    },
+    {
+      "id": "BUSOFFSET",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1425,
+      "y": 360,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "Hz"
+    },
+    {
+      "id": "BUSGATE",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 1205,
+      "y": 425,
+      "rotate": 0,
+      "params": {
+        "ts": 4.8828125e-8,
+        "nin": 1,
+        "nout": 2
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=20000*t+in[0]/6.283185307179586;\nstate[1]=state[0]-floor(state[0]);\nout[0]=state[1]<.5?1:0;\nout[1]=state[1]<.5?0:1;"
+    },
+    {
+      "id": "BUSUPa",
+      "kind": "mos",
+      "model": "mos@1.0.0",
+      "x": 1070,
+      "y": 545,
+      "rotate": 0,
+      "params": {
+        "ron": 0.002,
+        "roff": 1000000000,
+        "vf": 0.7
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BUSDNa",
+      "kind": "mos",
+      "model": "mos@1.0.0",
+      "x": 1070,
+      "y": 630,
+      "rotate": 0,
+      "params": {
+        "ron": 0.002,
+        "roff": 1000000000,
+        "vf": 0.7
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BUSUPb",
+      "kind": "mos",
+      "model": "mos@1.0.0",
+      "x": 1190,
+      "y": 545,
+      "rotate": 0,
+      "params": {
+        "ron": 0.002,
+        "roff": 1000000000,
+        "vf": 0.7
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BUSDNb",
+      "kind": "mos",
+      "model": "mos@1.0.0",
+      "x": 1190,
+      "y": 630,
+      "rotate": 0,
+      "params": {
+        "ron": 0.002,
+        "roff": 1000000000,
+        "vf": 0.7
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BUSTX",
+      "kind": "idealTx",
+      "model": "idealTx@1.0.0",
+      "x": 1300,
+      "y": 580,
+      "rotate": 0,
+      "params": {
+        "ratio": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BUSL",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1415,
+      "y": 540,
+      "rotate": 0,
+      "params": {
+        "l": 0.00015199999999999998,
+        "r": 0.002,
+        "i0": -1.1043510849972182
+      },
+      "record": true,
+      "unit": "A"
+    }
+  ],
+  "wires": [
+    {
+      "a": "BATVS.y",
+      "b": "BATREG.u0",
+      "via": []
+    },
+    {
+      "a": "BATIS.y",
+      "b": "BATREG.u1",
+      "via": []
+    },
+    {
+      "a": "BATREG.y1",
+      "b": "BATPOWER.u",
+      "via": []
+    },
+    {
+      "a": "BATREG.y2",
+      "b": "BATOFFSET.u",
+      "via": []
+    },
+    {
+      "a": "BATREG.y0",
+      "b": "BATGATE.u0",
+      "via": []
+    },
+    {
+      "a": "BATGATE.y0",
+      "b": "BATUPa.g",
+      "via": []
+    },
+    {
+      "a": "BATGATE.y1",
+      "b": "BATDNa.g",
+      "via": []
+    },
+    {
+      "a": "BATGATE.y1",
+      "b": "BATUPb.g",
+      "via": []
+    },
+    {
+      "a": "BATGATE.y0",
+      "b": "BATDNb.g",
+      "via": []
+    },
+    {
+      "a": "UCVS.y",
+      "b": "UCREG.u0",
+      "via": []
+    },
+    {
+      "a": "UCIS.y",
+      "b": "UCREG.u1",
+      "via": []
+    },
+    {
+      "a": "UCREG.y1",
+      "b": "UCPOWER.u",
+      "via": []
+    },
+    {
+      "a": "UCREG.y2",
+      "b": "UCOFFSET.u",
+      "via": []
+    },
+    {
+      "a": "UCREG.y0",
+      "b": "UCGATE.u0",
+      "via": []
+    },
+    {
+      "a": "UCGATE.y0",
+      "b": "UCUPa.g",
+      "via": []
+    },
+    {
+      "a": "UCGATE.y1",
+      "b": "UCDNa.g",
+      "via": []
+    },
+    {
+      "a": "UCGATE.y1",
+      "b": "UCUPb.g",
+      "via": []
+    },
+    {
+      "a": "UCGATE.y0",
+      "b": "UCDNb.g",
+      "via": []
+    },
+    {
+      "a": "LOADCLOCK.y0",
+      "b": "LOADSW.g",
+      "via": []
+    },
+    {
+      "a": "BUSVS.y",
+      "b": "BUSREG.u0",
+      "via": []
+    },
+    {
+      "a": "BUSIS.y",
+      "b": "BUSREG.u1",
+      "via": []
+    },
+    {
+      "a": "BUSREG.y1",
+      "b": "BUSPOWER.u",
+      "via": []
+    },
+    {
+      "a": "BUSREG.y2",
+      "b": "BUSOFFSET.u",
+      "via": []
+    },
+    {
+      "a": "BUSREG.y0",
+      "b": "BUSGATE.u0",
+      "via": []
+    },
+    {
+      "a": "BUSGATE.y0",
+      "b": "BUSUPa.g",
+      "via": []
+    },
+    {
+      "a": "BUSGATE.y1",
+      "b": "BUSDNa.g",
+      "via": []
+    },
+    {
+      "a": "BUSGATE.y1",
+      "b": "BUSUPb.g",
+      "via": []
+    },
+    {
+      "a": "BUSGATE.y0",
+      "b": "BUSDNb.g",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "BATSOURCE.n",
+      "via": []
+    },
+    {
+      "a": "BATSOURCE.n",
+      "b": "BATVS.n",
+      "via": []
+    },
+    {
+      "a": "BATVS.n",
+      "b": "BATDNa.n",
+      "via": []
+    },
+    {
+      "a": "BATDNa.n",
+      "b": "BATDNb.n",
+      "via": []
+    },
+    {
+      "a": "BATDNb.n",
+      "b": "BATTX.n2",
+      "via": []
+    },
+    {
+      "a": "BATTX.n2",
+      "b": "UCDNa.n",
+      "via": []
+    },
+    {
+      "a": "UCDNa.n",
+      "b": "UCDNb.n",
+      "via": []
+    },
+    {
+      "a": "UCDNb.n",
+      "b": "UCTX.n2",
+      "via": []
+    },
+    {
+      "a": "UCTX.n2",
+      "b": "BUSDNa.n",
+      "via": []
+    },
+    {
+      "a": "BUSDNa.n",
+      "b": "BUSDNb.n",
+      "via": []
+    },
+    {
+      "a": "BUSDNb.n",
+      "b": "BUSTX.n2",
+      "via": []
+    },
+    {
+      "a": "BUSTX.n2",
+      "b": "LOADSW.n",
+      "via": []
+    },
+    {
+      "a": "LOADSW.n",
+      "b": "BUSVS.n",
+      "via": []
+    },
+    {
+      "a": "BUSVS.n",
+      "b": "BASELOAD.n",
+      "via": []
+    },
+    {
+      "a": "BASELOAD.n",
+      "b": "LINKC.n",
+      "via": []
+    },
+    {
+      "a": "UCDNa.n",
+      "b": "UCVS.n",
+      "via": []
+    },
+    {
+      "a": "UCVS.n",
+      "b": "UCSOURCE.n",
+      "via": []
+    },
+    {
+      "a": "BATSOURCE.p",
+      "b": "BATVS.p",
+      "via": []
+    },
+    {
+      "a": "BATVS.p",
+      "b": "BATIS.p",
+      "via": []
+    },
+    {
+      "a": "BATIS.n",
+      "b": "BATUPb.p",
+      "via": []
+    },
+    {
+      "a": "BATUPb.p",
+      "b": "BATUPa.p",
+      "via": []
+    },
+    {
+      "a": "BATUPa.n",
+      "b": "BATDNa.p",
+      "via": []
+    },
+    {
+      "a": "BATUPa.n",
+      "b": "BATTX.p1",
+      "via": []
+    },
+    {
+      "a": "BATUPb.n",
+      "b": "BATTX.n1",
+      "via": []
+    },
+    {
+      "a": "BATTX.n1",
+      "b": "BATDNb.p",
+      "via": []
+    },
+    {
+      "a": "BATTX.p2",
+      "b": "BATL.p",
+      "via": []
+    },
+    {
+      "a": "BATL.n",
+      "b": "UCL.n",
+      "via": []
+    },
+    {
+      "a": "UCL.n",
+      "b": "BUSL.n",
+      "via": []
+    },
+    {
+      "a": "UCSOURCE.p",
+      "b": "UCVS.p",
+      "via": []
+    },
+    {
+      "a": "UCVS.p",
+      "b": "UCIS.p",
+      "via": []
+    },
+    {
+      "a": "UCIS.n",
+      "b": "UCUPb.p",
+      "via": []
+    },
+    {
+      "a": "UCUPb.p",
+      "b": "UCUPa.p",
+      "via": []
+    },
+    {
+      "a": "UCUPa.n",
+      "b": "UCDNa.p",
+      "via": []
+    },
+    {
+      "a": "UCUPa.n",
+      "b": "UCTX.p1",
+      "via": []
+    },
+    {
+      "a": "UCUPb.n",
+      "b": "UCTX.n1",
+      "via": []
+    },
+    {
+      "a": "UCTX.n1",
+      "b": "UCDNb.p",
+      "via": []
+    },
+    {
+      "a": "UCTX.p2",
+      "b": "UCL.p",
+      "via": []
+    },
+    {
+      "a": "LINKC.p",
+      "b": "BASELOAD.p",
+      "via": []
+    },
+    {
+      "a": "BASELOAD.p",
+      "b": "LOADDELTA.p",
+      "via": []
+    },
+    {
+      "a": "LINKC.p",
+      "b": "BUSVS.p",
+      "via": []
+    },
+    {
+      "a": "BUSVS.p",
+      "b": "BUSIS.p",
+      "via": []
+    },
+    {
+      "a": "LOADDELTA.n",
+      "b": "LOADSW.p",
+      "via": []
+    },
+    {
+      "a": "BUSIS.n",
+      "b": "BUSUPb.p",
+      "via": []
+    },
+    {
+      "a": "BUSUPb.p",
+      "b": "BUSUPa.p",
+      "via": []
+    },
+    {
+      "a": "BUSUPa.n",
+      "b": "BUSDNa.p",
+      "via": []
+    },
+    {
+      "a": "BUSUPa.n",
+      "b": "BUSTX.p1",
+      "via": []
+    },
+    {
+      "a": "BUSUPb.n",
+      "b": "BUSTX.n1",
+      "via": []
+    },
+    {
+      "a": "BUSTX.n1",
+      "b": "BUSDNb.p",
+      "via": []
+    },
+    {
+      "a": "BUSTX.p2",
+      "b": "BUSL.p",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 4.8828125e-8,
+    "stop": 0.045000000000000005,
+    "stride": 15,
+    "method": "be",
+    "align": false
+  },
+  "paper": null
+}
