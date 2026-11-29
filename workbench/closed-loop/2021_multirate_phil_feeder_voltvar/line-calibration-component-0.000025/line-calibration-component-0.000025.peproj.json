@@ -1,0 +1,499 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "Five-bus line calibration · balanced 60 Hz current and independent port phasors",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 20,
+      "y": 20,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "SUBA",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 50,
+      "y": 90,
+      "rotate": 0,
+      "params": {
+        "amp": 10385.346611452118,
+        "f": 60,
+        "phase": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "INJA",
+      "kind": "acCurrent",
+      "model": "acCurrent@1.0.0",
+      "x": 1250,
+      "y": 75,
+      "rotate": 0,
+      "params": {
+        "amp": 250,
+        "f": 60,
+        "phase": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "SWCUR",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 1400,
+      "y": 80,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "ENDA",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 1500,
+      "y": 100,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "SUBB",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 50,
+      "y": 190,
+      "rotate": 0,
+      "params": {
+        "amp": 10385.346611452118,
+        "f": 60,
+        "phase": -120
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "INJB",
+      "kind": "acCurrent",
+      "model": "acCurrent@1.0.0",
+      "x": 1250,
+      "y": 175,
+      "rotate": 0,
+      "params": {
+        "amp": 250,
+        "f": 60,
+        "phase": -120
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "ENDB",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 1500,
+      "y": 180,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "SUBC",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 50,
+      "y": 290,
+      "rotate": 0,
+      "params": {
+        "amp": 10385.346611452118,
+        "f": 60,
+        "phase": -240
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "INJC",
+      "kind": "acCurrent",
+      "model": "acCurrent@1.0.0",
+      "x": 1250,
+      "y": 275,
+      "rotate": 0,
+      "params": {
+        "amp": 250,
+        "f": 60,
+        "phase": -240
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "ENDC",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 1500,
+      "y": 260,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "LINE1",
+      "kind": "gridPi",
+      "model": "gridPi@1.0.0",
+      "x": 150,
+      "y": 250,
+      "rotate": 0,
+      "params": {
+        "r1": 0.3187767375,
+        "l1": 0.00206064729,
+        "r0": 0.6498205623,
+        "l0": 0.00899462304,
+        "c1": 1.9582292106e-8,
+        "c0": 7.800676182e-9
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LINE2",
+      "kind": "gridPi",
+      "model": "gridPi@1.0.0",
+      "x": 420,
+      "y": 250,
+      "rotate": 0,
+      "params": {
+        "r1": 0.1322598,
+        "l1": 0.00085495824,
+        "r0": 0.2696091888,
+        "l0": 0.0037318502400000004,
+        "c1": 8.124651936e-9,
+        "c0": 3.236484192e-9
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LINE3",
+      "kind": "gridPi",
+      "model": "gridPi@1.0.0",
+      "x": 690,
+      "y": 250,
+      "rotate": 0,
+      "params": {
+        "r1": 0.32460951250000003,
+        "l1": 0.00209835171,
+        "r0": 0.6617105677,
+        "l0": 0.00915920096,
+        "c1": 1.9940596494e-8,
+        "c0": 7.943408017999999e-9
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LINE4",
+      "kind": "gridPi",
+      "model": "gridPi@1.0.0",
+      "x": 960,
+      "y": 250,
+      "rotate": 0,
+      "params": {
+        "r1": 0.09268735000000002,
+        "l1": 0.00059915268,
+        "r0": 0.18894147160000002,
+        "l0": 0.0026152716800000005,
+        "c1": 5.693736552e-9,
+        "c0": 2.2681203440000003e-9
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "NODE1",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 1150,
+      "y": 620,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "NODE2",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 1150,
+      "y": 710,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "NODE3",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 1150,
+      "y": 800,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "NODE4",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 1150,
+      "y": 890,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "NODE5",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 1150,
+      "y": 980,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    }
+  ],
+  "wires": [
+    {
+      "a": "GND.g",
+      "b": "SUBA.n",
+      "via": []
+    },
+    {
+      "a": "SUBA.n",
+      "b": "SUBB.n",
+      "via": []
+    },
+    {
+      "a": "SUBB.n",
+      "b": "SUBC.n",
+      "via": []
+    },
+    {
+      "a": "SUBC.n",
+      "b": "LINE1.n",
+      "via": []
+    },
+    {
+      "a": "LINE1.n",
+      "b": "LINE2.n",
+      "via": []
+    },
+    {
+      "a": "LINE2.n",
+      "b": "LINE3.n",
+      "via": []
+    },
+    {
+      "a": "LINE3.n",
+      "b": "LINE4.n",
+      "via": []
+    },
+    {
+      "a": "LINE4.n",
+      "b": "INJC.p",
+      "via": []
+    },
+    {
+      "a": "INJC.p",
+      "b": "INJB.p",
+      "via": []
+    },
+    {
+      "a": "INJB.p",
+      "b": "INJA.p",
+      "via": []
+    },
+    {
+      "a": "INJB.p",
+      "b": "ENDB.n",
+      "via": []
+    },
+    {
+      "a": "ENDB.n",
+      "b": "ENDA.n",
+      "via": []
+    },
+    {
+      "a": "ENDB.n",
+      "b": "ENDC.n",
+      "via": []
+    },
+    {
+      "a": "INJC.p",
+      "b": "NODE1.n",
+      "via": []
+    },
+    {
+      "a": "NODE1.n",
+      "b": "NODE2.n",
+      "via": []
+    },
+    {
+      "a": "NODE2.n",
+      "b": "NODE3.n",
+      "via": []
+    },
+    {
+      "a": "NODE3.n",
+      "b": "NODE4.n",
+      "via": []
+    },
+    {
+      "a": "NODE4.n",
+      "b": "NODE5.n",
+      "via": []
+    },
+    {
+      "a": "SUBA.p",
+      "b": "LINE1.a1",
+      "via": []
+    },
+    {
+      "a": "LINE1.a1",
+      "b": "NODE1.p",
+      "via": []
+    },
+    {
+      "a": "INJA.n",
+      "b": "SWCUR.p",
+      "via": []
+    },
+    {
+      "a": "SWCUR.n",
+      "b": "LINE4.a2",
+      "via": []
+    },
+    {
+      "a": "LINE4.a2",
+      "b": "NODE4.p",
+      "via": []
+    },
+    {
+      "a": "ENDA.p",
+      "b": "LINE3.a2",
+      "via": []
+    },
+    {
+      "a": "LINE3.a2",
+      "b": "NODE5.p",
+      "via": []
+    },
+    {
+      "a": "SUBB.p",
+      "b": "LINE1.b1",
+      "via": []
+    },
+    {
+      "a": "INJB.n",
+      "b": "LINE4.b2",
+      "via": []
+    },
+    {
+      "a": "ENDB.p",
+      "b": "LINE3.b2",
+      "via": []
+    },
+    {
+      "a": "SUBC.p",
+      "b": "LINE1.c1",
+      "via": []
+    },
+    {
+      "a": "INJC.n",
+      "b": "LINE4.c2",
+      "via": []
+    },
+    {
+      "a": "ENDC.p",
+      "b": "LINE3.c2",
+      "via": []
+    },
+    {
+      "a": "LINE1.a2",
+      "b": "LINE2.a1",
+      "via": []
+    },
+    {
+      "a": "LINE2.a1",
+      "b": "NODE2.p",
+      "via": []
+    },
+    {
+      "a": "LINE1.b2",
+      "b": "LINE2.b1",
+      "via": []
+    },
+    {
+      "a": "LINE1.c2",
+      "b": "LINE2.c1",
+      "via": []
+    },
+    {
+      "a": "LINE2.a2",
+      "b": "LINE3.a1",
+      "via": []
+    },
+    {
+      "a": "LINE3.a1",
+      "b": "LINE4.a1",
+      "via": []
+    },
+    {
+      "a": "LINE4.a1",
+      "b": "NODE3.p",
+      "via": []
+    },
+    {
+      "a": "LINE2.b2",
+      "b": "LINE3.b1",
+      "via": []
+    },
+    {
+      "a": "LINE3.b1",
+      "b": "LINE4.b1",
+      "via": []
+    },
+    {
+      "a": "LINE2.c2",
+      "b": "LINE3.c1",
+      "via": []
+    },
+    {
+      "a": "LINE3.c1",
+      "b": "LINE4.c1",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 0.000025,
+    "stop": 0.3,
+    "stride": 10,
+    "method": "be",
+    "align": false
+  },
+  "paper": null
+}

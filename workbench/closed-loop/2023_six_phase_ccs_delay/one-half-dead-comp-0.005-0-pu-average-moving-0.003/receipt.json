@@ -1,0 +1,98 @@
+{
+  "project": "one-half-dead-comp-0.005-0-pu-average-moving-0.003.peproj.json",
+  "sha256": "cd2ffe428d2e1fee88ba32179635247eb7cf472329c3f0c0f8d5a29c3ea368af",
+  "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+  "samples": 44001,
+  "signals": [
+    "W0.y",
+    "W1.y",
+    "W2.y",
+    "W3.y",
+    "W4.y",
+    "W5.y",
+    "SPEED.y",
+    "ID.y",
+    "IQ.y",
+    "DR.y",
+    "QR.y",
+    "VX.y",
+    "XYX.y",
+    "XYY.y"
+  ],
+  "observations": {
+    "pwm": 1,
+    "dead": 1,
+    "integrate": 1,
+    "weight": 0.005,
+    "noise": 0,
+    "si": 0,
+    "sw": 0,
+    "dynamic": true,
+    "inertia": 0.003,
+    "shaft_shelves": [
+      {
+        "reference_rpm": 450,
+        "mean_rpm": 449.99915260105456
+      },
+      {
+        "reference_rpm": 1500,
+        "mean_rpm": 1499.889365440607
+      },
+      {
+        "reference_rpm": 450,
+        "mean_rpm": 449.89998899347324
+      },
+      {
+        "reference_rpm": 0,
+        "mean_rpm": -0.027788016207299687
+      }
+    ],
+    "final_d_bias_A": 7.958715109544022e-06,
+    "full_q_rms_error_A": 0.052328869256492064,
+    "xy_rms_A": 0.019265549488259287,
+    "alpha_increment_rms_V": 0.21150620814544135
+  },
+  "halfStep": {
+    "pwm": 1,
+    "dead": 1,
+    "integrate": 1,
+    "weight": 0.005,
+    "noise": 0,
+    "si": 0,
+    "sw": 0,
+    "dynamic": true,
+    "inertia": 0.003,
+    "shaft_shelves": [
+      {
+        "reference_rpm": 450,
+        "mean_rpm": 449.99920669154386
+      },
+      {
+        "reference_rpm": 1500,
+        "mean_rpm": 1499.9234059739863
+      },
+      {
+        "reference_rpm": 450,
+        "mean_rpm": 449.91297920970817
+      },
+      {
+        "reference_rpm": 0,
+        "mean_rpm": 0.03704618995897435
+      }
+    ],
+    "final_d_bias_A": -2.279096936678908e-05,
+    "full_q_rms_error_A": 0.05229625408911349,
+    "xy_rms_A": 0.019231693192570398,
+    "alpha_increment_rms_V": 0.21058560777383148
+  },
+  "identical": true,
+  "trace_sha256": "8858cdcfb7aa62826a781ffa4c71d4d40f2326dfb586feb6dcf73485b82e40fb",
+  "half_trace_sha256": "33f6ae3be43d812e3e8141629806690f817f9f61baf7844d195714a38d24064a",
+  "half_samples": 44001,
+  "parts": 64,
+  "wires": 136,
+  "classification": "locked six-winding induction motor and two isolated stars on a six-leg VSI. Equations (7)–(17) close the measured-current loop.",
+  "references": [
+    "Table I, Fig. 7, Sec. IV-A and Eq. (17)"
+  ]
+}

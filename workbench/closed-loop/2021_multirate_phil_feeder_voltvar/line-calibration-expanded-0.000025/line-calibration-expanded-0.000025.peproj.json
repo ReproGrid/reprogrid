@@ -1,0 +1,2203 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "Five-bus line calibration · balanced 60 Hz current and independent port phasors",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 20,
+      "y": 20,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "SUBA",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 50,
+      "y": 90,
+      "rotate": 0,
+      "params": {
+        "amp": 10385.346611452118,
+        "f": 60,
+        "phase": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "INJA",
+      "kind": "acCurrent",
+      "model": "acCurrent@1.0.0",
+      "x": 1250,
+      "y": 75,
+      "rotate": 0,
+      "params": {
+        "amp": 250,
+        "f": 60,
+        "phase": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "SWCUR",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 1400,
+      "y": 80,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "ENDA",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 1500,
+      "y": 100,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "SUBB",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 50,
+      "y": 190,
+      "rotate": 0,
+      "params": {
+        "amp": 10385.346611452118,
+        "f": 60,
+        "phase": -120
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "INJB",
+      "kind": "acCurrent",
+      "model": "acCurrent@1.0.0",
+      "x": 1250,
+      "y": 175,
+      "rotate": 0,
+      "params": {
+        "amp": 250,
+        "f": 60,
+        "phase": -120
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "ENDB",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 1500,
+      "y": 180,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "SUBC",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 50,
+      "y": 290,
+      "rotate": 0,
+      "params": {
+        "amp": 10385.346611452118,
+        "f": 60,
+        "phase": -240
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "INJC",
+      "kind": "acCurrent",
+      "model": "acCurrent@1.0.0",
+      "x": 1250,
+      "y": 275,
+      "rotate": 0,
+      "params": {
+        "amp": 250,
+        "f": 60,
+        "phase": -240
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "ENDC",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 1500,
+      "y": 260,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "ZSEQ0",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 150,
+      "y": 730,
+      "rotate": 0,
+      "params": {
+        "l": 0.0023113252500000002,
+        "r": 0.1103479416,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "TX0A",
+      "kind": "idealTx",
+      "model": "idealTx@1.0.0",
+      "x": 150,
+      "y": 105,
+      "rotate": 0,
+      "params": {
+        "ratio": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Z0A",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 235,
+      "y": 105,
+      "rotate": 0,
+      "params": {
+        "l": 0.00206064729,
+        "r": 0.3187767375,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "CG00A",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 205,
+      "y": 325,
+      "rotate": 90,
+      "params": {
+        "c": 3.900338091e-9,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "CD00A",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 275,
+      "y": 325,
+      "rotate": 90,
+      "params": {
+        "c": 1.963602654e-9,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "CG01A",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 205,
+      "y": 347,
+      "rotate": 90,
+      "params": {
+        "c": 3.900338091e-9,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "CD01A",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 275,
+      "y": 347,
+      "rotate": 90,
+      "params": {
+        "c": 1.963602654e-9,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "TX0B",
+      "kind": "idealTx",
+      "model": "idealTx@1.0.0",
+      "x": 150,
+      "y": 180,
+      "rotate": 0,
+      "params": {
+        "ratio": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Z0B",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 235,
+      "y": 180,
+      "rotate": 0,
+      "params": {
+        "l": 0.00206064729,
+        "r": 0.3187767375,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "CG00B",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 205,
+      "y": 435,
+      "rotate": 90,
+      "params": {
+        "c": 3.900338091e-9,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "CD00B",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 275,
+      "y": 435,
+      "rotate": 90,
+      "params": {
+        "c": 1.963602654e-9,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "CG01B",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 205,
+      "y": 457,
+      "rotate": 90,
+      "params": {
+        "c": 3.900338091e-9,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "CD01B",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 275,
+      "y": 457,
+      "rotate": 90,
+      "params": {
+        "c": 1.963602654e-9,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "TX0C",
+      "kind": "idealTx",
+      "model": "idealTx@1.0.0",
+      "x": 150,
+      "y": 255,
+      "rotate": 0,
+      "params": {
+        "ratio": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Z0C",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 235,
+      "y": 255,
+      "rotate": 0,
+      "params": {
+        "l": 0.00206064729,
+        "r": 0.3187767375,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "CG00C",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 205,
+      "y": 545,
+      "rotate": 90,
+      "params": {
+        "c": 3.900338091e-9,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "CD00C",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 275,
+      "y": 545,
+      "rotate": 90,
+      "params": {
+        "c": 1.963602654e-9,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "CG01C",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 205,
+      "y": 567,
+      "rotate": 90,
+      "params": {
+        "c": 3.900338091e-9,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "CD01C",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 275,
+      "y": 567,
+      "rotate": 90,
+      "params": {
+        "c": 1.963602654e-9,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "ZSEQ1",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 420,
+      "y": 730,
+      "rotate": 0,
+      "params": {
+        "l": 0.0009589640000000001,
+        "r": 0.0457831296,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "TX1A",
+      "kind": "idealTx",
+      "model": "idealTx@1.0.0",
+      "x": 420,
+      "y": 105,
+      "rotate": 0,
+      "params": {
+        "ratio": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Z1A",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 505,
+      "y": 105,
+      "rotate": 0,
+      "params": {
+        "l": 0.00085495824,
+        "r": 0.1322598,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "CG10A",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 475,
+      "y": 325,
+      "rotate": 90,
+      "params": {
+        "c": 1.618242096e-9,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "CD10A",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 545,
+      "y": 325,
+      "rotate": 90,
+      "params": {
+        "c": 8.14694624e-10,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "CG11A",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 475,
+      "y": 347,
+      "rotate": 90,
+      "params": {
+        "c": 1.618242096e-9,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "CD11A",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 545,
+      "y": 347,
+      "rotate": 90,
+      "params": {
+        "c": 8.14694624e-10,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "TX1B",
+      "kind": "idealTx",
+      "model": "idealTx@1.0.0",
+      "x": 420,
+      "y": 180,
+      "rotate": 0,
+      "params": {
+        "ratio": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Z1B",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 505,
+      "y": 180,
+      "rotate": 0,
+      "params": {
+        "l": 0.00085495824,
+        "r": 0.1322598,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "CG10B",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 475,
+      "y": 435,
+      "rotate": 90,
+      "params": {
+        "c": 1.618242096e-9,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "CD10B",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 545,
+      "y": 435,
+      "rotate": 90,
+      "params": {
+        "c": 8.14694624e-10,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "CG11B",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 475,
+      "y": 457,
+      "rotate": 90,
+      "params": {
+        "c": 1.618242096e-9,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "CD11B",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 545,
+      "y": 457,
+      "rotate": 90,
+      "params": {
+        "c": 8.14694624e-10,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "TX1C",
+      "kind": "idealTx",
+      "model": "idealTx@1.0.0",
+      "x": 420,
+      "y": 255,
+      "rotate": 0,
+      "params": {
+        "ratio": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Z1C",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 505,
+      "y": 255,
+      "rotate": 0,
+      "params": {
+        "l": 0.00085495824,
+        "r": 0.1322598,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "CG10C",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 475,
+      "y": 545,
+      "rotate": 90,
+      "params": {
+        "c": 1.618242096e-9,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "CD10C",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 545,
+      "y": 545,
+      "rotate": 90,
+      "params": {
+        "c": 8.14694624e-10,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "CG11C",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 475,
+      "y": 567,
+      "rotate": 90,
+      "params": {
+        "c": 1.618242096e-9,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "CD11C",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 545,
+      "y": 567,
+      "rotate": 90,
+      "params": {
+        "c": 8.14694624e-10,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "ZSEQ2",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 690,
+      "y": 730,
+      "rotate": 0,
+      "params": {
+        "l": 0.002353616416666667,
+        "r": 0.1123670184,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "TX2A",
+      "kind": "idealTx",
+      "model": "idealTx@1.0.0",
+      "x": 690,
+      "y": 105,
+      "rotate": 0,
+      "params": {
+        "ratio": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Z2A",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 775,
+      "y": 105,
+      "rotate": 0,
+      "params": {
+        "l": 0.00209835171,
+        "r": 0.32460951250000003,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "CG20A",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 745,
+      "y": 325,
+      "rotate": 90,
+      "params": {
+        "c": 3.9717040089999996e-9,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "CD20A",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 815,
+      "y": 325,
+      "rotate": 90,
+      "params": {
+        "c": 1.999531412666667e-9,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "CG21A",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 745,
+      "y": 347,
+      "rotate": 90,
+      "params": {
+        "c": 3.9717040089999996e-9,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "CD21A",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 815,
+      "y": 347,
+      "rotate": 90,
+      "params": {
+        "c": 1.999531412666667e-9,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "TX2B",
+      "kind": "idealTx",
+      "model": "idealTx@1.0.0",
+      "x": 690,
+      "y": 180,
+      "rotate": 0,
+      "params": {
+        "ratio": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Z2B",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 775,
+      "y": 180,
+      "rotate": 0,
+      "params": {
+        "l": 0.00209835171,
+        "r": 0.32460951250000003,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "CG20B",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 745,
+      "y": 435,
+      "rotate": 90,
+      "params": {
+        "c": 3.9717040089999996e-9,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "CD20B",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 815,
+      "y": 435,
+      "rotate": 90,
+      "params": {
+        "c": 1.999531412666667e-9,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "CG21B",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 745,
+      "y": 457,
+      "rotate": 90,
+      "params": {
+        "c": 3.9717040089999996e-9,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "CD21B",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 815,
+      "y": 457,
+      "rotate": 90,
+      "params": {
+        "c": 1.999531412666667e-9,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "TX2C",
+      "kind": "idealTx",
+      "model": "idealTx@1.0.0",
+      "x": 690,
+      "y": 255,
+      "rotate": 0,
+      "params": {
+        "ratio": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Z2C",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 775,
+      "y": 255,
+      "rotate": 0,
+      "params": {
+        "l": 0.00209835171,
+        "r": 0.32460951250000003,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "CG20C",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 745,
+      "y": 545,
+      "rotate": 90,
+      "params": {
+        "c": 3.9717040089999996e-9,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "CD20C",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 815,
+      "y": 545,
+      "rotate": 90,
+      "params": {
+        "c": 1.999531412666667e-9,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "CG21C",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 745,
+      "y": 567,
+      "rotate": 90,
+      "params": {
+        "c": 3.9717040089999996e-9,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "CD21C",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 815,
+      "y": 567,
+      "rotate": 90,
+      "params": {
+        "c": 1.999531412666667e-9,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "ZSEQ3",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 960,
+      "y": 730,
+      "rotate": 0,
+      "params": {
+        "l": 0.0006720396666666668,
+        "r": 0.0320847072,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "TX3A",
+      "kind": "idealTx",
+      "model": "idealTx@1.0.0",
+      "x": 960,
+      "y": 105,
+      "rotate": 0,
+      "params": {
+        "ratio": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Z3A",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1045,
+      "y": 105,
+      "rotate": 0,
+      "params": {
+        "l": 0.00059915268,
+        "r": 0.09268735000000002,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "CG30A",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 1015,
+      "y": 325,
+      "rotate": 90,
+      "params": {
+        "c": 1.1340601720000001e-9,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "CD30A",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 1085,
+      "y": 325,
+      "rotate": 90,
+      "params": {
+        "c": 5.709360346666667e-10,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "CG31A",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 1015,
+      "y": 347,
+      "rotate": 90,
+      "params": {
+        "c": 1.1340601720000001e-9,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "CD31A",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 1085,
+      "y": 347,
+      "rotate": 90,
+      "params": {
+        "c": 5.709360346666667e-10,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "TX3B",
+      "kind": "idealTx",
+      "model": "idealTx@1.0.0",
+      "x": 960,
+      "y": 180,
+      "rotate": 0,
+      "params": {
+        "ratio": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Z3B",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1045,
+      "y": 180,
+      "rotate": 0,
+      "params": {
+        "l": 0.00059915268,
+        "r": 0.09268735000000002,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "CG30B",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 1015,
+      "y": 435,
+      "rotate": 90,
+      "params": {
+        "c": 1.1340601720000001e-9,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "CD30B",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 1085,
+      "y": 435,
+      "rotate": 90,
+      "params": {
+        "c": 5.709360346666667e-10,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "CG31B",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 1015,
+      "y": 457,
+      "rotate": 90,
+      "params": {
+        "c": 1.1340601720000001e-9,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "CD31B",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 1085,
+      "y": 457,
+      "rotate": 90,
+      "params": {
+        "c": 5.709360346666667e-10,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "TX3C",
+      "kind": "idealTx",
+      "model": "idealTx@1.0.0",
+      "x": 960,
+      "y": 255,
+      "rotate": 0,
+      "params": {
+        "ratio": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Z3C",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1045,
+      "y": 255,
+      "rotate": 0,
+      "params": {
+        "l": 0.00059915268,
+        "r": 0.09268735000000002,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "CG30C",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 1015,
+      "y": 545,
+      "rotate": 90,
+      "params": {
+        "c": 1.1340601720000001e-9,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "CD30C",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 1085,
+      "y": 545,
+      "rotate": 90,
+      "params": {
+        "c": 5.709360346666667e-10,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "CG31C",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 1015,
+      "y": 567,
+      "rotate": 90,
+      "params": {
+        "c": 1.1340601720000001e-9,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "CD31C",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 1085,
+      "y": 567,
+      "rotate": 90,
+      "params": {
+        "c": 5.709360346666667e-10,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "NODE1",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 1150,
+      "y": 620,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "NODE2",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 1150,
+      "y": 710,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "NODE3",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 1150,
+      "y": 800,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "NODE4",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 1150,
+      "y": 890,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "NODE5",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 1150,
+      "y": 980,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    }
+  ],
+  "wires": [
+    {
+      "a": "GND.g",
+      "b": "SUBA.n",
+      "via": []
+    },
+    {
+      "a": "SUBA.n",
+      "b": "SUBB.n",
+      "via": []
+    },
+    {
+      "a": "SUBB.n",
+      "b": "SUBC.n",
+      "via": []
+    },
+    {
+      "a": "SUBB.n",
+      "b": "TX0B.n2",
+      "via": []
+    },
+    {
+      "a": "TX0B.n2",
+      "b": "TX0A.n2",
+      "via": []
+    },
+    {
+      "a": "TX0B.n2",
+      "b": "TX0C.n2",
+      "via": []
+    },
+    {
+      "a": "TX0C.n2",
+      "b": "CG00A.n",
+      "via": []
+    },
+    {
+      "a": "CG00A.n",
+      "b": "CG01A.n",
+      "via": []
+    },
+    {
+      "a": "CG01A.n",
+      "b": "CG00B.n",
+      "via": []
+    },
+    {
+      "a": "CG00B.n",
+      "b": "CG01B.n",
+      "via": []
+    },
+    {
+      "a": "CG01B.n",
+      "b": "CG00C.n",
+      "via": []
+    },
+    {
+      "a": "CG00C.n",
+      "b": "CG01C.n",
+      "via": []
+    },
+    {
+      "a": "CG01C.n",
+      "b": "ZSEQ0.n",
+      "via": []
+    },
+    {
+      "a": "TX0B.n2",
+      "b": "TX1B.n2",
+      "via": []
+    },
+    {
+      "a": "TX1B.n2",
+      "b": "TX1A.n2",
+      "via": []
+    },
+    {
+      "a": "TX1B.n2",
+      "b": "TX1C.n2",
+      "via": []
+    },
+    {
+      "a": "TX1C.n2",
+      "b": "CG10A.n",
+      "via": []
+    },
+    {
+      "a": "CG10A.n",
+      "b": "CG11A.n",
+      "via": []
+    },
+    {
+      "a": "CG11A.n",
+      "b": "CG10B.n",
+      "via": []
+    },
+    {
+      "a": "CG10B.n",
+      "b": "CG11B.n",
+      "via": []
+    },
+    {
+      "a": "CG11B.n",
+      "b": "CG10C.n",
+      "via": []
+    },
+    {
+      "a": "CG10C.n",
+      "b": "CG11C.n",
+      "via": []
+    },
+    {
+      "a": "CG11C.n",
+      "b": "ZSEQ1.n",
+      "via": []
+    },
+    {
+      "a": "TX1B.n2",
+      "b": "TX2B.n2",
+      "via": []
+    },
+    {
+      "a": "TX2B.n2",
+      "b": "TX2A.n2",
+      "via": []
+    },
+    {
+      "a": "TX2B.n2",
+      "b": "TX2C.n2",
+      "via": []
+    },
+    {
+      "a": "TX2C.n2",
+      "b": "CG20A.n",
+      "via": []
+    },
+    {
+      "a": "CG20A.n",
+      "b": "CG21A.n",
+      "via": []
+    },
+    {
+      "a": "CG21A.n",
+      "b": "CG20B.n",
+      "via": []
+    },
+    {
+      "a": "CG20B.n",
+      "b": "CG21B.n",
+      "via": []
+    },
+    {
+      "a": "CG21B.n",
+      "b": "CG20C.n",
+      "via": []
+    },
+    {
+      "a": "CG20C.n",
+      "b": "CG21C.n",
+      "via": []
+    },
+    {
+      "a": "CG21C.n",
+      "b": "ZSEQ2.n",
+      "via": []
+    },
+    {
+      "a": "TX2B.n2",
+      "b": "TX3B.n2",
+      "via": []
+    },
+    {
+      "a": "TX3B.n2",
+      "b": "TX3A.n2",
+      "via": []
+    },
+    {
+      "a": "TX3B.n2",
+      "b": "TX3C.n2",
+      "via": []
+    },
+    {
+      "a": "TX3C.n2",
+      "b": "CG30A.n",
+      "via": []
+    },
+    {
+      "a": "CG30A.n",
+      "b": "CG31A.n",
+      "via": []
+    },
+    {
+      "a": "CG31A.n",
+      "b": "CG30B.n",
+      "via": []
+    },
+    {
+      "a": "CG30B.n",
+      "b": "CG31B.n",
+      "via": []
+    },
+    {
+      "a": "CG31B.n",
+      "b": "CG30C.n",
+      "via": []
+    },
+    {
+      "a": "CG30C.n",
+      "b": "CG31C.n",
+      "via": []
+    },
+    {
+      "a": "CG31C.n",
+      "b": "ZSEQ3.n",
+      "via": []
+    },
+    {
+      "a": "CG31C.n",
+      "b": "NODE1.n",
+      "via": []
+    },
+    {
+      "a": "NODE1.n",
+      "b": "NODE2.n",
+      "via": []
+    },
+    {
+      "a": "NODE2.n",
+      "b": "NODE3.n",
+      "via": []
+    },
+    {
+      "a": "NODE3.n",
+      "b": "NODE4.n",
+      "via": []
+    },
+    {
+      "a": "NODE4.n",
+      "b": "NODE5.n",
+      "via": []
+    },
+    {
+      "a": "TX3C.n2",
+      "b": "INJC.p",
+      "via": []
+    },
+    {
+      "a": "INJC.p",
+      "b": "INJB.p",
+      "via": []
+    },
+    {
+      "a": "INJB.p",
+      "b": "INJA.p",
+      "via": []
+    },
+    {
+      "a": "INJB.p",
+      "b": "ENDB.n",
+      "via": []
+    },
+    {
+      "a": "ENDB.n",
+      "b": "ENDA.n",
+      "via": []
+    },
+    {
+      "a": "ENDB.n",
+      "b": "ENDC.n",
+      "via": []
+    },
+    {
+      "a": "SUBA.p",
+      "b": "TX0A.p1",
+      "via": []
+    },
+    {
+      "a": "TX0A.p1",
+      "b": "CG00A.p",
+      "via": []
+    },
+    {
+      "a": "CG00A.p",
+      "b": "CD00A.p",
+      "via": []
+    },
+    {
+      "a": "CD00A.p",
+      "b": "CD00C.n",
+      "via": []
+    },
+    {
+      "a": "CD00C.n",
+      "b": "NODE1.p",
+      "via": []
+    },
+    {
+      "a": "INJA.n",
+      "b": "SWCUR.p",
+      "via": []
+    },
+    {
+      "a": "SWCUR.n",
+      "b": "Z3A.n",
+      "via": []
+    },
+    {
+      "a": "Z3A.n",
+      "b": "CD31A.p",
+      "via": []
+    },
+    {
+      "a": "CD31A.p",
+      "b": "CG31A.p",
+      "via": []
+    },
+    {
+      "a": "CD31A.p",
+      "b": "CD31C.n",
+      "via": []
+    },
+    {
+      "a": "CD31C.n",
+      "b": "NODE4.p",
+      "via": []
+    },
+    {
+      "a": "ENDA.p",
+      "b": "Z2A.n",
+      "via": []
+    },
+    {
+      "a": "Z2A.n",
+      "b": "CD21A.p",
+      "via": []
+    },
+    {
+      "a": "CD21A.p",
+      "b": "CG21A.p",
+      "via": []
+    },
+    {
+      "a": "CD21A.p",
+      "b": "CD21C.n",
+      "via": []
+    },
+    {
+      "a": "CD21C.n",
+      "b": "NODE5.p",
+      "via": []
+    },
+    {
+      "a": "SUBB.p",
+      "b": "TX0B.p1",
+      "via": []
+    },
+    {
+      "a": "TX0B.p1",
+      "b": "CG00B.p",
+      "via": []
+    },
+    {
+      "a": "CG00B.p",
+      "b": "CD00B.p",
+      "via": []
+    },
+    {
+      "a": "CD00B.p",
+      "b": "CD00A.n",
+      "via": []
+    },
+    {
+      "a": "INJB.n",
+      "b": "Z3B.n",
+      "via": []
+    },
+    {
+      "a": "Z3B.n",
+      "b": "CD31A.n",
+      "via": []
+    },
+    {
+      "a": "CD31A.n",
+      "b": "CD31B.p",
+      "via": []
+    },
+    {
+      "a": "CD31B.p",
+      "b": "CG31B.p",
+      "via": []
+    },
+    {
+      "a": "ENDB.p",
+      "b": "Z2B.n",
+      "via": []
+    },
+    {
+      "a": "Z2B.n",
+      "b": "CD21A.n",
+      "via": []
+    },
+    {
+      "a": "CD21A.n",
+      "b": "CD21B.p",
+      "via": []
+    },
+    {
+      "a": "CD21B.p",
+      "b": "CG21B.p",
+      "via": []
+    },
+    {
+      "a": "SUBC.p",
+      "b": "TX0C.p1",
+      "via": []
+    },
+    {
+      "a": "TX0C.p1",
+      "b": "CG00C.p",
+      "via": []
+    },
+    {
+      "a": "CG00C.p",
+      "b": "CD00C.p",
+      "via": []
+    },
+    {
+      "a": "CD00C.p",
+      "b": "CD00B.n",
+      "via": []
+    },
+    {
+      "a": "INJC.n",
+      "b": "Z3C.n",
+      "via": []
+    },
+    {
+      "a": "Z3C.n",
+      "b": "CD31B.n",
+      "via": []
+    },
+    {
+      "a": "CD31B.n",
+      "b": "CD31C.p",
+      "via": []
+    },
+    {
+      "a": "CD31C.p",
+      "b": "CG31C.p",
+      "via": []
+    },
+    {
+      "a": "ENDC.p",
+      "b": "Z2C.n",
+      "via": []
+    },
+    {
+      "a": "Z2C.n",
+      "b": "CD21B.n",
+      "via": []
+    },
+    {
+      "a": "CD21B.n",
+      "b": "CD21C.p",
+      "via": []
+    },
+    {
+      "a": "CD21C.p",
+      "b": "CG21C.p",
+      "via": []
+    },
+    {
+      "a": "ZSEQ0.p",
+      "b": "TX0C.p2",
+      "via": []
+    },
+    {
+      "a": "TX0C.p2",
+      "b": "TX0B.p2",
+      "via": []
+    },
+    {
+      "a": "TX0B.p2",
+      "b": "TX0A.p2",
+      "via": []
+    },
+    {
+      "a": "TX0A.n1",
+      "b": "Z0A.p",
+      "via": []
+    },
+    {
+      "a": "Z0A.n",
+      "b": "TX1A.p1",
+      "via": []
+    },
+    {
+      "a": "Z0A.n",
+      "b": "CD01A.p",
+      "via": []
+    },
+    {
+      "a": "CD01A.p",
+      "b": "CG01A.p",
+      "via": []
+    },
+    {
+      "a": "CD01A.p",
+      "b": "CG10A.p",
+      "via": []
+    },
+    {
+      "a": "CG10A.p",
+      "b": "CD10A.p",
+      "via": []
+    },
+    {
+      "a": "CD01A.p",
+      "b": "CD01C.n",
+      "via": []
+    },
+    {
+      "a": "CD01C.n",
+      "b": "CD10C.n",
+      "via": []
+    },
+    {
+      "a": "CD10C.n",
+      "b": "NODE2.p",
+      "via": []
+    },
+    {
+      "a": "CD01A.n",
+      "b": "CD01B.p",
+      "via": []
+    },
+    {
+      "a": "CD01B.p",
+      "b": "CG01B.p",
+      "via": []
+    },
+    {
+      "a": "CD01A.n",
+      "b": "Z0B.n",
+      "via": []
+    },
+    {
+      "a": "Z0B.n",
+      "b": "TX1B.p1",
+      "via": []
+    },
+    {
+      "a": "CD01A.n",
+      "b": "CG10B.p",
+      "via": []
+    },
+    {
+      "a": "CG10B.p",
+      "b": "CD10B.p",
+      "via": []
+    },
+    {
+      "a": "CD10B.p",
+      "b": "CD10A.n",
+      "via": []
+    },
+    {
+      "a": "TX0B.n1",
+      "b": "Z0B.p",
+      "via": []
+    },
+    {
+      "a": "CD01B.n",
+      "b": "CD01C.p",
+      "via": []
+    },
+    {
+      "a": "CD01C.p",
+      "b": "CG01C.p",
+      "via": []
+    },
+    {
+      "a": "CD01B.n",
+      "b": "CG10C.p",
+      "via": []
+    },
+    {
+      "a": "CG10C.p",
+      "b": "CD10C.p",
+      "via": []
+    },
+    {
+      "a": "CD10C.p",
+      "b": "CD10B.n",
+      "via": []
+    },
+    {
+      "a": "CD01B.n",
+      "b": "Z0C.n",
+      "via": []
+    },
+    {
+      "a": "Z0C.n",
+      "b": "TX1C.p1",
+      "via": []
+    },
+    {
+      "a": "TX0C.n1",
+      "b": "Z0C.p",
+      "via": []
+    },
+    {
+      "a": "ZSEQ1.p",
+      "b": "TX1C.p2",
+      "via": []
+    },
+    {
+      "a": "TX1C.p2",
+      "b": "TX1B.p2",
+      "via": []
+    },
+    {
+      "a": "TX1B.p2",
+      "b": "TX1A.p2",
+      "via": []
+    },
+    {
+      "a": "TX1A.n1",
+      "b": "Z1A.p",
+      "via": []
+    },
+    {
+      "a": "Z1A.n",
+      "b": "TX2A.p1",
+      "via": []
+    },
+    {
+      "a": "Z1A.n",
+      "b": "CD11A.p",
+      "via": []
+    },
+    {
+      "a": "CD11A.p",
+      "b": "CG11A.p",
+      "via": []
+    },
+    {
+      "a": "CD11A.p",
+      "b": "CG20A.p",
+      "via": []
+    },
+    {
+      "a": "CG20A.p",
+      "b": "CD20A.p",
+      "via": []
+    },
+    {
+      "a": "CD20A.p",
+      "b": "CG30A.p",
+      "via": []
+    },
+    {
+      "a": "CG30A.p",
+      "b": "CD30A.p",
+      "via": []
+    },
+    {
+      "a": "TX2A.p1",
+      "b": "TX3A.p1",
+      "via": []
+    },
+    {
+      "a": "CD11A.p",
+      "b": "CD11C.n",
+      "via": []
+    },
+    {
+      "a": "CD11C.n",
+      "b": "CD20C.n",
+      "via": []
+    },
+    {
+      "a": "CD20C.n",
+      "b": "CD30C.n",
+      "via": []
+    },
+    {
+      "a": "CD30C.n",
+      "b": "NODE3.p",
+      "via": []
+    },
+    {
+      "a": "CD11A.n",
+      "b": "CD11B.p",
+      "via": []
+    },
+    {
+      "a": "CD11B.p",
+      "b": "CG11B.p",
+      "via": []
+    },
+    {
+      "a": "CD11A.n",
+      "b": "Z1B.n",
+      "via": []
+    },
+    {
+      "a": "Z1B.n",
+      "b": "TX2B.p1",
+      "via": []
+    },
+    {
+      "a": "CD11A.n",
+      "b": "CG20B.p",
+      "via": []
+    },
+    {
+      "a": "CG20B.p",
+      "b": "CD20B.p",
+      "via": []
+    },
+    {
+      "a": "CD20B.p",
+      "b": "CD20A.n",
+      "via": []
+    },
+    {
+      "a": "CD20B.p",
+      "b": "CG30B.p",
+      "via": []
+    },
+    {
+      "a": "CG30B.p",
+      "b": "CD30B.p",
+      "via": []
+    },
+    {
+      "a": "CD30B.p",
+      "b": "CD30A.n",
+      "via": []
+    },
+    {
+      "a": "TX2B.p1",
+      "b": "TX3B.p1",
+      "via": []
+    },
+    {
+      "a": "TX1B.n1",
+      "b": "Z1B.p",
+      "via": []
+    },
+    {
+      "a": "CD11B.n",
+      "b": "CD11C.p",
+      "via": []
+    },
+    {
+      "a": "CD11C.p",
+      "b": "CG11C.p",
+      "via": []
+    },
+    {
+      "a": "CD11B.n",
+      "b": "CG20C.p",
+      "via": []
+    },
+    {
+      "a": "CG20C.p",
+      "b": "CD20C.p",
+      "via": []
+    },
+    {
+      "a": "CD20C.p",
+      "b": "CD20B.n",
+      "via": []
+    },
+    {
+      "a": "CD20C.p",
+      "b": "CG30C.p",
+      "via": []
+    },
+    {
+      "a": "CG30C.p",
+      "b": "CD30C.p",
+      "via": []
+    },
+    {
+      "a": "CD30C.p",
+      "b": "CD30B.n",
+      "via": []
+    },
+    {
+      "a": "CD11B.n",
+      "b": "Z1C.n",
+      "via": []
+    },
+    {
+      "a": "Z1C.n",
+      "b": "TX2C.p1",
+      "via": []
+    },
+    {
+      "a": "TX2C.p1",
+      "b": "TX3C.p1",
+      "via": []
+    },
+    {
+      "a": "TX1C.n1",
+      "b": "Z1C.p",
+      "via": []
+    },
+    {
+      "a": "ZSEQ2.p",
+      "b": "TX2C.p2",
+      "via": []
+    },
+    {
+      "a": "TX2C.p2",
+      "b": "TX2B.p2",
+      "via": []
+    },
+    {
+      "a": "TX2B.p2",
+      "b": "TX2A.p2",
+      "via": []
+    },
+    {
+      "a": "TX2A.n1",
+      "b": "Z2A.p",
+      "via": []
+    },
+    {
+      "a": "TX2B.n1",
+      "b": "Z2B.p",
+      "via": []
+    },
+    {
+      "a": "TX2C.n1",
+      "b": "Z2C.p",
+      "via": []
+    },
+    {
+      "a": "ZSEQ3.p",
+      "b": "TX3C.p2",
+      "via": []
+    },
+    {
+      "a": "TX3C.p2",
+      "b": "TX3B.p2",
+      "via": []
+    },
+    {
+      "a": "TX3B.p2",
+      "b": "TX3A.p2",
+      "via": []
+    },
+    {
+      "a": "TX3A.n1",
+      "b": "Z3A.p",
+      "via": []
+    },
+    {
+      "a": "TX3B.n1",
+      "b": "Z3B.p",
+      "via": []
+    },
+    {
+      "a": "TX3C.n1",
+      "b": "Z3C.p",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 0.000025,
+    "stop": 0.3,
+    "stride": 10,
+    "method": "be",
+    "align": false
+  },
+  "paper": null
+}

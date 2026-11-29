@@ -50,6 +50,14 @@ Six physical switch legs and two isolated winding stars couple to one induction 
 
 [Paper](https://doi.org/10.1109/tie.2017.2714126) · [Results and limitations](2018_six_phase_induction_virtual_mpc/README.md) · [Editable circuit and results](2018_six_phase_induction_virtual_mpc/native-projects.zip)
 
+## 2018 smart cells decentralized balancing
+
+Each of three series battery cells detects switching edges from its own inductor voltage. Under the degree-scaled discrete update, 1024 gate ticks per period give a final 26.05 mA RMS current ripple and 7.45 mV peak-to-peak voltage on both integration grids, within 26 ± 4 mA and 6 ± 2 mV. Independently interpreting the Fig. 7 angles as carrier advance gives 25.94 mA and 5.77 mV from the full harmonic spectrum.
+
+三节串联电池各用自身电感电压识别开关边沿。将图 6 离散更新量按度换算时，1024 个门极时钟格的末段电流纹波为 26.05 mA RMS，电压纹波为 7.45 mV 峰峰值，两种积分步长均落在原登记的 26 ± 4 mA、6 ± 2 mV 内。独立傅里叶法将图 7 的角度解释为载波超前时，得到 25.94 mA 和 5.77 mV。
+
+[Paper](https://doi.org/10.1109/tpel.2017.2664922) · [Results and limitations](2018_smart_cells_decentralized_balancing/README.md) · [Editable circuit and results](2018_smart_cells_decentralized_balancing/native-projects.zip)
+
 ## 2018 vsg battery uc allocation
 
 A 3% load step on the 1 kW island gives a 49.8376 Hz frequency nadir, a 378.43 V physical rail nadir and a 0.3008 s capacitor inertia constant. All three registered comparisons pass on both grids. The capacitor supplies 29.27 W in the first 50–170 ms and the battery supplies an additional 30.08 W at 15–16 s.
@@ -266,6 +274,14 @@ Fig. 13 torque reversal of the nine-phase PMSM at 1,500 rpm and 450 V. Nine swit
 
 [Paper](https://doi.org/10.1109/tie.2020.3026271) · [Results and limitations](2021_modular_nine_phase_pmsm/README.md) · [Editable circuit and results](2021_modular_nine_phase_pmsm/native-projects.zip)
 
+## 2021 multirate phil feeder voltvar
+
+The five-bus three-phase feeder follows Fig. 10 and Tables II–III. Measured inverter currents are scaled back into the EMT network. At the 0.8 pu operating point the continuous return gives 1.325 Ω port reactance, consistent with an independent line test. A 0.5 s voltage hold gives alternating reactive power, while 50 µs exchange settles. Table IV prints 7681 and 7614 V at bus 4B. Their 67 V difference gives 0.8723% of the full-model voltage, outside the printed 0.055 ± 0.02%.
+
+按图 10 与表 II–III 搭建五节点三相馈线，将数值逆变器实测电流按比例注回。连续电流反馈在 0.8 pu 工作点给出的端口电抗为 1.325 Ω，独立线路验证一致。0.5 s 电压保持会产生交替无功响应，50 µs 更新后收敛。表 IV 的 4 号节点 B 相两栏为 7681 和 7614 V，相差 67 V，按完整模型电压计算为 0.8723%，与刊表 0.055 ± 0.02% 不符。
+
+[Paper](https://doi.org/10.1109/tie.2020.3029465) · [Results and limitations](2021_multirate_phil_feeder_voltvar/README.md) · [Editable circuit and results](2021_multirate_phil_feeder_voltvar/native-projects.zip)
+
 ## 2021 phil clock quantization and stability
 
 A feedback amplifier and resistive load reproduce all three Fig. 5 stability classifications. Fig. 6 switches delay at 2 and 2.1 s. Two clock domains are also exercised at 200 initial phases per case. The measured returns match 54 of 57 tabulated theoretical timing fields exactly on both integration grids, yielding 57/60 registered comparisons overall.
@@ -313,6 +329,14 @@ Four native switch legs feed series-end windings, with measured phase currents c
 按图 1 建立四桥臂串联端绕组，三相端电流驱动四种预测控制器。100 rpm、0.4 N·m 的方案 II 细化两步长 A 相 THD 为 54.67% 和 55.08%，对照 53.9 ± 2.5 个百分点。各方法单列，五个工况均含相电流与零序电流。
 
 [Paper](https://doi.org/10.1109/tte.2022.3220591) · [Results and limitations](2023_series_end_winding_zero_sequence_mpcc/README.md) · [Editable circuit and results](2023_series_end_winding_zero_sequence_mpcc/native-projects.zip)
+
+## 2023 six phase ccs delay
+
+Six physical bridge legs drive two isolated stars. Four measured current axes close the predictive controller. The Fig. 8 direction of bias reduction survives averaging, explicit switching and both integration grids. At 64/128 intervals per carrier the uncorrected bias is −49.1/−43.8 mA; with integral correction its magnitude is below 0.04 mA. Weight/noise sweeps and the Fig. 9 speed schedule are included.
+
+六桥臂逆变器驱动双星形感应机，实测四轴电流闭合预测控制器。图 8 的稳态偏置改善方向在平均桥和逐管开关模型、两种积分步长均复现。64/128 格开关计算中，未补偿偏置为 −49.1/−43.8 mA，补偿后绝对值均小于 0.04 mA。另附图 7 的加权与噪声扫描及图 9 的转速阶跃。
+
+[Paper](https://doi.org/10.1109/tie.2022.3206703) · [Results and limitations](2023_six_phase_ccs_delay/README.md) · [Editable circuit and results](2023_six_phase_ccs_delay/native-projects.zip)
 
 ## 2023 sparse dc secondary current sharing
 

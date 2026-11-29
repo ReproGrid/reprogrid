@@ -1,0 +1,181 @@
+{
+  "project": "radian-128-0.002-1-accumulated.peproj.json",
+  "sha256": "cd8a4a35e578ad01e6521dbd4c3b9dcd362827ee26411785c4628bf01b3dc221",
+  "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+  "samples": 79361,
+  "signals": [
+    "OUTPUT.y",
+    "L0.y",
+    "VL0.y",
+    "PHASE0.y",
+    "GATE0.y",
+    "VL1.y",
+    "PHASE1.y",
+    "GATE1.y",
+    "VL2.y",
+    "PHASE2.y",
+    "GATE2.y"
+  ],
+  "observations": {
+    "unit": "radian",
+    "ticks": 128,
+    "ron": 0.002,
+    "Lscale": 1,
+    "enable": 0.007,
+    "stop": 0.031,
+    "early": {
+      "interval_s": [
+        0.006500000000000001,
+        0.007
+      ],
+      "mean_current_A": 1.0822971007298035,
+      "ripple_current_RMS_mA": 85.23627187388624,
+      "ripple_voltage_pp_mV": 33.404999921124556,
+      "last_rising_edge_degrees": [
+        0,
+        0,
+        0
+      ],
+      "observed_cell_mean_A": [
+        0.1892505358171895,
+        0.32438099263300124,
+        0.8337125884099384
+      ],
+      "relative_capacity_rate_per_hour": [
+        0.2523340477562527,
+        0.27031749386083437,
+        0.27790419613664613
+      ]
+    },
+    "late": {
+      "interval_s": [
+        0.0305,
+        0.031
+      ],
+      "mean_current_A": 0.8620406077941916,
+      "ripple_current_RMS_mA": 279.3443440746326,
+      "ripple_voltage_pp_mV": 1243.6546017466105,
+      "last_rising_edge_degrees": [
+        348.75,
+        222.19,
+        351.56
+      ],
+      "observed_cell_mean_A": [
+        0.1393650051359797,
+        0.24920063173705467,
+        0.5499854010876468
+      ],
+      "relative_capacity_rate_per_hour": [
+        0.18582000684797295,
+        0.20766719311421222,
+        0.1833284670292156
+      ]
+    },
+    "original_target": [
+      103,
+      43,
+      26,
+      6
+    ],
+    "absolute_tolerances": [
+      4,
+      2,
+      4,
+      2
+    ],
+    "post_phase_enable_comparison": [
+      false,
+      false
+    ],
+    "pre_phase_enable_comparison": [
+      false,
+      false
+    ]
+  },
+  "halfStep": {
+    "unit": "radian",
+    "ticks": 128,
+    "ron": 0.002,
+    "Lscale": 1,
+    "enable": 0.007,
+    "stop": 0.031,
+    "early": {
+      "interval_s": [
+        0.006500000000000001,
+        0.007
+      ],
+      "mean_current_A": 1.0822971081490855,
+      "ripple_current_RMS_mA": 85.23704193788417,
+      "ripple_voltage_pp_mV": 33.405006763843836,
+      "last_rising_edge_degrees": [
+        0,
+        0,
+        0
+      ],
+      "observed_cell_mean_A": [
+        0.18924861243532334,
+        0.32437803145539457,
+        0.8337113436978948
+      ],
+      "relative_capacity_rate_per_hour": [
+        0.2523314832470978,
+        0.2703150262128288,
+        0.2779037812326316
+      ]
+    },
+    "late": {
+      "interval_s": [
+        0.0305,
+        0.031
+      ],
+      "mean_current_A": 0.8620109851080118,
+      "ripple_current_RMS_mA": 279.5305219906675,
+      "ripple_voltage_pp_mV": 1244.8710835264474,
+      "last_rising_edge_degrees": [
+        348.75,
+        222.19,
+        351.56
+      ],
+      "observed_cell_mean_A": [
+        0.1393474836327296,
+        0.24919322357939588,
+        0.5499504361060803
+      ],
+      "relative_capacity_rate_per_hour": [
+        0.18579664484363947,
+        0.20766101964949657,
+        0.1833168120353601
+      ]
+    },
+    "original_target": [
+      103,
+      43,
+      26,
+      6
+    ],
+    "absolute_tolerances": [
+      4,
+      2,
+      4,
+      2
+    ],
+    "post_phase_enable_comparison": [
+      false,
+      false
+    ],
+    "pre_phase_enable_comparison": [
+      false,
+      false
+    ]
+  },
+  "identical": true,
+  "trace_sha256": "e9448bae826091ecf23d846819b073c30536000e5783bb435ac7c34a7f4e4166",
+  "half_trace_sha256": "81792a8c140863b811688962ca4a941c77562c12261c524164ae9915efe8dbdc",
+  "half_samples": 79361,
+  "parts": 27,
+  "wires": 40,
+  "classification": "Three physically series-connected battery bridge cells. Each controller observes only its own coil voltage, detects coincident and separate switching edges and updates its own phase on the upper-gate onset.",
+  "references": [
+    "Fig. 1, Eqs. (1), (3),(4),(7),(11), Figs. 6–7 and Table I."
+  ]
+}

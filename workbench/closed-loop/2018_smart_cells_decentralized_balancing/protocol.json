@@ -1,0 +1,41 @@
+{
+  "doi": "10.1109/tpel.2017.2664922",
+  "source": "https://ora.ox.ac.uk/objects/uuid:56c1d4ab-3396-434b-9a2c-6fb546c81575/files/ma1a6afecfe15beedb4382221a2de2700",
+  "source_sha256": "e0c018377a63f6bcb7ac98edb6db75ad8154b73044264397e53893b7def3e4da",
+  "source_table": {
+    "capacity_Ah": [
+      0.75,
+      1.2,
+      3.0
+    ],
+    "C_max_Ah": 4.0,
+    "L_each_H": 0.0001,
+    "Vb_nom": 4.19,
+    "fsw_Hz": 20000,
+    "C_F": 5.47e-05,
+    "R_ohm": 4.8,
+    "K": 10
+  },
+  "circuit": "Fig. 1: three series cells each have two complementary physical MOSFETs, a 4.19 V source and 100 µH local sensing inductor. 54.7 µF and 4.8 Ω load. 20 kHz, duties from capacity divided by 4 Ah, K=10 as printed. Six ms of settling before the Fig. 7 clock starts; control enabled at figure time 1 ms.",
+  "initial_conditions": "Nominal DC voltage and current initialized before settling. Comparisons use ten whole switching periods immediately before enabling and before 25 ms figure time.",
+  "decentralized_control": "Each independent unit sees its own coil terminal voltage and own gate clock. Voltage-level changes reconstruct the signed turn-on/off timing vector of all cells. The complex weighted sum is (sum exp(j*off) - sum exp(j*on))/(2j). Equation (7) sets each gradient update at its own upper-gate onset. Pulse deadlines accumulate their fractional phase even when transistor events are quantized.",
+  "implementation_sensitivity": "The printed continuous rad/s law, a direct discrete radian increment and a discrete increment interpreted in degrees have different time/angle units. Each is explicitly tested. Source firmware conversion and timing are unavailable. Added 2 or 20 mΩ switch resistance and 1 mΩ per sensing inductor are assumed.",
+  "source_comparisons": {
+    "pre": [
+      103,
+      43
+    ],
+    "post": [
+      26,
+      6
+    ],
+    "units": [
+      "mA RMS",
+      "mV peak-to-peak"
+    ],
+    "absolute_tolerances": [
+      4,
+      2
+    ]
+  }
+}

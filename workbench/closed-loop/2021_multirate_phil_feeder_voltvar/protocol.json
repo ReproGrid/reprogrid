@@ -1,0 +1,75 @@
+{
+  "doi": "10.1109/tie.2020.3029465",
+  "source": "https://www.osti.gov/servlets/purl/1770882",
+  "primary_sha256": "aceec448fa996321736bbc86266f3986be4b809b77f8f8e843802473a0190e84",
+  "lines": {
+    "r_ohm_per_km": [
+      0.17125,
+      0.34909
+    ],
+    "l_h_per_km": [
+      0.001107,
+      0.004832
+    ],
+    "c_f_per_km": [
+      1.05198e-08,
+      4.1906e-09
+    ],
+    "lengths_km": [
+      1.86147,
+      0.77232,
+      1.89553,
+      0.54124
+    ],
+    "branches_1_based": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "pv_bus": 4,
+    "capacitor_buses": [
+      2,
+      5
+    ]
+  },
+  "hardware": {
+    "v_line_sw_v": 12470,
+    "v_line_hw_v": 480,
+    "s_sw_va": 5000000,
+    "s_hw_va": 500000,
+    "emulation_step_s": 5e-05,
+    "amp_fc_hz": 1950,
+    "amp_delay_s": 5e-05,
+    "measurement_filter_hz": 2500,
+    "voltvar_breakpoints": [
+      0.95,
+      0.97,
+      1.03,
+      1.05
+    ],
+    "voltvar_q_pu": [
+      0.5,
+      0,
+      0,
+      -0.5
+    ]
+  },
+  "closed_interface": "Software grid at 12.47 kV/5 MVA, hardware-side circuit referred to 480 V/500 kVA. Scaled software PCC voltage drives a three-phase physical averaged power amplifier; measured inverter terminal current is filtered and reinjected into the three-phase software circuit. A 50 µs transport delay and 1950 Hz first-order response are included. The 2.5 kHz second-order Butterworth current return is realized either as a continuous RLC path or a sampled biquad and hold.",
+  "inverter_model": "Independent 1200 V averaged DC bus, output inductor 0.35 mH and winding resistance 0.015 Ω, current regulator crossover 400 Hz. Volt–VAR knees use Fig. 7. Dynamic lag 20/40/100 ms, source 1.00/1.02/1.04 pu, independently selected loading and bank conditions. All three hardware phases and the 5-bus feeder physically share the control loop. Original AE500 controller, supply impedance, transformer leakage, PR gains, irradiance and utility load profile unavailable.",
+  "reference": "Table IV at bus 4 phase B; plus Fig. 8/9 exchange oscillation comparison under independently specified operating points.",
+  "timing": "50 µs emulation clock; fast held interface and illustrative 0.5 s voltage phasor exchange. Carrier-averaged numerical HUT, no commercial hardware or DMS deployment claimed.",
+  "contrast": "The sampled-current diagnostic visibly aliases voltage/current phase when tiny shunt capacitances are excited by current steps. Its co-sampled 60 Hz drop is not accepted as the physical feeder impedance. Standalone balanced-current calibration on both native line realizations and the continuous return validate the physical impedance independently."
+}

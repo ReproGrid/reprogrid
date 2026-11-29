@@ -1,0 +1,712 @@
+{
+  "figure8_readback": {
+    "source": "Figure 8(a,b), LJMU accepted manuscript p. 7. Vector-centerline readback, no original artwork distributed.",
+    "primary_sha256": "4a1a083f9b11f649c35513f2bf7fa2db591eeaf980d6abafedade8c96e0cbc4b",
+    "reference_A": 0.35,
+    "windows": {
+      "with_integral": [
+        {
+          "window_s": [
+            1.15,
+            1.45
+          ],
+          "covered_s": 0.30000000000000004,
+          "time_mean_A": 0.35874999667669366,
+          "deviation_from_0p35_A": 0.008749996676693683
+        },
+        {
+          "window_s": [
+            1.5,
+            4.9
+          ],
+          "covered_s": 3.4000000000000004,
+          "time_mean_A": 0.3484647238960157,
+          "deviation_from_0p35_A": -0.0015352761039842955
+        },
+        {
+          "window_s": [
+            3.5,
+            4.9
+          ],
+          "covered_s": 1.4000000000000004,
+          "time_mean_A": 0.3489799716517786,
+          "deviation_from_0p35_A": -0.0010200283482214023
+        }
+      ],
+      "without_integral": [
+        {
+          "window_s": [
+            1.15,
+            1.45
+          ],
+          "covered_s": 0.30000000000000004,
+          "time_mean_A": 0.3450889285333672,
+          "deviation_from_0p35_A": -0.004911071466632777
+        },
+        {
+          "window_s": [
+            1.5,
+            4.9
+          ],
+          "covered_s": 3.4000000000000004,
+          "time_mean_A": 0.3401456605154932,
+          "deviation_from_0p35_A": -0.009854339484506758
+        },
+        {
+          "window_s": [
+            3.5,
+            4.9
+          ],
+          "covered_s": 1.4000000000000004,
+          "time_mean_A": 0.33874995016289183,
+          "deviation_from_0p35_A": -0.011250049837108145
+        }
+      ]
+    }
+  },
+  "registered_comparisons": [
+    {
+      "source": "Fig. 8 and Sec. IV-B",
+      "reference": "DC current error decreases with integral correction",
+      "normal_and_refined": {
+        "average": {
+          "observations": {
+            "without_A": -0.03822926669182744,
+            "with_A": 1.4352288393242813e-10,
+            "offset_reduced": true
+          },
+          "halfStep": {
+            "without_A": -0.03822926658377832,
+            "with_A": 1.3515200773343375e-10,
+            "offset_reduced": true
+          }
+        },
+        "switched": {
+          "observations": {
+            "without_A": -0.0676457313650345,
+            "with_A": -1.6581449968562938e-05,
+            "offset_reduced": true
+          },
+          "halfStep": {
+            "without_A": -0.05032480580302143,
+            "with_A": 3.255514147382613e-05,
+            "offset_reduced": true
+          }
+        },
+        "switched-Fig8": {
+          "observations": {
+            "without_A": -0.04911536159265911,
+            "with_A": 3.398442552607022e-05,
+            "offset_reduced": true
+          },
+          "halfStep": {
+            "without_A": -0.04381884696991896,
+            "with_A": -3.0415193799131497e-05,
+            "offset_reduced": true
+          }
+        }
+      },
+      "passed": true
+    },
+    {
+      "source": "Eq. (6); comparison defined for one binary upper gate at 300 V",
+      "reference_V": 100,
+      "tolerance_V": 0.2,
+      "physical_V": {
+        "observations": 100.00000000000001,
+        "halfStep": 100
+      },
+      "literal_V": 33.33333333333333,
+      "printed_binary_gate_convention_passed": false,
+      "interpretation": "With the printed C already containing 1/3, multiplying a unit gate vector by Vdc/3 gives 33.333 V. The second factor is conditional on the binary-gate interpretation. The physical alpha voltage meets the check. The text does not explicitly define a scaled six-entry voltage input. This is not a refutation of the predictive controller."
+    }
+  ],
+  "metrics": {
+    "one-dead-plain-0.005-0-pu-average": {
+      "observations": {
+        "pwm": 0,
+        "dead": 1,
+        "integrate": 0,
+        "weight": 0.005,
+        "noise": 0,
+        "si": 0,
+        "sw": 0,
+        "final_d_bias_A": -0.038229264457185136,
+        "full_q_rms_error_A": 0.027620520154984528,
+        "xy_rms_A": 0.013355587554914903,
+        "alpha_increment_rms_V": 0.03777022269467347
+      },
+      "halfStep": {
+        "pwm": 0,
+        "dead": 1,
+        "integrate": 0,
+        "weight": 0.005,
+        "noise": 0,
+        "si": 0,
+        "sw": 0,
+        "final_d_bias_A": -0.03822926434914128,
+        "full_q_rms_error_A": 0.02762301879110957,
+        "xy_rms_A": 0.013358243819873388,
+        "alpha_increment_rms_V": 0.03778485019071524
+      }
+    },
+    "one-half-dead-comp-0.005-0-SI-average": {
+      "observations": {
+        "pwm": 1,
+        "dead": 1,
+        "integrate": 1,
+        "weight": 0.005,
+        "noise": 0,
+        "si": 1,
+        "sw": 0,
+        "final_d_bias_A": -4.2545549044365844e-07,
+        "full_q_rms_error_A": 0.13523025646840892,
+        "xy_rms_A": 0.059068693232000126,
+        "alpha_increment_rms_V": 0.01682416773291041
+      },
+      "halfStep": {
+        "pwm": 1,
+        "dead": 1,
+        "integrate": 1,
+        "weight": 0.005,
+        "noise": 0,
+        "si": 1,
+        "sw": 0,
+        "final_d_bias_A": -4.210452431082275e-07,
+        "full_q_rms_error_A": 0.13528830455273888,
+        "xy_rms_A": 0.05910075536605268,
+        "alpha_increment_rms_V": 0.016801717525987445
+      }
+    },
+    "one-half-dead-comp-0.005-0-pu-average": {
+      "observations": {
+        "pwm": 1,
+        "dead": 1,
+        "integrate": 1,
+        "weight": 0.005,
+        "noise": 0,
+        "si": 0,
+        "sw": 0,
+        "final_d_bias_A": 1.4352288393242813e-10,
+        "full_q_rms_error_A": 0.02377059351678644,
+        "xy_rms_A": 0.006707211843355963,
+        "alpha_increment_rms_V": 0.035511764834265915
+      },
+      "halfStep": {
+        "pwm": 1,
+        "dead": 1,
+        "integrate": 1,
+        "weight": 0.005,
+        "noise": 0,
+        "si": 0,
+        "sw": 0,
+        "final_d_bias_A": 1.3515200773343375e-10,
+        "full_q_rms_error_A": 0.02375287569792441,
+        "xy_rms_A": 0.006700973315133207,
+        "alpha_increment_rms_V": 0.03552528080458266
+      }
+    },
+    "one-half-dead-comp-0.005-0-pu-average-moving-0.003": {
+      "observations": {
+        "pwm": 1,
+        "dead": 1,
+        "integrate": 1,
+        "weight": 0.005,
+        "noise": 0,
+        "si": 0,
+        "sw": 0,
+        "dynamic": true,
+        "inertia": 0.003,
+        "shaft_shelves": [
+          {
+            "reference_rpm": 450,
+            "mean_rpm": 449.99915260105456
+          },
+          {
+            "reference_rpm": 1500,
+            "mean_rpm": 1499.889365440607
+          },
+          {
+            "reference_rpm": 450,
+            "mean_rpm": 449.89998899347324
+          },
+          {
+            "reference_rpm": 0,
+            "mean_rpm": -0.027788016207299687
+          }
+        ],
+        "final_d_bias_A": 7.958715109544022e-06,
+        "full_q_rms_error_A": 0.052328869256492064,
+        "xy_rms_A": 0.019265549488259287,
+        "alpha_increment_rms_V": 0.21150620814544135
+      },
+      "halfStep": {
+        "pwm": 1,
+        "dead": 1,
+        "integrate": 1,
+        "weight": 0.005,
+        "noise": 0,
+        "si": 0,
+        "sw": 0,
+        "dynamic": true,
+        "inertia": 0.003,
+        "shaft_shelves": [
+          {
+            "reference_rpm": 450,
+            "mean_rpm": 449.99920669154386
+          },
+          {
+            "reference_rpm": 1500,
+            "mean_rpm": 1499.9234059739863
+          },
+          {
+            "reference_rpm": 450,
+            "mean_rpm": 449.91297920970817
+          },
+          {
+            "reference_rpm": 0,
+            "mean_rpm": 0.03704618995897435
+          }
+        ],
+        "final_d_bias_A": -2.279096936678908e-05,
+        "full_q_rms_error_A": 0.05229625408911349,
+        "xy_rms_A": 0.019231693192570398,
+        "alpha_increment_rms_V": 0.21058560777383148
+      }
+    },
+    "one-half-dead-comp-0.005-0-pu-average-moving-0.006": {
+      "observations": {
+        "pwm": 1,
+        "dead": 1,
+        "integrate": 1,
+        "weight": 0.005,
+        "noise": 0,
+        "si": 0,
+        "sw": 0,
+        "dynamic": true,
+        "inertia": 0.006,
+        "shaft_shelves": [
+          {
+            "reference_rpm": 450,
+            "mean_rpm": 450.00001999641154
+          },
+          {
+            "reference_rpm": 1500,
+            "mean_rpm": 1505.6149031715102
+          },
+          {
+            "reference_rpm": 450,
+            "mean_rpm": 450.865726516545
+          },
+          {
+            "reference_rpm": 0,
+            "mean_rpm": -0.033257862251989144
+          }
+        ],
+        "final_d_bias_A": -0.00012238277645335624,
+        "full_q_rms_error_A": 0.05248560361729884,
+        "xy_rms_A": 0.020159382588204454,
+        "alpha_increment_rms_V": 0.20864757616608146
+      },
+      "halfStep": {
+        "pwm": 1,
+        "dead": 1,
+        "integrate": 1,
+        "weight": 0.005,
+        "noise": 0,
+        "si": 0,
+        "sw": 0,
+        "dynamic": true,
+        "inertia": 0.006,
+        "shaft_shelves": [
+          {
+            "reference_rpm": 450,
+            "mean_rpm": 450.0001457948307
+          },
+          {
+            "reference_rpm": 1500,
+            "mean_rpm": 1505.5147805647846
+          },
+          {
+            "reference_rpm": 450,
+            "mean_rpm": 450.8633124194656
+          },
+          {
+            "reference_rpm": 0,
+            "mean_rpm": -0.04438170330303774
+          }
+        ],
+        "final_d_bias_A": -0.00010473045490637007,
+        "full_q_rms_error_A": 0.05261379628377494,
+        "xy_rms_A": 0.020170410338956644,
+        "alpha_increment_rms_V": 0.21026208411213526
+      }
+    },
+    "one-half-dead-comp-0.005-0-pu-switched": {
+      "observations": {
+        "pwm": 1,
+        "dead": 1,
+        "integrate": 1,
+        "weight": 0.005,
+        "noise": 0,
+        "si": 0,
+        "sw": 1,
+        "shaft_shelves": [],
+        "final_d_bias_A": -1.6581449968562938e-05,
+        "full_q_rms_error_A": 0.030733400754154,
+        "xy_rms_A": 0.05643224287855615,
+        "alpha_increment_rms_V": 0.9912269697286235
+      },
+      "halfStep": {
+        "pwm": 1,
+        "dead": 1,
+        "integrate": 1,
+        "weight": 0.005,
+        "noise": 0,
+        "si": 0,
+        "sw": 1,
+        "shaft_shelves": [],
+        "final_d_bias_A": 3.255514147382613e-05,
+        "full_q_rms_error_A": 0.02433050322201905,
+        "xy_rms_A": 0.030709362140228864,
+        "alpha_increment_rms_V": 0.2783923226682689
+      }
+    },
+    "one-half-dead-comp-0.005-0-pu-switched-Fig8": {
+      "observations": {
+        "pwm": 1,
+        "dead": 1,
+        "integrate": 1,
+        "weight": 0.005,
+        "noise": 0,
+        "si": 0,
+        "sw": 1,
+        "fig8": true,
+        "shaft_shelves": [],
+        "final_d_bias_A": 3.398442552607022e-05,
+        "full_q_rms_error_A": 0.0038953652475867966,
+        "xy_rms_A": 0.01732273087132448,
+        "alpha_increment_rms_V": 0.4156680042557977
+      },
+      "halfStep": {
+        "pwm": 1,
+        "dead": 1,
+        "integrate": 1,
+        "weight": 0.005,
+        "noise": 0,
+        "si": 0,
+        "sw": 1,
+        "fig8": true,
+        "shaft_shelves": [],
+        "final_d_bias_A": -3.0415193799131497e-05,
+        "full_q_rms_error_A": 0.0008988874572583989,
+        "xy_rms_A": 0.009609450614164978,
+        "alpha_increment_rms_V": 0.2867967978852003
+      }
+    },
+    "one-half-dead-plain-0.005-0-pu-average": {
+      "observations": {
+        "pwm": 1,
+        "dead": 1,
+        "integrate": 0,
+        "weight": 0.005,
+        "noise": 0,
+        "si": 0,
+        "sw": 0,
+        "final_d_bias_A": -0.03822926669182744,
+        "full_q_rms_error_A": 0.029930726805706458,
+        "xy_rms_A": 0.013423143845236962,
+        "alpha_increment_rms_V": 0.027795998125412908
+      },
+      "halfStep": {
+        "pwm": 1,
+        "dead": 1,
+        "integrate": 0,
+        "weight": 0.005,
+        "noise": 0,
+        "si": 0,
+        "sw": 0,
+        "final_d_bias_A": -0.03822926658377832,
+        "full_q_rms_error_A": 0.029923891045850134,
+        "xy_rms_A": 0.013423484280469149,
+        "alpha_increment_rms_V": 0.027803668014947686
+      }
+    },
+    "one-half-dead-plain-0.005-0-pu-switched": {
+      "observations": {
+        "pwm": 1,
+        "dead": 1,
+        "integrate": 0,
+        "weight": 0.005,
+        "noise": 0,
+        "si": 0,
+        "sw": 1,
+        "shaft_shelves": [],
+        "final_d_bias_A": -0.0676457313650345,
+        "full_q_rms_error_A": 0.043792671076532744,
+        "xy_rms_A": 0.06130230998078348,
+        "alpha_increment_rms_V": 0.8822571665716799
+      },
+      "halfStep": {
+        "pwm": 1,
+        "dead": 1,
+        "integrate": 0,
+        "weight": 0.005,
+        "noise": 0,
+        "si": 0,
+        "sw": 1,
+        "shaft_shelves": [],
+        "final_d_bias_A": -0.05032480580302143,
+        "full_q_rms_error_A": 0.035117309106096284,
+        "xy_rms_A": 0.034070385006133956,
+        "alpha_increment_rms_V": 0.2339222786271506
+      }
+    },
+    "one-half-dead-plain-0.005-0-pu-switched-Fig8": {
+      "observations": {
+        "pwm": 1,
+        "dead": 1,
+        "integrate": 0,
+        "weight": 0.005,
+        "noise": 0,
+        "si": 0,
+        "sw": 1,
+        "fig8": true,
+        "shaft_shelves": [],
+        "final_d_bias_A": -0.04911536159265911,
+        "full_q_rms_error_A": 0.004432623031470104,
+        "xy_rms_A": 0.018457980995322674,
+        "alpha_increment_rms_V": 0.43239389992029587
+      },
+      "halfStep": {
+        "pwm": 1,
+        "dead": 1,
+        "integrate": 0,
+        "weight": 0.005,
+        "noise": 0,
+        "si": 0,
+        "sw": 1,
+        "fig8": true,
+        "shaft_shelves": [],
+        "final_d_bias_A": -0.04381884696991896,
+        "full_q_rms_error_A": 0.0010458616100831684,
+        "xy_rms_A": 0.011238241713113575,
+        "alpha_increment_rms_V": 0.23703956040071902
+      }
+    },
+    "one-half-ideal-plain-0.00001-0.02-pu-average": {
+      "observations": {
+        "pwm": 1,
+        "dead": 0,
+        "integrate": 0,
+        "weight": 1e-05,
+        "noise": 0.02,
+        "si": 0,
+        "sw": 0,
+        "final_d_bias_A": 0.00035276842241168066,
+        "full_q_rms_error_A": 0.022314512251859004,
+        "xy_rms_A": 0.017318971435562564,
+        "alpha_increment_rms_V": 134.08656995054187
+      },
+      "halfStep": {
+        "pwm": 1,
+        "dead": 0,
+        "integrate": 0,
+        "weight": 1e-05,
+        "noise": 0.02,
+        "si": 0,
+        "sw": 0,
+        "final_d_bias_A": 0.00035274822103595376,
+        "full_q_rms_error_A": 0.022323017640291213,
+        "xy_rms_A": 0.017329410302188798,
+        "alpha_increment_rms_V": 134.07201783991582
+      }
+    },
+    "one-half-ideal-plain-0.0001-0.02-pu-average": {
+      "observations": {
+        "pwm": 1,
+        "dead": 0,
+        "integrate": 0,
+        "weight": 0.0001,
+        "noise": 0.02,
+        "si": 0,
+        "sw": 0,
+        "final_d_bias_A": 0.0004550221671690106,
+        "full_q_rms_error_A": 0.022331570376722447,
+        "xy_rms_A": 0.0178405285335894,
+        "alpha_increment_rms_V": 31.553070286998864
+      },
+      "halfStep": {
+        "pwm": 1,
+        "dead": 0,
+        "integrate": 0,
+        "weight": 0.0001,
+        "noise": 0.02,
+        "si": 0,
+        "sw": 0,
+        "final_d_bias_A": 0.0004550257469982774,
+        "full_q_rms_error_A": 0.02234308510141965,
+        "xy_rms_A": 0.017851432121501375,
+        "alpha_increment_rms_V": 31.557573329941725
+      }
+    },
+    "one-half-ideal-plain-0.001-0.02-pu-average": {
+      "observations": {
+        "pwm": 1,
+        "dead": 0,
+        "integrate": 0,
+        "weight": 0.001,
+        "noise": 0.02,
+        "si": 0,
+        "sw": 0,
+        "final_d_bias_A": 0.00045509604397881836,
+        "full_q_rms_error_A": 0.022830793374447458,
+        "xy_rms_A": 0.021002042727423238,
+        "alpha_increment_rms_V": 3.92762314220353
+      },
+      "halfStep": {
+        "pwm": 1,
+        "dead": 0,
+        "integrate": 0,
+        "weight": 0.001,
+        "noise": 0.02,
+        "si": 0,
+        "sw": 0,
+        "final_d_bias_A": 0.0004550913068968588,
+        "full_q_rms_error_A": 0.022842985335851617,
+        "xy_rms_A": 0.021017495614729674,
+        "alpha_increment_rms_V": 3.928796898301454
+      }
+    },
+    "one-half-ideal-plain-0.005-0-pu-average": {
+      "observations": {
+        "pwm": 1,
+        "dead": 0,
+        "integrate": 0,
+        "weight": 0.005,
+        "noise": 0,
+        "si": 0,
+        "sw": 0,
+        "final_d_bias_A": -3.4393284637563365e-09,
+        "full_q_rms_error_A": 0.02626936144638296,
+        "xy_rms_A": 4.0840976320357974e-15,
+        "alpha_increment_rms_V": 0.004317506091619172
+      },
+      "halfStep": {
+        "pwm": 1,
+        "dead": 0,
+        "integrate": 0,
+        "weight": 0.005,
+        "noise": 0,
+        "si": 0,
+        "sw": 0,
+        "final_d_bias_A": -3.2905708743616006e-09,
+        "full_q_rms_error_A": 0.026274949542929246,
+        "xy_rms_A": 6.291224091632004e-15,
+        "alpha_increment_rms_V": 0.004317509821847912
+      }
+    },
+    "one-half-ideal-plain-0.005-0-pu-average-single-leg": {
+      "observations": {
+        "pwm": 1,
+        "dead": 0,
+        "integrate": 0,
+        "weight": 0.005,
+        "noise": 0,
+        "si": 0,
+        "sw": 0,
+        "witness": true,
+        "signed_phase_voltages_V": [
+          200.00000000003092,
+          -99.99999999996908,
+          -99.99999999996908,
+          3.5363213793418235e-11,
+          3.5363213793418235e-11,
+          3.5363213793418235e-11
+        ],
+        "measured_alpha_V": 100.00000000000001,
+        "printed_double_normalization_alpha_V": 33.33333333333333,
+        "target": 100,
+        "tolerance_abs": 0.2
+      },
+      "halfStep": {
+        "pwm": 1,
+        "dead": 0,
+        "integrate": 0,
+        "weight": 0.005,
+        "noise": 0,
+        "si": 0,
+        "sw": 0,
+        "witness": true,
+        "signed_phase_voltages_V": [
+          200.00000000009106,
+          -99.99999999990895,
+          -99.99999999990895,
+          1.305587489580223e-11,
+          1.305587489580223e-11,
+          1.305587489580223e-11
+        ],
+        "measured_alpha_V": 100,
+        "printed_double_normalization_alpha_V": 33.33333333333333,
+        "target": 100,
+        "tolerance_abs": 0.2
+      }
+    },
+    "one-half-ideal-plain-0.005-0.02-pu-average": {
+      "observations": {
+        "pwm": 1,
+        "dead": 0,
+        "integrate": 0,
+        "weight": 0.005,
+        "noise": 0.02,
+        "si": 0,
+        "sw": 0,
+        "final_d_bias_A": 0.0004485719352940874,
+        "full_q_rms_error_A": 0.029457407052317648,
+        "xy_rms_A": 0.022329138203069508,
+        "alpha_increment_rms_V": 0.7571868438419603
+      },
+      "halfStep": {
+        "pwm": 1,
+        "dead": 0,
+        "integrate": 0,
+        "weight": 0.005,
+        "noise": 0.02,
+        "si": 0,
+        "sw": 0,
+        "final_d_bias_A": 0.0004485379293390119,
+        "full_q_rms_error_A": 0.029465642042855063,
+        "xy_rms_A": 0.02235211511828114,
+        "alpha_increment_rms_V": 0.7572931646719449
+      }
+    },
+    "one-half-ideal-plain-0.01-0.02-pu-average": {
+      "observations": {
+        "pwm": 1,
+        "dead": 0,
+        "integrate": 0,
+        "weight": 0.01,
+        "noise": 0.02,
+        "si": 0,
+        "sw": 0,
+        "final_d_bias_A": 0.000445783955600468,
+        "full_q_rms_error_A": 0.03220222006852032,
+        "xy_rms_A": 0.01993881247154366,
+        "alpha_increment_rms_V": 0.3608208216382932
+      },
+      "halfStep": {
+        "pwm": 1,
+        "dead": 0,
+        "integrate": 0,
+        "weight": 0.01,
+        "noise": 0.02,
+        "si": 0,
+        "sw": 0,
+        "final_d_bias_A": 0.00044571784825243947,
+        "full_q_rms_error_A": 0.03220477869718091,
+        "xy_rms_A": 0.019954471317695156,
+        "alpha_increment_rms_V": 0.36085829326325
+      }
+    }
+  }
+}
