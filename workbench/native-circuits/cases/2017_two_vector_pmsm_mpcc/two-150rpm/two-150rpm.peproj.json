@@ -1,0 +1,288 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "PMSM two-level drive · two · 150 rpm",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 60,
+      "y": 75,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DC",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 110,
+      "y": 240,
+      "rotate": 90,
+      "params": {
+        "v": 540
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Sa",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 325,
+      "y": 250,
+      "rotate": 0,
+      "params": {
+        "average": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Ia",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 520,
+      "y": 250,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "Sb",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 325,
+      "y": 410,
+      "rotate": 0,
+      "params": {
+        "average": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Ib",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 520,
+      "y": 410,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "Sc",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 325,
+      "y": 570,
+      "rotate": 0,
+      "params": {
+        "average": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Ic",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 520,
+      "y": 570,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "M",
+      "kind": "synchronousMotor",
+      "model": "synchronousMotor@1.0.0",
+      "x": 820,
+      "y": 415,
+      "rotate": 0,
+      "params": {
+        "rs": 2.2479,
+        "ld": 0.01765,
+        "lq": 0.01765,
+        "flux": 0.4686,
+        "we": 62.83185307179586,
+        "angle": 0,
+        "shaftMode": 0,
+        "pairs": 2,
+        "j": 0.02,
+        "b": 0.001,
+        "w0": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "MPCC",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 900,
+      "y": 775,
+      "rotate": 0,
+      "params": {
+        "ts": 0.0001,
+        "nin": 3,
+        "nout": 2
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[6]=(2*in[0]-in[1]-in[2])/3;\nstate[7]=(in[1]-in[2])/sqrt(3);\nstate[8]=state[2]-2.2479*(state[0]+state[6])/2-176.49999999999997*(state[6]-state[0]);\nstate[10]=state[6]+0.005629643123690905*(state[4]-2.2479*state[6]-state[8]);\nstate[12]=2.2479*state[10]+176.49999999999997*((-3.5566936975387677*sin(62.83185307179586*(t+0.0002)))-state[10])+state[8];\nstate[9]=state[3]-2.2479*(state[1]+state[7])/2-176.49999999999997*(state[7]-state[1]);\nstate[11]=state[7]+0.005629643123690905*(state[5]-2.2479*state[7]-state[9]);\nstate[13]=2.2479*state[11]+176.49999999999997*((3.5566936975387677*cos(62.83185307179586*(t+0.0002)))-state[11])+state[9];\nstate[14]=1e20;\nstate[15]=0;\nstate[16]=(state[12]-(360))*(state[12]-(360))+(state[13]-(0))*(state[13]-(0));\nstate[15]=(state[16]<state[14])?0:state[15];\nstate[14]=(state[16]<state[14])?state[16]:state[14];\nstate[16]=(state[12]-(180))*(state[12]-(180))+(state[13]-(311.7691453623979))*(state[13]-(311.7691453623979));\nstate[15]=(state[16]<state[14])?1:state[15];\nstate[14]=(state[16]<state[14])?state[16]:state[14];\nstate[16]=(state[12]-(-180))*(state[12]-(-180))+(state[13]-(311.7691453623979))*(state[13]-(311.7691453623979));\nstate[15]=(state[16]<state[14])?2:state[15];\nstate[14]=(state[16]<state[14])?state[16]:state[14];\nstate[16]=(state[12]-(-360))*(state[12]-(-360))+(state[13]-(0))*(state[13]-(0));\nstate[15]=(state[16]<state[14])?3:state[15];\nstate[14]=(state[16]<state[14])?state[16]:state[14];\nstate[16]=(state[12]-(-180))*(state[12]-(-180))+(state[13]-(-311.7691453623979))*(state[13]-(-311.7691453623979));\nstate[15]=(state[16]<state[14])?4:state[15];\nstate[14]=(state[16]<state[14])?state[16]:state[14];\nstate[16]=(state[12]-(180))*(state[12]-(180))+(state[13]-(-311.7691453623979))*(state[13]-(-311.7691453623979));\nstate[15]=(state[16]<state[14])?5:state[15];\nstate[14]=(state[16]<state[14])?state[16]:state[14];\nstate[17]=(state[15]==0?(360):(state[15]==1?(180):(state[15]==2?(-180):(state[15]==3?(-360):(state[15]==4?(-180):(state[15]==5?(180):(0)))))));\nstate[18]=(state[15]==0?(0):(state[15]==1?(311.7691453623979):(state[15]==2?(311.7691453623979):(state[15]==3?(0):(state[15]==4?(-311.7691453623979):(state[15]==5?(-311.7691453623979):(0)))))));\nstate[19]=clamp((state[17]*state[12]+state[18]*state[13])/129600,0,1);\nout[0]=state[20];\nout[1]=state[21];\nstate[20]=state[15];\nstate[21]=state[19];\nstate[0]=state[6];\nstate[1]=state[7];\nstate[2]=state[4];\nstate[3]=state[5];\nstate[4]=state[17]*state[19];\nstate[5]=state[18]*state[19];"
+    },
+    {
+      "id": "GATES",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 480,
+      "y": 815,
+      "rotate": 0,
+      "params": {
+        "ts": 0.0000015625,
+        "nin": 2,
+        "nout": 3
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=round(t/Ts)-64*floor(round(t/Ts)/64);\nstate[1]=(state[0]<round(64*in[1]));\nstate[2]=(in[0]==1 || in[0]==3 || in[0]==5);\nout[0]=state[1]?(in[0]==0 || in[0]==1 || in[0]==5):state[2];\nout[1]=state[1]?(in[0]==1 || in[0]==2 || in[0]==3):state[2];\nout[2]=state[1]?(in[0]==3 || in[0]==4 || in[0]==5):state[2];"
+    }
+  ],
+  "wires": [
+    {
+      "a": "Ia.y",
+      "b": "MPCC.u0",
+      "via": []
+    },
+    {
+      "a": "GATES.y0",
+      "b": "Sa.g",
+      "via": []
+    },
+    {
+      "a": "Ib.y",
+      "b": "MPCC.u1",
+      "via": []
+    },
+    {
+      "a": "GATES.y1",
+      "b": "Sb.g",
+      "via": []
+    },
+    {
+      "a": "Ic.y",
+      "b": "MPCC.u2",
+      "via": []
+    },
+    {
+      "a": "GATES.y2",
+      "b": "Sc.g",
+      "via": []
+    },
+    {
+      "a": "MPCC.y0",
+      "b": "GATES.u0",
+      "via": []
+    },
+    {
+      "a": "MPCC.y1",
+      "b": "GATES.u1",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "DC.n",
+      "via": []
+    },
+    {
+      "a": "DC.n",
+      "b": "Sa.n",
+      "via": []
+    },
+    {
+      "a": "Sa.n",
+      "b": "Sa.b",
+      "via": []
+    },
+    {
+      "a": "Sa.n",
+      "b": "Sb.b",
+      "via": []
+    },
+    {
+      "a": "Sb.b",
+      "b": "Sb.n",
+      "via": []
+    },
+    {
+      "a": "Sb.n",
+      "b": "Sc.b",
+      "via": []
+    },
+    {
+      "a": "Sc.b",
+      "b": "Sc.n",
+      "via": []
+    },
+    {
+      "a": "DC.p",
+      "b": "Sa.p",
+      "via": []
+    },
+    {
+      "a": "Sa.p",
+      "b": "Sb.p",
+      "via": []
+    },
+    {
+      "a": "Sb.p",
+      "b": "Sc.p",
+      "via": []
+    },
+    {
+      "a": "Sa.a",
+      "b": "Ia.p",
+      "via": []
+    },
+    {
+      "a": "Ia.n",
+      "b": "M.a",
+      "via": []
+    },
+    {
+      "a": "Sb.a",
+      "b": "Ib.p",
+      "via": []
+    },
+    {
+      "a": "Ib.n",
+      "b": "M.b",
+      "via": []
+    },
+    {
+      "a": "Sc.a",
+      "b": "Ic.p",
+      "via": []
+    },
+    {
+      "a": "Ic.n",
+      "b": "M.c",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 0.0000015625,
+    "stop": 0.2,
+    "stride": 4,
+    "method": "trap",
+    "align": false
+  },
+  "paper": null
+}

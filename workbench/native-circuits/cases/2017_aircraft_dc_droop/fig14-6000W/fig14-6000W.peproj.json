@@ -1,0 +1,231 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "2017_aircraft_dc_droop · fig14-6000W",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 40,
+      "y": 80,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CTRLRAIL",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 160,
+      "y": 80,
+      "rotate": 90,
+      "params": {
+        "v": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "E0",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 80,
+      "y": 220,
+      "rotate": 90,
+      "params": {
+        "v": 270
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DROOP0",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 80,
+      "y": 355,
+      "rotate": 90,
+      "params": {
+        "r": 1.03
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "E1",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 275,
+      "y": 220,
+      "rotate": 90,
+      "params": {
+        "v": 270
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DROOP1",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 275,
+      "y": 355,
+      "rotate": 90,
+      "params": {
+        "r": 1.03
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "SNbus",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 100,
+      "y": 1000,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "KNbus",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 270,
+      "y": 1000,
+      "rotate": 0,
+      "params": {
+        "ts": 0.0001,
+        "nin": 1,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=6000/((148.14814814814815)*((in[0]>40.5)?in[0]:270));"
+    },
+    {
+      "id": "HNbus",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 440,
+      "y": 1000,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "GNbus",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 620,
+      "y": 1000,
+      "rotate": 0,
+      "params": {
+        "gm": 148.14814814814815
+      },
+      "record": false,
+      "unit": ""
+    }
+  ],
+  "wires": [
+    {
+      "a": "SNbus.y",
+      "b": "KNbus.u0",
+      "via": []
+    },
+    {
+      "a": "KNbus.y0",
+      "b": "HNbus.g",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "CTRLRAIL.n",
+      "via": []
+    },
+    {
+      "a": "CTRLRAIL.n",
+      "b": "E0.n",
+      "via": []
+    },
+    {
+      "a": "E0.n",
+      "b": "E1.n",
+      "via": []
+    },
+    {
+      "a": "E0.n",
+      "b": "SNbus.n",
+      "via": []
+    },
+    {
+      "a": "SNbus.n",
+      "b": "HNbus.b",
+      "via": []
+    },
+    {
+      "a": "HNbus.b",
+      "b": "HNbus.n",
+      "via": []
+    },
+    {
+      "a": "HNbus.n",
+      "b": "GNbus.cn",
+      "via": []
+    },
+    {
+      "a": "GNbus.cn",
+      "b": "GNbus.n",
+      "via": []
+    },
+    {
+      "a": "CTRLRAIL.p",
+      "b": "HNbus.p",
+      "via": []
+    },
+    {
+      "a": "E0.p",
+      "b": "DROOP0.p",
+      "via": []
+    },
+    {
+      "a": "DROOP0.n",
+      "b": "DROOP1.n",
+      "via": []
+    },
+    {
+      "a": "DROOP0.n",
+      "b": "SNbus.p",
+      "via": []
+    },
+    {
+      "a": "SNbus.p",
+      "b": "GNbus.p",
+      "via": []
+    },
+    {
+      "a": "E1.p",
+      "b": "DROOP1.p",
+      "via": []
+    },
+    {
+      "a": "HNbus.a",
+      "b": "GNbus.cp",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 0.00005,
+    "stop": 0.009000000000000001,
+    "stride": 2,
+    "method": "trap",
+    "align": false
+  },
+  "paper": null
+}

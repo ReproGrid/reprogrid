@@ -1,0 +1,266 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "Three converters · common feeder · stage 2",
+  "parts": [
+    {
+      "id": "GRID",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 80,
+      "y": 350,
+      "rotate": 0,
+      "params": {
+        "amp": 325.2691193458119,
+        "f": 50,
+        "phase": 90
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Z0",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 235,
+      "y": 240,
+      "rotate": 0,
+      "params": {
+        "l": 0.00005,
+        "r": 0.04,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "Z1",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 455,
+      "y": 240,
+      "rotate": 0,
+      "params": {
+        "l": 0.00002985,
+        "r": 0.0585,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "Z2",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 675,
+      "y": 240,
+      "rotate": 0,
+      "params": {
+        "l": 0.0000597,
+        "r": 0.117,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "Z3",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 895,
+      "y": 475,
+      "rotate": 0,
+      "params": {
+        "l": 0.000238,
+        "r": 0.469,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "INV0",
+      "kind": "acCurrent",
+      "model": "acCurrent@1.0.0",
+      "x": 310,
+      "y": 570,
+      "rotate": 0,
+      "params": {
+        "amp": 10.172805006310773,
+        "f": 50,
+        "phase": 90.11781693459486
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "V0",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 310,
+      "y": 730,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "INV1",
+      "kind": "acCurrent",
+      "model": "acCurrent@1.0.0",
+      "x": 570,
+      "y": 570,
+      "rotate": 0,
+      "params": {
+        "amp": 10.136121465995611,
+        "f": 50,
+        "phase": 90.15105965139281
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "V1",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 570,
+      "y": 730,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "INV2",
+      "kind": "acCurrent",
+      "model": "acCurrent@1.0.0",
+      "x": 830,
+      "y": 570,
+      "rotate": 0,
+      "params": {
+        "amp": 10.064340494008137,
+        "f": 50,
+        "phase": 90.21639830996867
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "V2",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 830,
+      "y": 730,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 80,
+      "y": 700,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    }
+  ],
+  "wires": [
+    {
+      "a": "GRID.p",
+      "b": "Z0.p",
+      "via": []
+    },
+    {
+      "a": "GRID.n",
+      "b": "INV0.p",
+      "via": []
+    },
+    {
+      "a": "INV0.p",
+      "b": "V0.n",
+      "via": []
+    },
+    {
+      "a": "INV0.p",
+      "b": "INV1.p",
+      "via": []
+    },
+    {
+      "a": "INV1.p",
+      "b": "V1.n",
+      "via": []
+    },
+    {
+      "a": "INV1.p",
+      "b": "INV2.p",
+      "via": []
+    },
+    {
+      "a": "INV2.p",
+      "b": "V2.n",
+      "via": []
+    },
+    {
+      "a": "INV0.p",
+      "b": "GND.g",
+      "via": []
+    },
+    {
+      "a": "Z0.n",
+      "b": "Z1.p",
+      "via": []
+    },
+    {
+      "a": "Z1.p",
+      "b": "Z3.p",
+      "via": []
+    },
+    {
+      "a": "Z1.n",
+      "b": "Z2.p",
+      "via": []
+    },
+    {
+      "a": "Z1.n",
+      "b": "INV0.n",
+      "via": []
+    },
+    {
+      "a": "INV0.n",
+      "b": "V0.p",
+      "via": []
+    },
+    {
+      "a": "Z2.n",
+      "b": "INV1.n",
+      "via": []
+    },
+    {
+      "a": "INV1.n",
+      "b": "V1.p",
+      "via": []
+    },
+    {
+      "a": "Z3.n",
+      "b": "INV2.n",
+      "via": []
+    },
+    {
+      "a": "INV2.n",
+      "b": "V2.p",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 0.00006666666666666667,
+    "stop": 0.12000000000000001,
+    "stride": 1,
+    "method": "cda",
+    "align": false
+  },
+  "paper": null
+}

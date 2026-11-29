@@ -1,0 +1,38 @@
+[
+  {
+    "id": "2019_four_bus_realtime_adaptive_volt_var",
+    "doi": "10.1109/TSG.2018.2840965",
+    "type": "closed_window_false_negative",
+    "source": "Author manuscript §III-B, Eq. (25), Algorithm 1 steps 3.1 and 3.2",
+    "finding": "For positive voltage samples with equal first and last value the printed signed indicator is ≤0; any nonconstant such window gives <0. At ±4% the simulated indicator is −0.320513% and mean absolute step is 8.012821%. The two positive-threshold slope-reduction branches cannot detect this input.",
+    "scope": "Detector input-output property. Four-bus response and other control branches untested in this fixture.",
+    "misconduct_inference": false
+  },
+  {
+    "id": "2020_zeno_free_event_secondary",
+    "doi": "10.1109/TSG.2019.2945250",
+    "type": "infeasible_certificate_premise",
+    "source": "Accepted author manuscript §II-A, Stability checklist item ii and Fig. 2",
+    "finding": "The sum of in-degrees equals the sum of out-degrees for every finite directed inter-DG network. The checklist demands strict inequality at every DG, which is impossible on that same node set. None of the 4096 simple four-node digraphs qualifies.",
+    "scope": "Applicability of the stated certificate. The reference pin has its own parameter. Closed-loop stability and an event dwell-time result require different arguments.",
+    "misconduct_inference": false
+  },
+  {
+    "id": "2024_complex_droop",
+    "doi": "10.1109/TPEL.2024.3404251",
+    "type": "uniqueness_boundary_counterexample",
+    "source": "Author manuscript Appendix A, Proposition 4, system (20), Eqs. (37) and (41)",
+    "finding": "For r>0, the stated parameter family gives (s−r)³=0. There is one distinct positive magnitude-squared and one corresponding complex equilibrium with zero discriminant. This contradicts the claimed necessity of a strictly negative discriminant.",
+    "scope": "Triple-root boundary of the reduced-order system. Other stability conclusions and ordinary roots are outside this counterexample.",
+    "misconduct_inference": false
+  },
+  {
+    "id": "2021_dc_microgrid_droop_stability",
+    "doi": "10.1109/TPEL.2020.3019311",
+    "type": "pointwise_lyapunov_derivative_failure",
+    "source": "Author manuscript Sec. III-A, Eqs. (17)–(21), Fig. 3(c), Table II",
+    "finding": "At i=0 A, u=200 V, P=65 kW and C=25 mF, the pointwise H from Eq. (21) is positive definite. Eq. (19) evaluated with Q=I gives −1.690e8. Differentiating H(u) changes the result to +8.808e8. The saved circuit independently gives a positive change over the first 10 microseconds.",
+    "scope": "Applies when H is recalculated along the nonlinear state. With H held fixed at one equilibrium the local derivative formula is valid and the nonlinear region requires its own proof.",
+    "misconduct_inference": false
+  }
+]

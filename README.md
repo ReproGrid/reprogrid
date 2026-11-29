@@ -65,3 +65,7 @@ diff -r -x '._*' papers/rfpsc-linear/results /tmp/reprogrid-rfpsc
 研究交接索引按 DOI 汇总候选、模型和原文对照。通过复跑的公开交付位于 `reproductions/`，对应目录内提供运行说明、代码、结果及各自的对照范围。新包从 ZIP 解压复跑后发布，中英文官网再链接到已核验的 Git 提交。可通过[投稿入口](https://reprogrid.org/submit/)提交论文与可分享的复跑材料。
 
 [期刊配置](platform_spec.json)记录目录优先收录的期刊。原始论文、引用数据和第三方实现遵循各自来源的条款。项目自有软件使用 [MIT 许可证](LICENSE)。
+
+## 原生电路工程 · Native circuits
+
+17 篇研究的 74 个可编辑电路工程附有控制代码、波形核验和结果图。Each paper specifies its validated scope and outstanding experimental conditions. [工程目录与下载 · Projects and downloads](workbench/native-circuits/README.md)

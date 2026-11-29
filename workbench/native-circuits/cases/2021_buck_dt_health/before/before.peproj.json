@@ -1,0 +1,181 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "Buck digital twin · 24 V to 9 V · before",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 80,
+      "y": 85,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LINE",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 105,
+      "y": 245,
+      "rotate": 90,
+      "params": {
+        "v": 24
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "PWM",
+      "kind": "switch",
+      "model": "switch@1.0.0",
+      "x": 320,
+      "y": 220,
+      "rotate": 0,
+      "params": {
+        "ron": 0.000001,
+        "roff": 1000000000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CARRIER",
+      "kind": "clockSquare",
+      "model": "clockSquare@1.0.0",
+      "x": 305,
+      "y": 80,
+      "rotate": 0,
+      "params": {
+        "f": 20000,
+        "offset": 0,
+        "delay": 0,
+        "duty": 0.4,
+        "clock": 0,
+        "phase": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "D",
+      "kind": "diode",
+      "model": "diode@1.0.0",
+      "x": 330,
+      "y": 390,
+      "rotate": 0,
+      "params": {
+        "ron": 0.000001,
+        "roff": 1000000000,
+        "vf": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "IL",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 545,
+      "y": 220,
+      "rotate": 0,
+      "params": {
+        "l": 0.0007819999999999999,
+        "r": 0,
+        "i0": 1.6448378448564969
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "VC",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 700,
+      "y": 400,
+      "rotate": 90,
+      "params": {
+        "c": 0.00015099999999999998,
+        "esr": 0,
+        "v0": 8.997795896126814
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "LOAD",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 935,
+      "y": 405,
+      "rotate": 90,
+      "params": {
+        "r": 4.9
+      },
+      "record": false,
+      "unit": ""
+    }
+  ],
+  "wires": [
+    {
+      "a": "CARRIER.y",
+      "b": "PWM.g",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "LINE.n",
+      "via": []
+    },
+    {
+      "a": "LINE.n",
+      "b": "D.p",
+      "via": []
+    },
+    {
+      "a": "D.p",
+      "b": "VC.n",
+      "via": []
+    },
+    {
+      "a": "VC.n",
+      "b": "LOAD.n",
+      "via": []
+    },
+    {
+      "a": "LINE.p",
+      "b": "PWM.p",
+      "via": []
+    },
+    {
+      "a": "PWM.n",
+      "b": "IL.p",
+      "via": []
+    },
+    {
+      "a": "PWM.n",
+      "b": "D.n",
+      "via": []
+    },
+    {
+      "a": "IL.n",
+      "b": "VC.p",
+      "via": []
+    },
+    {
+      "a": "VC.p",
+      "b": "LOAD.p",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 1e-7,
+    "stop": 0.006999999999999999,
+    "stride": 10,
+    "method": "trap",
+    "align": false
+  },
+  "paper": null
+}

@@ -1,0 +1,286 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "Complex droop Proposition 4 · triple-root equilibrium",
+  "parts": [
+    {
+      "id": "CONVA",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 95,
+      "y": 150,
+      "rotate": 0,
+      "params": {
+        "amp": 1.4142135623730951,
+        "f": 50,
+        "phase": 210
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "GRIDA",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 735,
+      "y": 150,
+      "rotate": 0,
+      "params": {
+        "amp": 1.4142135623730951,
+        "f": 50,
+        "phase": 90
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LINEA",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 420,
+      "y": 150,
+      "rotate": 0,
+      "params": {
+        "l": 0.0019098593171027439,
+        "r": 0.8,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "PORTA",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 270,
+      "y": 225,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "CONVB",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 95,
+      "y": 340,
+      "rotate": 0,
+      "params": {
+        "amp": 1.4142135623730951,
+        "f": 50,
+        "phase": 90
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "GRIDB",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 735,
+      "y": 340,
+      "rotate": 0,
+      "params": {
+        "amp": 1.4142135623730951,
+        "f": 50,
+        "phase": -30
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LINEB",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 420,
+      "y": 340,
+      "rotate": 0,
+      "params": {
+        "l": 0.0019098593171027439,
+        "r": 0.8,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "PORTB",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 270,
+      "y": 415,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "CONVC",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 95,
+      "y": 530,
+      "rotate": 0,
+      "params": {
+        "amp": 1.4142135623730951,
+        "f": 50,
+        "phase": 330
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "GRIDC",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 735,
+      "y": 530,
+      "rotate": 0,
+      "params": {
+        "amp": 1.4142135623730951,
+        "f": 50,
+        "phase": 210
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LINEC",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 420,
+      "y": 530,
+      "rotate": 0,
+      "params": {
+        "l": 0.0019098593171027439,
+        "r": 0.8,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "PORTC",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 270,
+      "y": 605,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 85,
+      "y": 800,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    }
+  ],
+  "wires": [
+    {
+      "a": "CONVA.p",
+      "b": "PORTA.p",
+      "via": []
+    },
+    {
+      "a": "PORTA.p",
+      "b": "LINEA.p",
+      "via": []
+    },
+    {
+      "a": "CONVA.n",
+      "b": "CONVB.n",
+      "via": []
+    },
+    {
+      "a": "CONVB.n",
+      "b": "CONVC.n",
+      "via": []
+    },
+    {
+      "a": "CONVA.n",
+      "b": "PORTA.n",
+      "via": []
+    },
+    {
+      "a": "PORTA.n",
+      "b": "PORTB.n",
+      "via": []
+    },
+    {
+      "a": "PORTB.n",
+      "b": "PORTC.n",
+      "via": []
+    },
+    {
+      "a": "CONVC.n",
+      "b": "GND.g",
+      "via": []
+    },
+    {
+      "a": "PORTA.n",
+      "b": "GRIDA.n",
+      "via": []
+    },
+    {
+      "a": "GRIDA.n",
+      "b": "GRIDB.n",
+      "via": []
+    },
+    {
+      "a": "GRIDB.n",
+      "b": "GRIDC.n",
+      "via": []
+    },
+    {
+      "a": "GRIDA.p",
+      "b": "LINEA.n",
+      "via": []
+    },
+    {
+      "a": "CONVB.p",
+      "b": "PORTB.p",
+      "via": []
+    },
+    {
+      "a": "PORTB.p",
+      "b": "LINEB.p",
+      "via": []
+    },
+    {
+      "a": "GRIDB.p",
+      "b": "LINEB.n",
+      "via": []
+    },
+    {
+      "a": "CONVC.p",
+      "b": "PORTC.p",
+      "via": []
+    },
+    {
+      "a": "PORTC.p",
+      "b": "LINEC.p",
+      "via": []
+    },
+    {
+      "a": "GRIDC.p",
+      "b": "LINEC.n",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 0.00004,
+    "stop": 0.16,
+    "stride": 1,
+    "method": "trap",
+    "align": false
+  },
+  "paper": null
+}

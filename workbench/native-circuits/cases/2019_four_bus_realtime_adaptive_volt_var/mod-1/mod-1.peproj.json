@@ -1,0 +1,403 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "Volt/VAR Eq. (25) · balanced modulation 0.01",
+  "parts": [
+    {
+      "id": "BASEA",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 80,
+      "y": 150,
+      "rotate": 0,
+      "params": {
+        "amp": 1.4142135623730951,
+        "f": 60,
+        "phase": 90
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LOWA",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 270,
+      "y": 150,
+      "rotate": 0,
+      "params": {
+        "amp": 0.007071067811865476,
+        "f": 59.5,
+        "phase": 90
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "HIGHA",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 470,
+      "y": 150,
+      "rotate": 0,
+      "params": {
+        "amp": 0.007071067811865476,
+        "f": 60.5,
+        "phase": 90
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LOADA",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 690,
+      "y": 150,
+      "rotate": 90,
+      "params": {
+        "r": 10
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "VA",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 855,
+      "y": 150,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "BASEB",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 80,
+      "y": 370,
+      "rotate": 0,
+      "params": {
+        "amp": 1.4142135623730951,
+        "f": 60,
+        "phase": -30
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LOWB",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 270,
+      "y": 370,
+      "rotate": 0,
+      "params": {
+        "amp": 0.007071067811865476,
+        "f": 59.5,
+        "phase": -30
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "HIGHB",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 470,
+      "y": 370,
+      "rotate": 0,
+      "params": {
+        "amp": 0.007071067811865476,
+        "f": 60.5,
+        "phase": -30
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LOADB",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 690,
+      "y": 370,
+      "rotate": 90,
+      "params": {
+        "r": 10
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "VB",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 855,
+      "y": 370,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "BASEC",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 80,
+      "y": 590,
+      "rotate": 0,
+      "params": {
+        "amp": 1.4142135623730951,
+        "f": 60,
+        "phase": 210
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LOWC",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 270,
+      "y": 590,
+      "rotate": 0,
+      "params": {
+        "amp": 0.007071067811865476,
+        "f": 59.5,
+        "phase": 210
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "HIGHC",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 470,
+      "y": 590,
+      "rotate": 0,
+      "params": {
+        "amp": 0.007071067811865476,
+        "f": 60.5,
+        "phase": 210
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LOADC",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 690,
+      "y": 590,
+      "rotate": 90,
+      "params": {
+        "r": 10
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "VC",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 855,
+      "y": 590,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 65,
+      "y": 830,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "VF",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 1030,
+      "y": 300,
+      "rotate": 0,
+      "params": {
+        "ts": 1,
+        "nin": 3,
+        "nout": 2
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[2]=sqrt((in[0]*in[0]+in[1]*in[1]+in[2]*in[2])/3);\nstate[3]=(t>1.5 && state[2]>0)?(state[2]-state[0])/state[2]:0;\nstate[1]=state[1]+state[3];\nstate[4]=state[4]+fabs(state[3]);\nstate[0]=state[2];\nout[0]=10*state[1];\nout[1]=10*state[4];"
+    },
+    {
+      "id": "SIGNED",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1230,
+      "y": 245,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "%"
+    },
+    {
+      "id": "MOVEMENT",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1230,
+      "y": 340,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "%"
+    }
+  ],
+  "wires": [
+    {
+      "a": "VA.y",
+      "b": "VF.u0",
+      "via": []
+    },
+    {
+      "a": "VB.y",
+      "b": "VF.u1",
+      "via": []
+    },
+    {
+      "a": "VC.y",
+      "b": "VF.u2",
+      "via": []
+    },
+    {
+      "a": "VF.y0",
+      "b": "SIGNED.u",
+      "via": []
+    },
+    {
+      "a": "VF.y1",
+      "b": "MOVEMENT.u",
+      "via": []
+    },
+    {
+      "a": "BASEA.p",
+      "b": "LOWA.n",
+      "via": []
+    },
+    {
+      "a": "BASEA.n",
+      "b": "BASEB.n",
+      "via": []
+    },
+    {
+      "a": "BASEB.n",
+      "b": "BASEC.n",
+      "via": []
+    },
+    {
+      "a": "BASEC.n",
+      "b": "GND.g",
+      "via": []
+    },
+    {
+      "a": "BASEA.n",
+      "b": "LOADA.n",
+      "via": []
+    },
+    {
+      "a": "LOADA.n",
+      "b": "LOADB.n",
+      "via": []
+    },
+    {
+      "a": "LOADB.n",
+      "b": "LOADC.n",
+      "via": []
+    },
+    {
+      "a": "LOADA.n",
+      "b": "VA.n",
+      "via": []
+    },
+    {
+      "a": "VA.n",
+      "b": "VB.n",
+      "via": []
+    },
+    {
+      "a": "VB.n",
+      "b": "VC.n",
+      "via": []
+    },
+    {
+      "a": "LOWA.p",
+      "b": "HIGHA.n",
+      "via": []
+    },
+    {
+      "a": "HIGHA.p",
+      "b": "LOADA.p",
+      "via": []
+    },
+    {
+      "a": "LOADA.p",
+      "b": "VA.p",
+      "via": []
+    },
+    {
+      "a": "BASEB.p",
+      "b": "LOWB.n",
+      "via": []
+    },
+    {
+      "a": "LOWB.p",
+      "b": "HIGHB.n",
+      "via": []
+    },
+    {
+      "a": "HIGHB.p",
+      "b": "LOADB.p",
+      "via": []
+    },
+    {
+      "a": "LOADB.p",
+      "b": "VB.p",
+      "via": []
+    },
+    {
+      "a": "BASEC.p",
+      "b": "LOWC.n",
+      "via": []
+    },
+    {
+      "a": "LOWC.p",
+      "b": "HIGHC.n",
+      "via": []
+    },
+    {
+      "a": "HIGHC.p",
+      "b": "LOADC.p",
+      "via": []
+    },
+    {
+      "a": "LOADC.p",
+      "b": "VC.p",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 0.0003333333333333333,
+    "stop": 11.000666666666666,
+    "stride": 1,
+    "method": "trap",
+    "align": false
+  },
+  "paper": null
+}

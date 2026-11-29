@@ -1,0 +1,247 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "Constrained predictive drive · 1000 rpm · two-sample prediction",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 80,
+      "y": 90,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DC",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 115,
+      "y": 220,
+      "rotate": 90,
+      "params": {
+        "v": 48
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Ha",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 315,
+      "y": 235,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Ia",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 550,
+      "y": 235,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "Hb",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 315,
+      "y": 385,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Ib",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 550,
+      "y": 385,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "Hc",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 315,
+      "y": 535,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Ic",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 550,
+      "y": 535,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "M",
+      "kind": "synchronousMotor",
+      "model": "synchronousMotor@1.0.0",
+      "x": 810,
+      "y": 405,
+      "rotate": 0,
+      "params": {
+        "rs": 0.5,
+        "ld": 0.0006555,
+        "lq": 0.0006555,
+        "flux": 0.006616,
+        "we": 837.7580409572781,
+        "angle": 0,
+        "shaftMode": 0,
+        "pairs": 2,
+        "j": 0.02,
+        "b": 0.001,
+        "w0": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CMD",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 500,
+      "y": 750,
+      "rotate": 0,
+      "params": {
+        "ts": 5e-7,
+        "nin": 0,
+        "nout": 3
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=0.5+((-0.7228082960913815)*cos(837.7580409572781*t+(0))-(13.424594190979228)*sin(837.7580409572781*t+(0)))/48;\nout[1]=0.5+((-0.7228082960913815)*cos(837.7580409572781*t+(-2.0943951023931953))-(13.424594190979228)*sin(837.7580409572781*t+(-2.0943951023931953)))/48;\nout[2]=0.5+((-0.7228082960913815)*cos(837.7580409572781*t+(2.0943951023931953))-(13.424594190979228)*sin(837.7580409572781*t+(2.0943951023931953)))/48;"
+    }
+  ],
+  "wires": [
+    {
+      "a": "CMD.y0",
+      "b": "Ha.g",
+      "via": []
+    },
+    {
+      "a": "CMD.y1",
+      "b": "Hb.g",
+      "via": []
+    },
+    {
+      "a": "CMD.y2",
+      "b": "Hc.g",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "DC.n",
+      "via": []
+    },
+    {
+      "a": "DC.n",
+      "b": "Ha.n",
+      "via": []
+    },
+    {
+      "a": "Ha.n",
+      "b": "Ha.b",
+      "via": []
+    },
+    {
+      "a": "Ha.n",
+      "b": "Hb.b",
+      "via": []
+    },
+    {
+      "a": "Hb.b",
+      "b": "Hb.n",
+      "via": []
+    },
+    {
+      "a": "Hb.n",
+      "b": "Hc.b",
+      "via": []
+    },
+    {
+      "a": "Hc.b",
+      "b": "Hc.n",
+      "via": []
+    },
+    {
+      "a": "DC.p",
+      "b": "Ha.p",
+      "via": []
+    },
+    {
+      "a": "Ha.p",
+      "b": "Hb.p",
+      "via": []
+    },
+    {
+      "a": "Hb.p",
+      "b": "Hc.p",
+      "via": []
+    },
+    {
+      "a": "Ha.a",
+      "b": "Ia.p",
+      "via": []
+    },
+    {
+      "a": "Ia.n",
+      "b": "M.a",
+      "via": []
+    },
+    {
+      "a": "Hb.a",
+      "b": "Ib.p",
+      "via": []
+    },
+    {
+      "a": "Ib.n",
+      "b": "M.b",
+      "via": []
+    },
+    {
+      "a": "Hc.a",
+      "b": "Ic.p",
+      "via": []
+    },
+    {
+      "a": "Ic.n",
+      "b": "M.c",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 5e-7,
+    "stop": 0.00019999999999999998,
+    "stride": 1,
+    "method": "trap",
+    "align": false
+  },
+  "paper": null
+}

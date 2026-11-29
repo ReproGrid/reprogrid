@@ -1,0 +1,316 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "PMSM dual sampling · 0 rpm · 70 us",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 45,
+      "y": 70,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DC",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 140,
+      "y": 200,
+      "rotate": 90,
+      "params": {
+        "v": 310
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Ha",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 325,
+      "y": 230,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Ia",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 515,
+      "y": 230,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "Hb",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 325,
+      "y": 385,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Ib",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 515,
+      "y": 385,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "Hc",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 325,
+      "y": 540,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Ic",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 515,
+      "y": 540,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "M",
+      "kind": "synchronousMotor",
+      "model": "synchronousMotor@1.0.0",
+      "x": 810,
+      "y": 390,
+      "rotate": 0,
+      "params": {
+        "rs": 0.6383,
+        "ld": 0.002,
+        "lq": 0.002,
+        "flux": 0.085,
+        "we": 0,
+        "angle": 0,
+        "shaftMode": 0,
+        "pairs": 2,
+        "j": 0.02,
+        "b": 0.001,
+        "w0": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DRIVE",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 335,
+      "y": 775,
+      "rotate": 0,
+      "params": {
+        "ts": 1e-7,
+        "nin": 0,
+        "nout": 3
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=(0)*(0.6383*t+0.002)-0*sin(0*t);\nstate[1]=(3000)*(0.6383*t+0.002)+0*cos(0*t);\nout[0]=0.5+state[0]/310;\nout[1]=0.5+(-0.5*state[0]+sqrt(3)*state[1]/2)/310;\nout[2]=0.5+(-0.5*state[0]-sqrt(3)*state[1]/2)/310;"
+    },
+    {
+      "id": "SAMPLE",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 720,
+      "y": 770,
+      "rotate": 0,
+      "params": {
+        "ts": 1e-7,
+        "nin": 1,
+        "nout": 3
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=round(t/Ts)-1000*floor(round(t/Ts)/1000);\nstate[1]=(state[0]==0)?in[0]:state[1];\nstate[2]=(state[0]==700)?fabs(in[0]-state[1]):state[2];\nstate[3]=(state[0]==700)?fabs(in[0]-state[4]):state[3];\nstate[4]=(state[0]==700)?in[0]:state[4];\nout[0]=state[2];\nout[1]=state[3];\nout[2]=(state[3]>1e-6)?100*state[2]/state[3]:-1;"
+    },
+    {
+      "id": "NUM",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 980,
+      "y": 680,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "DEN",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 980,
+      "y": 773,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "DELAY",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 980,
+      "y": 866,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "us"
+    }
+  ],
+  "wires": [
+    {
+      "a": "DRIVE.y0",
+      "b": "Ha.g",
+      "via": []
+    },
+    {
+      "a": "DRIVE.y1",
+      "b": "Hb.g",
+      "via": []
+    },
+    {
+      "a": "DRIVE.y2",
+      "b": "Hc.g",
+      "via": []
+    },
+    {
+      "a": "Ia.y",
+      "b": "SAMPLE.u0",
+      "via": []
+    },
+    {
+      "a": "SAMPLE.y0",
+      "b": "NUM.u",
+      "via": []
+    },
+    {
+      "a": "SAMPLE.y1",
+      "b": "DEN.u",
+      "via": []
+    },
+    {
+      "a": "SAMPLE.y2",
+      "b": "DELAY.u",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "DC.n",
+      "via": []
+    },
+    {
+      "a": "DC.n",
+      "b": "Ha.n",
+      "via": []
+    },
+    {
+      "a": "Ha.n",
+      "b": "Ha.b",
+      "via": []
+    },
+    {
+      "a": "Ha.n",
+      "b": "Hb.b",
+      "via": []
+    },
+    {
+      "a": "Hb.b",
+      "b": "Hb.n",
+      "via": []
+    },
+    {
+      "a": "Hb.n",
+      "b": "Hc.b",
+      "via": []
+    },
+    {
+      "a": "Hc.b",
+      "b": "Hc.n",
+      "via": []
+    },
+    {
+      "a": "DC.p",
+      "b": "Ha.p",
+      "via": []
+    },
+    {
+      "a": "Ha.p",
+      "b": "Hb.p",
+      "via": []
+    },
+    {
+      "a": "Hb.p",
+      "b": "Hc.p",
+      "via": []
+    },
+    {
+      "a": "Ha.a",
+      "b": "Ia.p",
+      "via": []
+    },
+    {
+      "a": "Ia.n",
+      "b": "M.a",
+      "via": []
+    },
+    {
+      "a": "Hb.a",
+      "b": "Ib.p",
+      "via": []
+    },
+    {
+      "a": "Ib.n",
+      "b": "M.b",
+      "via": []
+    },
+    {
+      "a": "Hc.a",
+      "b": "Ic.p",
+      "via": []
+    },
+    {
+      "a": "Ic.n",
+      "b": "M.c",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 1e-7,
+    "stop": 0.0006,
+    "stride": 2,
+    "method": "trap",
+    "align": false
+  },
+  "paper": null
+}

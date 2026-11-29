@@ -1,0 +1,70 @@
+{
+  "2017_aircraft_dc_droop": {
+    "zh": "图 14 的五档负载下，母线电压与原图读数和预设容差逐项对照。右侧给出理想 Buck 所需占空比。图中保留超差工况。",
+    "en": "Five load settings from Fig. 14 compare bus voltage with the digitized source and its registered tolerance. The second panel gives the ideal buck duty required at each load. Out-of-tolerance cases are retained."
+  },
+  "2017_dc_microgrid_robust_cpl": {
+    "zh": "图 4 首次负载阶跃后的母线及负荷端电压。原生 RLC 与恒功率负荷的短时轨迹已与独立积分比较。",
+    "en": "Bus and load voltages just after the first load change of Fig. 4. An independent integrator checks the early RLC and constant-power-load response."
+  },
+  "2017_two_vector_pmsm_mpcc": {
+    "zh": "150 与 1500 rpm、10 N·m 下的相电流及频谱。两种转速下加入零矢量均降低了畸变。原文未给一致性容差，外环 PI 为独立整定。",
+    "en": "Phase current and spectra at 150 and 1,500 rpm under 10 N·m. Adding the zero vector reduced distortion at both speeds. The speed PI was independently tuned, and the paper gives no numerical agreement tolerance."
+  },
+  "2018_dc_microgrid_cpl_fold": {
+    "zh": "两组输入电压下的六个负载节点。十二项电压与表 II 对照的误差均在预设 ±10 mV 内。",
+    "en": "Six load nodes at each of two input voltages. All twelve voltage differences from Table II fell within the registered ±10 mV tolerance."
+  },
+  "2018_dc_newton_convergence": {
+    "zh": "21 母线的稳态电压相对 1 pu 的偏差。工作点与独立潮流解核对；牛顿法收敛定理需另行验证。",
+    "en": "Voltage deviation from 1 pu at all 21 buses. An independent power-flow solution checks this operating point. The convergence theorem requires a separate test."
+  },
+  "2018_pmsm_hfi_initial_position": {
+    "zh": "转子固定在 90°，比较两个速度初值。零速初值下，检测器在约 20.4 ms 宣告锁定，实际轴角误差仍约 89.96°。这一现象原文已经讨论。",
+    "en": "The rotor is fixed at 90° with two initial speed estimates. With a zero speed estimate the detector declared lock at about 20.4 ms with 89.96° of axis error. The paper already discusses this phenomenon."
+  },
+  "2019_four_bus_realtime_adaptive_volt_var": {
+    "zh": "三相测量端与式 (25) 检测逻辑。正电压采样首尾相等时指标必定 ≤0；±4% 调幅时为 −0.320513%。适用范围是正阈值降斜率分支。",
+    "en": "Three-phase sensing and the detector in Eq. (25). For positive samples with equal endpoints its signed indicator is always ≤0. At ±4% modulation it reads −0.320513%. This tests the positive-threshold slope-reduction branch."
+  },
+  "2020_pmsm_delay_smo": {
+    "zh": "A 相电流有斜率时可反算预置采样延时；A 相恒定且其他相受激时，单相公式给出 0/0。处理器实际延时及整套滑模观测器仍待实测。",
+    "en": "A changing phase-A current recovers an injected sampling delay. A flat phase A gives 0/0 even with other phases excited. Actual DSP latency and the full observer remain unverified."
+  },
+  "2020_zeno_free_event_secondary": {
+    "zh": "图 2 一次电网的工作点波形。另可严格证明，在同一有限 DG 节点集上，总入度等于总出度，稳定性清单所要求的每个节点入度均大于出度无法同时满足。原控制器的闭环行为另验。",
+    "en": "Primary network operating point for Fig. 2. A separate counting proof shows that total in-degree equals total out-degree for the same finite set of DGs. The checklist’s strict inequality at every DG is infeasible. The controller’s closed-loop behaviour is a separate question."
+  },
+  "2021_buck_dt_health": {
+    "zh": "4.9 Ω 切换至 3.3 Ω 后的电感电流和输出电压。351 对同步采样与独立分段解的最大差为 0.0165 A、0.0362 V。原台架五个健康参数的辨识仍缺实验波形。",
+    "en": "Inductor current and output voltage during the 4.9 to 3.3 Ω load change. Across 351 synchronous sample pairs the maximum differences from an independent segment solution were 0.0165 A and 0.0362 V. Recovering five health parameters still requires the original bench traces."
+  },
+  "2021_converter_admittance_nyquist": {
+    "zh": "带电流环与 PLL 的九状态 dq 小信号等效电路。弱网时域振荡约 5.23 Hz，落在原登记的频率容差内；开关桥和硬件未纳入这组结果。",
+    "en": "Nine-state dq equivalent circuit with a current loop and PLL. The weak-grid response oscillated near 5.23 Hz, within the registered frequency tolerance. Switching-bridge and hardware dynamics are outside this case."
+  },
+  "2021_dc_microgrid_droop_stability": {
+    "zh": "两个恒功率负荷条件下的直流母线电压。若式 (21) 的 H 随状态更新，65 kW 算例计入矩阵导数后，候选函数的导数由负转正。取固定 H 的局部判据需要单独分析。",
+    "en": "DC bus voltage at two constant-power operating conditions. If H in Eq. (21) is updated with the state, its matrix derivative changes the candidate derivative from negative to positive in the 65 kW case. A fixed-H local test requires separate analysis."
+  },
+  "2021_dq_admittance_event_era": {
+    "zh": "按事件前 P/Q 搭建九状态 dq 等效模型。两轴电流的振荡频率约 5.23 Hz，落在登记容差内；作者原始事件采样记录仍缺。",
+    "en": "Nine-state dq equivalent at the reported pre-event P/Q. The current response oscillates near 5.23 Hz, within the registered frequency tolerance. The original event recordings remain unavailable."
+  },
+  "2022_dc_cpl_certified_roa": {
+    "zh": "表 II 工况的线路电流和负载电压从给定初值演化，与独立积分逐点核对。单条轨迹的核验不能给出整个吸引域。",
+    "en": "Line current and load voltage from the stated Table II initial condition. An independent integrator checks the sampled trajectory. Certifying a whole region of attraction needs additional evidence."
+  },
+  "2023_communication_free_grid_impedance": {
+    "zh": "第一次阻抗变更后逆变器端口的相电压和支路电流。三档接线分别核对稳态，切换瞬态与通信无关控制的动态性能仍待验证。",
+    "en": "Inverter phase voltage and branch current at the first post-change operating point. Three network configurations were solved in steady state. Switching transients and the control algorithm’s dynamic performance remain open."
+  },
+  "2023_pmsm_maeso_mpcc": {
+    "zh": "零速电流指令反转时的相电流和 q 轴限幅。峰值 4.619398 A 与 5 A 电流八边形在 q 轴上的边界一致。原文机械反转实验仍缺带宽和同步数据。",
+    "en": "Phase currents and q-axis constraint during standstill current-reference reversal. The 4.619398 A peak matches the q-axis facet of the 5 A current octagon. The original mechanical reversal still requires bandwidth and synchronized records."
+  },
+  "2024_complex_droop": {
+    "zh": "三重根平衡点处三相端口的 A 相波形。存在判别式为零且恰有一个平衡点的参数族，构成命题 4 中严格负判别式必要性的边界反例。",
+    "en": "Phase-A waveforms at the triple-root operating point. An exact parameter family has zero discriminant and exactly one equilibrium. It is a boundary counterexample to the necessity of a strictly negative discriminant in Proposition 4."
+  }
+}

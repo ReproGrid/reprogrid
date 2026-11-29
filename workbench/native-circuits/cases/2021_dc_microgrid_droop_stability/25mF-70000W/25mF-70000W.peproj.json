@@ -1,0 +1,217 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "Droop-controlled DC grid · 25mF-70000W",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 30,
+      "y": 80,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "RAIL",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 140,
+      "y": 80,
+      "rotate": 90,
+      "params": {
+        "v": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "E",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 160,
+      "y": 250,
+      "rotate": 90,
+      "params": {
+        "v": 200
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "L0",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 330,
+      "y": 345,
+      "rotate": 0,
+      "params": {
+        "l": 0.00005,
+        "r": 0.048,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "C0",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 340,
+      "y": 505,
+      "rotate": 90,
+      "params": {
+        "c": 0.025,
+        "esr": 0,
+        "v0": 200
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "SCPL",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 160,
+      "y": 680,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "KCPL",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 330,
+      "y": 680,
+      "rotate": 0,
+      "params": {
+        "ts": 1e-7,
+        "nin": 1,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=70000/((2333.3333333333335)*((in[0]>30)?in[0]:200));"
+    },
+    {
+      "id": "HCPL",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 500,
+      "y": 680,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "GCPL",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 680,
+      "y": 680,
+      "rotate": 0,
+      "params": {
+        "gm": 2333.3333333333335
+      },
+      "record": false,
+      "unit": ""
+    }
+  ],
+  "wires": [
+    {
+      "a": "SCPL.y",
+      "b": "KCPL.u0",
+      "via": []
+    },
+    {
+      "a": "KCPL.y0",
+      "b": "HCPL.g",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "RAIL.n",
+      "via": []
+    },
+    {
+      "a": "RAIL.n",
+      "b": "E.n",
+      "via": []
+    },
+    {
+      "a": "E.n",
+      "b": "SCPL.n",
+      "via": []
+    },
+    {
+      "a": "SCPL.n",
+      "b": "C0.n",
+      "via": []
+    },
+    {
+      "a": "C0.n",
+      "b": "HCPL.b",
+      "via": []
+    },
+    {
+      "a": "HCPL.b",
+      "b": "HCPL.n",
+      "via": []
+    },
+    {
+      "a": "HCPL.n",
+      "b": "GCPL.cn",
+      "via": []
+    },
+    {
+      "a": "GCPL.cn",
+      "b": "GCPL.n",
+      "via": []
+    },
+    {
+      "a": "RAIL.p",
+      "b": "HCPL.p",
+      "via": []
+    },
+    {
+      "a": "E.p",
+      "b": "L0.p",
+      "via": []
+    },
+    {
+      "a": "L0.n",
+      "b": "C0.p",
+      "via": []
+    },
+    {
+      "a": "C0.p",
+      "b": "SCPL.p",
+      "via": []
+    },
+    {
+      "a": "C0.p",
+      "b": "GCPL.p",
+      "via": []
+    },
+    {
+      "a": "HCPL.a",
+      "b": "GCPL.cp",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 1e-7,
+    "stop": 0.024999999999999998,
+    "stride": 50,
+    "method": "trap",
+    "align": false
+  },
+  "paper": null
+}

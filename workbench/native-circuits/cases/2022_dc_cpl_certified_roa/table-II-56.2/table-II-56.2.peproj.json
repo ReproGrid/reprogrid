@@ -1,0 +1,217 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "2022_dc_cpl_certified_roa · table-II-56.2",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 30,
+      "y": 80,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CONTROL",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 110,
+      "y": 100,
+      "rotate": 90,
+      "params": {
+        "v": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "SUPPLY",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 300,
+      "y": 100,
+      "rotate": 90,
+      "params": {
+        "v": 56.2
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LINE",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 440,
+      "y": 240,
+      "rotate": 0,
+      "params": {
+        "l": 0.001,
+        "r": 0.5,
+        "i0": -4.381024109837872
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "CLOAD",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 500,
+      "y": 400,
+      "rotate": 90,
+      "params": {
+        "c": 0.0005,
+        "esr": 0,
+        "v0": 33.39051205491894
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "S1",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 100,
+      "y": 580,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "K1",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 270,
+      "y": 580,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000001,
+        "nin": 1,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=300/((35.587188612099645)*((in[0]>8.43)?in[0]:56.2));"
+    },
+    {
+      "id": "H1",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 440,
+      "y": 580,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "G1",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 620,
+      "y": 580,
+      "rotate": 0,
+      "params": {
+        "gm": 35.587188612099645
+      },
+      "record": false,
+      "unit": ""
+    }
+  ],
+  "wires": [
+    {
+      "a": "S1.y",
+      "b": "K1.u0",
+      "via": []
+    },
+    {
+      "a": "K1.y0",
+      "b": "H1.g",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "CONTROL.n",
+      "via": []
+    },
+    {
+      "a": "CONTROL.n",
+      "b": "SUPPLY.n",
+      "via": []
+    },
+    {
+      "a": "CONTROL.n",
+      "b": "S1.n",
+      "via": []
+    },
+    {
+      "a": "S1.n",
+      "b": "H1.b",
+      "via": []
+    },
+    {
+      "a": "H1.b",
+      "b": "H1.n",
+      "via": []
+    },
+    {
+      "a": "H1.n",
+      "b": "G1.cn",
+      "via": []
+    },
+    {
+      "a": "G1.cn",
+      "b": "G1.n",
+      "via": []
+    },
+    {
+      "a": "H1.b",
+      "b": "CLOAD.n",
+      "via": []
+    },
+    {
+      "a": "CONTROL.p",
+      "b": "H1.p",
+      "via": []
+    },
+    {
+      "a": "SUPPLY.p",
+      "b": "LINE.p",
+      "via": []
+    },
+    {
+      "a": "LINE.n",
+      "b": "CLOAD.p",
+      "via": []
+    },
+    {
+      "a": "CLOAD.p",
+      "b": "G1.p",
+      "via": []
+    },
+    {
+      "a": "G1.p",
+      "b": "S1.p",
+      "via": []
+    },
+    {
+      "a": "H1.a",
+      "b": "G1.cp",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 0.000001,
+    "stop": 0.04,
+    "stride": 10,
+    "method": "trap",
+    "align": false
+  },
+  "paper": null
+}

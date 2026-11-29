@@ -1,0 +1,41 @@
+{
+  "paper": "2020_pmsm_delay_smo",
+  "doi": "10.1109/TIE.2019.2952824",
+  "source": "https://eprints.whiterose.ac.uk/id/eprint/162707/",
+  "locator": "Fig. 5 and Eq. (20); Table I; Table II reported processor delays",
+  "Rs": 0.6383,
+  "L": 0.002,
+  "flux": 0.085,
+  "dc_V": 310,
+  "pairs": 4,
+  "Ts": 0.0001,
+  "hardware_mean_delay_us": 34.1,
+  "scenarios": [
+    {
+      "rpm": 500,
+      "alpha_slope": 3000,
+      "beta_slope": 1000,
+      "delay_us": 34.1
+    },
+    {
+      "rpm": 2000,
+      "alpha_slope": -3000,
+      "beta_slope": 1000,
+      "delay_us": 34.1
+    },
+    {
+      "rpm": 0,
+      "alpha_slope": 0,
+      "beta_slope": 3000,
+      "delay_us": 20
+    },
+    {
+      "rpm": 0,
+      "alpha_slope": 0,
+      "beta_slope": 3000,
+      "delay_us": 70
+    }
+  ],
+  "independent_timing_gate_us": 0.15,
+  "scope": "Independent constant-slope current tests at the Eq. (20) phase-A detector. Input delay is known for testing. No replication of DSP execution times or motor speed reversal."
+}
