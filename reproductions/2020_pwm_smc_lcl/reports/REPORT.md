@@ -19,3 +19,14 @@ The current plot shows the switching simulation; the black stability contour is 
 ## Stored arrays
 
 The `samples` array contains time in seconds, converter current in A, capacitor voltage in V and grid current in A. The `switched`, `averaged` and `observer` arrays contain the same four columns followed by the three state references in the same units and the held A-phase voltage command in V. The `gain` array contains proportional gain and maximum sampled-loop pole magnitude. All current and voltage signals are instantaneous A-phase values. The 110 V grid input is RMS.
+
+## Independent passive-network benchmark
+
+The Fig. 15 inductances and capacitor form a second test circuit. We assume Table I winding resistances of 0.2 Ω each and zero extra grid resistance, set the initial stored energy to zero and apply a 1 V source step for 10 ms. The damped mode is 2000.0816 Hz. In each solver we compare capacitor voltage at its own sample times with the exact linear state transition.
+
+| Solver | 2 µs maximum error | 1 µs maximum error |
+|---|---:|---:|
+| Fixed-step trapezoidal companion circuit | 2.5730 mV | 0.6433 mV |
+| ngspice 47 with trapezoidal integration and a step ceiling | 2.5721 mV | 0.6432 mV |
+
+Halving the fixed step reduces its error by a factor of 3.9998. This benchmark addresses passive-network integration. It uses an independent source step and contributes no additional comparison with the paper. Run `python verification/passive_lcl/run.py --ngspice ngspice --out passive-replay.json` with ngspice installed. [Source and frozen tolerances](../verification/passive_lcl/protocol.json) · [Solver measurements](../verification/passive_lcl/comparison.json) · [ngspice documentation](https://ngspice.sourceforge.io/docs.html)

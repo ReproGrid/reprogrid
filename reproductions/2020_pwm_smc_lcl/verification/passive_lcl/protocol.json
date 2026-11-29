@@ -1,0 +1,18 @@
+{
+  "scope": "Independent solver benchmark of the passive, single-phase Fig. 15 LCL branch",
+  "doi": "10.1109/TPEL.2020.2990496",
+  "L1_H": 0.0016,
+  "L2_plus_Lg_H": 0.0031,
+  "C_F": 0.000006,
+  "R1_ohm": 0.2,
+  "R2_ohm": 0.2,
+  "assumptions": "Use Table I winding resistances. The extra grid inductor has zero resistance. Suppress the AC grid and controller, start both inductor currents and capacitor voltage at zero, and apply a 1 V DC input for 10 ms.",
+  "stop_s": 0.010,
+  "source_step_V": 1.0,
+  "checks": [
+    {"step_s": 0.000002, "max_abs_cap_voltage_error_V": 0.02},
+    {"step_s": 0.000001, "max_abs_cap_voltage_error_V": 0.005}
+  ],
+  "minimum_fixed_step_error_ratio": 3.0,
+  "reference": "Exact linear state transition; each trajectory compared on its own output times. Compare both the in-house trapezoidal Norton circuit and ngspice transient, allowing adaptive internal steps only for ngspice."
+}

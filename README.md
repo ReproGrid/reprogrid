@@ -52,6 +52,7 @@ diff -r -x '._*' papers/rfpsc-linear/results /tmp/reprogrid-rfpsc
 | 并网稳定 / Grid synchronization | [PLL transient stability](reproductions/2020_pll_transient_stability) | 临界阻尼差异、相图与 600 ms 跌落 / Critical-damping discrepancy, phase portraits and 600 ms sags |
 | 构网稳定 / GFM stability | [VSG acceleration voltage compensation](reproductions/2022_vsg_avr_transient) | 电压环、增益区间和电流裕度 / Voltage loop, gain interval and current headroom |
 | 构网稳定 / GFM stability | [VSG virtual resistance](reproductions/2022_vsg_virtual_resistance) | 跌落、降额边界及电抗舍入敏感性 / Sags, derating limits and reactance-rounding sensitivity |
+| 电磁暂态 / EMT | [PWM-SMC with LCL filter](reproductions/2020_pwm_smc_lcl) | 谐振、给定电流跟踪与离散稳定边界 / Resonance, reference tracking and sampled-loop stability |
 
 各目录包含冻结配置、开源实现、计算结果与验证记录。以上范围均为计算证据，原硬件实验未得到定量复现。
 
