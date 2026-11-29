@@ -1,0 +1,298 @@
+{
+  "id": "2024_ipmsm_minimum_current_qp",
+  "source": "https://www.research.unipd.it/retrieve/0460ad6b-2d14-4545-9763-4e4a393c8752/Continuous_Control_Set_Model_Predictive_Torque_Control_With_Minimum_Current_Magnitude_Criterion_for_Synchronous_Motor_Drives.pdf",
+  "doi": "10.1109/tie.2023.3308132",
+  "paper_parameters": {
+    "doi": "10.1109/TIE.2023.3308132",
+    "pub": {
+      "Vdc": 400,
+      "fs": 12000,
+      "Rs": 0.198,
+      "Ld": 0.0036,
+      "Lq": 0.015,
+      "psi": 0.085,
+      "In": 18,
+      "rpm": 5000,
+      "Tr": 9.02,
+      "max_d_fraction": 0.1,
+      "dead_time_ns": 300,
+      "weight_factors": [
+        0.95,
+        1,
+        1.5,
+        3
+      ]
+    },
+    "study": {
+      "pole_pairs": [
+        2,
+        3,
+        4
+      ],
+      "Lq_scale": [
+        0.6,
+        1
+      ],
+      "primary_pairs": 2,
+      "rpm": [
+        0,
+        2500,
+        5000
+      ],
+      "simulation_s": 0.024,
+      "on_s": 0.001
+    },
+    "assumptions": {
+      "machine": "Use original IPMSM Table I unsaturated magnetic values, voltage, resistance and sample rate. Original pole pair count and digital nonlinear flux LUT not provided, so explicitly scan 2, 3, 4 and Lq multipliers 0.6–1. Nominal display uses 2 pairs as an engineering case. A source isotropic analytical check independently covers all weights.",
+      "controller": "Implement source torque l1 epigraph and current-minimizing one-step QP with known applied voltage delay step. Include original tangent current and positive-d limit plus voltage hexagon. Correct physical angular-voltage term by multiplying by Ts L^-1; quantify Eq. 1 literal. Optional exact circle is evaluated analytically rather than substituting it into main simulations.",
+      "scope": "Numerical verification of Section III and Fig. 6 on the declared unsaturated model. No claim of nonlinear LUT transients or dSPACE execution time."
+    },
+    "source_verification": {
+      "pages": 10,
+      "page_checks": [
+        {
+          "page": 1,
+          "contains": [
+            "10.1109/TIE.2023.3308132"
+          ]
+        },
+        {
+          "page": 3,
+          "contains": [
+            "differential inductances",
+            "Electromagnetic Torque Model"
+          ]
+        },
+        {
+          "page": 4,
+          "contains": [
+            "SYSTEM AND MUT PARAMETERS"
+          ]
+        },
+        {
+          "page": 5,
+          "contains": [
+            "Flux linkages",
+            "standstill"
+          ]
+        },
+        {
+          "page": 6,
+          "contains": [
+            "offset-free",
+            "(16)"
+          ]
+        }
+      ],
+      "readback": {
+        "nominal_T": 9.02,
+        "nominal_current": 18,
+        "R": 0.198,
+        "dc_voltage": 400,
+        "Ld_mH": 3.6,
+        "Lq_mH": 15,
+        "psi": 0.085,
+        "f_hz": 12000
+      },
+      "notes": "University Padova version, Eq. (1)–(16), Table I, original constrained nonlinear lookup-dependent experiments and isotropic design example."
+    },
+    "figures": [
+      {
+        "name": "minimum_current_and_torque_limit.png",
+        "layout": [
+          2,
+          2
+        ],
+        "panels": [
+          {
+            "axes": {
+              "xlabel": "Time (ms)",
+              "ylabel": "Torque (Nm)",
+              "xlim": [
+                0,
+                8
+              ]
+            },
+            "horizontal": [
+              9.02
+            ],
+            "series": [
+              {
+                "trace": "standstill_0",
+                "x": 0,
+                "y": 1,
+                "label": "0.95 c_lim"
+              },
+              {
+                "trace": "standstill_1",
+                "x": 0,
+                "y": 1,
+                "label": "c_lim"
+              },
+              {
+                "trace": "standstill_3",
+                "x": 0,
+                "y": 1,
+                "label": "3 c_lim"
+              }
+            ]
+          },
+          {
+            "axes": {
+              "xlabel": "d-axis current (A)",
+              "ylabel": "q-axis current (A)"
+            },
+            "series": [
+              {
+                "trace": "standstill_1",
+                "x": 2,
+                "y": 3,
+                "label": "Nominal c"
+              },
+              {
+                "trace": "standstill_3",
+                "x": 2,
+                "y": 3,
+                "label": "3 c_lim"
+              },
+              {
+                "trace": "circle",
+                "x": 0,
+                "y": 1,
+                "label": "Exact current circle"
+              }
+            ]
+          },
+          {
+            "axes": {
+              "xlabel": "Relative weight c/c_lim",
+              "ylabel": "Isotropic steady torque fraction"
+            },
+            "series": [
+              {
+                "trace": "isotropic",
+                "x": 0,
+                "y": 1,
+                "label": "Exact optimal value"
+              },
+              {
+                "trace": "isotropic",
+                "x": 0,
+                "y": 2,
+                "label": "Independent convex solution"
+              }
+            ]
+          },
+          {
+            "axes": {
+              "xlabel": "Time (ms)",
+              "ylabel": "Current magnitude (A)",
+              "xlim": [
+                0,
+                12
+              ]
+            },
+            "horizontal": [
+              18
+            ],
+            "series": [
+              {
+                "trace": "standstill_3",
+                "x": 0,
+                "y": 4,
+                "label": "Standstill"
+              },
+              {
+                "trace": "rated",
+                "x": 0,
+                "y": 4,
+                "label": "5000 rpm"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "source_targets": [
+    {
+      "metric": "18 A 工况稳态最优扭矩",
+      "source": {
+        "pdf_page": 7,
+        "location": "原额定电流约束 QP",
+        "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+      },
+      "source_value": 9.02,
+      "unit": "N·m",
+      "tolerance_abs": 0.08
+    },
+    {
+      "metric": "一拍凸约束解满足完整 18 A 电流圆",
+      "source": {
+        "pdf_page": 7,
+        "location": "原额定电流约束 QP",
+        "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+      },
+      "source_value": true,
+      "unit": "",
+      "tolerance_abs": null
+    }
+  ],
+  "control_weights": [
+    {
+      "pp": 2,
+      "lscale": 0.6,
+      "c_limit": 83.07370627595427,
+      "unconstrained_mtpc_A": [
+        -13.024728235507677,
+        19.356198361185434
+      ]
+    },
+    {
+      "pp": 2,
+      "lscale": 1.0,
+      "c_limit": 45.166251698409106,
+      "unconstrained_mtpc_A": [
+        -11.02314359479518,
+        14.272343605621414
+      ]
+    },
+    {
+      "pp": 3,
+      "lscale": 0.6,
+      "c_limit": 49.72276667296898,
+      "unconstrained_mtpc_A": [
+        -9.046851991016524,
+        14.97496830994387
+      ]
+    },
+    {
+      "pp": 3,
+      "lscale": 1.0,
+      "c_limit": 28.16845812163531,
+      "unconstrained_mtpc_A": [
+        -8.143671624111096,
+        11.271190981077087
+      ]
+    },
+    {
+      "pp": 4,
+      "lscale": 0.6,
+      "c_limit": 33.87442283461566,
+      "unconstrained_mtpc_A": [
+        -6.782833183730797,
+        12.360163740529776
+      ]
+    },
+    {
+      "pp": 4,
+      "lscale": 1.0,
+      "c_limit": 19.919392904491986,
+      "unconstrained_mtpc_A": [
+        -6.456966331800707,
+        9.478209866199204
+      ]
+    }
+  ],
+  "extra_source": "Figs. 1–2 voltage/current feedback and tangent bound, Fig. 6 standstill and Fig. 7 half/rated speed transients. Eqs. (1), (3)–(12) and (20). Original positive d limit is 0.1 of 18 A; 12 kHz current sampling and PWM, 300 ns dead time. The prototype source lists no pole-pair count. Independent physical one-step predictors use the Ts times inverse inductance conversion for EMF voltage; Eq. (1) prints the voltage rotation alone."
+}

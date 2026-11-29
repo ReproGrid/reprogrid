@@ -1,0 +1,32 @@
+{
+  "id": "2022_teg_ftsmc_boost_mppt",
+  "doi": "10.1109/TIE.2022.3152007",
+  "physical_power_circuit": true,
+  "feedback_controller": true,
+  "full_paper": false,
+  "conditions": "UTS author manuscript, Eqs. (14)–(15), (22), (26)–(28). Nine equal TEG modules at ΔT=80 °C; linear array emf 16.8 V and internal resistance 5.4 Ω. Ideal averaged Boost witnesses at 39 Ω, a continuously swept electronic load, and switched Boost sensitivities with 0.22 µH, 0.47 µF, 2 ms PWM, 12/39 Ω. Values of β=8, p=5 and q=3 are independent permitted choices.",
+  "scope_zh": "在允许的 p=5、q=3 和任意有限正 β 下，式 (26) 印刷的电流导数滑模面在论文自身线性热电源的最大功率点取非零值。有理数证书直接证明这一点。在 80 °C、独立选取 β=8 时，理想调节至该滑模面给出 0.94481 A、11.05242 W，真最大功率点为 1.55556 A、13.06667 W。两个独立工作点和连续功率扫描对这一分离给出电路验证。",
+  "scope_en": "For the allowable choice p=5, q=3 and any finite positive β, the printed spatial-derivative surface in Eq. (26) is nonzero at the maximum of the paper’s own linear TEG power curve. A rational certificate proves this without numerical integration. At 80 °C and β=8, ideal regulation of the printed surface gives 0.94481 A and 11.05242 W, while the source maximum is 1.55556 A and 13.06667 W. Two independent operating-point circuits and a continuous power sweep corroborate the separation.",
+  "gaps_zh": "反例适用于 UTS 作者稿式 (26)–(27)。式 (28) 中把导数解释为时间导数会得到另一种控制器，需要其自身的被控对象和收敛证明。缺 FPGA 采样与固件、实装 β/p/q、原始轨迹和效率分母。样机的到达时间、最大功率及 99.91% 效率均待核实。",
+  "gaps_en": "The counterexample concerns Eqs. (26)–(27) in the UTS author manuscript. A surface using a time derivative as in Eq. (28) is a different controller and needs its own plant and convergence analysis. The FPGA sampling, firmware, actual β/p/q, raw traces and the efficiency denominator are unavailable. The experimental capture time, maximum power and 99.91% efficiency remain unverified.",
+  "source": "https://opus.lib.uts.edu.au/handle/10453/155653",
+  "project_files": [
+    "ideal-mpp-39ohm/ideal-mpp-39ohm.peproj.json",
+    "ideal-spatial-39ohm/ideal-spatial-39ohm.peproj.json",
+    "ideal-sweep-39ohm/ideal-sweep-39ohm.peproj.json",
+    "pwm-spatial-12ohm/pwm-spatial-12ohm.peproj.json",
+    "pwm-spatial-39ohm/pwm-spatial-39ohm.peproj.json"
+  ],
+  "receipts": [
+    "ideal-mpp-39ohm/receipt.json",
+    "ideal-spatial-39ohm/receipt.json",
+    "ideal-sweep-39ohm/receipt.json",
+    "pwm-spatial-12ohm/receipt.json",
+    "pwm-spatial-39ohm/receipt.json"
+  ],
+  "figure": "native.png",
+  "registered_pass": false,
+  "method_verified": true,
+  "verification_kind": "method_counterexample",
+  "proof_protocol": "teg_mpp_surface"
+}

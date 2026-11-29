@@ -1,0 +1,341 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "Railway four-quadrant rectifier · train-55sin",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 80,
+      "y": 410,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "GRID",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 110,
+      "y": 280,
+      "rotate": 90,
+      "params": {
+        "amp": 2503.1580054003784,
+        "f": 50,
+        "phase": 90
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "SRC",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 205,
+      "y": 280,
+      "rotate": 90,
+      "params": {
+        "amp": 2,
+        "f": 55,
+        "phase": 180
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "RS",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 315,
+      "y": 220,
+      "rotate": 90,
+      "params": {
+        "r": 0.0001
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "VPORT",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 430,
+      "y": 300,
+      "rotate": 90,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "LT",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 550,
+      "y": 220,
+      "rotate": 0,
+      "params": {
+        "l": 0.005,
+        "r": 0.01,
+        "i0": 143.81915469109333
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "LEG_A",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 690,
+      "y": 180,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LEG_B",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 690,
+      "y": 345,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LINK",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 830,
+      "y": 240,
+      "rotate": 90,
+      "params": {
+        "c": 0.009,
+        "esr": 0,
+        "v0": 3000
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "TRACTION",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 945,
+      "y": 240,
+      "rotate": 90,
+      "params": {
+        "r": 50
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LOOPS",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 545,
+      "y": 550,
+      "rotate": 0,
+      "params": {
+        "ts": 0.0001,
+        "nin": 3,
+        "nout": 4
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=(t<Ts/2)?(2503.1436234849093):state[0];\nstate[1]=(t<Ts/2)?(0):state[1];\nstate[2]=(t<Ts/2)?(143.81915469109333):state[2];\nstate[3]=(t<Ts/2)?(0):state[3];\nstate[4]=(t<Ts/2)?(2503.1436234849093):state[4];\nstate[5]=(t<Ts/2)?(143.81915469109333):state[5];\nstate[6]=(t<Ts/2)?(0):state[6];\nstate[7]=(t<Ts/2)?(0):state[7];\nstate[8]=(t<Ts/2)?(0):state[8];\nstate[9]=(t<Ts/2)?(0):state[9];\nstate[10]=(t<Ts/2)?(0):state[10];\nstate[11]=(t<Ts/2)?(0):state[11];\nstate[22]=(0.9560645317519282)*state[0]+(-0.030725789814497084)*state[1]+(0.021726414335143444)*(in[0]+state[4]);\nstate[23]=(0.030725789814497084)*state[0]+(0.9995173604222152)*state[1]+(0.0003412777183206731)*(in[0]+state[4]);\nstate[0]=(t<Ts/2)?state[0]:state[22];\nstate[1]=(t<Ts/2)?state[1]:state[23];\nstate[4]=in[0];\nstate[22]=(0.9560645317519282)*state[2]+(-0.030725789814497084)*state[3]+(0.021726414335143444)*(in[1]+state[5]);\nstate[23]=(0.030725789814497084)*state[2]+(0.9995173604222152)*state[3]+(0.0003412777183206731)*(in[1]+state[5]);\nstate[2]=(t<Ts/2)?state[2]:state[22];\nstate[3]=(t<Ts/2)?state[3]:state[23];\nstate[5]=in[1];\nstate[12]=314.1592653589793*t+state[6];\nstate[13]=cos(state[12]);\nstate[14]=sin(state[12]);\nstate[15]=state[0]*state[13]+state[1]*state[14];\nstate[16]=-state[0]*state[14]+state[1]*state[13];\nstate[17]=state[2]*state[13]+state[3]*state[14];\nstate[18]=-state[2]*state[14]+state[3]*state[13];\nstate[19]=state[16]/2503.1436234849093;\nstate[20]=106.61308829222321*state[19]+5684.89213502747*state[7];\nstate[21]=3000-in[2];\nstate[24]=143.81915469109333+.5*state[21]+2*state[8]-state[17];\nstate[25]=-state[18];\nstate[26]=state[15]-2*state[24]-2*state[9]+1.5707963267948966*state[18];\nstate[27]=state[16]-2*state[25]-2*state[10]-1.5707963267948966*state[17];\nstate[28]=state[12]+.5*314.1592653589793*Ts;\nout[0]=clamp((state[26]*cos(state[28])-state[27]*sin(state[28]))/fmax(100,in[2]),-.995,.995);\nout[1]=50+state[20]/6.283185307179586;\nout[2]=state[17];\nout[3]=state[18];\nstate[6]=state[6]+((t<Ts/2)?0:Ts*state[20]);\nstate[7]=state[7]+((t<Ts/2)?0:Ts*state[19]);\nstate[8]=state[8]+((t<Ts/2)?0:Ts*state[21]);\nstate[9]=state[9]+((t<Ts/2)?0:Ts*state[24]);\nstate[10]=state[10]+((t<Ts/2)?0:Ts*state[25]);"
+    },
+    {
+      "id": "MOD",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 770,
+      "y": 475,
+      "rotate": 0,
+      "params": {
+        "ts": 0.0001,
+        "nin": 1,
+        "nout": 2
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=.5+.5*in[0];out[1]=.5-.5*in[0];"
+    },
+    {
+      "id": "FPLL",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 610,
+      "y": 680,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "Hz"
+    },
+    {
+      "id": "ID",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 725,
+      "y": 680,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "IQ",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 840,
+      "y": 680,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    }
+  ],
+  "wires": [
+    {
+      "a": "VPORT.y",
+      "b": "LOOPS.u0",
+      "via": []
+    },
+    {
+      "a": "LT.y",
+      "b": "LOOPS.u1",
+      "via": []
+    },
+    {
+      "a": "LINK.y",
+      "b": "LOOPS.u2",
+      "via": []
+    },
+    {
+      "a": "LOOPS.y0",
+      "b": "MOD.u0",
+      "via": []
+    },
+    {
+      "a": "MOD.y0",
+      "b": "LEG_A.g",
+      "via": []
+    },
+    {
+      "a": "MOD.y1",
+      "b": "LEG_B.g",
+      "via": []
+    },
+    {
+      "a": "LOOPS.y1",
+      "b": "FPLL.u",
+      "via": []
+    },
+    {
+      "a": "LOOPS.y2",
+      "b": "ID.u",
+      "via": []
+    },
+    {
+      "a": "LOOPS.y3",
+      "b": "IQ.u",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "GRID.n",
+      "via": []
+    },
+    {
+      "a": "GRID.n",
+      "b": "VPORT.n",
+      "via": []
+    },
+    {
+      "a": "VPORT.n",
+      "b": "LEG_B.a",
+      "via": []
+    },
+    {
+      "a": "GRID.p",
+      "b": "SRC.n",
+      "via": []
+    },
+    {
+      "a": "SRC.p",
+      "b": "RS.p",
+      "via": []
+    },
+    {
+      "a": "RS.n",
+      "b": "VPORT.p",
+      "via": []
+    },
+    {
+      "a": "VPORT.p",
+      "b": "LT.p",
+      "via": []
+    },
+    {
+      "a": "LT.n",
+      "b": "LEG_A.a",
+      "via": []
+    },
+    {
+      "a": "LEG_A.b",
+      "b": "LEG_A.n",
+      "via": []
+    },
+    {
+      "a": "LEG_A.n",
+      "b": "LEG_B.b",
+      "via": []
+    },
+    {
+      "a": "LEG_B.b",
+      "b": "LEG_B.n",
+      "via": []
+    },
+    {
+      "a": "LEG_B.b",
+      "b": "LINK.n",
+      "via": []
+    },
+    {
+      "a": "LINK.n",
+      "b": "TRACTION.n",
+      "via": []
+    },
+    {
+      "a": "LEG_A.p",
+      "b": "LEG_B.p",
+      "via": []
+    },
+    {
+      "a": "LEG_A.p",
+      "b": "LINK.p",
+      "via": []
+    },
+    {
+      "a": "LINK.p",
+      "b": "TRACTION.p",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 0.00001,
+    "stop": 6.000000000000001,
+    "stride": 10,
+    "method": "trap",
+    "align": false
+  },
+  "paper": null
+}

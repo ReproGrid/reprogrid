@@ -1,0 +1,32 @@
+{
+  "proof_protocol": "teg_mpp_surface",
+  "doi": "10.1109/TIE.2022.3152007",
+  "source": "https://opus.lib.uts.edu.au/handle/10453/155653",
+  "source_version": "University of Technology Sydney author accepted manuscript, 10 PDF pages",
+  "author_manuscript_sha256": "e50f22d0e5b97f55e471a25b6c74a2501d1f8ababcdbfafdd73463797dbe9baf",
+  "source_anchors": {
+    "linear_source": "PDF pp. 4–5, Thevenin representation and Eq. (22)",
+    "mpp_and_smc": "PDF p. 5, Eqs. (14)–(15) give stationary maximum condition",
+    "printed_surface": "PDF p. 6, Eq. (26), positive beta and prime p,q with 1<p/q<2",
+    "asserted_coincidence": "PDF p. 6, sentence before Eqs. (27)–(28)",
+    "electrical_cases": "PDF p. 7, Sec. III and Table I: 3×3 modules, 80 °C single-device matched voltage 2.8 V, internal resistance 5.4 Ω"
+  },
+  "example": {
+    "p": 5,
+    "q": 3,
+    "beta": 8,
+    "series": 3,
+    "parallel": 3,
+    "single_matched_voltage_V": "14/5",
+    "single_internal_resistance_ohm": "27/5"
+  },
+  "assumptions_en": [
+    "The temperature difference is held constant and the electrical source obeys the linear Thevenin relation used in Eq. (22).",
+    "The single-module matched-load voltage is half the open-circuit emf. All nine modules in the example are identical.",
+    "Use the real fifth power of the real cube root. The pair (5,3) satisfies the printed prime and ratio restrictions. Eight is an independent positive choice for the unpublished beta.",
+    "Derivatives in Eq. (26) are the printed derivatives with respect to source current. No assumption about PWM timing, sampling, or converter ideality is needed for the algebra."
+  ],
+  "exact_relation": "P=Ei-Ri²; e=dP/di=E−2Ri; d²P/di²=−2R; S=0 iff β³(E−2Ri)³=(2R)^5 for p=5,q=3.",
+  "scope": "One admissible counterexample to the claimed coincidence of the printed spatial surface and the MPP. Neither the FPGA implementation nor the reported experimental efficiency is identified by this test.",
+  "misconduct_inference": false
+}

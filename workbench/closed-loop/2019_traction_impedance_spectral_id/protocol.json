@@ -1,0 +1,61 @@
+{
+  "doi": "10.1109/TPEL.2018.2836660",
+  "source": "https://doi.org/10.1109/TPEL.2018.2836660",
+  "network": {
+    "Table_I": {
+      "source_Vrms": 27500,
+      "f_Hz": 50,
+      "R_ohm": [
+        0.01,
+        0.01,
+        0.01
+      ],
+      "L_H": [
+        0.001,
+        0.002,
+        0.003
+      ],
+      "C_F": [
+        3e-05,
+        2e-05,
+        1e-05
+      ]
+    },
+    "Table_II": {
+      "load_secondary_ohm": 5,
+      "gate_Hz": 10,
+      "gate_duty": 0.005,
+      "original_dt_s": 1e-05
+    },
+    "inferred": "Bidirectional switch equivalent for antiparallel IGBT groups, 0.001 ohm conducting, 5 kohm shunt and 10 nF secondary smoothing C; 8:1 ideal transformer nominal, independent sensitivity at 10/12/16. The original transformer ratio, snubber and phase are unavailable. Gate begins at grid crest. Run native warm-up 6 s and carry physical capacitor/inductor states into each editable one-second record. Unexcited reference has open switch and the same shunt circuit. Background alternative injects 110 Hz at 0.001% of nominal source."
+  },
+  "train": {
+    "Table_III_IV": {
+      "stiff_supply_Vrms": 1770,
+      "Lt_H": 0.005,
+      "Cdc_F": 0.009,
+      "Rdc_ohm": 50,
+      "DC_reference_V": 3000,
+      "carrier_Hz": 1250,
+      "current_PI": [
+        2,
+        2
+      ],
+      "voltage_PI": [
+        0.5,
+        2
+      ],
+      "network_R_ohm": 0.129,
+      "network_L_H": [
+        0.008,
+        0.01,
+        0.0125
+      ],
+      "network_C_F": 2e-05
+    },
+    "realization": "Actual two-leg energy-conserving average bridge, physical input reactor, DC capacitor, traction resistor, paired SOGIs and PLL. The source Fig. 10 gives voltage feedforward, dq current PI with frequency cross coupling, measured DC voltage PI and PI-PLL. Independent assumptions are the 0.01 ohm reactor winding, sqrt(2) fixed-frequency SOGI gain, 12 Hz normalized PLL with damping 0.707, and 100 µs control period. PLL sensitivity at 5/25 Hz. A disclosed carrier-frequency comparison uses explicit 1250 Hz unipolar gate switching between zero and one. Device commutations and deadtime are omitted. Standalone R-L-C alternatives and in-circuit zero-current 8→10/12.5 mH tap changes are included; unknown initial perturbation and grid-tap commutation prevent exact Fig. 19 timing.",
+    "sweep": "Separate 2 V peak source injections at each integer frequency from 1 to 150 Hz, each at 0 and 90 degrees, plus one 2 V DC bias for the 100 Hz mirror. Recreate on demand using the train-54cos editable project; only source phase/frequency are changed. Matched 6 s baseline subtraction, last 2 complete seconds sampled at 10 kHz. Check same-tone and independently excited mirror matrices. Two extra two-tone signals with independent amplitude and phase test out-of-sample voltage prediction, and single 0.5 V and 8 V upper-sideband tests check linearity."
+  },
+  "limits": "The 2000 ±10 Hz registered value refers to the principal PWM spectral envelope. Distinguish the ideal timing-law zero from the finite measured port-current valley. Neither exact input leakage into a suppressed bin nor matrix conditioning is supplied with an original tolerance. Table V regulator output, source impedance and field input recordings remain insufficient for the physical setup.",
+  "analysis": "Set REBUILDIEEE_EMT_STUDIO. Run python analyze_release.py with NumPy for the 30 editable projects and all stored 1–150 Hz eigenspectra. Use python analyze_release.py --sweep 0 150 for the extra 602 time integrations and waveform hashes."
+}

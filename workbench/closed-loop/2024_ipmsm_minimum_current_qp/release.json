@@ -1,0 +1,41 @@
+{
+  "id": "2024_ipmsm_minimum_current_qp",
+  "doi": "10.1109/tie.2023.3308132",
+  "physical_power_circuit": true,
+  "feedback_controller": true,
+  "full_paper": false,
+  "conditions": "Table I 400 V, 12 kHz, 18 A, 9.02 N m IPMSM. Active-set minimum-current QP, voltage hexagon, torque epigraph, current tangent, positive d limit and one-sample actuation delay. Average and six-MOSFET drive; 300 ns dead time on physical PWM.",
+  "scope_zh": "在假设两对极、采用表 I 未饱和电感时，静止平均桥在临界权重下得到 8.9932 N·m，满足 9.02 ± 0.08 N·m；独立投影求解复核。三倍权重时采样峰值 18.083 A。六开关桥在临界权重下的 8.8318 N·m、半步长 8.8795 N·m 均超差。",
+  "scope_en": "With two assumed pole pairs and unsaturated Table I inductances, the standstill average bridge gives 8.9932 N·m at the limiting weight, within 9.02 ± 0.08 N·m. An independent projection solver corroborates it. At three times the weight the sampled current peaks at 18.083 A. The six-switch bridge at the limiting weight gives 8.8318 N·m, or 8.8795 N·m at half step, outside tolerance.",
+  "gaps_zh": "原磁链数表、对极数、死区补偿和转子角采样细节缺失。已扫 2–4 对极、不同电感、半速和额定速度。式 (11) 为局部切线，原文也描述其软化效果；这组结果不能否定台架表现。",
+  "gaps_en": "Numerical flux maps, pole-pair count, dead-time compensation and angle sampling remain unavailable. Cases cover two to four pole pairs, alternative inductance and half/rated speeds. Eq. (11) uses a local tangent and the paper acknowledges its softening; these checks do not resolve prototype behavior.",
+  "source": "https://www.research.unipd.it/retrieve/0460ad6b-2d14-4545-9763-4e4a393c8752/Continuous_Control_Set_Model_Predictive_Torque_Control_With_Minimum_Current_Magnitude_Criterion_for_Synchronous_Motor_Drives.pdf",
+  "project_files": [
+    "0rpm-2p-1Lq-0.95c-average/0rpm-2p-1Lq-0.95c-average.peproj.json",
+    "0rpm-2p-1Lq-1.5c-average/0rpm-2p-1Lq-1.5c-average.peproj.json",
+    "0rpm-2p-1Lq-1c-average/0rpm-2p-1Lq-1c-average.peproj.json",
+    "0rpm-2p-1Lq-1c-switch/0rpm-2p-1Lq-1c-switch.peproj.json",
+    "0rpm-2p-1Lq-3c-average/0rpm-2p-1Lq-3c-average.peproj.json",
+    "0rpm-2p-1Lq-3c-switch/0rpm-2p-1Lq-3c-switch.peproj.json",
+    "2500rpm-2p-0.6Lq-1c-average/2500rpm-2p-0.6Lq-1c-average.peproj.json",
+    "2500rpm-2p-1Lq-1c-average/2500rpm-2p-1Lq-1c-average.peproj.json",
+    "2500rpm-3p-1Lq-1c-average/2500rpm-3p-1Lq-1c-average.peproj.json",
+    "2500rpm-4p-1Lq-1c-average/2500rpm-4p-1Lq-1c-average.peproj.json",
+    "5000rpm-2p-1Lq-1c-average/5000rpm-2p-1Lq-1c-average.peproj.json"
+  ],
+  "receipts": [
+    "0rpm-2p-1Lq-0.95c-average/receipt.json",
+    "0rpm-2p-1Lq-1.5c-average/receipt.json",
+    "0rpm-2p-1Lq-1c-average/receipt.json",
+    "0rpm-2p-1Lq-1c-switch/receipt.json",
+    "0rpm-2p-1Lq-3c-average/receipt.json",
+    "0rpm-2p-1Lq-3c-switch/receipt.json",
+    "2500rpm-2p-0.6Lq-1c-average/receipt.json",
+    "2500rpm-2p-1Lq-1c-average/receipt.json",
+    "2500rpm-3p-1Lq-1c-average/receipt.json",
+    "2500rpm-4p-1Lq-1c-average/receipt.json",
+    "5000rpm-2p-1Lq-1c-average/receipt.json"
+  ],
+  "figure": "native.png",
+  "registered_pass": true
+}

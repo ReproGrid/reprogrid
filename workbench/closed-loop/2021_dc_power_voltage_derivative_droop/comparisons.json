@@ -1,0 +1,2603 @@
+{
+  "eigenvalue_identification": "Use Python 3 with NumPy and SciPy and your installed PHIL workbench. From this package run python3 analyze_release.py --project tableII-architecture/tableII-architecture.peproj.json. Each state receives an independent small perturbation. Scaled central-difference regression identifies the coupled native dynamics. The source assignments follow minimum total Euclidean pole distance; without matching pole type, a component-only match does not identify a full mode.",
+  "original_sources": [
+    "Table I and II, p. 7 of the accepted manuscript; Fig. 1: p. 4; Fig. 5: p. 6; Fig. 8 and Table III: p. 9; Fig. 10: p. 10. Eqs. (9), (15) and (17) were compared against the rendered manuscript."
+  ],
+  "both_printed_signs": "Eq. (15) has a positive droop sign versus Eq. (9); Eq. (17) has a positive derivative with respect to PCC voltage versus i=P/V. These signs were tested separately from the inference about the general method.",
+  "four_DER_source_and_initial_condition": {
+    "lines_node_pair_R_ohm_L_mH": [
+      [
+        0,
+        1,
+        0.02,
+        0.018
+      ],
+      [
+        1,
+        2,
+        0.01,
+        0.009
+      ],
+      [
+        2,
+        3,
+        0.037,
+        0.03
+      ],
+      [
+        2,
+        4,
+        0.01,
+        0.009
+      ],
+      [
+        4,
+        5,
+        0.06,
+        0.035
+      ],
+      [
+        4,
+        6,
+        0.035,
+        0.019
+      ],
+      [
+        6,
+        7,
+        0.026,
+        0.008
+      ],
+      [
+        6,
+        8,
+        0.035,
+        0.019
+      ],
+      [
+        8,
+        9,
+        0.06,
+        0.035
+      ]
+    ],
+    "DER_node": [
+      3,
+      5,
+      7,
+      9
+    ],
+    "CPL_node": [
+      1,
+      5,
+      7,
+      8,
+      9
+    ],
+    "DER_rated_kW": [
+      30,
+      30,
+      20,
+      10
+    ],
+    "primary_m": [
+      0.00388,
+      0.00388,
+      0.00583,
+      0.01166
+    ],
+    "Vbase_V": 400,
+    "L_filter_H": 0.006,
+    "C_filter_F": 1.25e-05,
+    "kpV": 0.06,
+    "kiV": 42,
+    "kpI": 50,
+    "kiI": 20000,
+    "initial_nodes_V": [
+      400.0,
+      400.0,
+      400.35,
+      401.64749501940236,
+      400.34932567043177,
+      402.4491803538878,
+      399.12205028492707,
+      398.8204530404935,
+      398.30077119000595,
+      396.8928641701412
+    ],
+    "initial_shift_V_per_s": 54.6488168247795,
+    "conditions": "Fig. 8, Table III, pp. 8–9, arc author manuscript: initially CPLs 1,3,5 connected. Add CPL2 at 12 s and CPL4 at 25 s, remove CPL3 at 38 s. Each CPL is rated 14 kW."
+  },
+  "independent_four_DER_assumptions": {
+    "input_voltage_V": 600,
+    "modulator": "Averaged buck duty from current-PI voltage / input voltage",
+    "CPL_bandwidth_rad_s": 650,
+    "controller_tick_s": 5e-05
+  },
+  "full_disagreements": {
+    "fig8-first-event-original": {
+      "observations": {
+        "workpoint_valid": true,
+        "native_windows": [
+          {
+            "start_s": 0.1,
+            "bus_V": 399.9999640004379,
+            "source_kW": [
+              14.084746604100708,
+              14.084746604039356,
+              9.373725012792077,
+              4.6868625064845295
+            ]
+          },
+          {
+            "start_s": 10,
+            "bus_V": 399.9999640023923,
+            "source_kW": [
+              14.08474660424027,
+              14.08474660427935,
+              9.373725012545622,
+              4.686862506356697
+            ]
+          }
+        ],
+        "minimum_voltage_V": 296.5771755992511,
+        "maximum_voltage_V": 456.4282834509164,
+        "observed_max_deviation_from_400_V": 103.42282440074888,
+        "printed_fig10_max_deviation_V": 7,
+        "comparisons": []
+      },
+      "halfStep": {
+        "workpoint_valid": true,
+        "native_windows": [
+          {
+            "start_s": 0.1,
+            "bus_V": 399.99987018840216,
+            "source_kW": [
+              14.084747468985524,
+              14.084747360434209,
+              9.373725530294612,
+              4.686862656885394
+            ]
+          },
+          {
+            "start_s": 10,
+            "bus_V": 400.0000214289752,
+            "source_kW": [
+              14.084748323486076,
+              14.084748332655932,
+              9.373726300365075,
+              4.6868619547538275
+            ]
+          }
+        ],
+        "minimum_voltage_V": 327.2332301882064,
+        "maximum_voltage_V": 438.42779086684294,
+        "observed_max_deviation_from_400_V": 72.76676981179361,
+        "printed_fig10_max_deviation_V": 7,
+        "comparisons": []
+      }
+    },
+    "fig8-four-der": {
+      "observations": {
+        "workpoint_valid": true,
+        "native_windows": [
+          {
+            "start_s": 0.1,
+            "bus_V": 399.9999855789898,
+            "source_kW": [
+              14.08474660409753,
+              14.084746604034782,
+              9.373725012792008,
+              4.686862506491804
+            ]
+          },
+          {
+            "start_s": 10,
+            "bus_V": 399.99998560150215,
+            "source_kW": [
+              14.084746604080227,
+              14.084746604099415,
+              9.37372501251363,
+              4.686862506720338
+            ]
+          },
+          {
+            "start_s": 23,
+            "bus_V": 367.69638456626467,
+            "source_kW": [
+              19.11410790478725,
+              19.168656474109028,
+              12.672510621106417,
+              5.378466178399279
+            ]
+          },
+          {
+            "start_s": 36,
+            "bus_V": 357.9706679990926,
+            "source_kW": [
+              29.50821825318685,
+              29.10542821850935,
+              25.475246898153664,
+              0.4425187490979214
+            ]
+          },
+          {
+            "start_s": 48,
+            "bus_V": 342.9961033669372,
+            "source_kW": [
+              33.26361014213268,
+              34.4227943051035,
+              4.518152735640029,
+              42.57238961061064
+            ]
+          }
+        ],
+        "minimum_voltage_V": 70.19633408904508,
+        "maximum_voltage_V": 628.0335523189879,
+        "observed_max_deviation_from_400_V": 329.8036659109549,
+        "printed_fig10_max_deviation_V": 7,
+        "comparisons": []
+      },
+      "halfStep": {
+        "workpoint_valid": true,
+        "native_windows": [
+          {
+            "start_s": 0.1,
+            "bus_V": 399.99994363317086,
+            "source_kW": [
+              14.084747010790851,
+              14.084746958878773,
+              9.373725258944715,
+              4.686862581411368
+            ]
+          },
+          {
+            "start_s": 10,
+            "bus_V": 400.00001304392123,
+            "source_kW": [
+              14.084747215544143,
+              14.084747219119963,
+              9.373725487359595,
+              4.686862202241673
+            ]
+          },
+          {
+            "start_s": 23,
+            "bus_V": 365.1424873470182,
+            "source_kW": [
+              18.743662719102804,
+              18.793538332792043,
+              12.147580240237993,
+              6.366833078522369
+            ]
+          },
+          {
+            "start_s": 36,
+            "bus_V": 372.7209404767847,
+            "source_kW": [
+              25.21628583136713,
+              25.3355172961216,
+              15.62036535530143,
+              5.937736033742037
+            ]
+          },
+          {
+            "start_s": 48,
+            "bus_V": 358.514380658462,
+            "source_kW": [
+              17.19933216786886,
+              17.090538640136764,
+              10.021373527814351,
+              24.755998531240802
+            ]
+          }
+        ],
+        "minimum_voltage_V": 128.0155372073373,
+        "maximum_voltage_V": 603.0362215210966,
+        "observed_max_deviation_from_400_V": 271.9844627926627,
+        "printed_fig10_max_deviation_V": 7,
+        "comparisons": []
+      }
+    },
+    "tableII-architecture": {
+      "observations": {
+        "all_components": [
+          {
+            "metric": "模态 1 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -1.24,
+            "measured": -0.0736997708955848,
+            "error": 1.166300229104415,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": false
+          },
+          {
+            "metric": "模态 1 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 0,
+            "measured": -0.18532768089434226,
+            "error": -0.18532768089434226,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": true
+          },
+          {
+            "metric": "模态 2 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -2.07,
+            "measured": -0.0736997708955848,
+            "error": 1.996300229104415,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": false
+          },
+          {
+            "metric": "模态 2 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 2.18,
+            "measured": 0.18532768089434226,
+            "error": -1.994672319105658,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": false
+          },
+          {
+            "metric": "模态 3 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -2.07,
+            "measured": -5.755461884845314,
+            "error": -3.685461884845314,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": false
+          },
+          {
+            "metric": "模态 3 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -2.18,
+            "measured": 0,
+            "error": 2.18,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": false
+          },
+          {
+            "metric": "模态 4 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -14.9,
+            "measured": -15.000385937473855,
+            "error": -0.10038593747385427,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": true
+          },
+          {
+            "metric": "模态 4 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 16,
+            "measured": 13.467481430086249,
+            "error": -2.5325185699137513,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": false
+          },
+          {
+            "metric": "模态 5 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -14.9,
+            "measured": -15.000385937473855,
+            "error": -0.10038593747385427,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": true
+          },
+          {
+            "metric": "模态 5 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -16,
+            "measured": -13.467481430086249,
+            "error": 2.5325185699137513,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": false
+          },
+          {
+            "metric": "模态 6 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -29.7,
+            "measured": -29.103816579087177,
+            "error": 0.5961834209128227,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": false
+          },
+          {
+            "metric": "模态 6 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 0,
+            "measured": 0,
+            "error": 0,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": true
+          },
+          {
+            "metric": "模态 7 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -30,
+            "measured": -30.000000001945658,
+            "error": -1.9456578570498095e-09,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": true
+          },
+          {
+            "metric": "模态 7 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 0,
+            "measured": 0,
+            "error": 0,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": true
+          },
+          {
+            "metric": "模态 8 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -645,
+            "measured": -645.4222418725051,
+            "error": -0.42224187250508294,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": true
+          },
+          {
+            "metric": "模态 8 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 0,
+            "measured": 0,
+            "error": 0,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": true
+          }
+        ],
+        "fit_residual": 1.9386804126966754e-07
+      },
+      "halfStep": {
+        "all_components": [
+          {
+            "metric": "模态 1 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -1.24,
+            "measured": -0.0736997708955848,
+            "error": 1.166300229104415,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": false
+          },
+          {
+            "metric": "模态 1 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 0,
+            "measured": -0.18532768089434226,
+            "error": -0.18532768089434226,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": true
+          },
+          {
+            "metric": "模态 2 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -2.07,
+            "measured": -0.0736997708955848,
+            "error": 1.996300229104415,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": false
+          },
+          {
+            "metric": "模态 2 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 2.18,
+            "measured": 0.18532768089434226,
+            "error": -1.994672319105658,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": false
+          },
+          {
+            "metric": "模态 3 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -2.07,
+            "measured": -5.755461884845314,
+            "error": -3.685461884845314,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": false
+          },
+          {
+            "metric": "模态 3 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -2.18,
+            "measured": 0,
+            "error": 2.18,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": false
+          },
+          {
+            "metric": "模态 4 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -14.9,
+            "measured": -15.000385937473855,
+            "error": -0.10038593747385427,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": true
+          },
+          {
+            "metric": "模态 4 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 16,
+            "measured": 13.467481430086249,
+            "error": -2.5325185699137513,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": false
+          },
+          {
+            "metric": "模态 5 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -14.9,
+            "measured": -15.000385937473855,
+            "error": -0.10038593747385427,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": true
+          },
+          {
+            "metric": "模态 5 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -16,
+            "measured": -13.467481430086249,
+            "error": 2.5325185699137513,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": false
+          },
+          {
+            "metric": "模态 6 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -29.7,
+            "measured": -29.103816579087177,
+            "error": 0.5961834209128227,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": false
+          },
+          {
+            "metric": "模态 6 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 0,
+            "measured": 0,
+            "error": 0,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": true
+          },
+          {
+            "metric": "模态 7 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -30,
+            "measured": -30.000000001945658,
+            "error": -1.9456578570498095e-09,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": true
+          },
+          {
+            "metric": "模态 7 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 0,
+            "measured": 0,
+            "error": 0,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": true
+          },
+          {
+            "metric": "模态 8 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -645,
+            "measured": -645.4222418725051,
+            "error": -0.42224187250508294,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": true
+          },
+          {
+            "metric": "模态 8 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 0,
+            "measured": 0,
+            "error": 0,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": true
+          }
+        ],
+        "fit_residual": 1.9386804126966754e-07
+      }
+    },
+    "tableII-ki-1": {
+      "observations": {
+        "all_components": [
+          {
+            "metric": "模态 1 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -1.24,
+            "measured": -0.5067198182652592,
+            "error": 0.7332801817347407,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": false
+          },
+          {
+            "metric": "模态 1 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 0,
+            "measured": -0.790841232969783,
+            "error": -0.790841232969783,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": false
+          },
+          {
+            "metric": "模态 2 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -2.07,
+            "measured": -0.5067198182652592,
+            "error": 1.5632801817347406,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": false
+          },
+          {
+            "metric": "模态 2 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 2.18,
+            "measured": 0.790841232969783,
+            "error": -1.3891587670302172,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": false
+          },
+          {
+            "metric": "模态 3 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -2.07,
+            "measured": -4.685392729480418,
+            "error": -2.615392729480418,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": false
+          },
+          {
+            "metric": "模态 3 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -2.18,
+            "measured": 0,
+            "error": 2.18,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": false
+          },
+          {
+            "metric": "模态 4 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -14.9,
+            "measured": -15.001005732246284,
+            "error": -0.10100573224628384,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": true
+          },
+          {
+            "metric": "模态 4 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 16,
+            "measured": 13.467985075003543,
+            "error": -2.5320149249964565,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": false
+          },
+          {
+            "metric": "模态 5 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -14.9,
+            "measured": -15.001005732246284,
+            "error": -0.10100573224628384,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": true
+          },
+          {
+            "metric": "模态 5 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -16,
+            "measured": -13.467985075003543,
+            "error": 2.5320149249964565,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": false
+          },
+          {
+            "metric": "模态 6 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -29.7,
+            "measured": -29.30660860091563,
+            "error": 0.3933913990843685,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": true
+          },
+          {
+            "metric": "模态 6 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 0,
+            "measured": 0,
+            "error": 0,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": true
+          },
+          {
+            "metric": "模态 7 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -30,
+            "measured": -29.99999999969268,
+            "error": 3.0732039135727973e-10,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": true
+          },
+          {
+            "metric": "模态 7 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 0,
+            "measured": 0,
+            "error": 0,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": true
+          },
+          {
+            "metric": "模态 8 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -645,
+            "measured": -645.4222392494431,
+            "error": -0.4222392494431233,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": true
+          },
+          {
+            "metric": "模态 8 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 0,
+            "measured": 0,
+            "error": 0,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": true
+          }
+        ],
+        "fit_residual": 1.9350398945208962e-07
+      },
+      "halfStep": {
+        "all_components": [
+          {
+            "metric": "模态 1 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -1.24,
+            "measured": -0.5067198182652592,
+            "error": 0.7332801817347407,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": false
+          },
+          {
+            "metric": "模态 1 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 0,
+            "measured": -0.790841232969783,
+            "error": -0.790841232969783,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": false
+          },
+          {
+            "metric": "模态 2 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -2.07,
+            "measured": -0.5067198182652592,
+            "error": 1.5632801817347406,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": false
+          },
+          {
+            "metric": "模态 2 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 2.18,
+            "measured": 0.790841232969783,
+            "error": -1.3891587670302172,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": false
+          },
+          {
+            "metric": "模态 3 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -2.07,
+            "measured": -4.685392729480418,
+            "error": -2.615392729480418,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": false
+          },
+          {
+            "metric": "模态 3 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -2.18,
+            "measured": 0,
+            "error": 2.18,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": false
+          },
+          {
+            "metric": "模态 4 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -14.9,
+            "measured": -15.001005732246284,
+            "error": -0.10100573224628384,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": true
+          },
+          {
+            "metric": "模态 4 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 16,
+            "measured": 13.467985075003543,
+            "error": -2.5320149249964565,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": false
+          },
+          {
+            "metric": "模态 5 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -14.9,
+            "measured": -15.001005732246284,
+            "error": -0.10100573224628384,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": true
+          },
+          {
+            "metric": "模态 5 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -16,
+            "measured": -13.467985075003543,
+            "error": 2.5320149249964565,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": false
+          },
+          {
+            "metric": "模态 6 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -29.7,
+            "measured": -29.30660860091563,
+            "error": 0.3933913990843685,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": true
+          },
+          {
+            "metric": "模态 6 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 0,
+            "measured": 0,
+            "error": 0,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": true
+          },
+          {
+            "metric": "模态 7 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -30,
+            "measured": -29.99999999969268,
+            "error": 3.0732039135727973e-10,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": true
+          },
+          {
+            "metric": "模态 7 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 0,
+            "measured": 0,
+            "error": 0,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": true
+          },
+          {
+            "metric": "模态 8 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -645,
+            "measured": -645.4222392494431,
+            "error": -0.4222392494431233,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": true
+          },
+          {
+            "metric": "模态 8 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 0,
+            "measured": 0,
+            "error": 0,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": true
+          }
+        ],
+        "fit_residual": 1.9350398945208962e-07
+      }
+    },
+    "tableII-ki-2.5": {
+      "observations": {
+        "all_components": [
+          {
+            "metric": "模态 1 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -1.24,
+            "measured": -1.3470719634197101,
+            "error": -0.10707196341971015,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": true
+          },
+          {
+            "metric": "模态 1 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 0,
+            "measured": 0,
+            "error": 0,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": true
+          },
+          {
+            "metric": "模态 2 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -2.07,
+            "measured": -2.0200864407464083,
+            "error": 0.04991355925359153,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": true
+          },
+          {
+            "metric": "模态 2 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 2.18,
+            "measured": 1.8732945861447765,
+            "error": -0.30670541385522365,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": true
+          },
+          {
+            "metric": "模态 3 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -2.07,
+            "measured": -2.0200864407464083,
+            "error": 0.04991355925359153,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": true
+          },
+          {
+            "metric": "模态 3 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -2.18,
+            "measured": -1.8732945861447765,
+            "error": 0.30670541385522365,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": true
+          },
+          {
+            "metric": "模态 4 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -14.9,
+            "measured": -15.001921638503028,
+            "error": -0.10192163850302727,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": true
+          },
+          {
+            "metric": "模态 4 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 16,
+            "measured": 13.468797488423277,
+            "error": -2.5312025115767227,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": false
+          },
+          {
+            "metric": "模态 5 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -14.9,
+            "measured": -15.001921638503028,
+            "error": -0.10192163850302727,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": true
+          },
+          {
+            "metric": "模态 5 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -16,
+            "measured": -13.468797488423277,
+            "error": 2.5312025115767227,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": false
+          },
+          {
+            "metric": "模态 6 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -29.7,
+            "measured": -29.616368354503617,
+            "error": 0.08363164549638213,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": true
+          },
+          {
+            "metric": "模态 6 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 0,
+            "measured": 0,
+            "error": 0,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": true
+          },
+          {
+            "metric": "模态 7 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -30,
+            "measured": -30.000000000571525,
+            "error": -5.715250495086366e-10,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": true
+          },
+          {
+            "metric": "模态 7 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 0,
+            "measured": 0,
+            "error": 0,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": true
+          },
+          {
+            "metric": "模态 8 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -645,
+            "measured": -645.4222352789765,
+            "error": -0.4222352789764727,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": true
+          },
+          {
+            "metric": "模态 8 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 0,
+            "measured": 0,
+            "error": 0,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": true
+          }
+        ],
+        "fit_residual": 1.919988805085978e-07
+      },
+      "halfStep": {
+        "all_components": [
+          {
+            "metric": "模态 1 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -1.24,
+            "measured": -1.3470719634197101,
+            "error": -0.10707196341971015,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": true
+          },
+          {
+            "metric": "模态 1 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 0,
+            "measured": 0,
+            "error": 0,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": true
+          },
+          {
+            "metric": "模态 2 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -2.07,
+            "measured": -2.0200864407464083,
+            "error": 0.04991355925359153,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": true
+          },
+          {
+            "metric": "模态 2 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 2.18,
+            "measured": 1.8732945861447765,
+            "error": -0.30670541385522365,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": true
+          },
+          {
+            "metric": "模态 3 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -2.07,
+            "measured": -2.0200864407464083,
+            "error": 0.04991355925359153,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": true
+          },
+          {
+            "metric": "模态 3 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -2.18,
+            "measured": -1.8732945861447765,
+            "error": 0.30670541385522365,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": true
+          },
+          {
+            "metric": "模态 4 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -14.9,
+            "measured": -15.001921638503028,
+            "error": -0.10192163850302727,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": true
+          },
+          {
+            "metric": "模态 4 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 16,
+            "measured": 13.468797488423277,
+            "error": -2.5312025115767227,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": false
+          },
+          {
+            "metric": "模态 5 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -14.9,
+            "measured": -15.001921638503028,
+            "error": -0.10192163850302727,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": true
+          },
+          {
+            "metric": "模态 5 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -16,
+            "measured": -13.468797488423277,
+            "error": 2.5312025115767227,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": false
+          },
+          {
+            "metric": "模态 6 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -29.7,
+            "measured": -29.616368354503617,
+            "error": 0.08363164549638213,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": true
+          },
+          {
+            "metric": "模态 6 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 0,
+            "measured": 0,
+            "error": 0,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": true
+          },
+          {
+            "metric": "模态 7 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -30,
+            "measured": -30.000000000571525,
+            "error": -5.715250495086366e-10,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": true
+          },
+          {
+            "metric": "模态 7 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 0,
+            "measured": 0,
+            "error": 0,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": true
+          },
+          {
+            "metric": "模态 8 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -645,
+            "measured": -645.4222352789765,
+            "error": -0.4222352789764727,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": true
+          },
+          {
+            "metric": "模态 8 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 0,
+            "measured": 0,
+            "error": 0,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": true
+          }
+        ],
+        "fit_residual": 1.919988805085978e-07
+      }
+    },
+    "tableII-ki-5.5": {
+      "observations": {
+        "all_components": [
+          {
+            "metric": "模态 1 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -1.24,
+            "measured": -0.9253760873371657,
+            "error": 0.3146239126628343,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": true
+          },
+          {
+            "metric": "模态 1 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 0,
+            "measured": 0,
+            "error": 0,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": true
+          },
+          {
+            "metric": "模态 2 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -2.07,
+            "measured": -1.9389810641490204,
+            "error": 0.13101893585097946,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": true
+          },
+          {
+            "metric": "模态 2 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 2.18,
+            "measured": 4.480484738562964,
+            "error": 2.300484738562964,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": false
+          },
+          {
+            "metric": "模态 3 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -2.07,
+            "measured": -1.9389810641490204,
+            "error": 0.13101893585097946,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": true
+          },
+          {
+            "metric": "模态 3 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -2.18,
+            "measured": -4.480484738562964,
+            "error": -2.300484738562964,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": false
+          },
+          {
+            "metric": "模态 4 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -14.9,
+            "measured": -15.003519344674842,
+            "error": -0.10351934467484192,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": true
+          },
+          {
+            "metric": "模态 4 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 16,
+            "measured": 13.470444915414836,
+            "error": -2.529555084585164,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": false
+          },
+          {
+            "metric": "模态 5 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -14.9,
+            "measured": -15.003519344674842,
+            "error": -0.10351934467484192,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": true
+          },
+          {
+            "metric": "模态 5 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -16,
+            "measured": -13.470444915414836,
+            "error": 2.529555084585164,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": false
+          },
+          {
+            "metric": "模态 6 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -29.7,
+            "measured": -29.999999993971056,
+            "error": -0.29999999397105626,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": true
+          },
+          {
+            "metric": "模态 6 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 0,
+            "measured": 0,
+            "error": 0,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": true
+          },
+          {
+            "metric": "模态 7 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -30,
+            "measured": -30.197087666183933,
+            "error": -0.1970876661839327,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": true
+          },
+          {
+            "metric": "模态 7 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 0,
+            "measured": 0,
+            "error": 0,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": true
+          },
+          {
+            "metric": "模态 8 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -645,
+            "measured": -645.4222270770398,
+            "error": -0.4222270770397927,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": true
+          },
+          {
+            "metric": "模态 8 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 0,
+            "measured": 0,
+            "error": 0,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": true
+          }
+        ],
+        "fit_residual": 1.918532283127166e-07
+      },
+      "halfStep": {
+        "all_components": [
+          {
+            "metric": "模态 1 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -1.24,
+            "measured": -0.9253760873371657,
+            "error": 0.3146239126628343,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": true
+          },
+          {
+            "metric": "模态 1 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 0,
+            "measured": 0,
+            "error": 0,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": true
+          },
+          {
+            "metric": "模态 2 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -2.07,
+            "measured": -1.9389810641490204,
+            "error": 0.13101893585097946,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": true
+          },
+          {
+            "metric": "模态 2 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 2.18,
+            "measured": 4.480484738562964,
+            "error": 2.300484738562964,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": false
+          },
+          {
+            "metric": "模态 3 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -2.07,
+            "measured": -1.9389810641490204,
+            "error": 0.13101893585097946,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": true
+          },
+          {
+            "metric": "模态 3 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -2.18,
+            "measured": -4.480484738562964,
+            "error": -2.300484738562964,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": false
+          },
+          {
+            "metric": "模态 4 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -14.9,
+            "measured": -15.003519344674842,
+            "error": -0.10351934467484192,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": true
+          },
+          {
+            "metric": "模态 4 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 16,
+            "measured": 13.470444915414836,
+            "error": -2.529555084585164,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": false
+          },
+          {
+            "metric": "模态 5 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -14.9,
+            "measured": -15.003519344674842,
+            "error": -0.10351934467484192,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": true
+          },
+          {
+            "metric": "模态 5 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -16,
+            "measured": -13.470444915414836,
+            "error": 2.529555084585164,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": false
+          },
+          {
+            "metric": "模态 6 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -29.7,
+            "measured": -29.999999993971056,
+            "error": -0.29999999397105626,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": true
+          },
+          {
+            "metric": "模态 6 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 0,
+            "measured": 0,
+            "error": 0,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": true
+          },
+          {
+            "metric": "模态 7 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -30,
+            "measured": -30.197087666183933,
+            "error": -0.1970876661839327,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": true
+          },
+          {
+            "metric": "模态 7 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 0,
+            "measured": 0,
+            "error": 0,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": true
+          },
+          {
+            "metric": "模态 8 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -645,
+            "measured": -645.4222270770398,
+            "error": -0.4222270770397927,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": true
+          },
+          {
+            "metric": "模态 8 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 0,
+            "measured": 0,
+            "error": 0,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": true
+          }
+        ],
+        "fit_residual": 1.918532283127166e-07
+      }
+    },
+    "tableII-printed-signs": {
+      "observations": {
+        "all_components": [
+          {
+            "metric": "模态 1 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -1.24,
+            "measured": 0.03816736703808579,
+            "error": 1.2781673670380858,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": false
+          },
+          {
+            "metric": "模态 1 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 0,
+            "measured": 0.19387633469054277,
+            "error": 0.19387633469054277,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": true
+          },
+          {
+            "metric": "模态 2 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -2.07,
+            "measured": 10.164749316512399,
+            "error": 12.2347493165124,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": false
+          },
+          {
+            "metric": "模态 2 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 2.18,
+            "measured": 0,
+            "error": -2.18,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": false
+          },
+          {
+            "metric": "模态 3 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -2.07,
+            "measured": 0.03816736703808579,
+            "error": 2.1081673670380856,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": false
+          },
+          {
+            "metric": "模态 3 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -2.18,
+            "measured": -0.19387633469054277,
+            "error": 1.9861236653094574,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": false
+          },
+          {
+            "metric": "模态 4 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -14.9,
+            "measured": -40.1658352246367,
+            "error": -25.265835224636703,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": false
+          },
+          {
+            "metric": "模态 4 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 16,
+            "measured": 0,
+            "error": -16,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": false
+          },
+          {
+            "metric": "模态 5 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -14.9,
+            "measured": -5.700256711316712,
+            "error": 9.199743288683289,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": false
+          },
+          {
+            "metric": "模态 5 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -16,
+            "measured": 0,
+            "error": 16,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": false
+          },
+          {
+            "metric": "模态 6 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -29.7,
+            "measured": -29.382739603503662,
+            "error": 0.3172603964963372,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": true
+          },
+          {
+            "metric": "模态 6 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 0,
+            "measured": 0,
+            "error": 0,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": true
+          },
+          {
+            "metric": "模态 7 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -30,
+            "measured": -30.00000000632239,
+            "error": -6.3223914992249775e-09,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": true
+          },
+          {
+            "metric": "模态 7 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 0,
+            "measured": 0,
+            "error": 0,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": true
+          },
+          {
+            "metric": "模态 8 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -645,
+            "measured": -654.5625693791446,
+            "error": -9.562569379144634,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": false
+          },
+          {
+            "metric": "模态 8 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 0,
+            "measured": 0,
+            "error": 0,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": true
+          }
+        ],
+        "fit_residual": 2.776297855191035e-07
+      },
+      "halfStep": {
+        "all_components": [
+          {
+            "metric": "模态 1 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -1.24,
+            "measured": 0.03816736703808579,
+            "error": 1.2781673670380858,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": false
+          },
+          {
+            "metric": "模态 1 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 0,
+            "measured": 0.19387633469054277,
+            "error": 0.19387633469054277,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": true
+          },
+          {
+            "metric": "模态 2 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -2.07,
+            "measured": 10.164749316512399,
+            "error": 12.2347493165124,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": false
+          },
+          {
+            "metric": "模态 2 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 2.18,
+            "measured": 0,
+            "error": -2.18,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": false
+          },
+          {
+            "metric": "模态 3 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -2.07,
+            "measured": 0.03816736703808579,
+            "error": 2.1081673670380856,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": false
+          },
+          {
+            "metric": "模态 3 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -2.18,
+            "measured": -0.19387633469054277,
+            "error": 1.9861236653094574,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": false
+          },
+          {
+            "metric": "模态 4 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -14.9,
+            "measured": -40.1658352246367,
+            "error": -25.265835224636703,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": false
+          },
+          {
+            "metric": "模态 4 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 16,
+            "measured": 0,
+            "error": -16,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": false
+          },
+          {
+            "metric": "模态 5 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -14.9,
+            "measured": -5.700256711316712,
+            "error": 9.199743288683289,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": false
+          },
+          {
+            "metric": "模态 5 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -16,
+            "measured": 0,
+            "error": 16,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": false
+          },
+          {
+            "metric": "模态 6 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -29.7,
+            "measured": -29.382739603503662,
+            "error": 0.3172603964963372,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": true
+          },
+          {
+            "metric": "模态 6 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 0,
+            "measured": 0,
+            "error": 0,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": true
+          },
+          {
+            "metric": "模态 7 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -30,
+            "measured": -30.00000000632239,
+            "error": -6.3223914992249775e-09,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": true
+          },
+          {
+            "metric": "模态 7 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 0,
+            "measured": 0,
+            "error": 0,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": true
+          },
+          {
+            "metric": "模态 8 实部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": -645,
+            "measured": -654.5625693791446,
+            "error": -9.562569379144634,
+            "tolerance_abs": 0.5,
+            "unit": "s⁻¹",
+            "pass": false
+          },
+          {
+            "metric": "模态 8 虚部",
+            "source": {
+              "pdf_page": 7,
+              "location": "Table II",
+              "readout": "原图或正文与独立计算对照"
+            },
+            "reference": 0,
+            "measured": 0,
+            "error": 0,
+            "tolerance_abs": 0.5,
+            "unit": "rad/s",
+            "pass": true
+          }
+        ],
+        "fit_residual": 2.776297855191035e-07
+      }
+    }
+  }
+}

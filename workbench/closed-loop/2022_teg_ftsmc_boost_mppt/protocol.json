@@ -1,0 +1,428 @@
+{
+  "id": "2022_teg_ftsmc_boost_mppt",
+  "doi": "10.1109/TIE.2022.3152007",
+  "source": "https://opus.lib.uts.edu.au/handle/10453/155653",
+  "registered_targets": [
+    {
+      "metric": "FTSMC 的样机最大功率",
+      "source": {
+        "pdf_page": 7,
+        "location": "Fig. 8"
+      },
+      "source_value": 14.11,
+      "unit": "W",
+      "tolerance_abs": null
+    },
+    {
+      "metric": "80°C 模型按印刷式达到理论最大功率电流",
+      "source": {
+        "pdf_page": 7,
+        "location": "报道的内阻关系与式 (30) 的稳态预测",
+        "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+      },
+      "source_value": 1.555555555555555,
+      "unit": "A",
+      "tolerance_abs": 0.05
+    }
+  ],
+  "verification_kind": "method_counterexample",
+  "proof_protocol": "teg_mpp_surface",
+  "certificate": {
+    "proof_protocol": "teg_mpp_surface",
+    "array_emf_V": "84/5",
+    "array_resistance_ohm": "27/5",
+    "beta": 8,
+    "p": 5,
+    "q": 3,
+    "mpp_current_A_exact": "14/9",
+    "maximum_power_W_exact": "196/15",
+    "surface_zero_polynomial_at_mpp_exact": "-459165024/3125",
+    "mpp_on_printed_surface": false,
+    "surface_zero_current_A": 0.9448115918217016,
+    "surface_zero_current_interval_exact": [
+      "2569966038055019362137701/2720083094132915643088896",
+      "5139932076110038724275409/5440166188265831286177792"
+    ],
+    "maximum_power_W": 13.066666666666666,
+    "surface_zero_power_W": 11.052422444785035,
+    "minimum_proved_power_deficit_W": 2.0142442218816314
+  },
+  "cases": [
+    {
+      "case": "ideal-mpp-39ohm",
+      "dt_s": 1e-07,
+      "independent_half_step_s": 5e-08,
+      "coarse": {
+        "workpoint_valid": true,
+        "measurement_window_s": [
+          0.01,
+          0.012
+        ],
+        "current_A": 1.5555555555556198,
+        "mean_input_power_W": 13.066666666666553,
+        "maximum_available_W": 13.066666666666666,
+        "port_voltage_V": 8.399999999999785,
+        "spatial_surface_at_measured_current": -6.596034808326317,
+        "mean_printed_surface": -6.596034808325836,
+        "mode": "ideal-mpp",
+        "ideal_expected_current_A": 1.5555555555555556,
+        "ideal_interior_duty": 0.6278957962323769,
+        "original_registered_comparison": {
+          "metric": "80°C 模型按印刷式达到理论最大功率电流",
+          "source": {
+            "pdf_page": 7,
+            "location": "报道的内阻关系与式 (30) 的稳态预测",
+            "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+          },
+          "reference": 1.555555555555555,
+          "measured": 1.5555555555556198,
+          "error": 6.483702463810914e-14,
+          "tolerance_abs": 0.05,
+          "unit": "A",
+          "pass": true
+        },
+        "comparisons": []
+      },
+      "half_step": {
+        "workpoint_valid": true,
+        "measurement_window_s": [
+          0.01,
+          0.012
+        ],
+        "current_A": 1.5555555555556198,
+        "mean_input_power_W": 13.066666666666553,
+        "maximum_available_W": 13.066666666666666,
+        "port_voltage_V": 8.399999999999785,
+        "spatial_surface_at_measured_current": -6.596034808326317,
+        "mean_printed_surface": -6.596034808325836,
+        "mode": "ideal-mpp",
+        "ideal_expected_current_A": 1.5555555555555556,
+        "ideal_interior_duty": 0.6278957962323769,
+        "original_registered_comparison": {
+          "metric": "80°C 模型按印刷式达到理论最大功率电流",
+          "source": {
+            "pdf_page": 7,
+            "location": "报道的内阻关系与式 (30) 的稳态预测",
+            "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+          },
+          "reference": 1.555555555555555,
+          "measured": 1.5555555555556198,
+          "error": 6.483702463810914e-14,
+          "tolerance_abs": 0.05,
+          "unit": "A",
+          "pass": true
+        },
+        "comparisons": []
+      }
+    },
+    {
+      "case": "ideal-spatial-39ohm",
+      "dt_s": 1e-07,
+      "independent_half_step_s": 5e-08,
+      "coarse": {
+        "workpoint_valid": true,
+        "measurement_window_s": [
+          0.01,
+          0.012
+        ],
+        "current_A": 0.9448115918216907,
+        "mean_input_power_W": 11.052422444784856,
+        "maximum_available_W": 13.066666666666666,
+        "port_voltage_V": 11.698017404163375,
+        "spatial_surface_at_measured_current": 1.1546319456101628e-13,
+        "mean_printed_surface": 4.440892098500626e-15,
+        "mode": "ideal-spatial",
+        "ideal_expected_current_A": 0.9448115918217014,
+        "ideal_interior_duty": 0.4365553992487304,
+        "original_registered_comparison": {
+          "metric": "80°C 模型按印刷式达到理论最大功率电流",
+          "source": {
+            "pdf_page": 7,
+            "location": "报道的内阻关系与式 (30) 的稳态预测",
+            "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+          },
+          "reference": 1.555555555555555,
+          "measured": 0.9448115918216907,
+          "error": -0.6107439637338642,
+          "tolerance_abs": 0.05,
+          "unit": "A",
+          "pass": false
+        },
+        "comparisons": []
+      },
+      "half_step": {
+        "workpoint_valid": true,
+        "measurement_window_s": [
+          0.01,
+          0.012
+        ],
+        "current_A": 0.9448115918216908,
+        "mean_input_power_W": 11.052422444784856,
+        "maximum_available_W": 13.066666666666666,
+        "port_voltage_V": 11.698017404163375,
+        "spatial_surface_at_measured_current": 1.1368683772161603e-13,
+        "mean_printed_surface": 3.552713678800501e-15,
+        "mode": "ideal-spatial",
+        "ideal_expected_current_A": 0.9448115918217014,
+        "ideal_interior_duty": 0.4365553992487304,
+        "original_registered_comparison": {
+          "metric": "80°C 模型按印刷式达到理论最大功率电流",
+          "source": {
+            "pdf_page": 7,
+            "location": "报道的内阻关系与式 (30) 的稳态预测",
+            "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+          },
+          "reference": 1.555555555555555,
+          "measured": 0.9448115918216908,
+          "error": -0.6107439637338641,
+          "tolerance_abs": 0.05,
+          "unit": "A",
+          "pass": false
+        },
+        "comparisons": []
+      }
+    },
+    {
+      "case": "ideal-sweep-39ohm",
+      "dt_s": 1e-07,
+      "independent_half_step_s": 5e-08,
+      "coarse": {
+        "workpoint_valid": true,
+        "measurement_window_s": [
+          0.01,
+          0.012
+        ],
+        "current_A": 2.6999873263599516,
+        "mean_input_power_W": 5.9941576827625935,
+        "maximum_available_W": 13.066666666666666,
+        "port_voltage_V": 2.2200684376558444,
+        "spatial_surface_at_measured_current": -18.955897933013105,
+        "mean_printed_surface": -18.95589697800925,
+        "mode": "ideal-sweep",
+        "ideal_expected_current_A": 2.7,
+        "ideal_interior_duty": 0.854801567571555,
+        "original_registered_comparison": {
+          "metric": "80°C 模型按印刷式达到理论最大功率电流",
+          "source": {
+            "pdf_page": 7,
+            "location": "报道的内阻关系与式 (30) 的稳态预测",
+            "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+          },
+          "reference": 1.555555555555555,
+          "measured": 2.6999873263599516,
+          "error": 1.1444317708043967,
+          "tolerance_abs": 0.05,
+          "unit": "A",
+          "pass": false
+        },
+        "comparisons": []
+      },
+      "half_step": {
+        "workpoint_valid": true,
+        "measurement_window_s": [
+          0.01,
+          0.012
+        ],
+        "current_A": 2.6999873655372224,
+        "mean_input_power_W": 5.994157197348052,
+        "maximum_available_W": 13.066666666666666,
+        "port_voltage_V": 2.2200682260986366,
+        "spatial_surface_at_measured_current": -18.955898356127626,
+        "mean_printed_surface": -18.955897402391816,
+        "mode": "ideal-sweep",
+        "ideal_expected_current_A": 2.7,
+        "ideal_interior_duty": 0.8548015671786079,
+        "original_registered_comparison": {
+          "metric": "80°C 模型按印刷式达到理论最大功率电流",
+          "source": {
+            "pdf_page": 7,
+            "location": "报道的内阻关系与式 (30) 的稳态预测",
+            "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+          },
+          "reference": 1.555555555555555,
+          "measured": 2.6999873655372224,
+          "error": 1.1444318099816675,
+          "tolerance_abs": 0.05,
+          "unit": "A",
+          "pass": false
+        },
+        "comparisons": []
+      }
+    },
+    {
+      "case": "pwm-spatial-12ohm",
+      "dt_s": 1e-07,
+      "independent_half_step_s": 5e-08,
+      "coarse": {
+        "workpoint_valid": true,
+        "measurement_window_s": [
+          0.027999999999999997,
+          0.036
+        ],
+        "current_A": 0.9655468299137342,
+        "mean_input_power_W": 11.18669862497481,
+        "maximum_available_W": 13.066666666666666,
+        "port_voltage_V": 11.586189687842955,
+        "spatial_surface_at_measured_current": -0.2239405713939533,
+        "mean_printed_surface": -0.22365746668356887,
+        "mode": "pwm-spatial",
+        "ideal_expected_current_A": 0.9448115918217014,
+        "ideal_interior_duty": null,
+        "original_registered_comparison": {
+          "metric": "80°C 模型按印刷式达到理论最大功率电流",
+          "source": {
+            "pdf_page": 7,
+            "location": "报道的内阻关系与式 (30) 的稳态预测",
+            "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+          },
+          "reference": 1.555555555555555,
+          "measured": 0.9655468299137342,
+          "error": -0.5900087256418207,
+          "tolerance_abs": 0.05,
+          "unit": "A",
+          "pass": false
+        },
+        "comparisons": []
+      },
+      "half_step": {
+        "workpoint_valid": true,
+        "measurement_window_s": [
+          0.027999999999999997,
+          0.036
+        ],
+        "current_A": 0.9655461718502127,
+        "mean_input_power_W": 11.186659580292812,
+        "maximum_available_W": 13.066666666666666,
+        "port_voltage_V": 11.58619416031675,
+        "spatial_surface_at_measured_current": -0.2239334643079225,
+        "mean_printed_surface": -0.22364802378952492,
+        "mode": "pwm-spatial",
+        "ideal_expected_current_A": 0.9448115918217014,
+        "ideal_interior_duty": null,
+        "original_registered_comparison": {
+          "metric": "80°C 模型按印刷式达到理论最大功率电流",
+          "source": {
+            "pdf_page": 7,
+            "location": "报道的内阻关系与式 (30) 的稳态预测",
+            "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+          },
+          "reference": 1.555555555555555,
+          "measured": 0.9655461718502127,
+          "error": -0.5900093837053422,
+          "tolerance_abs": 0.05,
+          "unit": "A",
+          "pass": false
+        },
+        "comparisons": []
+      }
+    },
+    {
+      "case": "pwm-spatial-39ohm",
+      "dt_s": 1e-07,
+      "independent_half_step_s": 5e-08,
+      "coarse": {
+        "workpoint_valid": true,
+        "measurement_window_s": [
+          0.027999999999999997,
+          0.036
+        ],
+        "current_A": 0.7900896609704285,
+        "mean_input_power_W": 4.754203716052415,
+        "maximum_available_W": 13.066666666666666,
+        "port_voltage_V": 12.537017234861935,
+        "spatial_surface_at_measured_current": 1.6709968531937474,
+        "mean_printed_surface": 1.6774317716420848,
+        "mode": "pwm-spatial",
+        "ideal_expected_current_A": 0.9448115918217014,
+        "ideal_interior_duty": null,
+        "original_registered_comparison": {
+          "metric": "80°C 模型按印刷式达到理论最大功率电流",
+          "source": {
+            "pdf_page": 7,
+            "location": "报道的内阻关系与式 (30) 的稳态预测",
+            "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+          },
+          "reference": 1.555555555555555,
+          "measured": 0.7900896609704285,
+          "error": -0.7654658945851264,
+          "tolerance_abs": 0.05,
+          "unit": "A",
+          "pass": false
+        },
+        "comparisons": []
+      },
+      "half_step": {
+        "workpoint_valid": true,
+        "measurement_window_s": [
+          0.027999999999999997,
+          0.036
+        ],
+        "current_A": 0.7900821685630266,
+        "mean_input_power_W": 4.753911931791741,
+        "maximum_available_W": 13.066666666666666,
+        "port_voltage_V": 12.53711259557719,
+        "spatial_surface_at_measured_current": 1.6710777711936888,
+        "mean_printed_surface": 1.677624815686189,
+        "mode": "pwm-spatial",
+        "ideal_expected_current_A": 0.9448115918217014,
+        "ideal_interior_duty": null,
+        "original_registered_comparison": {
+          "metric": "80°C 模型按印刷式达到理论最大功率电流",
+          "source": {
+            "pdf_page": 7,
+            "location": "报道的内阻关系与式 (30) 的稳态预测",
+            "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+          },
+          "reference": 1.555555555555555,
+          "measured": 0.7900821685630266,
+          "error": -0.7654733869925283,
+          "tolerance_abs": 0.05,
+          "unit": "A",
+          "pass": false
+        },
+        "comparisons": []
+      }
+    }
+  ],
+  "sampling": "For the PWM sensitivity the implementation uses 2 ms carrier-period averages of source current and voltage with the printed reaching law. Original acquisition timing and implemented FTSMC gains are unknown. The PI surface servos and electronic input-current sweep are independent physical operating-point witnesses.",
+  "source_electrical_values": {
+    "TEGs": [
+      3,
+      3
+    ],
+    "element_R_ohm": 5.4,
+    "temperatures_C": [
+      60,
+      80,
+      100
+    ],
+    "single_TEG_matched_V": [
+      2.1,
+      2.8,
+      3.4
+    ],
+    "initial_measured_TEG_array_V": [
+      5.2,
+      7.3,
+      9.7
+    ],
+    "initial_measured_TEG_array_A": [
+      0.85,
+      1.1,
+      1.29
+    ],
+    "boost_L_H": 2.2e-07,
+    "boost_C_F": 4.7e-07,
+    "simulation_PWM_s": 0.002,
+    "SMC_epsilon": 0.0628,
+    "SMC_k": 0.0388,
+    "output_R_ohm": [
+      12,
+      15,
+      39
+    ],
+    "paper_peak_W": 14.11,
+    "paper_FTSMC_capture_s": 0.08,
+    "paper_efficiency_pct": 99.91
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "conditions": "Tables I and II; Figs. 2, 4, 5, 8, 9, 11. Two 1400 V averaged converter bridges, three-phase electrical branches, 1.25 MW wind converter, 560 V PCC phase peak, 50 Hz, L1=L2=0.1 mH, Lgrid=0.4 mH and Rgrid=0.01 Ω. Measured phase currents, PLL, current PI, swing and reactive-power loops. The source treats the DC supplies as stiff.",
+  "sensor": "Both BESS AC port voltage and current have separate first-order stationary-frame measurement filters. A fixed 150 µs actuator delay, filter cutoffs 50/100/200/1000 Hz and Rs=0.1 Ω are declared independent implementations. The frequency injection bench omits the physical grid impedance during the scan, preserving the same 560 V / 1.25 MW operating point.",
+  "measurement": "Fit positive and mirror-sequence phasors and the fundamental from the measured three-phase port data between 0.42 and 0.92 s. For stability, subtract matched unforced from perturbed twin circuits; measure RMS growth over 0.34–0.76 s. The detected finite-time incremental mode is not a global stability proof.",
+  "original_comparisons": [
+    {
+      "source": "Fig. 4, left impedance-magnitude intersection",
+      "value": 85,
+      "tolerance_Hz": 2
+    },
+    {
+      "source": "Fig. 8, no BESS",
+      "growing": true
+    },
+    {
+      "source": "Fig. 8, Dd=40",
+      "growing": false
+    }
+  ],
+  "event_times": "Fig. 8 has 1.1 MW on the plotted starting plateau and refers to 1.2 MW in the discussion; the main Fig. 8 implementation uses plotted 1.1 MW. Fig. 9 adds 0.14 MW at 0.1 s. Fig. 11 imposes 5% voltage sag at 0.1 s, restores at 0.4 s and changes frequency at 0.7 s to 49.5 Hz. Event timing was read from axes; actual wind id reference is fixed between steps."
+}

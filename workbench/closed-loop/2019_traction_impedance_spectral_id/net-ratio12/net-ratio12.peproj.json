@@ -1,0 +1,385 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "Three-section traction network · net-ratio12",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 65,
+      "y": 340,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "GRID",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 100,
+      "y": 305,
+      "rotate": 90,
+      "params": {
+        "amp": 38890.87296526012,
+        "f": 50,
+        "phase": 90
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "HARM",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 190,
+      "y": 305,
+      "rotate": 90,
+      "params": {
+        "amp": 0,
+        "f": 110,
+        "phase": 90
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "L1",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 280,
+      "y": 215,
+      "rotate": 0,
+      "params": {
+        "l": 0.001,
+        "r": 0.01,
+        "i0": 115.63078778169019
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "C1",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 318,
+      "y": 330,
+      "rotate": 90,
+      "params": {
+        "c": 0.00003,
+        "esr": 0,
+        "v0": 39692.34807943146
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "L2",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 440,
+      "y": 215,
+      "rotate": 0,
+      "params": {
+        "l": 0.002,
+        "r": 0.01,
+        "i0": 15.800230086414258
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "C2",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 478,
+      "y": 330,
+      "rotate": 90,
+      "params": {
+        "c": 0.00002,
+        "esr": 0,
+        "v0": 39835.57289456564
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "L3",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 600,
+      "y": 215,
+      "rotate": 0,
+      "params": {
+        "l": 0.003,
+        "r": 0.01,
+        "i0": -30.467248509368655
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "C3",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 638,
+      "y": 330,
+      "rotate": 90,
+      "params": {
+        "c": 0.00001,
+        "esr": 0,
+        "v0": 38510.438386155896
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "PROBE",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 710,
+      "y": 215,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "T",
+      "kind": "idealTx",
+      "model": "idealTx@1.0.0",
+      "x": 830,
+      "y": 225,
+      "rotate": 0,
+      "params": {
+        "ratio": 12
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "REF",
+      "kind": "localReference",
+      "model": "localReference@1.0.0",
+      "x": 830,
+      "y": 410,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "GATE",
+      "kind": "switch",
+      "model": "switch@1.0.0",
+      "x": 1000,
+      "y": 230,
+      "rotate": 0,
+      "params": {
+        "ron": 0.001,
+        "roff": 1000000000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "SNUB",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 1000,
+      "y": 345,
+      "rotate": 90,
+      "params": {
+        "r": 5000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LOAD",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 1150,
+      "y": 290,
+      "rotate": 90,
+      "params": {
+        "r": 5
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CS",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 915,
+      "y": 415,
+      "rotate": 90,
+      "params": {
+        "c": 1e-8,
+        "esr": 0,
+        "v0": 3209.2031988463245
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "DRIVE",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 990,
+      "y": 100,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00001,
+        "nin": 0,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=floor(t/Ts+.01);state[1]=state[0]-10000*floor(state[0]/10000);out[0]=(state[1]<50)?1:0;"
+    },
+    {
+      "id": "DUTY",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1190,
+      "y": 110,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": ""
+    }
+  ],
+  "wires": [
+    {
+      "a": "DRIVE.y0",
+      "b": "GATE.g",
+      "via": []
+    },
+    {
+      "a": "DRIVE.y0",
+      "b": "DUTY.u",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "GRID.n",
+      "via": []
+    },
+    {
+      "a": "GRID.n",
+      "b": "C1.n",
+      "via": []
+    },
+    {
+      "a": "C1.n",
+      "b": "C2.n",
+      "via": []
+    },
+    {
+      "a": "C2.n",
+      "b": "C3.n",
+      "via": []
+    },
+    {
+      "a": "C3.n",
+      "b": "T.n1",
+      "via": []
+    },
+    {
+      "a": "GRID.p",
+      "b": "HARM.n",
+      "via": []
+    },
+    {
+      "a": "HARM.p",
+      "b": "L1.p",
+      "via": []
+    },
+    {
+      "a": "L1.n",
+      "b": "C1.p",
+      "via": []
+    },
+    {
+      "a": "L1.n",
+      "b": "L2.p",
+      "via": []
+    },
+    {
+      "a": "L2.n",
+      "b": "C2.p",
+      "via": []
+    },
+    {
+      "a": "L2.n",
+      "b": "L3.p",
+      "via": []
+    },
+    {
+      "a": "L3.n",
+      "b": "PROBE.p",
+      "via": []
+    },
+    {
+      "a": "L3.n",
+      "b": "C3.p",
+      "via": []
+    },
+    {
+      "a": "PROBE.n",
+      "b": "T.p1",
+      "via": []
+    },
+    {
+      "a": "T.p2",
+      "b": "GATE.p",
+      "via": []
+    },
+    {
+      "a": "GATE.p",
+      "b": "SNUB.p",
+      "via": []
+    },
+    {
+      "a": "SNUB.p",
+      "b": "CS.p",
+      "via": []
+    },
+    {
+      "a": "T.n2",
+      "b": "REF.g",
+      "via": []
+    },
+    {
+      "a": "REF.g",
+      "b": "CS.n",
+      "via": []
+    },
+    {
+      "a": "CS.n",
+      "b": "LOAD.n",
+      "via": []
+    },
+    {
+      "a": "GATE.n",
+      "b": "LOAD.p",
+      "via": []
+    },
+    {
+      "a": "GATE.n",
+      "b": "SNUB.n",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 0.00001,
+    "stop": 1,
+    "stride": 1,
+    "method": "trap",
+    "align": false
+  },
+  "paper": null
+}

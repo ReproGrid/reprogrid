@@ -90,6 +90,14 @@ Two voltage-sensing controlled source ports implement the elliptic droop law wit
 
 [Paper](https://doi.org/10.1109/tpel.2019.2893686) · [Results and limitations](2019_nonlinear_dc_droop_load_sharing/README.md) · [Editable circuit and results](2019_nonlinear_dc_droop_load_sharing/native-projects.zip)
 
+## 2019 traction impedance spectral id
+
+A physical switch and 5-ohm load excite the three-section line. The 10 Hz, 0.5% gate has its envelope zero at 2000 Hz. The measured current valley also reaches 2000 Hz on both grids with a 16:1 ratio. A 1770 V four-quadrant rectifier with SOGI–PLL and cascaded feedback receives separate phase probes at all 150 frequencies. Independent 54/46 Hz injections predict an unseen mixed-sideband voltage with about 0.00019% relative error.
+
+三段牵引网络由实接开关及 5 Ω 激励。原 10 Hz、0.5% 门控包络零点为 2000 Hz；16:1 变比下实际电流谷值在两步长均为 2000 Hz。实接 1770 V 四象限列车、SOGI–PLL 及电压电流双环，在 1–150 Hz 逐频进行两相位注入。54/46 Hz 使用两独立边带时，混合波形的电压预测相对误差约 0.00019%。
+
+[Paper](https://doi.org/10.1109/tpel.2018.2836660) · [Results and limitations](2019_traction_impedance_spectral_id/README.md) · [Editable circuit and results](2019_traction_impedance_spectral_id/native-projects.zip)
+
 ## 2020 dc cpl hosm decoupling
 
 Three 20 kHz boost stages, independent inductors and capacitors, two higher-order sliding-mode observers per unit and the Fig. 2 energy controller run together. At 1,000 and 950 W, the switched model gave 600.75/399.64 W and 438.11/219.52/292.62 W. All five plateau readings met ±2 W at both steps and in the averaged model.
@@ -146,6 +154,14 @@ An averaged three-phase bridge, DC-link capacitor, filter and weak grid close th
 
 [Paper](https://doi.org/10.1109/tpwrs.2020.2996014) · [Results and limitations](2021_converter_admittance_nyquist/README.md) · [Editable circuit and results](2021_converter_admittance_nyquist/native-projects.zip)
 
+## 2021 dc power voltage derivative droop
+
+Two complete Table II real modes matched on both grids: S7 = −30.0000 and S8 = −645.4222 per second, compared with −30 and −645, each ±0.5. All sixteen real and imaginary components are retained in the receipt. The printed slow-mode pair was not recovered. The four-source Fig. 8 power network operates at its calculated pre-event 400 V PCC with 42 kW of load; this project verifies initialization only.
+
+表 II 的两个完整实根在两个步长下均通过：S7 为 −30.0000、S8 为 −645.4222 每秒，原值为 −30、−645，原容差均为 ±0.5。回执保留八个模态的全部十六个分量。原表的慢模态对未重得。四机功率电路在论文初始三处共 42 kW 负荷下建立了 400 V PCC 工作点，四机只计入初始化核验。
+
+[Paper](https://doi.org/10.1109/TSG.2021.3060074) · [Results and limitations](2021_dc_power_voltage_derivative_droop/README.md) · [Editable circuit and results](2021_dc_power_voltage_derivative_droop/native-projects.zip)
+
 ## 2021 dq admittance event era
 
 An averaged three-phase bridge, DC-link capacitor, filter and weak grid close the voltage loops, dq current PIs and PLL. The 0.5% DC voltage reference step at 1 s excites a growing 5.230 Hz mode within the registered 5.0 ± 0.35 Hz tolerance. The original test grid also receives separate 0.001 pu d/q voltage steps. Four measured current responses at 2.5 kHz drive a tenth-order ERA fit.
@@ -177,6 +193,14 @@ An averaged three-phase bridge injects current through physical filter and grid 
 三相平均桥通过滤波电感与两条可切换的电网支路相连。2 s 跌落后，控制器从 PCC 电压测出负序并闭环调节电流。Case B 在 500 Hz 电流环下得到 0.14988 pu，半步长为 0.14978 pu，原图为 0.150 ± 0.006 pu。250 和 1000 Hz 两档也在原容差内。
 
 [Paper](https://doi.org/10.1109/tste.2022.3163074) · [Results and limitations](2022_optimal_inverter_voltage_unbalance_attenuation/README.md) · [Editable circuit and results](2022_optimal_inverter_voltage_unbalance_attenuation/native-projects.zip)
+
+## 2022 teg ftsmc boost mppt
+
+For the allowable choice p=5, q=3 and any finite positive β, the printed spatial-derivative surface in Eq. (26) is nonzero at the maximum of the paper’s own linear TEG power curve. A rational certificate proves this without numerical integration. At 80 °C and β=8, ideal regulation of the printed surface gives 0.94481 A and 11.05242 W, while the source maximum is 1.55556 A and 13.06667 W. Two independent operating-point circuits and a continuous power sweep corroborate the separation.
+
+在允许的 p=5、q=3 和任意有限正 β 下，式 (26) 印刷的电流导数滑模面在论文自身线性热电源的最大功率点取非零值。有理数证书直接证明这一点。在 80 °C、独立选取 β=8 时，理想调节至该滑模面给出 0.94481 A、11.05242 W，真最大功率点为 1.55556 A、13.06667 W。两个独立工作点和连续功率扫描对这一分离给出电路验证。
+
+[Paper](https://doi.org/10.1109/TIE.2022.3152007) · [Results and limitations](2022_teg_ftsmc_boost_mppt/README.md) · [Editable circuit and results](2022_teg_ftsmc_boost_mppt/native-projects.zip)
 
 ## 2022 topology invariant dc sector
 
@@ -225,6 +249,22 @@ Example 2 closes the original LCL, average bridge, PQ loops, current loop and PL
 例 2 的三相 LCL、平均桥、P/Q 外环、电流环和 PLL 完成原图 17 的三次电抗切换，0.20、0.25 pu 两档均衰减。将原图事件前 1.0135 pu 读作滤波端电压时，两步长的小扰动临界值约为 0.292、0.293 pu，落入原登记 0.295 ± 0.005 pu。
 
 [Paper](https://doi.org/10.1109/tpwrs.2024.3380528) · [Results and limitations](2024_gain_phase_gfl_small_system/README.md) · [Editable circuit and results](2024_gain_phase_gfl_small_system/native-projects.zip)
+
+## 2024 gfm bess subsynchronous damping
+
+Thirteen positive-sequence injections into the wind converter place the lower impedance crossing at 84.26 Hz against the published 85 ± 2 Hz. At 1.25 MW without the BESS the incremental terminal-power oscillation grows (+0.72 per second). Both observations pass on both grids. At Dd=40, the third original check depends on the unpublished sensor cutoff: +6.89 per second at 100 Hz and -3.47 at 200 Hz.
+
+在风机变流器端口逐频注入正序电压，13 个频点测得低频侧幅值交点为 84.26 Hz，原文为 85 ± 2 Hz。未接储能时，1.25 MW 下的小扰动功率振荡增长率为 +0.72 s⁻¹。两项均在两个步长下通过。第三项 Dd=40 的阻尼方向取决于未公开的测量带宽，100 Hz 时为 +6.89 s⁻¹，200 Hz 时为 -3.47 s⁻¹。
+
+[Paper](https://doi.org/10.1109/tpel.2024.3354409) · [Results and limitations](2024_gfm_bess_subsynchronous_damping/README.md) · [Editable circuit and results](2024_gfm_bess_subsynchronous_damping/native-projects.zip)
+
+## 2024 ipmsm minimum current qp
+
+With two assumed pole pairs and unsaturated Table I inductances, the standstill average bridge gives 8.9932 N·m at the limiting weight, within 9.02 ± 0.08 N·m. An independent projection solver corroborates it. At three times the weight the sampled current peaks at 18.083 A. The six-switch bridge at the limiting weight gives 8.8318 N·m, or 8.8795 N·m at half step, outside tolerance.
+
+在假设两对极、采用表 I 未饱和电感时，静止平均桥在临界权重下得到 8.9932 N·m，满足 9.02 ± 0.08 N·m；独立投影求解复核。三倍权重时采样峰值 18.083 A。六开关桥在临界权重下的 8.8318 N·m、半步长 8.8795 N·m 均超差。
+
+[Paper](https://doi.org/10.1109/tie.2023.3308132) · [Results and limitations](2024_ipmsm_minimum_current_qp/README.md) · [Editable circuit and results](2024_ipmsm_minimum_current_qp/native-projects.zip)
 
 ## 2024 pmsm prescribed performance barrier motion
 

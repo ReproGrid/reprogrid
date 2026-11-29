@@ -1,0 +1,866 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "Wind/PCC/BESS · conventional-1.25MW-D120-fig11-.1R-85Hz-20us-100fc-150delay-vi",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 70,
+      "y": 60,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "VP",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 150,
+      "y": 100,
+      "rotate": 90,
+      "params": {
+        "v": 700
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "VN",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 335,
+      "y": 100,
+      "rotate": 90,
+      "params": {
+        "v": 700
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "GRID_SOURCE",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 1220,
+      "y": 110,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000019999999999999998,
+        "nin": 0,
+        "nout": 3
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=0.5+(576.3016679935989*(1-0.05*(t>=0.1&&t<0.4))*cos((314.1592653589793*t-3.141592653589793*fmax(0,t-0.7))+(-0.3304641276378106))+0)/1400;\nout[1]=0.5+(576.3016679935989*(1-0.05*(t>=0.1&&t<0.4))*cos((314.1592653589793*t-3.141592653589793*fmax(0,t-0.7))+(-2.424859230031006))+0)/1400;\nout[2]=0.5+(576.3016679935989*(1-0.05*(t>=0.1&&t<0.4))*cos((314.1592653589793*t-3.141592653589793*fmax(0,t-0.7))+(1.7639309747553846))+0)/1400;"
+    },
+    {
+      "id": "GRIDA",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 1210,
+      "y": 350,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "ZGA",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 995,
+      "y": 350,
+      "rotate": 0,
+      "params": {
+        "l": 0.0004,
+        "r": 0.01,
+        "i0": 1488.095238095238
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "PCCA",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 798,
+      "y": 315,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "IWA",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 543,
+      "y": 165,
+      "rotate": 0,
+      "params": {
+        "l": 0.0001,
+        "r": 0,
+        "i0": 1488.095238095238
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "WINDA",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 300,
+      "y": 165,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "IBA",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 570,
+      "y": 263,
+      "rotate": 0,
+      "params": {
+        "l": 0.0001,
+        "r": 0.1,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "BDA",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 310,
+      "y": 280,
+      "rotate": 0,
+      "params": {
+        "tau": 0.00015,
+        "initial": 0.9,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BESSA",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 435,
+      "y": 260,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "GRIDB",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 1210,
+      "y": 510,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "ZGB",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 995,
+      "y": 510,
+      "rotate": 0,
+      "params": {
+        "l": 0.0004,
+        "r": 0.01,
+        "i0": -744.0476190476187
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "PCCB",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 798,
+      "y": 475,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "IWB",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 543,
+      "y": 325,
+      "rotate": 0,
+      "params": {
+        "l": 0.0001,
+        "r": 0,
+        "i0": -744.0476190476187
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "WINDB",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 300,
+      "y": 325,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "IBB",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 570,
+      "y": 423,
+      "rotate": 0,
+      "params": {
+        "l": 0.0001,
+        "r": 0.1,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "BDB",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 310,
+      "y": 440,
+      "rotate": 0,
+      "params": {
+        "tau": 0.00015,
+        "initial": 0.30000000000000004,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BESSB",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 435,
+      "y": 420,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "GRIDC",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 1210,
+      "y": 670,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "ZGC",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 995,
+      "y": 670,
+      "rotate": 0,
+      "params": {
+        "l": 0.0004,
+        "r": 0.01,
+        "i0": -744.0476190476187
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "PCCC",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 798,
+      "y": 635,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "IWC",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 543,
+      "y": 485,
+      "rotate": 0,
+      "params": {
+        "l": 0.0001,
+        "r": 0,
+        "i0": -744.0476190476187
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "WINDC",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 300,
+      "y": 485,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "IBC",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 570,
+      "y": 583,
+      "rotate": 0,
+      "params": {
+        "l": 0.0001,
+        "r": 0.1,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "BDC",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 310,
+      "y": 600,
+      "rotate": 0,
+      "params": {
+        "tau": 0.00015,
+        "initial": 0.30000000000000004,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BESSC",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 435,
+      "y": 580,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "WIND_CONTROL",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 150,
+      "y": 830,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000019999999999999998,
+        "nin": 6,
+        "nout": 7
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=(2*in[0]-in[1]-in[2])/3;\nstate[1]=(in[1]-in[2])/sqrt(3);\nstate[2]=(2*in[3]-in[4]-in[5])/3;\nstate[3]=(in[4]-in[5])/sqrt(3);\nstate[4]=314.1592653589793*t+state[5];\nstate[6]=cos(state[4]);\nstate[7]=sin(state[4]);\nstate[8]=state[0]*state[6]+state[1]*state[7];\nstate[9]=-state[0]*state[7]+state[1]*state[6];\nstate[10]=state[2]*state[6]+state[3]*state[7];\nstate[11]=-state[2]*state[7]+state[3]*state[6];\nstate[12]=t<0.000001?0:state[12]+Ts*100*state[9];\nstate[5]=state[5]+Ts*(0.11*state[9]+state[12]);\nstate[13]=1488.095238095238+0*(t>=0.3)-state[10];\nstate[14]=-state[11];\nstate[15]=state[15]+Ts*2.5*state[13];\nstate[16]=state[16]+Ts*2.5*state[14];\nstate[17]=state[8]+0.12*state[13]+state[15]-0.0314*state[11];\nstate[18]=state[9]+0.12*state[14]+state[16]+0.0314*state[10];\nstate[19]=t<0.000001?560:state[17];\nstate[20]=t<0.000001?46.74989067841955:state[18];\nout[0]=clamp(0.5+(state[19]*cos(state[4]+(0))-state[20]*sin(state[4]+(0)))/1400,0,1);\nout[1]=clamp(0.5+(state[19]*cos(state[4]+(-2.0943951023931953))-state[20]*sin(state[4]+(-2.0943951023931953)))/1400,0,1);\nout[2]=clamp(0.5+(state[19]*cos(state[4]+(2.0943951023931953))-state[20]*sin(state[4]+(2.0943951023931953)))/1400,0,1);\nout[3]=1.5*(state[0]*state[2]+state[1]*state[3]);\nout[4]=state[5];\nout[5]=state[10];\nout[6]=state[11];"
+    },
+    {
+      "id": "BESS_CONTROL",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 800,
+      "y": 830,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000019999999999999998,
+        "nin": 6,
+        "nout": 6
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=(2*in[0]-in[1]-in[2])/3;\nstate[1]=(in[1]-in[2])/sqrt(3);\nstate[2]=(2*in[3]-in[4]-in[5])/3;\nstate[3]=(in[4]-in[5])/sqrt(3);\nstate[20]=t<0.000002?(448):state[20]+0.01248774347634396*(state[0]-state[20]);\nstate[21]=t<0.000002?(-224):state[21]+0.01248774347634396*(state[1]-state[21]);\nstate[22]=t<0.000002?(0):state[22]+0.01248774347634396*(state[2]-state[22]);\nstate[23]=t<0.000002?(0):state[23]+0.01248774347634396*(state[3]-state[23]);\nstate[0]=state[20];\nstate[1]=state[21];\nstate[2]=state[22];\nstate[3]=state[23];\nstate[4]=1.5*(state[0]*state[2]+state[1]*state[3]);\nstate[5]=1.5*(state[1]*state[2]-state[0]*state[3]);\nstate[6]=state[6]+1*(state[4]-state[6]);\nstate[7]=state[7]+1*(state[5]-state[7]);\nstate[8]=state[8]+Ts*(-state[6]/314.1592653589793-120*state[8])/0.01;\nstate[9]=state[9]+Ts*0*state[8];\nstate[10]=state[10]+Ts*(state[8]+state[9]);\nstate[11]=state[11]+Ts*(-state[7])/50;\nstate[12]=clamp(560+state[11],100,750);\nout[0]=clamp(0.5+state[12]*cos(314.1592653589793*t+state[10]+(0))/1400,0,1);\nout[1]=clamp(0.5+state[12]*cos(314.1592653589793*t+state[10]+(-2.0943951023931953))/1400,0,1);\nout[2]=clamp(0.5+state[12]*cos(314.1592653589793*t+state[10]+(2.0943951023931953))/1400,0,1);\nout[3]=state[6];\nout[4]=state[7];\nout[5]=state[8]+state[9];"
+    },
+    {
+      "id": "P_BESS",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 885,
+      "y": 1180,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "W"
+    },
+    {
+      "id": "W_BESS",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1025,
+      "y": 1180,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "rad/s"
+    },
+    {
+      "id": "P_WIND",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 160,
+      "y": 1110,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "W"
+    },
+    {
+      "id": "PLL_ANGLE",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 345,
+      "y": 1110,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "rad"
+    }
+  ],
+  "wires": [
+    {
+      "a": "GRID_SOURCE.y0",
+      "b": "GRIDA.g",
+      "via": []
+    },
+    {
+      "a": "WIND_CONTROL.y0",
+      "b": "WINDA.g",
+      "via": []
+    },
+    {
+      "a": "BESS_CONTROL.y0",
+      "b": "BDA.u",
+      "via": []
+    },
+    {
+      "a": "BDA.y",
+      "b": "BESSA.g",
+      "via": []
+    },
+    {
+      "a": "GRID_SOURCE.y1",
+      "b": "GRIDB.g",
+      "via": []
+    },
+    {
+      "a": "WIND_CONTROL.y1",
+      "b": "WINDB.g",
+      "via": []
+    },
+    {
+      "a": "BESS_CONTROL.y1",
+      "b": "BDB.u",
+      "via": []
+    },
+    {
+      "a": "BDB.y",
+      "b": "BESSB.g",
+      "via": []
+    },
+    {
+      "a": "GRID_SOURCE.y2",
+      "b": "GRIDC.g",
+      "via": []
+    },
+    {
+      "a": "WIND_CONTROL.y2",
+      "b": "WINDC.g",
+      "via": []
+    },
+    {
+      "a": "BESS_CONTROL.y2",
+      "b": "BDC.u",
+      "via": []
+    },
+    {
+      "a": "BDC.y",
+      "b": "BESSC.g",
+      "via": []
+    },
+    {
+      "a": "BESS_CONTROL.y3",
+      "b": "P_BESS.u",
+      "via": []
+    },
+    {
+      "a": "BESS_CONTROL.y5",
+      "b": "W_BESS.u",
+      "via": []
+    },
+    {
+      "a": "PCCA.y",
+      "b": "WIND_CONTROL.u0",
+      "via": []
+    },
+    {
+      "a": "IWA.y",
+      "b": "WIND_CONTROL.u3",
+      "via": []
+    },
+    {
+      "a": "PCCA.y",
+      "b": "BESS_CONTROL.u0",
+      "via": []
+    },
+    {
+      "a": "IBA.y",
+      "b": "BESS_CONTROL.u3",
+      "via": []
+    },
+    {
+      "a": "PCCB.y",
+      "b": "WIND_CONTROL.u1",
+      "via": []
+    },
+    {
+      "a": "IWB.y",
+      "b": "WIND_CONTROL.u4",
+      "via": []
+    },
+    {
+      "a": "PCCB.y",
+      "b": "BESS_CONTROL.u1",
+      "via": []
+    },
+    {
+      "a": "IBB.y",
+      "b": "BESS_CONTROL.u4",
+      "via": []
+    },
+    {
+      "a": "PCCC.y",
+      "b": "WIND_CONTROL.u2",
+      "via": []
+    },
+    {
+      "a": "IWC.y",
+      "b": "WIND_CONTROL.u5",
+      "via": []
+    },
+    {
+      "a": "PCCC.y",
+      "b": "BESS_CONTROL.u2",
+      "via": []
+    },
+    {
+      "a": "IBC.y",
+      "b": "BESS_CONTROL.u5",
+      "via": []
+    },
+    {
+      "a": "WIND_CONTROL.y3",
+      "b": "P_WIND.u",
+      "via": []
+    },
+    {
+      "a": "WIND_CONTROL.y4",
+      "b": "PLL_ANGLE.u",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "VP.n",
+      "via": []
+    },
+    {
+      "a": "VP.n",
+      "b": "VN.p",
+      "via": []
+    },
+    {
+      "a": "VN.p",
+      "b": "PCCA.n",
+      "via": []
+    },
+    {
+      "a": "PCCA.n",
+      "b": "PCCB.n",
+      "via": []
+    },
+    {
+      "a": "PCCB.n",
+      "b": "PCCC.n",
+      "via": []
+    },
+    {
+      "a": "VP.p",
+      "b": "WINDA.p",
+      "via": []
+    },
+    {
+      "a": "WINDA.p",
+      "b": "WINDB.p",
+      "via": []
+    },
+    {
+      "a": "WINDB.p",
+      "b": "WINDC.p",
+      "via": []
+    },
+    {
+      "a": "WINDB.p",
+      "b": "BESSA.p",
+      "via": []
+    },
+    {
+      "a": "BESSA.p",
+      "b": "BESSB.p",
+      "via": []
+    },
+    {
+      "a": "BESSB.p",
+      "b": "BESSC.p",
+      "via": []
+    },
+    {
+      "a": "BESSB.p",
+      "b": "GRIDA.p",
+      "via": []
+    },
+    {
+      "a": "GRIDA.p",
+      "b": "GRIDB.p",
+      "via": []
+    },
+    {
+      "a": "GRIDB.p",
+      "b": "GRIDC.p",
+      "via": []
+    },
+    {
+      "a": "VN.n",
+      "b": "WINDA.b",
+      "via": []
+    },
+    {
+      "a": "WINDA.b",
+      "b": "WINDA.n",
+      "via": []
+    },
+    {
+      "a": "WINDA.n",
+      "b": "WINDB.b",
+      "via": []
+    },
+    {
+      "a": "WINDB.b",
+      "b": "WINDB.n",
+      "via": []
+    },
+    {
+      "a": "WINDB.n",
+      "b": "WINDC.b",
+      "via": []
+    },
+    {
+      "a": "WINDC.b",
+      "b": "WINDC.n",
+      "via": []
+    },
+    {
+      "a": "WINDB.b",
+      "b": "BESSA.n",
+      "via": []
+    },
+    {
+      "a": "BESSA.n",
+      "b": "BESSA.b",
+      "via": []
+    },
+    {
+      "a": "BESSA.n",
+      "b": "BESSB.b",
+      "via": []
+    },
+    {
+      "a": "BESSB.b",
+      "b": "BESSB.n",
+      "via": []
+    },
+    {
+      "a": "BESSB.n",
+      "b": "BESSC.b",
+      "via": []
+    },
+    {
+      "a": "BESSC.b",
+      "b": "BESSC.n",
+      "via": []
+    },
+    {
+      "a": "BESSB.b",
+      "b": "GRIDA.n",
+      "via": []
+    },
+    {
+      "a": "GRIDA.n",
+      "b": "GRIDA.b",
+      "via": []
+    },
+    {
+      "a": "GRIDA.n",
+      "b": "GRIDB.b",
+      "via": []
+    },
+    {
+      "a": "GRIDB.b",
+      "b": "GRIDB.n",
+      "via": []
+    },
+    {
+      "a": "GRIDB.n",
+      "b": "GRIDC.b",
+      "via": []
+    },
+    {
+      "a": "GRIDC.b",
+      "b": "GRIDC.n",
+      "via": []
+    },
+    {
+      "a": "GRIDA.a",
+      "b": "ZGA.n",
+      "via": []
+    },
+    {
+      "a": "ZGA.p",
+      "b": "PCCA.p",
+      "via": []
+    },
+    {
+      "a": "PCCA.p",
+      "b": "IBA.n",
+      "via": []
+    },
+    {
+      "a": "IBA.n",
+      "b": "IWA.n",
+      "via": []
+    },
+    {
+      "a": "IWA.p",
+      "b": "WINDA.a",
+      "via": []
+    },
+    {
+      "a": "IBA.p",
+      "b": "BESSA.a",
+      "via": []
+    },
+    {
+      "a": "GRIDB.a",
+      "b": "ZGB.n",
+      "via": []
+    },
+    {
+      "a": "ZGB.p",
+      "b": "PCCB.p",
+      "via": []
+    },
+    {
+      "a": "PCCB.p",
+      "b": "IBB.n",
+      "via": []
+    },
+    {
+      "a": "IBB.n",
+      "b": "IWB.n",
+      "via": []
+    },
+    {
+      "a": "IWB.p",
+      "b": "WINDB.a",
+      "via": []
+    },
+    {
+      "a": "IBB.p",
+      "b": "BESSB.a",
+      "via": []
+    },
+    {
+      "a": "GRIDC.a",
+      "b": "ZGC.n",
+      "via": []
+    },
+    {
+      "a": "ZGC.p",
+      "b": "PCCC.p",
+      "via": []
+    },
+    {
+      "a": "PCCC.p",
+      "b": "IBC.n",
+      "via": []
+    },
+    {
+      "a": "IBC.n",
+      "b": "IWC.n",
+      "via": []
+    },
+    {
+      "a": "IWC.p",
+      "b": "WINDC.a",
+      "via": []
+    },
+    {
+      "a": "IBC.p",
+      "b": "BESSC.a",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 0.0000049999999999999996,
+    "stop": 1.5999999999999999,
+    "stride": 20,
+    "method": "trap",
+    "align": false
+  },
+  "paper": null
+}

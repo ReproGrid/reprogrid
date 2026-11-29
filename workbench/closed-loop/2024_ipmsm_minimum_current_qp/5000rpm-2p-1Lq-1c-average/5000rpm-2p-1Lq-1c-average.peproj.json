@@ -1,0 +1,1186 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "One-step minimum-current QP · 5000 rpm · average bridge",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 55,
+      "y": 55,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DC",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 80,
+      "y": 205,
+      "rotate": 90,
+      "params": {
+        "v": 400
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Ha",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 290,
+      "y": 200,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Ia",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 560,
+      "y": 200,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "Hb",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 290,
+      "y": 345,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Ib",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 560,
+      "y": 345,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "Hc",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 290,
+      "y": 490,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Ic",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 560,
+      "y": 490,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "M",
+      "kind": "synchronousMotor",
+      "model": "synchronousMotor@1.0.0",
+      "x": 850,
+      "y": 365,
+      "rotate": 0,
+      "params": {
+        "rs": 0.198,
+        "ld": 0.0036,
+        "lq": 0.015,
+        "flux": 0.085,
+        "we": 1047.1975511965977,
+        "angle": 0,
+        "shaftMode": 1,
+        "pairs": 2,
+        "j": 0.001,
+        "b": 0,
+        "w0": 523.5987755982989
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DYNO",
+      "kind": "speedSource",
+      "model": "speedSource@1.0.0",
+      "x": 1060,
+      "y": 365,
+      "rotate": 0,
+      "params": {
+        "value": 523.5987755982989
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "FRAME",
+      "kind": "mechRef",
+      "model": "mechRef@1.0.0",
+      "x": 1260,
+      "y": 365,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "HOLDD",
+      "kind": "delay",
+      "model": "delay@1.0.0",
+      "x": 790,
+      "y": 650,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00008333333333333333,
+        "initial": 0,
+        "init": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "HOLDQ",
+      "kind": "delay",
+      "model": "delay@1.0.0",
+      "x": 790,
+      "y": 745,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00008333333333333333,
+        "initial": 0,
+        "init": 89.01179185171081
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "PRED",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 565,
+      "y": 755,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00008333333333333333,
+        "nin": 6,
+        "nout": 7
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=(2*in[0]-in[1]-in[2])/3;\nstate[1]=(in[1]-in[2])/sqrt(3);\nstate[2]=cos(in[3]);\nstate[3]=sin(in[3]);\nstate[4]=state[0]*state[2]+state[1]*state[3];\nstate[5]=-state[0]*state[3]+state[1]*state[2];\nout[0]=state[4]+0.023148148148148147*(in[4]-0.198*state[4]+15.707963267948966*state[5]);\nout[1]=state[5]+0.005555555555555556*(in[5]-0.198*state[5]-1047.1975511965977*(0.085+0.0036*state[4]));\nout[2]=in[3]+0.08726646259971647;\nout[3]=(t<.001)?0:((t<.009)?9.02:((t<.017)?(-9.02):((t<.025)?9.02:0)));\nout[4]=state[4];\nout[5]=state[5];\nout[6]=sqrt(state[4]*state[4]+state[5]*state[5]);"
+    },
+    {
+      "id": "INTERIOR",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 920,
+      "y": 600,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00008333333333333333,
+        "nin": 4,
+        "nout": 3
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[24]=cos(in[2]);\nstate[25]=sin(in[2]);\nstate[26]=in[0]+(0.023148148148148147)*(-0.198*in[0]+(15.707963267948966)*in[1]);\nstate[27]=in[1]+(0.005555555555555556)*(-0.198*in[1]-(1047.1975511965977)*(0.085+0.0036*in[0]));\nstate[28]=(-0.0342)*in[1];\nstate[29]=3*(0.085+(-0.0114)*in[0]);\nstate[30]=in[3]-state[29]*in[1]+state[28]*in[0]+state[29]*in[1];\nstate[0]=((1.7320508075688772)*state[24]+(1)*state[25])*43.2;\nstate[1]=(-(1.7320508075688772)*state[25]+(1)*state[24])*180;\nstate[2]=461.88021535170066+state[0]*state[26]+state[1]*state[27];\nstate[3]=((0)*state[24]+(1)*state[25])*43.2;\nstate[4]=(-(0)*state[25]+(1)*state[24])*180;\nstate[5]=230.94010767585033+state[3]*state[26]+state[4]*state[27];\nstate[6]=((-1.7320508075688772)*state[24]+(1)*state[25])*43.2;\nstate[7]=(-(-1.7320508075688772)*state[25]+(1)*state[24])*180;\nstate[8]=461.88021535170066+state[6]*state[26]+state[7]*state[27];\nstate[9]=((1.7320508075688772)*state[24]+(-1)*state[25])*43.2;\nstate[10]=(-(1.7320508075688772)*state[25]+(-1)*state[24])*180;\nstate[11]=461.88021535170066+state[9]*state[26]+state[10]*state[27];\nstate[12]=((0)*state[24]+(-1)*state[25])*43.2;\nstate[13]=(-(0)*state[25]+(-1)*state[24])*180;\nstate[14]=230.94010767585033+state[12]*state[26]+state[13]*state[27];\nstate[15]=((-1.7320508075688772)*state[24]+(-1)*state[25])*43.2;\nstate[16]=(-(-1.7320508075688772)*state[25]+(-1)*state[24])*180;\nstate[17]=461.88021535170066+state[15]*state[26]+state[16]*state[27];\nstate[18]=in[0];\nstate[19]=in[1];\nstate[20]=18*sqrt(in[0]*in[0]+in[1]*in[1]);\nstate[21]=1;\nstate[22]=0;\nstate[23]=1.8;\nstate[31]=state[28]*state[28]+state[29]*state[29];\nstate[32]=(state[31]>1e-15)?clamp(state[30]/state[31],-22.583125849204553,22.583125849204553):0;\nstate[33]=state[32]*state[28];\nstate[34]=state[32]*state[29];\nstate[35]=1;\nstate[35]=state[35] && (state[0]*state[33]+state[1]*state[34]<=state[2]+1e-8);\nstate[35]=state[35] && (state[3]*state[33]+state[4]*state[34]<=state[5]+1e-8);\nstate[35]=state[35] && (state[6]*state[33]+state[7]*state[34]<=state[8]+1e-8);\nstate[35]=state[35] && (state[9]*state[33]+state[10]*state[34]<=state[11]+1e-8);\nstate[35]=state[35] && (state[12]*state[33]+state[13]*state[34]<=state[14]+1e-8);\nstate[35]=state[35] && (state[15]*state[33]+state[16]*state[34]<=state[17]+1e-8);\nstate[35]=state[35] && (state[18]*state[33]+state[19]*state[34]<=state[20]+1e-8);\nstate[35]=state[35] && (state[21]*state[33]+state[22]*state[34]<=state[23]+1e-8);\nout[0]=state[35]?state[33]*state[33]+state[34]*state[34]+45.166251698409106*fabs(state[30]-state[28]*state[33]-state[29]*state[34]):1e28;\nout[1]=state[35]?(state[33]-state[26])*43.2:0;\nout[2]=state[35]?(state[34]-state[27])*180:0;"
+    },
+    {
+      "id": "FACE0",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 1065,
+      "y": 600,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00008333333333333333,
+        "nin": 4,
+        "nout": 3
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[24]=cos(in[2]);\nstate[25]=sin(in[2]);\nstate[26]=in[0]+(0.023148148148148147)*(-0.198*in[0]+(15.707963267948966)*in[1]);\nstate[27]=in[1]+(0.005555555555555556)*(-0.198*in[1]-(1047.1975511965977)*(0.085+0.0036*in[0]));\nstate[28]=(-0.0342)*in[1];\nstate[29]=3*(0.085+(-0.0114)*in[0]);\nstate[30]=in[3]-state[29]*in[1]+state[28]*in[0]+state[29]*in[1];\nstate[0]=((1.7320508075688772)*state[24]+(1)*state[25])*43.2;\nstate[1]=(-(1.7320508075688772)*state[25]+(1)*state[24])*180;\nstate[2]=461.88021535170066+state[0]*state[26]+state[1]*state[27];\nstate[3]=((0)*state[24]+(1)*state[25])*43.2;\nstate[4]=(-(0)*state[25]+(1)*state[24])*180;\nstate[5]=230.94010767585033+state[3]*state[26]+state[4]*state[27];\nstate[6]=((-1.7320508075688772)*state[24]+(1)*state[25])*43.2;\nstate[7]=(-(-1.7320508075688772)*state[25]+(1)*state[24])*180;\nstate[8]=461.88021535170066+state[6]*state[26]+state[7]*state[27];\nstate[9]=((1.7320508075688772)*state[24]+(-1)*state[25])*43.2;\nstate[10]=(-(1.7320508075688772)*state[25]+(-1)*state[24])*180;\nstate[11]=461.88021535170066+state[9]*state[26]+state[10]*state[27];\nstate[12]=((0)*state[24]+(-1)*state[25])*43.2;\nstate[13]=(-(0)*state[25]+(-1)*state[24])*180;\nstate[14]=230.94010767585033+state[12]*state[26]+state[13]*state[27];\nstate[15]=((-1.7320508075688772)*state[24]+(-1)*state[25])*43.2;\nstate[16]=(-(-1.7320508075688772)*state[25]+(-1)*state[24])*180;\nstate[17]=461.88021535170066+state[15]*state[26]+state[16]*state[27];\nstate[18]=in[0];\nstate[19]=in[1];\nstate[20]=18*sqrt(in[0]*in[0]+in[1]*in[1]);\nstate[21]=1;\nstate[22]=0;\nstate[23]=1.8;\nstate[31]=sqrt(state[0]*state[0]+state[1]*state[1]);\nstate[35]=state[31]>1e-12;\nstate[31]=fmax(1e-12,state[31]);\nstate[36]=state[0]/state[31];\nstate[37]=state[1]/state[31];\nstate[38]=state[2]/state[31];\nstate[39]=state[36]*state[38];\nstate[40]=state[37]*state[38];\nstate[41]=-1e20;\nstate[42]=1e20;\nstate[43]=-state[3]*state[37]+state[4]*state[36];\nstate[44]=state[5]-state[3]*state[39]-state[4]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[43]=-state[6]*state[37]+state[7]*state[36];\nstate[44]=state[8]-state[6]*state[39]-state[7]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[43]=-state[9]*state[37]+state[10]*state[36];\nstate[44]=state[11]-state[9]*state[39]-state[10]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[43]=-state[12]*state[37]+state[13]*state[36];\nstate[44]=state[14]-state[12]*state[39]-state[13]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[43]=-state[15]*state[37]+state[16]*state[36];\nstate[44]=state[17]-state[15]*state[39]-state[16]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[43]=-state[18]*state[37]+state[19]*state[36];\nstate[44]=state[20]-state[18]*state[39]-state[19]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[43]=-state[21]*state[37]+state[22]*state[36];\nstate[44]=state[23]-state[21]*state[39]-state[22]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[35]=state[35] && (state[41]<=state[42]+1e-9);\nstate[45]=-state[28]*state[37]+state[29]*state[36];\nstate[46]=state[30]-state[28]*state[39]-state[29]*state[40];\nstate[47]=22.583125849204553*fabs(state[45]);\nstate[48]=(fabs(state[45])>1e-10)?clamp(state[46]/state[45],-state[47],state[47]):0;\nstate[48]=clamp(state[48],fmin(state[41],state[42]),state[42]);\nstate[33]=state[39]-state[37]*state[48];\nstate[34]=state[40]+state[36]*state[48];\nout[0]=state[35]?state[33]*state[33]+state[34]*state[34]+45.166251698409106*fabs(state[30]-state[28]*state[33]-state[29]*state[34]):1e28;\nout[1]=state[35]?(state[33]-state[26])*43.2:0;\nout[2]=state[35]?(state[34]-state[27])*180:0;"
+    },
+    {
+      "id": "FACE1",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 1210,
+      "y": 600,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00008333333333333333,
+        "nin": 4,
+        "nout": 3
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[24]=cos(in[2]);\nstate[25]=sin(in[2]);\nstate[26]=in[0]+(0.023148148148148147)*(-0.198*in[0]+(15.707963267948966)*in[1]);\nstate[27]=in[1]+(0.005555555555555556)*(-0.198*in[1]-(1047.1975511965977)*(0.085+0.0036*in[0]));\nstate[28]=(-0.0342)*in[1];\nstate[29]=3*(0.085+(-0.0114)*in[0]);\nstate[30]=in[3]-state[29]*in[1]+state[28]*in[0]+state[29]*in[1];\nstate[0]=((1.7320508075688772)*state[24]+(1)*state[25])*43.2;\nstate[1]=(-(1.7320508075688772)*state[25]+(1)*state[24])*180;\nstate[2]=461.88021535170066+state[0]*state[26]+state[1]*state[27];\nstate[3]=((0)*state[24]+(1)*state[25])*43.2;\nstate[4]=(-(0)*state[25]+(1)*state[24])*180;\nstate[5]=230.94010767585033+state[3]*state[26]+state[4]*state[27];\nstate[6]=((-1.7320508075688772)*state[24]+(1)*state[25])*43.2;\nstate[7]=(-(-1.7320508075688772)*state[25]+(1)*state[24])*180;\nstate[8]=461.88021535170066+state[6]*state[26]+state[7]*state[27];\nstate[9]=((1.7320508075688772)*state[24]+(-1)*state[25])*43.2;\nstate[10]=(-(1.7320508075688772)*state[25]+(-1)*state[24])*180;\nstate[11]=461.88021535170066+state[9]*state[26]+state[10]*state[27];\nstate[12]=((0)*state[24]+(-1)*state[25])*43.2;\nstate[13]=(-(0)*state[25]+(-1)*state[24])*180;\nstate[14]=230.94010767585033+state[12]*state[26]+state[13]*state[27];\nstate[15]=((-1.7320508075688772)*state[24]+(-1)*state[25])*43.2;\nstate[16]=(-(-1.7320508075688772)*state[25]+(-1)*state[24])*180;\nstate[17]=461.88021535170066+state[15]*state[26]+state[16]*state[27];\nstate[18]=in[0];\nstate[19]=in[1];\nstate[20]=18*sqrt(in[0]*in[0]+in[1]*in[1]);\nstate[21]=1;\nstate[22]=0;\nstate[23]=1.8;\nstate[31]=sqrt(state[3]*state[3]+state[4]*state[4]);\nstate[35]=state[31]>1e-12;\nstate[31]=fmax(1e-12,state[31]);\nstate[36]=state[3]/state[31];\nstate[37]=state[4]/state[31];\nstate[38]=state[5]/state[31];\nstate[39]=state[36]*state[38];\nstate[40]=state[37]*state[38];\nstate[41]=-1e20;\nstate[42]=1e20;\nstate[43]=-state[0]*state[37]+state[1]*state[36];\nstate[44]=state[2]-state[0]*state[39]-state[1]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[43]=-state[6]*state[37]+state[7]*state[36];\nstate[44]=state[8]-state[6]*state[39]-state[7]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[43]=-state[9]*state[37]+state[10]*state[36];\nstate[44]=state[11]-state[9]*state[39]-state[10]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[43]=-state[12]*state[37]+state[13]*state[36];\nstate[44]=state[14]-state[12]*state[39]-state[13]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[43]=-state[15]*state[37]+state[16]*state[36];\nstate[44]=state[17]-state[15]*state[39]-state[16]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[43]=-state[18]*state[37]+state[19]*state[36];\nstate[44]=state[20]-state[18]*state[39]-state[19]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[43]=-state[21]*state[37]+state[22]*state[36];\nstate[44]=state[23]-state[21]*state[39]-state[22]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[35]=state[35] && (state[41]<=state[42]+1e-9);\nstate[45]=-state[28]*state[37]+state[29]*state[36];\nstate[46]=state[30]-state[28]*state[39]-state[29]*state[40];\nstate[47]=22.583125849204553*fabs(state[45]);\nstate[48]=(fabs(state[45])>1e-10)?clamp(state[46]/state[45],-state[47],state[47]):0;\nstate[48]=clamp(state[48],fmin(state[41],state[42]),state[42]);\nstate[33]=state[39]-state[37]*state[48];\nstate[34]=state[40]+state[36]*state[48];\nout[0]=state[35]?state[33]*state[33]+state[34]*state[34]+45.166251698409106*fabs(state[30]-state[28]*state[33]-state[29]*state[34]):1e28;\nout[1]=state[35]?(state[33]-state[26])*43.2:0;\nout[2]=state[35]?(state[34]-state[27])*180:0;"
+    },
+    {
+      "id": "FACE2",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 920,
+      "y": 750,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00008333333333333333,
+        "nin": 4,
+        "nout": 3
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[24]=cos(in[2]);\nstate[25]=sin(in[2]);\nstate[26]=in[0]+(0.023148148148148147)*(-0.198*in[0]+(15.707963267948966)*in[1]);\nstate[27]=in[1]+(0.005555555555555556)*(-0.198*in[1]-(1047.1975511965977)*(0.085+0.0036*in[0]));\nstate[28]=(-0.0342)*in[1];\nstate[29]=3*(0.085+(-0.0114)*in[0]);\nstate[30]=in[3]-state[29]*in[1]+state[28]*in[0]+state[29]*in[1];\nstate[0]=((1.7320508075688772)*state[24]+(1)*state[25])*43.2;\nstate[1]=(-(1.7320508075688772)*state[25]+(1)*state[24])*180;\nstate[2]=461.88021535170066+state[0]*state[26]+state[1]*state[27];\nstate[3]=((0)*state[24]+(1)*state[25])*43.2;\nstate[4]=(-(0)*state[25]+(1)*state[24])*180;\nstate[5]=230.94010767585033+state[3]*state[26]+state[4]*state[27];\nstate[6]=((-1.7320508075688772)*state[24]+(1)*state[25])*43.2;\nstate[7]=(-(-1.7320508075688772)*state[25]+(1)*state[24])*180;\nstate[8]=461.88021535170066+state[6]*state[26]+state[7]*state[27];\nstate[9]=((1.7320508075688772)*state[24]+(-1)*state[25])*43.2;\nstate[10]=(-(1.7320508075688772)*state[25]+(-1)*state[24])*180;\nstate[11]=461.88021535170066+state[9]*state[26]+state[10]*state[27];\nstate[12]=((0)*state[24]+(-1)*state[25])*43.2;\nstate[13]=(-(0)*state[25]+(-1)*state[24])*180;\nstate[14]=230.94010767585033+state[12]*state[26]+state[13]*state[27];\nstate[15]=((-1.7320508075688772)*state[24]+(-1)*state[25])*43.2;\nstate[16]=(-(-1.7320508075688772)*state[25]+(-1)*state[24])*180;\nstate[17]=461.88021535170066+state[15]*state[26]+state[16]*state[27];\nstate[18]=in[0];\nstate[19]=in[1];\nstate[20]=18*sqrt(in[0]*in[0]+in[1]*in[1]);\nstate[21]=1;\nstate[22]=0;\nstate[23]=1.8;\nstate[31]=sqrt(state[6]*state[6]+state[7]*state[7]);\nstate[35]=state[31]>1e-12;\nstate[31]=fmax(1e-12,state[31]);\nstate[36]=state[6]/state[31];\nstate[37]=state[7]/state[31];\nstate[38]=state[8]/state[31];\nstate[39]=state[36]*state[38];\nstate[40]=state[37]*state[38];\nstate[41]=-1e20;\nstate[42]=1e20;\nstate[43]=-state[0]*state[37]+state[1]*state[36];\nstate[44]=state[2]-state[0]*state[39]-state[1]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[43]=-state[3]*state[37]+state[4]*state[36];\nstate[44]=state[5]-state[3]*state[39]-state[4]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[43]=-state[9]*state[37]+state[10]*state[36];\nstate[44]=state[11]-state[9]*state[39]-state[10]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[43]=-state[12]*state[37]+state[13]*state[36];\nstate[44]=state[14]-state[12]*state[39]-state[13]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[43]=-state[15]*state[37]+state[16]*state[36];\nstate[44]=state[17]-state[15]*state[39]-state[16]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[43]=-state[18]*state[37]+state[19]*state[36];\nstate[44]=state[20]-state[18]*state[39]-state[19]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[43]=-state[21]*state[37]+state[22]*state[36];\nstate[44]=state[23]-state[21]*state[39]-state[22]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[35]=state[35] && (state[41]<=state[42]+1e-9);\nstate[45]=-state[28]*state[37]+state[29]*state[36];\nstate[46]=state[30]-state[28]*state[39]-state[29]*state[40];\nstate[47]=22.583125849204553*fabs(state[45]);\nstate[48]=(fabs(state[45])>1e-10)?clamp(state[46]/state[45],-state[47],state[47]):0;\nstate[48]=clamp(state[48],fmin(state[41],state[42]),state[42]);\nstate[33]=state[39]-state[37]*state[48];\nstate[34]=state[40]+state[36]*state[48];\nout[0]=state[35]?state[33]*state[33]+state[34]*state[34]+45.166251698409106*fabs(state[30]-state[28]*state[33]-state[29]*state[34]):1e28;\nout[1]=state[35]?(state[33]-state[26])*43.2:0;\nout[2]=state[35]?(state[34]-state[27])*180:0;"
+    },
+    {
+      "id": "FACE3",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 1065,
+      "y": 750,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00008333333333333333,
+        "nin": 4,
+        "nout": 3
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[24]=cos(in[2]);\nstate[25]=sin(in[2]);\nstate[26]=in[0]+(0.023148148148148147)*(-0.198*in[0]+(15.707963267948966)*in[1]);\nstate[27]=in[1]+(0.005555555555555556)*(-0.198*in[1]-(1047.1975511965977)*(0.085+0.0036*in[0]));\nstate[28]=(-0.0342)*in[1];\nstate[29]=3*(0.085+(-0.0114)*in[0]);\nstate[30]=in[3]-state[29]*in[1]+state[28]*in[0]+state[29]*in[1];\nstate[0]=((1.7320508075688772)*state[24]+(1)*state[25])*43.2;\nstate[1]=(-(1.7320508075688772)*state[25]+(1)*state[24])*180;\nstate[2]=461.88021535170066+state[0]*state[26]+state[1]*state[27];\nstate[3]=((0)*state[24]+(1)*state[25])*43.2;\nstate[4]=(-(0)*state[25]+(1)*state[24])*180;\nstate[5]=230.94010767585033+state[3]*state[26]+state[4]*state[27];\nstate[6]=((-1.7320508075688772)*state[24]+(1)*state[25])*43.2;\nstate[7]=(-(-1.7320508075688772)*state[25]+(1)*state[24])*180;\nstate[8]=461.88021535170066+state[6]*state[26]+state[7]*state[27];\nstate[9]=((1.7320508075688772)*state[24]+(-1)*state[25])*43.2;\nstate[10]=(-(1.7320508075688772)*state[25]+(-1)*state[24])*180;\nstate[11]=461.88021535170066+state[9]*state[26]+state[10]*state[27];\nstate[12]=((0)*state[24]+(-1)*state[25])*43.2;\nstate[13]=(-(0)*state[25]+(-1)*state[24])*180;\nstate[14]=230.94010767585033+state[12]*state[26]+state[13]*state[27];\nstate[15]=((-1.7320508075688772)*state[24]+(-1)*state[25])*43.2;\nstate[16]=(-(-1.7320508075688772)*state[25]+(-1)*state[24])*180;\nstate[17]=461.88021535170066+state[15]*state[26]+state[16]*state[27];\nstate[18]=in[0];\nstate[19]=in[1];\nstate[20]=18*sqrt(in[0]*in[0]+in[1]*in[1]);\nstate[21]=1;\nstate[22]=0;\nstate[23]=1.8;\nstate[31]=sqrt(state[9]*state[9]+state[10]*state[10]);\nstate[35]=state[31]>1e-12;\nstate[31]=fmax(1e-12,state[31]);\nstate[36]=state[9]/state[31];\nstate[37]=state[10]/state[31];\nstate[38]=state[11]/state[31];\nstate[39]=state[36]*state[38];\nstate[40]=state[37]*state[38];\nstate[41]=-1e20;\nstate[42]=1e20;\nstate[43]=-state[0]*state[37]+state[1]*state[36];\nstate[44]=state[2]-state[0]*state[39]-state[1]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[43]=-state[3]*state[37]+state[4]*state[36];\nstate[44]=state[5]-state[3]*state[39]-state[4]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[43]=-state[6]*state[37]+state[7]*state[36];\nstate[44]=state[8]-state[6]*state[39]-state[7]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[43]=-state[12]*state[37]+state[13]*state[36];\nstate[44]=state[14]-state[12]*state[39]-state[13]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[43]=-state[15]*state[37]+state[16]*state[36];\nstate[44]=state[17]-state[15]*state[39]-state[16]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[43]=-state[18]*state[37]+state[19]*state[36];\nstate[44]=state[20]-state[18]*state[39]-state[19]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[43]=-state[21]*state[37]+state[22]*state[36];\nstate[44]=state[23]-state[21]*state[39]-state[22]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[35]=state[35] && (state[41]<=state[42]+1e-9);\nstate[45]=-state[28]*state[37]+state[29]*state[36];\nstate[46]=state[30]-state[28]*state[39]-state[29]*state[40];\nstate[47]=22.583125849204553*fabs(state[45]);\nstate[48]=(fabs(state[45])>1e-10)?clamp(state[46]/state[45],-state[47],state[47]):0;\nstate[48]=clamp(state[48],fmin(state[41],state[42]),state[42]);\nstate[33]=state[39]-state[37]*state[48];\nstate[34]=state[40]+state[36]*state[48];\nout[0]=state[35]?state[33]*state[33]+state[34]*state[34]+45.166251698409106*fabs(state[30]-state[28]*state[33]-state[29]*state[34]):1e28;\nout[1]=state[35]?(state[33]-state[26])*43.2:0;\nout[2]=state[35]?(state[34]-state[27])*180:0;"
+    },
+    {
+      "id": "FACE4",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 1210,
+      "y": 750,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00008333333333333333,
+        "nin": 4,
+        "nout": 3
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[24]=cos(in[2]);\nstate[25]=sin(in[2]);\nstate[26]=in[0]+(0.023148148148148147)*(-0.198*in[0]+(15.707963267948966)*in[1]);\nstate[27]=in[1]+(0.005555555555555556)*(-0.198*in[1]-(1047.1975511965977)*(0.085+0.0036*in[0]));\nstate[28]=(-0.0342)*in[1];\nstate[29]=3*(0.085+(-0.0114)*in[0]);\nstate[30]=in[3]-state[29]*in[1]+state[28]*in[0]+state[29]*in[1];\nstate[0]=((1.7320508075688772)*state[24]+(1)*state[25])*43.2;\nstate[1]=(-(1.7320508075688772)*state[25]+(1)*state[24])*180;\nstate[2]=461.88021535170066+state[0]*state[26]+state[1]*state[27];\nstate[3]=((0)*state[24]+(1)*state[25])*43.2;\nstate[4]=(-(0)*state[25]+(1)*state[24])*180;\nstate[5]=230.94010767585033+state[3]*state[26]+state[4]*state[27];\nstate[6]=((-1.7320508075688772)*state[24]+(1)*state[25])*43.2;\nstate[7]=(-(-1.7320508075688772)*state[25]+(1)*state[24])*180;\nstate[8]=461.88021535170066+state[6]*state[26]+state[7]*state[27];\nstate[9]=((1.7320508075688772)*state[24]+(-1)*state[25])*43.2;\nstate[10]=(-(1.7320508075688772)*state[25]+(-1)*state[24])*180;\nstate[11]=461.88021535170066+state[9]*state[26]+state[10]*state[27];\nstate[12]=((0)*state[24]+(-1)*state[25])*43.2;\nstate[13]=(-(0)*state[25]+(-1)*state[24])*180;\nstate[14]=230.94010767585033+state[12]*state[26]+state[13]*state[27];\nstate[15]=((-1.7320508075688772)*state[24]+(-1)*state[25])*43.2;\nstate[16]=(-(-1.7320508075688772)*state[25]+(-1)*state[24])*180;\nstate[17]=461.88021535170066+state[15]*state[26]+state[16]*state[27];\nstate[18]=in[0];\nstate[19]=in[1];\nstate[20]=18*sqrt(in[0]*in[0]+in[1]*in[1]);\nstate[21]=1;\nstate[22]=0;\nstate[23]=1.8;\nstate[31]=sqrt(state[12]*state[12]+state[13]*state[13]);\nstate[35]=state[31]>1e-12;\nstate[31]=fmax(1e-12,state[31]);\nstate[36]=state[12]/state[31];\nstate[37]=state[13]/state[31];\nstate[38]=state[14]/state[31];\nstate[39]=state[36]*state[38];\nstate[40]=state[37]*state[38];\nstate[41]=-1e20;\nstate[42]=1e20;\nstate[43]=-state[0]*state[37]+state[1]*state[36];\nstate[44]=state[2]-state[0]*state[39]-state[1]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[43]=-state[3]*state[37]+state[4]*state[36];\nstate[44]=state[5]-state[3]*state[39]-state[4]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[43]=-state[6]*state[37]+state[7]*state[36];\nstate[44]=state[8]-state[6]*state[39]-state[7]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[43]=-state[9]*state[37]+state[10]*state[36];\nstate[44]=state[11]-state[9]*state[39]-state[10]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[43]=-state[15]*state[37]+state[16]*state[36];\nstate[44]=state[17]-state[15]*state[39]-state[16]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[43]=-state[18]*state[37]+state[19]*state[36];\nstate[44]=state[20]-state[18]*state[39]-state[19]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[43]=-state[21]*state[37]+state[22]*state[36];\nstate[44]=state[23]-state[21]*state[39]-state[22]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[35]=state[35] && (state[41]<=state[42]+1e-9);\nstate[45]=-state[28]*state[37]+state[29]*state[36];\nstate[46]=state[30]-state[28]*state[39]-state[29]*state[40];\nstate[47]=22.583125849204553*fabs(state[45]);\nstate[48]=(fabs(state[45])>1e-10)?clamp(state[46]/state[45],-state[47],state[47]):0;\nstate[48]=clamp(state[48],fmin(state[41],state[42]),state[42]);\nstate[33]=state[39]-state[37]*state[48];\nstate[34]=state[40]+state[36]*state[48];\nout[0]=state[35]?state[33]*state[33]+state[34]*state[34]+45.166251698409106*fabs(state[30]-state[28]*state[33]-state[29]*state[34]):1e28;\nout[1]=state[35]?(state[33]-state[26])*43.2:0;\nout[2]=state[35]?(state[34]-state[27])*180:0;"
+    },
+    {
+      "id": "FACE5",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 920,
+      "y": 900,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00008333333333333333,
+        "nin": 4,
+        "nout": 3
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[24]=cos(in[2]);\nstate[25]=sin(in[2]);\nstate[26]=in[0]+(0.023148148148148147)*(-0.198*in[0]+(15.707963267948966)*in[1]);\nstate[27]=in[1]+(0.005555555555555556)*(-0.198*in[1]-(1047.1975511965977)*(0.085+0.0036*in[0]));\nstate[28]=(-0.0342)*in[1];\nstate[29]=3*(0.085+(-0.0114)*in[0]);\nstate[30]=in[3]-state[29]*in[1]+state[28]*in[0]+state[29]*in[1];\nstate[0]=((1.7320508075688772)*state[24]+(1)*state[25])*43.2;\nstate[1]=(-(1.7320508075688772)*state[25]+(1)*state[24])*180;\nstate[2]=461.88021535170066+state[0]*state[26]+state[1]*state[27];\nstate[3]=((0)*state[24]+(1)*state[25])*43.2;\nstate[4]=(-(0)*state[25]+(1)*state[24])*180;\nstate[5]=230.94010767585033+state[3]*state[26]+state[4]*state[27];\nstate[6]=((-1.7320508075688772)*state[24]+(1)*state[25])*43.2;\nstate[7]=(-(-1.7320508075688772)*state[25]+(1)*state[24])*180;\nstate[8]=461.88021535170066+state[6]*state[26]+state[7]*state[27];\nstate[9]=((1.7320508075688772)*state[24]+(-1)*state[25])*43.2;\nstate[10]=(-(1.7320508075688772)*state[25]+(-1)*state[24])*180;\nstate[11]=461.88021535170066+state[9]*state[26]+state[10]*state[27];\nstate[12]=((0)*state[24]+(-1)*state[25])*43.2;\nstate[13]=(-(0)*state[25]+(-1)*state[24])*180;\nstate[14]=230.94010767585033+state[12]*state[26]+state[13]*state[27];\nstate[15]=((-1.7320508075688772)*state[24]+(-1)*state[25])*43.2;\nstate[16]=(-(-1.7320508075688772)*state[25]+(-1)*state[24])*180;\nstate[17]=461.88021535170066+state[15]*state[26]+state[16]*state[27];\nstate[18]=in[0];\nstate[19]=in[1];\nstate[20]=18*sqrt(in[0]*in[0]+in[1]*in[1]);\nstate[21]=1;\nstate[22]=0;\nstate[23]=1.8;\nstate[31]=sqrt(state[15]*state[15]+state[16]*state[16]);\nstate[35]=state[31]>1e-12;\nstate[31]=fmax(1e-12,state[31]);\nstate[36]=state[15]/state[31];\nstate[37]=state[16]/state[31];\nstate[38]=state[17]/state[31];\nstate[39]=state[36]*state[38];\nstate[40]=state[37]*state[38];\nstate[41]=-1e20;\nstate[42]=1e20;\nstate[43]=-state[0]*state[37]+state[1]*state[36];\nstate[44]=state[2]-state[0]*state[39]-state[1]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[43]=-state[3]*state[37]+state[4]*state[36];\nstate[44]=state[5]-state[3]*state[39]-state[4]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[43]=-state[6]*state[37]+state[7]*state[36];\nstate[44]=state[8]-state[6]*state[39]-state[7]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[43]=-state[9]*state[37]+state[10]*state[36];\nstate[44]=state[11]-state[9]*state[39]-state[10]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[43]=-state[12]*state[37]+state[13]*state[36];\nstate[44]=state[14]-state[12]*state[39]-state[13]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[43]=-state[18]*state[37]+state[19]*state[36];\nstate[44]=state[20]-state[18]*state[39]-state[19]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[43]=-state[21]*state[37]+state[22]*state[36];\nstate[44]=state[23]-state[21]*state[39]-state[22]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[35]=state[35] && (state[41]<=state[42]+1e-9);\nstate[45]=-state[28]*state[37]+state[29]*state[36];\nstate[46]=state[30]-state[28]*state[39]-state[29]*state[40];\nstate[47]=22.583125849204553*fabs(state[45]);\nstate[48]=(fabs(state[45])>1e-10)?clamp(state[46]/state[45],-state[47],state[47]):0;\nstate[48]=clamp(state[48],fmin(state[41],state[42]),state[42]);\nstate[33]=state[39]-state[37]*state[48];\nstate[34]=state[40]+state[36]*state[48];\nout[0]=state[35]?state[33]*state[33]+state[34]*state[34]+45.166251698409106*fabs(state[30]-state[28]*state[33]-state[29]*state[34]):1e28;\nout[1]=state[35]?(state[33]-state[26])*43.2:0;\nout[2]=state[35]?(state[34]-state[27])*180:0;"
+    },
+    {
+      "id": "FACE6",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 1065,
+      "y": 900,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00008333333333333333,
+        "nin": 4,
+        "nout": 3
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[24]=cos(in[2]);\nstate[25]=sin(in[2]);\nstate[26]=in[0]+(0.023148148148148147)*(-0.198*in[0]+(15.707963267948966)*in[1]);\nstate[27]=in[1]+(0.005555555555555556)*(-0.198*in[1]-(1047.1975511965977)*(0.085+0.0036*in[0]));\nstate[28]=(-0.0342)*in[1];\nstate[29]=3*(0.085+(-0.0114)*in[0]);\nstate[30]=in[3]-state[29]*in[1]+state[28]*in[0]+state[29]*in[1];\nstate[0]=((1.7320508075688772)*state[24]+(1)*state[25])*43.2;\nstate[1]=(-(1.7320508075688772)*state[25]+(1)*state[24])*180;\nstate[2]=461.88021535170066+state[0]*state[26]+state[1]*state[27];\nstate[3]=((0)*state[24]+(1)*state[25])*43.2;\nstate[4]=(-(0)*state[25]+(1)*state[24])*180;\nstate[5]=230.94010767585033+state[3]*state[26]+state[4]*state[27];\nstate[6]=((-1.7320508075688772)*state[24]+(1)*state[25])*43.2;\nstate[7]=(-(-1.7320508075688772)*state[25]+(1)*state[24])*180;\nstate[8]=461.88021535170066+state[6]*state[26]+state[7]*state[27];\nstate[9]=((1.7320508075688772)*state[24]+(-1)*state[25])*43.2;\nstate[10]=(-(1.7320508075688772)*state[25]+(-1)*state[24])*180;\nstate[11]=461.88021535170066+state[9]*state[26]+state[10]*state[27];\nstate[12]=((0)*state[24]+(-1)*state[25])*43.2;\nstate[13]=(-(0)*state[25]+(-1)*state[24])*180;\nstate[14]=230.94010767585033+state[12]*state[26]+state[13]*state[27];\nstate[15]=((-1.7320508075688772)*state[24]+(-1)*state[25])*43.2;\nstate[16]=(-(-1.7320508075688772)*state[25]+(-1)*state[24])*180;\nstate[17]=461.88021535170066+state[15]*state[26]+state[16]*state[27];\nstate[18]=in[0];\nstate[19]=in[1];\nstate[20]=18*sqrt(in[0]*in[0]+in[1]*in[1]);\nstate[21]=1;\nstate[22]=0;\nstate[23]=1.8;\nstate[31]=sqrt(state[18]*state[18]+state[19]*state[19]);\nstate[35]=state[31]>1e-12;\nstate[31]=fmax(1e-12,state[31]);\nstate[36]=state[18]/state[31];\nstate[37]=state[19]/state[31];\nstate[38]=state[20]/state[31];\nstate[39]=state[36]*state[38];\nstate[40]=state[37]*state[38];\nstate[41]=-1e20;\nstate[42]=1e20;\nstate[43]=-state[0]*state[37]+state[1]*state[36];\nstate[44]=state[2]-state[0]*state[39]-state[1]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[43]=-state[3]*state[37]+state[4]*state[36];\nstate[44]=state[5]-state[3]*state[39]-state[4]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[43]=-state[6]*state[37]+state[7]*state[36];\nstate[44]=state[8]-state[6]*state[39]-state[7]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[43]=-state[9]*state[37]+state[10]*state[36];\nstate[44]=state[11]-state[9]*state[39]-state[10]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[43]=-state[12]*state[37]+state[13]*state[36];\nstate[44]=state[14]-state[12]*state[39]-state[13]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[43]=-state[15]*state[37]+state[16]*state[36];\nstate[44]=state[17]-state[15]*state[39]-state[16]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[43]=-state[21]*state[37]+state[22]*state[36];\nstate[44]=state[23]-state[21]*state[39]-state[22]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[35]=state[35] && (state[41]<=state[42]+1e-9);\nstate[45]=-state[28]*state[37]+state[29]*state[36];\nstate[46]=state[30]-state[28]*state[39]-state[29]*state[40];\nstate[47]=22.583125849204553*fabs(state[45]);\nstate[48]=(fabs(state[45])>1e-10)?clamp(state[46]/state[45],-state[47],state[47]):0;\nstate[48]=clamp(state[48],fmin(state[41],state[42]),state[42]);\nstate[33]=state[39]-state[37]*state[48];\nstate[34]=state[40]+state[36]*state[48];\nout[0]=state[35]?state[33]*state[33]+state[34]*state[34]+45.166251698409106*fabs(state[30]-state[28]*state[33]-state[29]*state[34]):1e28;\nout[1]=state[35]?(state[33]-state[26])*43.2:0;\nout[2]=state[35]?(state[34]-state[27])*180:0;"
+    },
+    {
+      "id": "FACE7",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 1210,
+      "y": 900,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00008333333333333333,
+        "nin": 4,
+        "nout": 3
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[24]=cos(in[2]);\nstate[25]=sin(in[2]);\nstate[26]=in[0]+(0.023148148148148147)*(-0.198*in[0]+(15.707963267948966)*in[1]);\nstate[27]=in[1]+(0.005555555555555556)*(-0.198*in[1]-(1047.1975511965977)*(0.085+0.0036*in[0]));\nstate[28]=(-0.0342)*in[1];\nstate[29]=3*(0.085+(-0.0114)*in[0]);\nstate[30]=in[3]-state[29]*in[1]+state[28]*in[0]+state[29]*in[1];\nstate[0]=((1.7320508075688772)*state[24]+(1)*state[25])*43.2;\nstate[1]=(-(1.7320508075688772)*state[25]+(1)*state[24])*180;\nstate[2]=461.88021535170066+state[0]*state[26]+state[1]*state[27];\nstate[3]=((0)*state[24]+(1)*state[25])*43.2;\nstate[4]=(-(0)*state[25]+(1)*state[24])*180;\nstate[5]=230.94010767585033+state[3]*state[26]+state[4]*state[27];\nstate[6]=((-1.7320508075688772)*state[24]+(1)*state[25])*43.2;\nstate[7]=(-(-1.7320508075688772)*state[25]+(1)*state[24])*180;\nstate[8]=461.88021535170066+state[6]*state[26]+state[7]*state[27];\nstate[9]=((1.7320508075688772)*state[24]+(-1)*state[25])*43.2;\nstate[10]=(-(1.7320508075688772)*state[25]+(-1)*state[24])*180;\nstate[11]=461.88021535170066+state[9]*state[26]+state[10]*state[27];\nstate[12]=((0)*state[24]+(-1)*state[25])*43.2;\nstate[13]=(-(0)*state[25]+(-1)*state[24])*180;\nstate[14]=230.94010767585033+state[12]*state[26]+state[13]*state[27];\nstate[15]=((-1.7320508075688772)*state[24]+(-1)*state[25])*43.2;\nstate[16]=(-(-1.7320508075688772)*state[25]+(-1)*state[24])*180;\nstate[17]=461.88021535170066+state[15]*state[26]+state[16]*state[27];\nstate[18]=in[0];\nstate[19]=in[1];\nstate[20]=18*sqrt(in[0]*in[0]+in[1]*in[1]);\nstate[21]=1;\nstate[22]=0;\nstate[23]=1.8;\nstate[31]=sqrt(state[21]*state[21]+state[22]*state[22]);\nstate[35]=state[31]>1e-12;\nstate[31]=fmax(1e-12,state[31]);\nstate[36]=state[21]/state[31];\nstate[37]=state[22]/state[31];\nstate[38]=state[23]/state[31];\nstate[39]=state[36]*state[38];\nstate[40]=state[37]*state[38];\nstate[41]=-1e20;\nstate[42]=1e20;\nstate[43]=-state[0]*state[37]+state[1]*state[36];\nstate[44]=state[2]-state[0]*state[39]-state[1]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[43]=-state[3]*state[37]+state[4]*state[36];\nstate[44]=state[5]-state[3]*state[39]-state[4]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[43]=-state[6]*state[37]+state[7]*state[36];\nstate[44]=state[8]-state[6]*state[39]-state[7]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[43]=-state[9]*state[37]+state[10]*state[36];\nstate[44]=state[11]-state[9]*state[39]-state[10]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[43]=-state[12]*state[37]+state[13]*state[36];\nstate[44]=state[14]-state[12]*state[39]-state[13]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[43]=-state[15]*state[37]+state[16]*state[36];\nstate[44]=state[17]-state[15]*state[39]-state[16]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[43]=-state[18]*state[37]+state[19]*state[36];\nstate[44]=state[20]-state[18]*state[39]-state[19]*state[40];\nstate[35]=state[35] && (fabs(state[43])>1e-9 || state[44]>=-1e-8);\nstate[41]=(state[43]<-1e-9)?fmax(state[41],state[44]/state[43]):state[41];\nstate[42]=(state[43]>1e-9)?fmin(state[42],state[44]/state[43]):state[42];\nstate[35]=state[35] && (state[41]<=state[42]+1e-9);\nstate[45]=-state[28]*state[37]+state[29]*state[36];\nstate[46]=state[30]-state[28]*state[39]-state[29]*state[40];\nstate[47]=22.583125849204553*fabs(state[45]);\nstate[48]=(fabs(state[45])>1e-10)?clamp(state[46]/state[45],-state[47],state[47]):0;\nstate[48]=clamp(state[48],fmin(state[41],state[42]),state[42]);\nstate[33]=state[39]-state[37]*state[48];\nstate[34]=state[40]+state[36]*state[48];\nout[0]=state[35]?state[33]*state[33]+state[34]*state[34]+45.166251698409106*fabs(state[30]-state[28]*state[33]-state[29]*state[34]):1e28;\nout[1]=state[35]?(state[33]-state[26])*43.2:0;\nout[2]=state[35]?(state[34]-state[27])*180:0;"
+    },
+    {
+      "id": "BEST0",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 1320,
+      "y": 800,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00008333333333333333,
+        "nin": 6,
+        "nout": 3
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=in[3]<in[0];\nout[0]=fmin(in[0],in[3]);\nout[1]=state[0]?in[4]:in[1];\nout[2]=state[0]?in[5]:in[2];"
+    },
+    {
+      "id": "BEST1",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 1460,
+      "y": 800,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00008333333333333333,
+        "nin": 6,
+        "nout": 3
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=in[3]<in[0];\nout[0]=fmin(in[0],in[3]);\nout[1]=state[0]?in[4]:in[1];\nout[2]=state[0]?in[5]:in[2];"
+    },
+    {
+      "id": "BEST2",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 1600,
+      "y": 800,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00008333333333333333,
+        "nin": 6,
+        "nout": 3
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=in[3]<in[0];\nout[0]=fmin(in[0],in[3]);\nout[1]=state[0]?in[4]:in[1];\nout[2]=state[0]?in[5]:in[2];"
+    },
+    {
+      "id": "BEST3",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 1740,
+      "y": 800,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00008333333333333333,
+        "nin": 6,
+        "nout": 3
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=in[3]<in[0];\nout[0]=fmin(in[0],in[3]);\nout[1]=state[0]?in[4]:in[1];\nout[2]=state[0]?in[5]:in[2];"
+    },
+    {
+      "id": "BEST4",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 1320,
+      "y": 910,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00008333333333333333,
+        "nin": 6,
+        "nout": 3
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=in[3]<in[0];\nout[0]=fmin(in[0],in[3]);\nout[1]=state[0]?in[4]:in[1];\nout[2]=state[0]?in[5]:in[2];"
+    },
+    {
+      "id": "BEST5",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 1460,
+      "y": 910,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00008333333333333333,
+        "nin": 6,
+        "nout": 3
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=in[3]<in[0];\nout[0]=fmin(in[0],in[3]);\nout[1]=state[0]?in[4]:in[1];\nout[2]=state[0]?in[5]:in[2];"
+    },
+    {
+      "id": "BEST6",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 1600,
+      "y": 910,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00008333333333333333,
+        "nin": 6,
+        "nout": 3
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=in[3]<in[0];\nout[0]=fmin(in[0],in[3]);\nout[1]=state[0]?in[4]:in[1];\nout[2]=state[0]?in[5]:in[2];"
+    },
+    {
+      "id": "OUT",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 1740,
+      "y": 910,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00008333333333333333,
+        "nin": 6,
+        "nout": 3
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=in[3]<in[0];\nout[0]=fmin(in[0],in[3]);\nout[1]=state[0]?in[4]:in[1];\nout[2]=state[0]?in[5]:in[2];"
+    },
+    {
+      "id": "ACT",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 585,
+      "y": 985,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00008333333333333333,
+        "nin": 3,
+        "nout": 3
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=in[2]+0.04363323129985824;\nstate[1]=in[0]*cos(state[0])-in[1]*sin(state[0]);\nstate[2]=in[0]*sin(state[0])+in[1]*cos(state[0]);\nstate[3]=-.5*state[1]+.8660254037844386*state[2];\nstate[4]=-.5*state[1]-.8660254037844386*state[2];\nstate[5]=.5*(fmax(state[1],fmax(state[3],state[4]))+fmin(state[1],fmin(state[3],state[4])));\nout[0]=clamp(.5+(state[1]-state[5])/400,0,1);\nout[1]=clamp(.5+(state[3]-state[5])/400,0,1);\nout[2]=clamp(.5+(state[4]-state[5])/400,0,1);"
+    },
+    {
+      "id": "COST",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1930,
+      "y": 470,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A2"
+    },
+    {
+      "id": "ID",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1930,
+      "y": 545,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "IQ",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1930,
+      "y": 620,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "IABS",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1930,
+      "y": 695,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "CMD",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1930,
+      "y": 770,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "N m"
+    },
+    {
+      "id": "TQ",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1930,
+      "y": 845,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "N m"
+    },
+    {
+      "id": "ANGLE",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1930,
+      "y": 920,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "rad"
+    }
+  ],
+  "wires": [
+    {
+      "a": "ACT.y0",
+      "b": "Ha.g",
+      "via": []
+    },
+    {
+      "a": "Ia.y",
+      "b": "PRED.u0",
+      "via": []
+    },
+    {
+      "a": "ACT.y1",
+      "b": "Hb.g",
+      "via": []
+    },
+    {
+      "a": "Ib.y",
+      "b": "PRED.u1",
+      "via": []
+    },
+    {
+      "a": "ACT.y2",
+      "b": "Hc.g",
+      "via": []
+    },
+    {
+      "a": "Ic.y",
+      "b": "PRED.u2",
+      "via": []
+    },
+    {
+      "a": "OUT.y1",
+      "b": "HOLDD.u",
+      "via": []
+    },
+    {
+      "a": "OUT.y2",
+      "b": "HOLDQ.u",
+      "via": []
+    },
+    {
+      "a": "M.angle",
+      "b": "PRED.u3",
+      "via": []
+    },
+    {
+      "a": "HOLDD.y",
+      "b": "PRED.u4",
+      "via": []
+    },
+    {
+      "a": "HOLDQ.y",
+      "b": "PRED.u5",
+      "via": []
+    },
+    {
+      "a": "PRED.y0",
+      "b": "INTERIOR.u0",
+      "via": []
+    },
+    {
+      "a": "PRED.y1",
+      "b": "INTERIOR.u1",
+      "via": []
+    },
+    {
+      "a": "PRED.y2",
+      "b": "INTERIOR.u2",
+      "via": []
+    },
+    {
+      "a": "PRED.y3",
+      "b": "INTERIOR.u3",
+      "via": []
+    },
+    {
+      "a": "PRED.y0",
+      "b": "FACE0.u0",
+      "via": []
+    },
+    {
+      "a": "PRED.y1",
+      "b": "FACE0.u1",
+      "via": []
+    },
+    {
+      "a": "PRED.y2",
+      "b": "FACE0.u2",
+      "via": []
+    },
+    {
+      "a": "PRED.y3",
+      "b": "FACE0.u3",
+      "via": []
+    },
+    {
+      "a": "PRED.y0",
+      "b": "FACE1.u0",
+      "via": []
+    },
+    {
+      "a": "PRED.y1",
+      "b": "FACE1.u1",
+      "via": []
+    },
+    {
+      "a": "PRED.y2",
+      "b": "FACE1.u2",
+      "via": []
+    },
+    {
+      "a": "PRED.y3",
+      "b": "FACE1.u3",
+      "via": []
+    },
+    {
+      "a": "PRED.y0",
+      "b": "FACE2.u0",
+      "via": []
+    },
+    {
+      "a": "PRED.y1",
+      "b": "FACE2.u1",
+      "via": []
+    },
+    {
+      "a": "PRED.y2",
+      "b": "FACE2.u2",
+      "via": []
+    },
+    {
+      "a": "PRED.y3",
+      "b": "FACE2.u3",
+      "via": []
+    },
+    {
+      "a": "PRED.y0",
+      "b": "FACE3.u0",
+      "via": []
+    },
+    {
+      "a": "PRED.y1",
+      "b": "FACE3.u1",
+      "via": []
+    },
+    {
+      "a": "PRED.y2",
+      "b": "FACE3.u2",
+      "via": []
+    },
+    {
+      "a": "PRED.y3",
+      "b": "FACE3.u3",
+      "via": []
+    },
+    {
+      "a": "PRED.y0",
+      "b": "FACE4.u0",
+      "via": []
+    },
+    {
+      "a": "PRED.y1",
+      "b": "FACE4.u1",
+      "via": []
+    },
+    {
+      "a": "PRED.y2",
+      "b": "FACE4.u2",
+      "via": []
+    },
+    {
+      "a": "PRED.y3",
+      "b": "FACE4.u3",
+      "via": []
+    },
+    {
+      "a": "PRED.y0",
+      "b": "FACE5.u0",
+      "via": []
+    },
+    {
+      "a": "PRED.y1",
+      "b": "FACE5.u1",
+      "via": []
+    },
+    {
+      "a": "PRED.y2",
+      "b": "FACE5.u2",
+      "via": []
+    },
+    {
+      "a": "PRED.y3",
+      "b": "FACE5.u3",
+      "via": []
+    },
+    {
+      "a": "PRED.y0",
+      "b": "FACE6.u0",
+      "via": []
+    },
+    {
+      "a": "PRED.y1",
+      "b": "FACE6.u1",
+      "via": []
+    },
+    {
+      "a": "PRED.y2",
+      "b": "FACE6.u2",
+      "via": []
+    },
+    {
+      "a": "PRED.y3",
+      "b": "FACE6.u3",
+      "via": []
+    },
+    {
+      "a": "PRED.y0",
+      "b": "FACE7.u0",
+      "via": []
+    },
+    {
+      "a": "PRED.y1",
+      "b": "FACE7.u1",
+      "via": []
+    },
+    {
+      "a": "PRED.y2",
+      "b": "FACE7.u2",
+      "via": []
+    },
+    {
+      "a": "PRED.y3",
+      "b": "FACE7.u3",
+      "via": []
+    },
+    {
+      "a": "INTERIOR.y0",
+      "b": "BEST0.u0",
+      "via": []
+    },
+    {
+      "a": "INTERIOR.y1",
+      "b": "BEST0.u1",
+      "via": []
+    },
+    {
+      "a": "INTERIOR.y2",
+      "b": "BEST0.u2",
+      "via": []
+    },
+    {
+      "a": "FACE0.y0",
+      "b": "BEST0.u3",
+      "via": []
+    },
+    {
+      "a": "FACE0.y1",
+      "b": "BEST0.u4",
+      "via": []
+    },
+    {
+      "a": "FACE0.y2",
+      "b": "BEST0.u5",
+      "via": []
+    },
+    {
+      "a": "FACE1.y0",
+      "b": "BEST1.u0",
+      "via": []
+    },
+    {
+      "a": "FACE1.y1",
+      "b": "BEST1.u1",
+      "via": []
+    },
+    {
+      "a": "FACE1.y2",
+      "b": "BEST1.u2",
+      "via": []
+    },
+    {
+      "a": "FACE2.y0",
+      "b": "BEST1.u3",
+      "via": []
+    },
+    {
+      "a": "FACE2.y1",
+      "b": "BEST1.u4",
+      "via": []
+    },
+    {
+      "a": "FACE2.y2",
+      "b": "BEST1.u5",
+      "via": []
+    },
+    {
+      "a": "FACE3.y0",
+      "b": "BEST2.u0",
+      "via": []
+    },
+    {
+      "a": "FACE3.y1",
+      "b": "BEST2.u1",
+      "via": []
+    },
+    {
+      "a": "FACE3.y2",
+      "b": "BEST2.u2",
+      "via": []
+    },
+    {
+      "a": "FACE4.y0",
+      "b": "BEST2.u3",
+      "via": []
+    },
+    {
+      "a": "FACE4.y1",
+      "b": "BEST2.u4",
+      "via": []
+    },
+    {
+      "a": "FACE4.y2",
+      "b": "BEST2.u5",
+      "via": []
+    },
+    {
+      "a": "FACE5.y0",
+      "b": "BEST3.u0",
+      "via": []
+    },
+    {
+      "a": "FACE5.y1",
+      "b": "BEST3.u1",
+      "via": []
+    },
+    {
+      "a": "FACE5.y2",
+      "b": "BEST3.u2",
+      "via": []
+    },
+    {
+      "a": "FACE6.y0",
+      "b": "BEST3.u3",
+      "via": []
+    },
+    {
+      "a": "FACE6.y1",
+      "b": "BEST3.u4",
+      "via": []
+    },
+    {
+      "a": "FACE6.y2",
+      "b": "BEST3.u5",
+      "via": []
+    },
+    {
+      "a": "BEST0.y0",
+      "b": "BEST4.u0",
+      "via": []
+    },
+    {
+      "a": "BEST0.y1",
+      "b": "BEST4.u1",
+      "via": []
+    },
+    {
+      "a": "BEST0.y2",
+      "b": "BEST4.u2",
+      "via": []
+    },
+    {
+      "a": "BEST1.y0",
+      "b": "BEST4.u3",
+      "via": []
+    },
+    {
+      "a": "BEST1.y1",
+      "b": "BEST4.u4",
+      "via": []
+    },
+    {
+      "a": "BEST1.y2",
+      "b": "BEST4.u5",
+      "via": []
+    },
+    {
+      "a": "BEST2.y0",
+      "b": "BEST5.u0",
+      "via": []
+    },
+    {
+      "a": "BEST2.y1",
+      "b": "BEST5.u1",
+      "via": []
+    },
+    {
+      "a": "BEST2.y2",
+      "b": "BEST5.u2",
+      "via": []
+    },
+    {
+      "a": "BEST3.y0",
+      "b": "BEST5.u3",
+      "via": []
+    },
+    {
+      "a": "BEST3.y1",
+      "b": "BEST5.u4",
+      "via": []
+    },
+    {
+      "a": "BEST3.y2",
+      "b": "BEST5.u5",
+      "via": []
+    },
+    {
+      "a": "BEST4.y0",
+      "b": "BEST6.u0",
+      "via": []
+    },
+    {
+      "a": "BEST4.y1",
+      "b": "BEST6.u1",
+      "via": []
+    },
+    {
+      "a": "BEST4.y2",
+      "b": "BEST6.u2",
+      "via": []
+    },
+    {
+      "a": "BEST5.y0",
+      "b": "BEST6.u3",
+      "via": []
+    },
+    {
+      "a": "BEST5.y1",
+      "b": "BEST6.u4",
+      "via": []
+    },
+    {
+      "a": "BEST5.y2",
+      "b": "BEST6.u5",
+      "via": []
+    },
+    {
+      "a": "BEST6.y0",
+      "b": "OUT.u0",
+      "via": []
+    },
+    {
+      "a": "BEST6.y1",
+      "b": "OUT.u1",
+      "via": []
+    },
+    {
+      "a": "BEST6.y2",
+      "b": "OUT.u2",
+      "via": []
+    },
+    {
+      "a": "FACE7.y0",
+      "b": "OUT.u3",
+      "via": []
+    },
+    {
+      "a": "FACE7.y1",
+      "b": "OUT.u4",
+      "via": []
+    },
+    {
+      "a": "FACE7.y2",
+      "b": "OUT.u5",
+      "via": []
+    },
+    {
+      "a": "HOLDD.y",
+      "b": "ACT.u0",
+      "via": []
+    },
+    {
+      "a": "HOLDQ.y",
+      "b": "ACT.u1",
+      "via": []
+    },
+    {
+      "a": "M.angle",
+      "b": "ACT.u2",
+      "via": []
+    },
+    {
+      "a": "OUT.y0",
+      "b": "COST.u",
+      "via": []
+    },
+    {
+      "a": "PRED.y4",
+      "b": "ID.u",
+      "via": []
+    },
+    {
+      "a": "PRED.y5",
+      "b": "IQ.u",
+      "via": []
+    },
+    {
+      "a": "PRED.y6",
+      "b": "IABS.u",
+      "via": []
+    },
+    {
+      "a": "PRED.y3",
+      "b": "CMD.u",
+      "via": []
+    },
+    {
+      "a": "M.torque",
+      "b": "TQ.u",
+      "via": []
+    },
+    {
+      "a": "M.angle",
+      "b": "ANGLE.u",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "DC.n",
+      "via": []
+    },
+    {
+      "a": "DC.n",
+      "b": "Ha.n",
+      "via": []
+    },
+    {
+      "a": "Ha.n",
+      "b": "Ha.b",
+      "via": []
+    },
+    {
+      "a": "Ha.n",
+      "b": "Hb.b",
+      "via": []
+    },
+    {
+      "a": "Hb.b",
+      "b": "Hb.n",
+      "via": []
+    },
+    {
+      "a": "Hb.n",
+      "b": "Hc.b",
+      "via": []
+    },
+    {
+      "a": "Hc.b",
+      "b": "Hc.n",
+      "via": []
+    },
+    {
+      "a": "DC.p",
+      "b": "Ha.p",
+      "via": []
+    },
+    {
+      "a": "Ha.p",
+      "b": "Hb.p",
+      "via": []
+    },
+    {
+      "a": "Hb.p",
+      "b": "Hc.p",
+      "via": []
+    },
+    {
+      "a": "Ha.a",
+      "b": "Ia.p",
+      "via": []
+    },
+    {
+      "a": "Ia.n",
+      "b": "M.a",
+      "via": []
+    },
+    {
+      "a": "Hb.a",
+      "b": "Ib.p",
+      "via": []
+    },
+    {
+      "a": "Ib.n",
+      "b": "M.b",
+      "via": []
+    },
+    {
+      "a": "Hc.a",
+      "b": "Ic.p",
+      "via": []
+    },
+    {
+      "a": "Ic.n",
+      "b": "M.c",
+      "via": []
+    },
+    {
+      "a": "M.shaft",
+      "b": "DYNO.a",
+      "via": []
+    },
+    {
+      "a": "DYNO.b",
+      "b": "FRAME.g",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 0.000005208333333333333,
+    "stop": 0.033999999999999996,
+    "stride": 4,
+    "method": "be",
+    "align": false
+  },
+  "paper": null
+}
