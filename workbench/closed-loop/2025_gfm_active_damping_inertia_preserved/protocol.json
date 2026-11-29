@@ -1,0 +1,50 @@
+{
+  "doi": "10.1109/TIE.2024.3481992",
+  "source": "https://doi.org/10.1109/TIE.2024.3481992",
+  "locators": [
+    "Fig. 1 (plant and inner loops)",
+    "Fig. 3, Eqs. (18)–(20) and (25) (APC)",
+    "Fig. 7 and Table III (test setup)",
+    "Figs. 8–10 (outcomes)"
+  ],
+  "published": {
+    "Sbase_VA": 2200,
+    "grid_line_Vrms": 220,
+    "omega0_rad_s": 314,
+    "filter_R_ohm": 0.1,
+    "filter_L_H": 0.0018,
+    "filter_C_F": 9e-06,
+    "cable_R_ohm": 0.5,
+    "cable_L_H": 0.0043,
+    "each_load_ohm": 115,
+    "H_s": 2.5,
+    "D_pu": 20,
+    "HP_pu_and_rad_s": [
+      0.004,
+      15
+    ],
+    "BP_pu_and_rad_s": [
+      0.5,
+      57
+    ],
+    "reference_filter_s": 0.1,
+    "switch_frequency_Hz": 10000,
+    "reference_step_W": 250,
+    "grid_frequency_step_Hz": -0.05,
+    "load_event_kW_approx": 0.4
+  },
+  "inferred": {
+    "inner_control": "Three-phase GFM using locally measured dq capacitor voltages, filter currents and line currents. Cascaded voltage/current PIs have nominal design frequencies 240/750 Hz and voltage damping 0.707. Load-only sensitivity repeats at 130/450 Hz. Current feedforward includes the filtered derivative of line current (350 Hz) for inductive load dynamics. These are independent realizations; the source provides no inner PI coefficients, reactive droop settings, or digital delays. Voltage amplitude is held at the published nominal value.",
+    "dc_supply": "Independent ideal 440-V DC source with three energy-conserving averaged legs. DC voltage and device gate/dead-time data are not published. No switch-ripple or hardware claim.",
+    "scope_timing": "Fig. 10 uses 400 ms/div. Two marked load transitions are four divisions apart. An arbitrary time origin sets insertion at 0.20 s and removal at 1.80 s; source provides an approximate 0.4 kW loading, implemented by two three-phase 115-ohm resistive banks. The power connection is a balanced star in the independent circuit.",
+    "reference_and_grid": "Start from zero commanded active export. Fig. 8 adds 250 W to the reference. Fig. 9 instead reduces the actual grid source frequency by 0.05 Hz with continuous phase. Both retain the full L-C filter and R-L cable. Fig. 10 disconnects the grid and uses the initial one-bank steady power as the fixed APC bias.",
+    "feedforward": "Method I/II realize Eq. (20) as Gs*(GT*Pref−P) + d(GT*Pref)/dt/Gp with inductive Gp. The native circuit retains the Table III cable resistance.",
+    "sampling": "Sample control at the specified 10 kHz switching rate, zero-order hold, trapezoidal 10 or 5 µs, store data at 5 kHz. Separate publication of actual PWM/inner-loop delay is unavailable."
+  },
+  "checks": {
+    "working_point": "Before the event, max active-power error below 0.5% of rated 2.2 kVA and capacitor voltage magnitude within 0.5% of nominal; explicit internal checks.",
+    "registered_window_ratio": "Absolute nominal tolerance 0.06 at 50/100/200 ms. Divisor is the conventional controller in the same circuit. Source magnitudes copied from published text, and Fig. 10 color traces independently digitized.",
+    "secondary": "Fig. 8/9 peak/settled powers read from the original 0.3 kW/div scope traces; no retrospective amplitude tolerances.",
+    "analysis": "REBUILDIEEE_EMT_STUDIO points to the workbench; run python analyze_release.py with NumPy installed."
+  }
+}

@@ -1,0 +1,1180 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "Three single-phase inverters · measured feeder identification",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 80,
+      "y": 55,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "VP",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 160,
+      "y": 100,
+      "rotate": 90,
+      "params": {
+        "v": 450
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "VN",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 325,
+      "y": 100,
+      "rotate": 90,
+      "params": {
+        "v": 450
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BASE_R",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 1230,
+      "y": 880,
+      "rotate": 90,
+      "params": {
+        "r": 17.633333333333333
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BASE_L",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1370,
+      "y": 880,
+      "rotate": 0,
+      "params": {
+        "l": 0.056128643263741756,
+        "r": 0.001,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "LOAD_R",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 1230,
+      "y": 1060,
+      "rotate": 90,
+      "params": {
+        "r": 17.633333333333333
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LOAD_L",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1370,
+      "y": 1060,
+      "rotate": 0,
+      "params": {
+        "l": 0.056128643263741756,
+        "r": 0.001,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "CUT",
+      "kind": "switch",
+      "model": "switch@1.0.0",
+      "x": 1090,
+      "y": 1030,
+      "rotate": 0,
+      "params": {
+        "ron": 0.00001,
+        "roff": 1000000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "STEP",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 1070,
+      "y": 1180,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00005,
+        "nin": 0,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=t>=4?1:0;"
+    },
+    {
+      "id": "PCC",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 1040,
+      "y": 880,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "ASSIGN",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 1140,
+      "y": 1450,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00005,
+        "nin": 6,
+        "nout": 6
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=in[0]*in[0]+(314.1592653589793*in[1])*(314.1592653589793*in[1]);\nstate[1]=in[2]*in[2]+(314.1592653589793*in[3])*(314.1592653589793*in[3]);\nstate[2]=in[4]*in[4]+(314.1592653589793*in[5])*(314.1592653589793*in[5]);\nstate[3]=state[0]>=state[1]?0:1;\nstate[3]=(state[2]>fmax(state[0],state[1]))?2:state[3];\nstate[4]=state[3]==0?in[0]:(state[3]==1?in[2]:in[4]);\nstate[5]=state[3]==0?in[1]:(state[3]==1?in[3]:in[5]);\nout[0]=t<3?0:state[4]-in[0];\nout[1]=t<3?0:314.1592653589793*(state[5]-in[1]);\nout[2]=t<3?0:state[4]-in[2];\nout[3]=t<3?0:314.1592653589793*(state[5]-in[3]);\nout[4]=t<3?0:state[4]-in[4];\nout[5]=t<3?0:314.1592653589793*(state[5]-in[5]);"
+    },
+    {
+      "id": "N1BR",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 100,
+      "y": 220,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "N1L1",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 245,
+      "y": 220,
+      "rotate": 0,
+      "params": {
+        "l": 0.001,
+        "r": 0.05,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "N1CF",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 410,
+      "y": 295,
+      "rotate": 90,
+      "params": {
+        "c": 0.00001,
+        "esr": 1,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "N1L2",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 510,
+      "y": 220,
+      "rotate": 0,
+      "params": {
+        "l": 0.0005,
+        "r": 0.03,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "N1T",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 665,
+      "y": 285,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "N1LINE",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 760,
+      "y": 220,
+      "rotate": 0,
+      "params": {
+        "l": 0.0016,
+        "r": 1,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "N1RLS",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 900,
+      "y": 300,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000024999999999999998,
+        "nin": 3,
+        "nout": 2
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=t<Ts/2?1:state[0];\nstate[1]=t<Ts/2?0.01:state[1];\nstate[2]=t<Ts/2?1000:state[2];\nstate[4]=t<Ts/2?1000:state[4];\nstate[8]=state[2]*state[5]+state[3]*state[6];\nstate[9]=state[3]*state[5]+state[4]*state[6];\nstate[10]=0.995+state[5]*state[8]+state[6]*state[9];\nstate[11]=in[0]-state[0]*state[5]-state[1]*state[6];\nstate[12]=(t>=2.94 && t<3)?1:0;\nstate[0]=state[0]+state[12]*state[8]/state[10]*state[11];\nstate[1]=state[1]+state[12]*state[9]/state[10]*state[11];\nstate[2]=state[12]?(state[2]-state[8]*state[8]/state[10])/0.995:state[2];\nstate[3]=state[12]?(state[3]-state[8]*state[9]/state[10])/0.995:state[3];\nstate[4]=state[12]?(state[4]-state[9]*state[9]/state[10])/0.995:state[4];\nout[0]=(1-state[0])/fmax(0.000001,state[1]);\nout[1]=Ts/fmax(0.000001,state[1]);\nstate[5]=in[0];\nstate[6]=in[1]-in[2];"
+    },
+    {
+      "id": "N1RHAT",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1660,
+      "y": 220,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "ohm"
+    },
+    {
+      "id": "N1LHAT",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1830,
+      "y": 220,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "H"
+    },
+    {
+      "id": "N1CTRL",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 200,
+      "y": 1140,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00005,
+        "nin": 7,
+        "nout": 4
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[30]=314.1592653589793*(0.35*(in[2]-state[0])-state[1]);\nstate[31]=314.1592653589793*state[0];\nstate[32]=state[0]+0.5*Ts*state[30];\nstate[33]=state[1]+0.5*Ts*state[31];\nstate[0]=state[0]+Ts*314.1592653589793*(0.35*(in[2]-state[32])-state[33]);\nstate[1]=state[1]+Ts*314.1592653589793*state[32];\nstate[30]=314.1592653589793*(0.35*(in[0]-state[2])-state[3]);\nstate[31]=314.1592653589793*state[2];\nstate[32]=state[2]+0.5*Ts*state[30];\nstate[33]=state[3]+0.5*Ts*state[31];\nstate[2]=state[2]+Ts*314.1592653589793*(0.35*(in[0]-state[32])-state[33]);\nstate[3]=state[3]+Ts*314.1592653589793*state[32];\nstate[30]=314.1592653589793*(0.35*(in[1]-state[4])-state[5]);\nstate[31]=314.1592653589793*state[4];\nstate[32]=state[4]+0.5*Ts*state[30];\nstate[33]=state[5]+0.5*Ts*state[31];\nstate[4]=state[4]+Ts*314.1592653589793*(0.35*(in[1]-state[32])-state[33]);\nstate[5]=state[5]+Ts*314.1592653589793*state[32];\nstate[6]=0.5*(state[2]*state[0]+state[3]*state[1]);\nstate[7]=0.5*(state[3]*state[0]-state[2]*state[1]);\nstate[8]=sqrt(state[4]*state[4]+state[5]*state[5]);\nstate[9]=(325.2691193458119-state[8]);\nstate[10]=t<0.2?0:clamp(state[10]+100*Ts*state[9],-65,65);\nstate[11]=(in[1]>0 && state[13]<=0 && t>0.2)?1:0;\nstate[12]=(state[11] && t-state[14]>0.015 && t-state[14]<0.025)?6.283185307179586/(t-state[14]):(t<Ts/2?314.1592653589793:state[12]);\nstate[14]=state[11]?t:state[14];\nstate[13]=in[1];\nstate[15]=314.1592653589793-state[12];\nstate[16]=clamp(state[16]+10*Ts*state[15],-7,7);\nstate[17]=(t<5)?(state[9]+state[10]):state[17];\nstate[18]=(t<5)?(state[15]+state[16]):state[18];\nstate[19]=state[19]+Ts*(314.1592653589793-0.0013*state[6]+state[18]);\nstate[20]=clamp((325.2691193458119-0.0052*state[7]+state[17]),200,385)*fmin(1,t/0.14)*sin(state[19])-in[5]*state[0]+in[6]*state[1];\nstate[21]=state[20]+0.7*(state[20]-in[3])-4*(in[4]-in[2]);\nout[0]=clamp(0.5+state[21]/900,0,1);\nout[1]=state[6];\nout[2]=state[7];\nout[3]=state[8];"
+    },
+    {
+      "id": "N1P",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 850,
+      "y": 1360,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "W"
+    },
+    {
+      "id": "N1Q",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 970,
+      "y": 1360,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "var"
+    },
+    {
+      "id": "N1VR",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1090,
+      "y": 1360,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "N2BR",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 100,
+      "y": 460,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "N2L1",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 245,
+      "y": 460,
+      "rotate": 0,
+      "params": {
+        "l": 0.001,
+        "r": 0.05,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "N2CF",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 410,
+      "y": 535,
+      "rotate": 90,
+      "params": {
+        "c": 0.00001,
+        "esr": 1,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "N2L2",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 510,
+      "y": 460,
+      "rotate": 0,
+      "params": {
+        "l": 0.0005,
+        "r": 0.03,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "N2T",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 665,
+      "y": 525,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "N2LINE",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 760,
+      "y": 460,
+      "rotate": 0,
+      "params": {
+        "l": 0.0008,
+        "r": 0.5,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "N2RLS",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 900,
+      "y": 540,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000024999999999999998,
+        "nin": 3,
+        "nout": 2
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=t<Ts/2?1:state[0];\nstate[1]=t<Ts/2?0.01:state[1];\nstate[2]=t<Ts/2?1000:state[2];\nstate[4]=t<Ts/2?1000:state[4];\nstate[8]=state[2]*state[5]+state[3]*state[6];\nstate[9]=state[3]*state[5]+state[4]*state[6];\nstate[10]=0.995+state[5]*state[8]+state[6]*state[9];\nstate[11]=in[0]-state[0]*state[5]-state[1]*state[6];\nstate[12]=(t>=2.94 && t<3)?1:0;\nstate[0]=state[0]+state[12]*state[8]/state[10]*state[11];\nstate[1]=state[1]+state[12]*state[9]/state[10]*state[11];\nstate[2]=state[12]?(state[2]-state[8]*state[8]/state[10])/0.995:state[2];\nstate[3]=state[12]?(state[3]-state[8]*state[9]/state[10])/0.995:state[3];\nstate[4]=state[12]?(state[4]-state[9]*state[9]/state[10])/0.995:state[4];\nout[0]=(1-state[0])/fmax(0.000001,state[1]);\nout[1]=Ts/fmax(0.000001,state[1]);\nstate[5]=in[0];\nstate[6]=in[1]-in[2];"
+    },
+    {
+      "id": "N2RHAT",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1660,
+      "y": 460,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "ohm"
+    },
+    {
+      "id": "N2LHAT",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1830,
+      "y": 460,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "H"
+    },
+    {
+      "id": "N2CTRL",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 200,
+      "y": 1340,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00005,
+        "nin": 7,
+        "nout": 4
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[30]=314.1592653589793*(0.35*(in[2]-state[0])-state[1]);\nstate[31]=314.1592653589793*state[0];\nstate[32]=state[0]+0.5*Ts*state[30];\nstate[33]=state[1]+0.5*Ts*state[31];\nstate[0]=state[0]+Ts*314.1592653589793*(0.35*(in[2]-state[32])-state[33]);\nstate[1]=state[1]+Ts*314.1592653589793*state[32];\nstate[30]=314.1592653589793*(0.35*(in[0]-state[2])-state[3]);\nstate[31]=314.1592653589793*state[2];\nstate[32]=state[2]+0.5*Ts*state[30];\nstate[33]=state[3]+0.5*Ts*state[31];\nstate[2]=state[2]+Ts*314.1592653589793*(0.35*(in[0]-state[32])-state[33]);\nstate[3]=state[3]+Ts*314.1592653589793*state[32];\nstate[30]=314.1592653589793*(0.35*(in[1]-state[4])-state[5]);\nstate[31]=314.1592653589793*state[4];\nstate[32]=state[4]+0.5*Ts*state[30];\nstate[33]=state[5]+0.5*Ts*state[31];\nstate[4]=state[4]+Ts*314.1592653589793*(0.35*(in[1]-state[32])-state[33]);\nstate[5]=state[5]+Ts*314.1592653589793*state[32];\nstate[6]=0.5*(state[2]*state[0]+state[3]*state[1]);\nstate[7]=0.5*(state[3]*state[0]-state[2]*state[1]);\nstate[8]=sqrt(state[4]*state[4]+state[5]*state[5]);\nstate[9]=(325.2691193458119-state[8]);\nstate[10]=t<0.2?0:clamp(state[10]+100*Ts*state[9],-65,65);\nstate[11]=(in[1]>0 && state[13]<=0 && t>0.2)?1:0;\nstate[12]=(state[11] && t-state[14]>0.015 && t-state[14]<0.025)?6.283185307179586/(t-state[14]):(t<Ts/2?314.1592653589793:state[12]);\nstate[14]=state[11]?t:state[14];\nstate[13]=in[1];\nstate[15]=314.1592653589793-state[12];\nstate[16]=clamp(state[16]+10*Ts*state[15],-7,7);\nstate[17]=(t<5)?(state[9]+state[10]):state[17];\nstate[18]=(t<5)?(state[15]+state[16]):state[18];\nstate[19]=state[19]+Ts*(314.1592653589793-0.0013*state[6]+state[18]);\nstate[20]=clamp((325.2691193458119-0.0052*state[7]+state[17]),200,385)*fmin(1,t/0.14)*sin(state[19])-in[5]*state[0]+in[6]*state[1];\nstate[21]=state[20]+0.7*(state[20]-in[3])-4*(in[4]-in[2]);\nout[0]=clamp(0.5+state[21]/900,0,1);\nout[1]=state[6];\nout[2]=state[7];\nout[3]=state[8];"
+    },
+    {
+      "id": "N2P",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 850,
+      "y": 1500,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "W"
+    },
+    {
+      "id": "N2Q",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 970,
+      "y": 1500,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "var"
+    },
+    {
+      "id": "N2VR",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1090,
+      "y": 1500,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "N3BR",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 100,
+      "y": 700,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "N3L1",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 245,
+      "y": 700,
+      "rotate": 0,
+      "params": {
+        "l": 0.001,
+        "r": 0.05,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "N3CF",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 410,
+      "y": 775,
+      "rotate": 90,
+      "params": {
+        "c": 0.00001,
+        "esr": 1,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "N3L2",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 510,
+      "y": 700,
+      "rotate": 0,
+      "params": {
+        "l": 0.0005,
+        "r": 0.03,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "N3T",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 665,
+      "y": 765,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "N3LINE",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 760,
+      "y": 700,
+      "rotate": 0,
+      "params": {
+        "l": 0.0012,
+        "r": 0.75,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "N3RLS",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 900,
+      "y": 780,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000024999999999999998,
+        "nin": 3,
+        "nout": 2
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=t<Ts/2?1:state[0];\nstate[1]=t<Ts/2?0.01:state[1];\nstate[2]=t<Ts/2?1000:state[2];\nstate[4]=t<Ts/2?1000:state[4];\nstate[8]=state[2]*state[5]+state[3]*state[6];\nstate[9]=state[3]*state[5]+state[4]*state[6];\nstate[10]=0.995+state[5]*state[8]+state[6]*state[9];\nstate[11]=in[0]-state[0]*state[5]-state[1]*state[6];\nstate[12]=(t>=2.94 && t<3)?1:0;\nstate[0]=state[0]+state[12]*state[8]/state[10]*state[11];\nstate[1]=state[1]+state[12]*state[9]/state[10]*state[11];\nstate[2]=state[12]?(state[2]-state[8]*state[8]/state[10])/0.995:state[2];\nstate[3]=state[12]?(state[3]-state[8]*state[9]/state[10])/0.995:state[3];\nstate[4]=state[12]?(state[4]-state[9]*state[9]/state[10])/0.995:state[4];\nout[0]=(1-state[0])/fmax(0.000001,state[1]);\nout[1]=Ts/fmax(0.000001,state[1]);\nstate[5]=in[0];\nstate[6]=in[1]-in[2];"
+    },
+    {
+      "id": "N3RHAT",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1660,
+      "y": 700,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "ohm"
+    },
+    {
+      "id": "N3LHAT",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1830,
+      "y": 700,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "H"
+    },
+    {
+      "id": "N3CTRL",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 200,
+      "y": 1540,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00005,
+        "nin": 7,
+        "nout": 4
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[30]=314.1592653589793*(0.35*(in[2]-state[0])-state[1]);\nstate[31]=314.1592653589793*state[0];\nstate[32]=state[0]+0.5*Ts*state[30];\nstate[33]=state[1]+0.5*Ts*state[31];\nstate[0]=state[0]+Ts*314.1592653589793*(0.35*(in[2]-state[32])-state[33]);\nstate[1]=state[1]+Ts*314.1592653589793*state[32];\nstate[30]=314.1592653589793*(0.35*(in[0]-state[2])-state[3]);\nstate[31]=314.1592653589793*state[2];\nstate[32]=state[2]+0.5*Ts*state[30];\nstate[33]=state[3]+0.5*Ts*state[31];\nstate[2]=state[2]+Ts*314.1592653589793*(0.35*(in[0]-state[32])-state[33]);\nstate[3]=state[3]+Ts*314.1592653589793*state[32];\nstate[30]=314.1592653589793*(0.35*(in[1]-state[4])-state[5]);\nstate[31]=314.1592653589793*state[4];\nstate[32]=state[4]+0.5*Ts*state[30];\nstate[33]=state[5]+0.5*Ts*state[31];\nstate[4]=state[4]+Ts*314.1592653589793*(0.35*(in[1]-state[32])-state[33]);\nstate[5]=state[5]+Ts*314.1592653589793*state[32];\nstate[6]=0.5*(state[2]*state[0]+state[3]*state[1]);\nstate[7]=0.5*(state[3]*state[0]-state[2]*state[1]);\nstate[8]=sqrt(state[4]*state[4]+state[5]*state[5]);\nstate[9]=(325.2691193458119-state[8]);\nstate[10]=t<0.2?0:clamp(state[10]+100*Ts*state[9],-65,65);\nstate[11]=(in[1]>0 && state[13]<=0 && t>0.2)?1:0;\nstate[12]=(state[11] && t-state[14]>0.015 && t-state[14]<0.025)?6.283185307179586/(t-state[14]):(t<Ts/2?314.1592653589793:state[12]);\nstate[14]=state[11]?t:state[14];\nstate[13]=in[1];\nstate[15]=314.1592653589793-state[12];\nstate[16]=clamp(state[16]+10*Ts*state[15],-7,7);\nstate[17]=(t<5)?(state[9]+state[10]):state[17];\nstate[18]=(t<5)?(state[15]+state[16]):state[18];\nstate[19]=state[19]+Ts*(314.1592653589793-0.0013*state[6]+state[18]);\nstate[20]=clamp((325.2691193458119-0.0052*state[7]+state[17]),200,385)*fmin(1,t/0.14)*sin(state[19])-in[5]*state[0]+in[6]*state[1];\nstate[21]=state[20]+0.7*(state[20]-in[3])-4*(in[4]-in[2]);\nout[0]=clamp(0.5+state[21]/900,0,1);\nout[1]=state[6];\nout[2]=state[7];\nout[3]=state[8];"
+    },
+    {
+      "id": "N3P",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 850,
+      "y": 1640,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "W"
+    },
+    {
+      "id": "N3Q",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 970,
+      "y": 1640,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "var"
+    },
+    {
+      "id": "N3VR",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1090,
+      "y": 1640,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": "V"
+    }
+  ],
+  "wires": [
+    {
+      "a": "STEP.y0",
+      "b": "CUT.g",
+      "via": []
+    },
+    {
+      "a": "N1LINE.y",
+      "b": "N1RLS.u0",
+      "via": []
+    },
+    {
+      "a": "N1T.y",
+      "b": "N1RLS.u1",
+      "via": []
+    },
+    {
+      "a": "PCC.y",
+      "b": "N1RLS.u2",
+      "via": []
+    },
+    {
+      "a": "N1RLS.y0",
+      "b": "ASSIGN.u0",
+      "via": []
+    },
+    {
+      "a": "N1RLS.y1",
+      "b": "ASSIGN.u1",
+      "via": []
+    },
+    {
+      "a": "N1RLS.y0",
+      "b": "N1RHAT.u",
+      "via": []
+    },
+    {
+      "a": "N1RLS.y1",
+      "b": "N1LHAT.u",
+      "via": []
+    },
+    {
+      "a": "N1T.y",
+      "b": "N1CTRL.u0",
+      "via": []
+    },
+    {
+      "a": "PCC.y",
+      "b": "N1CTRL.u1",
+      "via": []
+    },
+    {
+      "a": "N1LINE.y",
+      "b": "N1CTRL.u2",
+      "via": []
+    },
+    {
+      "a": "N1CF.y",
+      "b": "N1CTRL.u3",
+      "via": []
+    },
+    {
+      "a": "N1L1.y",
+      "b": "N1CTRL.u4",
+      "via": []
+    },
+    {
+      "a": "ASSIGN.y0",
+      "b": "N1CTRL.u5",
+      "via": []
+    },
+    {
+      "a": "ASSIGN.y1",
+      "b": "N1CTRL.u6",
+      "via": []
+    },
+    {
+      "a": "N1CTRL.y0",
+      "b": "N1BR.g",
+      "via": []
+    },
+    {
+      "a": "N1CTRL.y1",
+      "b": "N1P.u",
+      "via": []
+    },
+    {
+      "a": "N1CTRL.y2",
+      "b": "N1Q.u",
+      "via": []
+    },
+    {
+      "a": "N1CTRL.y3",
+      "b": "N1VR.u",
+      "via": []
+    },
+    {
+      "a": "N2LINE.y",
+      "b": "N2RLS.u0",
+      "via": []
+    },
+    {
+      "a": "N2T.y",
+      "b": "N2RLS.u1",
+      "via": []
+    },
+    {
+      "a": "PCC.y",
+      "b": "N2RLS.u2",
+      "via": []
+    },
+    {
+      "a": "N2RLS.y0",
+      "b": "ASSIGN.u2",
+      "via": []
+    },
+    {
+      "a": "N2RLS.y1",
+      "b": "ASSIGN.u3",
+      "via": []
+    },
+    {
+      "a": "N2RLS.y0",
+      "b": "N2RHAT.u",
+      "via": []
+    },
+    {
+      "a": "N2RLS.y1",
+      "b": "N2LHAT.u",
+      "via": []
+    },
+    {
+      "a": "N2T.y",
+      "b": "N2CTRL.u0",
+      "via": []
+    },
+    {
+      "a": "PCC.y",
+      "b": "N2CTRL.u1",
+      "via": []
+    },
+    {
+      "a": "N2LINE.y",
+      "b": "N2CTRL.u2",
+      "via": []
+    },
+    {
+      "a": "N2CF.y",
+      "b": "N2CTRL.u3",
+      "via": []
+    },
+    {
+      "a": "N2L1.y",
+      "b": "N2CTRL.u4",
+      "via": []
+    },
+    {
+      "a": "ASSIGN.y2",
+      "b": "N2CTRL.u5",
+      "via": []
+    },
+    {
+      "a": "ASSIGN.y3",
+      "b": "N2CTRL.u6",
+      "via": []
+    },
+    {
+      "a": "N2CTRL.y0",
+      "b": "N2BR.g",
+      "via": []
+    },
+    {
+      "a": "N2CTRL.y1",
+      "b": "N2P.u",
+      "via": []
+    },
+    {
+      "a": "N2CTRL.y2",
+      "b": "N2Q.u",
+      "via": []
+    },
+    {
+      "a": "N2CTRL.y3",
+      "b": "N2VR.u",
+      "via": []
+    },
+    {
+      "a": "N3LINE.y",
+      "b": "N3RLS.u0",
+      "via": []
+    },
+    {
+      "a": "N3T.y",
+      "b": "N3RLS.u1",
+      "via": []
+    },
+    {
+      "a": "PCC.y",
+      "b": "N3RLS.u2",
+      "via": []
+    },
+    {
+      "a": "N3RLS.y0",
+      "b": "ASSIGN.u4",
+      "via": []
+    },
+    {
+      "a": "N3RLS.y1",
+      "b": "ASSIGN.u5",
+      "via": []
+    },
+    {
+      "a": "N3RLS.y0",
+      "b": "N3RHAT.u",
+      "via": []
+    },
+    {
+      "a": "N3RLS.y1",
+      "b": "N3LHAT.u",
+      "via": []
+    },
+    {
+      "a": "N3T.y",
+      "b": "N3CTRL.u0",
+      "via": []
+    },
+    {
+      "a": "PCC.y",
+      "b": "N3CTRL.u1",
+      "via": []
+    },
+    {
+      "a": "N3LINE.y",
+      "b": "N3CTRL.u2",
+      "via": []
+    },
+    {
+      "a": "N3CF.y",
+      "b": "N3CTRL.u3",
+      "via": []
+    },
+    {
+      "a": "N3L1.y",
+      "b": "N3CTRL.u4",
+      "via": []
+    },
+    {
+      "a": "ASSIGN.y4",
+      "b": "N3CTRL.u5",
+      "via": []
+    },
+    {
+      "a": "ASSIGN.y5",
+      "b": "N3CTRL.u6",
+      "via": []
+    },
+    {
+      "a": "N3CTRL.y0",
+      "b": "N3BR.g",
+      "via": []
+    },
+    {
+      "a": "N3CTRL.y1",
+      "b": "N3P.u",
+      "via": []
+    },
+    {
+      "a": "N3CTRL.y2",
+      "b": "N3Q.u",
+      "via": []
+    },
+    {
+      "a": "N3CTRL.y3",
+      "b": "N3VR.u",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "VP.n",
+      "via": []
+    },
+    {
+      "a": "VP.n",
+      "b": "VN.p",
+      "via": []
+    },
+    {
+      "a": "VN.p",
+      "b": "N1CF.n",
+      "via": []
+    },
+    {
+      "a": "N1CF.n",
+      "b": "N2CF.n",
+      "via": []
+    },
+    {
+      "a": "N2CF.n",
+      "b": "N3CF.n",
+      "via": []
+    },
+    {
+      "a": "N1CF.n",
+      "b": "N1T.n",
+      "via": []
+    },
+    {
+      "a": "N1T.n",
+      "b": "N2T.n",
+      "via": []
+    },
+    {
+      "a": "N2T.n",
+      "b": "N3T.n",
+      "via": []
+    },
+    {
+      "a": "N3T.n",
+      "b": "PCC.n",
+      "via": []
+    },
+    {
+      "a": "PCC.n",
+      "b": "BASE_R.n",
+      "via": []
+    },
+    {
+      "a": "BASE_R.n",
+      "b": "LOAD_R.n",
+      "via": []
+    },
+    {
+      "a": "BASE_R.n",
+      "b": "BASE_L.n",
+      "via": []
+    },
+    {
+      "a": "BASE_L.n",
+      "b": "LOAD_L.n",
+      "via": []
+    },
+    {
+      "a": "VP.p",
+      "b": "N1BR.p",
+      "via": []
+    },
+    {
+      "a": "N1BR.p",
+      "b": "N2BR.p",
+      "via": []
+    },
+    {
+      "a": "N2BR.p",
+      "b": "N3BR.p",
+      "via": []
+    },
+    {
+      "a": "VN.n",
+      "b": "N1BR.b",
+      "via": []
+    },
+    {
+      "a": "N1BR.b",
+      "b": "N1BR.n",
+      "via": []
+    },
+    {
+      "a": "N1BR.n",
+      "b": "N2BR.b",
+      "via": []
+    },
+    {
+      "a": "N2BR.b",
+      "b": "N2BR.n",
+      "via": []
+    },
+    {
+      "a": "N2BR.n",
+      "b": "N3BR.b",
+      "via": []
+    },
+    {
+      "a": "N3BR.b",
+      "b": "N3BR.n",
+      "via": []
+    },
+    {
+      "a": "BASE_R.p",
+      "b": "BASE_L.p",
+      "via": []
+    },
+    {
+      "a": "BASE_R.p",
+      "b": "PCC.p",
+      "via": []
+    },
+    {
+      "a": "PCC.p",
+      "b": "CUT.p",
+      "via": []
+    },
+    {
+      "a": "PCC.p",
+      "b": "N3LINE.n",
+      "via": []
+    },
+    {
+      "a": "N3LINE.n",
+      "b": "N2LINE.n",
+      "via": []
+    },
+    {
+      "a": "N2LINE.n",
+      "b": "N1LINE.n",
+      "via": []
+    },
+    {
+      "a": "LOAD_R.p",
+      "b": "CUT.n",
+      "via": []
+    },
+    {
+      "a": "LOAD_R.p",
+      "b": "LOAD_L.p",
+      "via": []
+    },
+    {
+      "a": "N1BR.a",
+      "b": "N1L1.p",
+      "via": []
+    },
+    {
+      "a": "N1L1.n",
+      "b": "N1CF.p",
+      "via": []
+    },
+    {
+      "a": "N1CF.p",
+      "b": "N1L2.p",
+      "via": []
+    },
+    {
+      "a": "N1L2.n",
+      "b": "N1T.p",
+      "via": []
+    },
+    {
+      "a": "N1T.p",
+      "b": "N1LINE.p",
+      "via": []
+    },
+    {
+      "a": "N2BR.a",
+      "b": "N2L1.p",
+      "via": []
+    },
+    {
+      "a": "N2L1.n",
+      "b": "N2CF.p",
+      "via": []
+    },
+    {
+      "a": "N2CF.p",
+      "b": "N2L2.p",
+      "via": []
+    },
+    {
+      "a": "N2L2.n",
+      "b": "N2T.p",
+      "via": []
+    },
+    {
+      "a": "N2T.p",
+      "b": "N2LINE.p",
+      "via": []
+    },
+    {
+      "a": "N3BR.a",
+      "b": "N3L1.p",
+      "via": []
+    },
+    {
+      "a": "N3L1.n",
+      "b": "N3CF.p",
+      "via": []
+    },
+    {
+      "a": "N3CF.p",
+      "b": "N3L2.p",
+      "via": []
+    },
+    {
+      "a": "N3L2.n",
+      "b": "N3T.p",
+      "via": []
+    },
+    {
+      "a": "N3T.p",
+      "b": "N3LINE.p",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 0.000008333333333333332,
+    "stop": 5.599999999999999,
+    "stride": 12,
+    "method": "trap",
+    "align": false
+  },
+  "paper": null
+}

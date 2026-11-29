@@ -1,0 +1,66 @@
+{
+  "project": "hp-load-sensitivity.peproj.json",
+  "sha256": "cbe15beab5e4de26a0ac9b2f232e4c345f6bc69e3c7324bb9a3e6a3c14dc310e",
+  "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+  "dt": 1e-05,
+  "half_dt": 5e-06,
+  "controller_sample_s": 0.0001,
+  "trace_sha256": "f8d8254aa86a8ea3b655169f772df9237005fda15351281ada54742df128ad7a",
+  "half_trace_sha256": "dcf4d29bc3db7f8ceaf733ee7a85647940c0baa0971e04a94099d73c145592de",
+  "identical": true,
+  "samples": 11501,
+  "half_samples": 11501,
+  "parts": 33,
+  "wires": 58,
+  "signals": [
+    "OMEGA.y",
+    "POWER.y",
+    "FA.y",
+    "CA.y",
+    "GA.y",
+    "FB.y",
+    "CB.y",
+    "GB.y",
+    "FC.y",
+    "CC.y",
+    "GC.y"
+  ],
+  "compensator": "hp",
+  "event": "load",
+  "inner_loop_bandwidth_design_hz": {
+    "v": 130,
+    "i": 450
+  },
+  "observations": {
+    "primary": {
+      "pre_voltage_amplitude_V": 179.62924734442575,
+      "pre_scheme_power_W": 418.9896225531965,
+      "predicted_quiescent_power_W": 418.9903610348726,
+      "quiescent_power_max_error_W": 0.0016815054689232056,
+      "pre_frequency_offset_rad_s": 1.739491431744055e-06,
+      "RoCoF_rad_s2": [
+        12.940931353301446,
+        10.278275879812083,
+        8.209225708163354
+      ],
+      "steady_added_load_W": 415.0463357759748,
+      "removed_power_recovery_error_W": 0.00018318769963343584,
+      "steady_frequency_offset_rad_s": -2.9527056738759683
+    },
+    "fine": {
+      "pre_voltage_amplitude_V": 179.62924630162152,
+      "pre_scheme_power_W": 418.98969604359854,
+      "predicted_quiescent_power_W": 418.9903610348726,
+      "quiescent_power_max_error_W": 0.0016127216269410383,
+      "pre_frequency_offset_rad_s": 3.36149899612433e-06,
+      "RoCoF_rad_s2": [
+        12.941176415141063,
+        10.278398574601235,
+        8.209274648291785
+      ],
+      "steady_added_load_W": 415.0464579435396,
+      "removed_power_recovery_error_W": 0.00018824566359398887,
+      "steady_frequency_offset_rad_s": -2.952707120697458
+    }
+  }
+}

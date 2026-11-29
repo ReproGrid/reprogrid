@@ -1,0 +1,102 @@
+{
+  "id": "2018_ipmsm_independent_phase_current",
+  "doi": "10.1109/tie.2017.2767542",
+  "source": "https://eprints.whiterose.ac.uk/id/eprint/162716/1/ALL_17_TIE_1673.pdf",
+  "paper_parameters": {
+    "doi": "10.1109/TIE.2017.2767542",
+    "author_table_v": {
+      "dc_v": 540,
+      "rated_w": 5000,
+      "rated_a": 8.5,
+      "rated_rpm": 3000,
+      "pole_pairs": 3,
+      "ld_h": 0.0042,
+      "lq_h": 0.0101,
+      "r_ohm": 0.18,
+      "rated_torque_nm": 15
+    },
+    "original_inverter": {
+      "pwm_hz": 8000,
+      "minimum_us": 10
+    },
+    "assumptions": {
+      "sample_location_in_active_vector": 0.5,
+      "test_current_amplitude_a": 2,
+      "timing_test_frequencies_hz": [
+        500,
+        1000,
+        1500
+      ],
+      "switching_state_hold_sweep_us": [
+        5,
+        10,
+        15
+      ],
+      "test_local_x": [
+        0.25,
+        0.4,
+        0.5,
+        0.65
+      ],
+      "test_local_y": 0.05,
+      "note": "ADC position picked at the middle of Fig. 6 qualifying pulses. Balanced HF phase-current phasors provide a timestamp-only test. The HF settings, device energies, deadtime and raw ADC captures are not supplied for this test."
+    }
+  },
+  "source_targets": [
+    {
+      "metric": "每周期的桥臂换相数 a",
+      "source": {
+        "pdf_page": 6,
+        "location": "Fig. 6(a)",
+        "readout": "正文"
+      },
+      "source_value": 6.0,
+      "unit": "次",
+      "tolerance_abs": 0.0
+    },
+    {
+      "metric": "每周期的桥臂换相数 b",
+      "source": {
+        "pdf_page": 6,
+        "location": "Fig. 6(b)",
+        "readout": "正文"
+      },
+      "source_value": 6.0,
+      "unit": "次",
+      "tolerance_abs": 0.0
+    },
+    {
+      "metric": "每周期的桥臂换相数 c",
+      "source": {
+        "pdf_page": 6,
+        "location": "Fig. 6(c)",
+        "readout": "正文"
+      },
+      "source_value": 6.0,
+      "unit": "次",
+      "tolerance_abs": 0.0
+    },
+    {
+      "metric": "每周期的桥臂换相数 d",
+      "source": {
+        "pdf_page": 6,
+        "location": "Fig. 6(d)",
+        "readout": "正文"
+      },
+      "source_value": 4.0,
+      "unit": "次",
+      "tolerance_abs": 0.0
+    },
+    {
+      "metric": "内切电压域缩减",
+      "source": {
+        "pdf_page": 5,
+        "location": "Fig. 5(b) / Eq. (5)",
+        "readout": "由原文公式取基准，复算从独立驻留制度得到"
+      },
+      "source_value": 8.0,
+      "unit": "%",
+      "tolerance_abs": 0.01
+    }
+  ]
+}

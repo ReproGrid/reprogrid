@@ -1,0 +1,38 @@
+{
+  "verification_kind": "method_counterexample",
+  "reference_edition": {
+    "doi": "10.1109/TPEL.2022.3202655",
+    "version": "Public author manuscript hosted by the University of Manchester, 13 PDF pages",
+    "url": "https://pure.manchester.ac.uk/ws/files/292427500/Final.pdf",
+    "source_pdf_sha256": "5e763f51b1f0cf093e24099d519273ee264aea856d06170ac27656969c51db79",
+    "page_numbering": "Manuscript PDF page count including title sheet."
+  },
+  "claim": "Theorem 1's printed sufficient condition does not ensure local asymptotic stability of Eq. (13). Here W=I, so the closed loop built from Eqs. (9)–(11) coincides with Eq. (13).",
+  "conditions": {
+    "DG_units": 4,
+    "connected_graph_edges": 5,
+    "load_S_per_DG": 0.01,
+    "input_V": 100,
+    "nominal_bus_V": 48,
+    "branch_operating_A": 0.48,
+    "rated_A_per_unit_assumption": 1,
+    "Rti_ohm_assumption": 0.05,
+    "equilibrium_duty": 0.48024,
+    "Lt_H": 0.00264,
+    "Ct_F": 0.0011,
+    "K1": -1,
+    "K2": -3,
+    "K3": 2.5,
+    "Kp": 2.5,
+    "beta": 20,
+    "tau_theta_s": 0.1,
+    "tau_phi_s": 0.005
+  },
+  "location": "Theorem 1 and Eqs. (9)–(13), (17)–(18)",
+  "check": "Exact rational Routh count on the invariant four-dimensional subspace. Waveform growth below rated current is an independent consistency check.",
+  "native_fit_window_s": [
+    0.059,
+    0.082
+  ],
+  "acceptance": "Contradiction requires a positive count of open-right-half-plane roots when all printed hypotheses hold and the equilibrium is interior."
+}

@@ -1,0 +1,66 @@
+{
+  "project": "swing-load.peproj.json",
+  "sha256": "71276e3e85426b31bcd93b40ff5879d39a9abfeef3ab63fa60e60afc7ef21d27",
+  "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+  "dt": 1e-05,
+  "half_dt": 5e-06,
+  "controller_sample_s": 0.0001,
+  "trace_sha256": "609ffb519cc9b95cee02c5880d92ecce5aa8a1ebb989ca4f33a85854a33dae5a",
+  "half_trace_sha256": "19f5a9030f4435f4c8322f89a69eb0c539f2404d9eaa24c184b0cac542ca4bf4",
+  "identical": true,
+  "samples": 11501,
+  "half_samples": 11501,
+  "parts": 33,
+  "wires": 58,
+  "signals": [
+    "OMEGA.y",
+    "POWER.y",
+    "FA.y",
+    "CA.y",
+    "GA.y",
+    "FB.y",
+    "CB.y",
+    "GB.y",
+    "FC.y",
+    "CC.y",
+    "GC.y"
+  ],
+  "compensator": "swing",
+  "event": "load",
+  "inner_loop_bandwidth_design_hz": {
+    "v": 240,
+    "i": 750
+  },
+  "observations": {
+    "primary": {
+      "pre_voltage_amplitude_V": 179.6292475989552,
+      "pre_scheme_power_W": 418.9896237428634,
+      "predicted_quiescent_power_W": 418.9903610348726,
+      "quiescent_power_max_error_W": 0.0008842256382877167,
+      "pre_frequency_offset_rad_s": 2.9429389296717965e-06,
+      "RoCoF_rad_s2": [
+        10.695346548809242,
+        9.748069624705131,
+        8.150069641987901
+      ],
+      "steady_added_load_W": 415.046339842253,
+      "removed_power_recovery_error_W": 0.0002038630865399682,
+      "steady_frequency_offset_rad_s": -2.9527054991626773
+    },
+    "fine": {
+      "pre_voltage_amplitude_V": 179.6292475304467,
+      "pre_scheme_power_W": 418.9897018085324,
+      "predicted_quiescent_power_W": 418.9903610348726,
+      "quiescent_power_max_error_W": 0.0008065629337465907,
+      "pre_frequency_offset_rad_s": 2.661312668933178e-06,
+      "RoCoF_rad_s2": [
+        10.695618285812044,
+        9.748183553762807,
+        8.15010964681453
+      ],
+      "steady_added_load_W": 415.0464574476088,
+      "removed_power_recovery_error_W": 0.00020401905339895166,
+      "steady_frequency_offset_rad_s": -2.952706943638744
+    }
+  }
+}

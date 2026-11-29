@@ -1,0 +1,56 @@
+{
+  "project": "hp-reference.peproj.json",
+  "sha256": "f073566e93dd09a6578243b48922ec974c6be2c607e3a52801933984a8cef067",
+  "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+  "dt": 1e-05,
+  "half_dt": 5e-06,
+  "controller_sample_s": 0.0001,
+  "trace_sha256": "7dfeea068b6952c2e3d4fee10838850aba462d6f3b70b9ddf4f5504b6e451629",
+  "half_trace_sha256": "a990f3cba2fb5178a967a36bebc50265f194553da38e74d5c4263baacbd159cf",
+  "identical": true,
+  "samples": 15001,
+  "half_samples": 15001,
+  "parts": 27,
+  "wires": 46,
+  "signals": [
+    "OMEGA.y",
+    "POWER.y",
+    "FA.y",
+    "CA.y",
+    "GA.y",
+    "FB.y",
+    "CB.y",
+    "GB.y",
+    "FC.y",
+    "CC.y",
+    "GC.y"
+  ],
+  "compensator": "hp",
+  "event": "reference",
+  "inner_loop_bandwidth_design_hz": {
+    "v": 240,
+    "i": 750
+  },
+  "observations": {
+    "primary": {
+      "pre_voltage_amplitude_V": 179.62924726287204,
+      "pre_scheme_power_W": 1.0090379306538075,
+      "predicted_quiescent_power_W": 0.0,
+      "quiescent_power_max_error_W": 1.128563506033101,
+      "pre_frequency_offset_rad_s": -6.886903153560743e-05,
+      "peak_power_rise_W": 248.9910705322408,
+      "late_power_rise_W": 248.99096201314217,
+      "reached_63_percent_after_s": 0.0998
+    },
+    "fine": {
+      "pre_voltage_amplitude_V": 179.62924745775925,
+      "pre_scheme_power_W": 1.1910547246008547,
+      "predicted_quiescent_power_W": 0.0,
+      "quiescent_power_max_error_W": 1.3934087784061333,
+      "pre_frequency_offset_rad_s": -0.00033743248169597047,
+      "peak_power_rise_W": 248.80905934051424,
+      "late_power_rise_W": 248.808945216301,
+      "reached_63_percent_after_s": 0.10000000000000003
+    }
+  }
+}

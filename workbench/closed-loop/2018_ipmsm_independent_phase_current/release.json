@@ -1,0 +1,29 @@
+{
+  "id": "2018_ipmsm_independent_phase_current",
+  "doi": "10.1109/tie.2017.2767542",
+  "physical_power_circuit": true,
+  "feedback_controller": true,
+  "full_paper": false,
+  "conditions": "8 kHz PWM, original 10 µs minimum observation time, Table V 540 V switched VSI and salient IPMSM. Fig. 6(a–d) is tested separately from a 500 rpm 15 N m sensorless torque-command experiment.",
+  "scope_zh": "四个原 PWM 子区域的真实三桥臂换相数分别为 6、6、6、4，正常和半步长均逐项精确匹配。500 rpm 独立试验由直流母线单分流器采样，经正负序高频估角和电流反馈驱动；平均电磁转矩 15.429 N·m，相位估计均方根误差 0.176 电弧度。",
+  "scope_en": "The four original PWM subregions produce exactly 6, 6, 6 and 4 leg commutations, on both time steps. In a separate 500 rpm test, samples from a single DC-link shunt feed the HF sequence angle estimator and the current loop. Mean torque is 15.429 N·m and electrical angle RMS error is 0.176 rad.",
+  "gaps_zh": "四项换相数由开关记录直接验证。8% 电压域缩减沿用既有的矢量几何校验。500 rpm 模型的磁链以铭牌转矩及电流推算，注入 1 kHz/25 V、位置锁相增益和电流环带宽独立选取。原台架的磁链、注入细节和 ADC 内部延迟缺失，不能据此确认原转矩纹波或 THD。",
+  "gaps_en": "Four switching counts are verified from gate traces. The 8% voltage-domain reduction remains a separate vector-geometry check. The 500 rpm test infers magnet flux from nameplate torque/current and independently selects 1 kHz/25 V injection, PLL gains and current-loop bandwidth. Original magnet flux, injection settings and ADC latency are unavailable, leaving bench torque ripple and THD unverified.",
+  "source": "https://eprints.whiterose.ac.uk/id/eprint/162716/1/ALL_17_TIE_1673.pdf",
+  "project_files": [
+    "fig11-loaded-HF/fig11-loaded-HF.peproj.json",
+    "fig6-a/fig6-a.peproj.json",
+    "fig6-b/fig6-b.peproj.json",
+    "fig6-c/fig6-c.peproj.json",
+    "fig6-d/fig6-d.peproj.json"
+  ],
+  "receipts": [
+    "fig11-loaded-HF/receipt.json",
+    "fig6-a/receipt.json",
+    "fig6-b/receipt.json",
+    "fig6-c/receipt.json",
+    "fig6-d/receipt.json"
+  ],
+  "figure": "native.png",
+  "registered_pass": true
+}

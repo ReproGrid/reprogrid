@@ -1,0 +1,47 @@
+{
+  "conditions": "Table I, Figs. 2–4 and 7–9, Eqs. (13), (15)–(18), (20)–(21). 230 V rms, 50 Hz, three 5 kW sources, RLS forgetting factor 0.995 and SOGI gain 0.35. Feeder identification is enabled for 60 ms before virtual impedance assignment. The passive load is rated 3 kW/3 kvar and doubles to 6 kW/6 kvar.",
+  "published": {
+    "Vrms": 230,
+    "f_Hz": 50,
+    "R": [
+      1,
+      0.5,
+      0.75
+    ],
+    "L": [
+      0.0016,
+      0.0008,
+      0.0012
+    ],
+    "rated_W": 5000,
+    "mP": 0.0013,
+    "nQ": 0.0052,
+    "Kp_omega": 1,
+    "Ki_omega": 10,
+    "Kp_E": 1,
+    "Ki_E": 100,
+    "sogi_K": 0.35,
+    "forgetting": 0.995,
+    "test_times": [
+      3,
+      4,
+      5
+    ],
+    "load_levels": [
+      [
+        3000,
+        3000
+      ],
+      [
+        6000,
+        6000
+      ]
+    ]
+  },
+  "assumptions": {
+    "filter": "1 mH + 0.5 mH / 10 µF with 1 Ω capacitor damping; averaged voltage bridges on ±450 V supplies.",
+    "inner": "Independent capacitor-voltage and capacitor-current damping, 50 µs clock.",
+    "rls": "Independent zero-current-data prior theta=[1,0.01], covariance=1000 I, no injected measurement noise. Recorded clock sensitivities.",
+    "communication": "Independent held and released common restoration corrections. Virtual impedances stay in local primary controllers."
+  }
+}

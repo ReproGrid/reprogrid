@@ -1,0 +1,56 @@
+{
+  "project": "swing-grid.peproj.json",
+  "sha256": "ca281efbf264df69b035a867bc85e6cf0460c8d3737f0dec07b46df2c9930b0b",
+  "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+  "dt": 1e-05,
+  "half_dt": 5e-06,
+  "controller_sample_s": 0.0001,
+  "trace_sha256": "37ac61b537d3ffb2f98e505cca27ddcead4da7d66c84f4216e52d8775dbb5fad",
+  "half_trace_sha256": "3fcec23818648e75e317064bce792975c2934a85009a28efd019a1529503d265",
+  "identical": true,
+  "samples": 15001,
+  "half_samples": 15001,
+  "parts": 37,
+  "wires": 64,
+  "signals": [
+    "OMEGA.y",
+    "POWER.y",
+    "FA.y",
+    "CA.y",
+    "GA.y",
+    "FB.y",
+    "CB.y",
+    "GB.y",
+    "FC.y",
+    "CC.y",
+    "GC.y"
+  ],
+  "compensator": "swing",
+  "event": "grid",
+  "inner_loop_bandwidth_design_hz": {
+    "v": 240,
+    "i": 750
+  },
+  "observations": {
+    "primary": {
+      "pre_voltage_amplitude_V": 179.62924622465297,
+      "pre_scheme_power_W": 2.6422638070035958,
+      "predicted_quiescent_power_W": 0.0,
+      "quiescent_power_max_error_W": 3.1175786882349925,
+      "pre_frequency_offset_rad_s": 0.00042241596065689056,
+      "peak_power_rise_W": 355.91695028657574,
+      "late_power_rise_W": 44.341606798988444,
+      "reached_63_percent_after_s": null
+    },
+    "fine": {
+      "pre_voltage_amplitude_V": 179.62924643710224,
+      "pre_scheme_power_W": 3.7886289416394434,
+      "predicted_quiescent_power_W": 0.0,
+      "quiescent_power_max_error_W": 4.390350358555863,
+      "pre_frequency_offset_rad_s": -0.000679341623732726,
+      "peak_power_rise_W": 353.1799426388578,
+      "late_power_rise_W": 43.179819105627686,
+      "reached_63_percent_after_s": null
+    }
+  }
+}

@@ -18,6 +18,14 @@ Two averaged boost stages with 2 mH chokes, 500 µF capacitors and unequal R–L
 
 [Paper](https://doi.org/10.1109/tpel.2016.2632441) · [Results and limitations](2017_two_boost_dc_synchronverter/README.md) · [Editable circuit and results](2017_two_boost_dc_synchronverter/native-projects.zip)
 
+## 2018 ipmsm independent phase current
+
+The four original PWM subregions produce exactly 6, 6, 6 and 4 leg commutations, on both time steps. In a separate 500 rpm test, samples from a single DC-link shunt feed the HF sequence angle estimator and the current loop. Mean torque is 15.429 N·m and electrical angle RMS error is 0.176 rad.
+
+四个原 PWM 子区域的真实三桥臂换相数分别为 6、6、6、4，正常和半步长均逐项精确匹配。500 rpm 独立试验由直流母线单分流器采样，经正负序高频估角和电流反馈驱动；平均电磁转矩 15.429 N·m，相位估计均方根误差 0.176 电弧度。
+
+[Paper](https://doi.org/10.1109/tie.2017.2767542) · [Results and limitations](2018_ipmsm_independent_phase_current/README.md) · [Editable circuit and results](2018_ipmsm_independent_phase_current/native-projects.zip)
+
 ## 2018 pmsm fixed period smc
 
 A switched three-phase bridge, shaft-coupled PMSM and predictive sliding-mode torque controller execute the Fig. 5 reversal from +8.1 to −8.1 N·m at 150 ms. Across 3,754 phase-A gate periods the mean is 79.888 µs (79.900 µs at half step), within the registered 80 ± 5 µs target. Mean torque before and after reversal is +8.103 and −8.099 N·m.
@@ -106,6 +114,14 @@ An averaged three-phase bridge injects current through physical filter and grid 
 
 [Paper](https://doi.org/10.1109/tste.2022.3163074) · [Results and limitations](2022_optimal_inverter_voltage_unbalance_attenuation/README.md) · [Editable circuit and results](2022_optimal_inverter_voltage_unbalance_attenuation/native-projects.zip)
 
+## 2023 sparse dc secondary current sharing
+
+The Manchester author manuscript’s Theorem 1 permits K₃=2.5. Four 100 Ω PCC loads give 0.48 A at 48 V, below each 1 A rating, and duty 0.48024. The exact Routh count gives two open-right-half-plane roots, +235.895 ± j1390.529 per second. Independent four-buck waveforms grow at 235.53 and 235.27 per second with 2 and 1 µs steps in the unsaturated region.
+
+曼彻斯特大学收录的作者稿中，定理 1 的增益上界允许 K₃=2.5。四个 PCC 各接 100 Ω，额定 1 A、工作电流 0.48 A、占空比 0.48024。在这个允许工况，严格 Routh 计算给出两个开右半平面根 +235.895 ± j1390.529 s⁻¹。工作台四路 Buck 在未限幅的小扰动区间实测增长率 235.53、235.27 s⁻¹，分别对应 2、1 µs 步长。
+
+[Paper](https://doi.org/10.1109/TPEL.2022.3202655) · [Results and limitations](2023_sparse_dc_secondary_current_sharing/README.md) · [Editable circuit and results](2023_sparse_dc_secondary_current_sharing/native-projects.zip)
+
 ## 2023 spmsm zero d current if
 
 Fig. 16 applies and releases 5.8 N·m on the shaft of a three-phase motor with an averaged bridge, FCL, CCL and independent back-EMF PLL. At the assumed 540 V bus and 0.003 N·m·s/rad friction, median loaded d-axis current is −0.00349/−0.03144 A at 450/4,500 rpm; half steps give −0.00206/−0.01853 A, within the registered 0 ± 0.05 A.
@@ -114,6 +130,14 @@ Fig. 16 applies and releases 5.8 N·m on the shaft of a three-phase motor with a
 
 [Paper](https://doi.org/10.1109/tpel.2023.3246361) · [Results and limitations](2023_spmsm_zero_d_current_if/README.md) · [Editable circuit and results](2023_spmsm_zero_d_current_if/native-projects.zip)
 
+## 2023 three inverter reactive impedance rls
+
+Three single-phase averaged bridges feed a common bus through individual LCL filters and physical RL feeders. RLS estimates based on measured terminal voltages and feeder currents directly set each virtual impedance. Compensation starts at 3 s, the load doubles at 4 s, and secondary communication fails at 5 s. With a 50 µs estimator clock all three resistance and inductance estimates meet their original ±0.02 Ω and ±0.02 mH tolerances on both integration grids.
+
+三台单相平均桥经独立 LCL 和实际 RL 馈线并联。最小二乘辨识用馈线电流、两端实测电压，结果直接进入虚拟阻抗控制。按原文在 3 s 启用补偿、4 s 加倍负荷、5 s 切断二次通信。50 µs 辨识时钟下，三路 R 和 L 在两种积分步长均落在已登记的 ±0.02 Ω、±0.02 mH 内。
+
+[Paper](https://doi.org/10.1109/tie.2022.3167141) · [Results and limitations](2023_three_inverter_reactive_impedance_rls/README.md) · [Editable circuit and results](2023_three_inverter_reactive_impedance_rls/native-projects.zip)
+
 ## 2024 gain phase gfl small system
 
 Example 2 closes the original LCL, average bridge, PQ loops, current loop and PLL. The 0.20 and 0.25 pu finite reactor steps decay. Interpreting the pre-event 1.0135 pu source-plot voltage as the filter voltage puts the small-disturbance boundary near 0.292 and 0.293 pu on the two grids, within the registered 0.295 ± 0.005 pu.
@@ -121,6 +145,14 @@ Example 2 closes the original LCL, average bridge, PQ loops, current loop and PL
 例 2 的三相 LCL、平均桥、P/Q 外环、电流环和 PLL 完成原图 17 的三次电抗切换，0.20、0.25 pu 两档均衰减。将原图事件前 1.0135 pu 读作滤波端电压时，两步长的小扰动临界值约为 0.292、0.293 pu，落入原登记 0.295 ± 0.005 pu。
 
 [Paper](https://doi.org/10.1109/tpwrs.2024.3380528) · [Results and limitations](2024_gain_phase_gfl_small_system/README.md) · [Editable circuit and results](2024_gain_phase_gfl_small_system/native-projects.zip)
+
+## 2025 gfm active damping inertia preserved
+
+A physical three-phase LC filter, cable and two 115-ohm banks implement the Fig. 10 islanded switch. Three active-power controllers also undergo the Fig. 8/9 250 W reference and −0.05 Hz grid events. Four of six registered RoCoF ratios pass on both grids, including both 200 ms comparisons.
+
+用实接三相 LC、电缆和双 115 Ω 负荷完成图 10 投切，并在图 8/9 的 250 W 指令与 −0.05 Hz 电网阶跃下比较传统、HPF、BPF 三种功率控制器。两种步长下，六个原登记惯性比值通过四个；200 ms 的 HPF、BPF 比值均在原容差内。
+
+[Paper](https://doi.org/10.1109/tie.2024.3481992) · [Results and limitations](2025_gfm_active_damping_inertia_preserved/README.md) · [Editable circuit and results](2025_gfm_active_damping_inertia_preserved/native-projects.zip)
 
 ## vcc dpc
 

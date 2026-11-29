@@ -1,0 +1,208 @@
+{
+  "claim": "Theorem 1's printed sufficient condition does not ensure local asymptotic stability of Eq. (13). Here W=I, so the closed loop built from Eqs. (9)–(11) coincides with Eq. (13).",
+  "source_locator": "Author manuscript pp. 4–6, Eqs. (9)–(13) and Theorem 1; Appendix C p. 12. Fig. 4 and associated text p. 8.",
+  "conditions": {
+    "DG_units": 4,
+    "connected_graph_edges": 5,
+    "load_S_per_DG": 0.01,
+    "input_V": 100,
+    "nominal_bus_V": 48,
+    "branch_operating_A": 0.48,
+    "rated_A_per_unit_assumption": 1,
+    "Rti_ohm_assumption": 0.05,
+    "equilibrium_duty": 0.48024,
+    "Lt_H": 0.00264,
+    "Ct_F": 0.0011,
+    "K1": -1,
+    "K2": -3,
+    "K3": 2.5,
+    "Kp": 2.5,
+    "beta": 20,
+    "tau_theta_s": 0.1,
+    "tau_phi_s": 0.005
+  },
+  "invariant_subspace": "Identical converter states and loads imply zero line-current perturbation and B^T delta_i=0. Hence edge integrator perturbations remain zero. For each converter the state is [delta converter-filter current It, PCC potential V, theta, phi].",
+  "second_derivation": {
+    "exact_matrix": [
+      [
+        "-1250",
+        "-25000/33",
+        "3125/33",
+        "31250/33"
+      ],
+      [
+        "10000/11",
+        "-100/11",
+        "0",
+        "0"
+      ],
+      [
+        "10",
+        "0",
+        "-10",
+        "0"
+      ],
+      [
+        "-500",
+        "-4000",
+        "500",
+        "0"
+      ]
+    ],
+    "descending_charpoly": [
+      "1",
+      "13960/11",
+      "430226750/363",
+      "1254100625000/363",
+      "12500000000000/363"
+    ],
+    "delta2": "-7789141445000/3993",
+    "delta3": "-9848755814387903125000000/1449459",
+    "routh_first_column": [
+      "1",
+      "13960/11",
+      "-194728536125/126687",
+      "1969751162877580625000/565491668907",
+      "12500000000000/363"
+    ],
+    "open_right_half_plane_roots": 2,
+    "K3_theorem_upper": "1525/132",
+    "equilibrium_duty": "6003/12500",
+    "P_i_11_of_Eq18": "-2013/5075000"
+  },
+  "common_matrix_exact": [
+    [
+      "-1250",
+      "-25000/33",
+      "3125/33",
+      "31250/33"
+    ],
+    [
+      "10000/11",
+      "-100/11",
+      "0",
+      "0"
+    ],
+    [
+      "10",
+      "0",
+      "-10",
+      "0"
+    ],
+    [
+      "-500",
+      "-4000",
+      "500",
+      "0"
+    ]
+  ],
+  "printed_bound_exact": "1525/132",
+  "characteristic_descending_exact": [
+    "1",
+    "13960/11",
+    "430226750/363",
+    "1254100625000/363",
+    "12500000000000/363"
+  ],
+  "hurwitz_delta2_exact": "-7789141445000/3993",
+  "hurwitz_delta3_exact": "-9848755814387903125000000/1449459",
+  "certification": "The monic quartic fails the strictly positive third Hurwitz determinant condition. Two roots lie in the open right half-plane, as also seen numerically.",
+  "roots_s_inverse": [
+    [
+      -1730.8796700009818,
+      0.0
+    ],
+    [
+      235.89500639215044,
+      1390.5288465922729
+    ],
+    [
+      235.89500639215044,
+      -1390.5288465922729
+    ],
+    [
+      -10.001251874228382,
+      0.0
+    ]
+  ],
+  "native_test": {
+    "project": "theorem-1-rated-interior/theorem-1-rated-interior.peproj.json",
+    "receipt": "theorem-1-rated-interior/receipt.json",
+    "perturbation": "Each of the four 48 V buses switches a 4.8 MΩ shunt on for 1 ms, 10 µA initial magnitude. Duty remains unsaturated throughout the free-response fit.",
+    "continuous_growth_per_s": 235.89500639215044,
+    "native_growth_per_s": [
+      235.53111267596796,
+      235.26947483401983
+    ],
+    "fit_window_s": [
+      0.059,
+      0.082
+    ],
+    "first_saturation_s": 0.10149999999999999,
+    "fit_current_range_A": [
+      0.33684612583866735,
+      0.6301305131762979
+    ],
+    "fit_duty_range": [
+      0.47381476868392286,
+      0.48400571668581316
+    ],
+    "step_unit": "s",
+    "simulation_steps": [
+      2e-06,
+      1e-06
+    ]
+  },
+  "sensitivity_at_appendix_C_load_0_25_S_Eqs9_11_only": [
+    {
+      "K3": 2.5,
+      "pre_step_common_mode_Rti_crossing_ohm": 1.9626137519613363,
+      "pre_step_common_mode_tau_phi_crossing_s_at_Rti_0.05": 0.009909091571715618
+    },
+    {
+      "K3": 5,
+      "pre_step_common_mode_Rti_crossing_ohm": 4.3323949159408235,
+      "pre_step_common_mode_tau_phi_crossing_s_at_Rti_0.05": 0.01981818314341699
+    },
+    {
+      "K3": 10,
+      "pre_step_common_mode_Rti_crossing_ohm": 6.966117647323689,
+      "pre_step_common_mode_tau_phi_crossing_s_at_Rti_0.05": 0.039636366286969815
+    },
+    {
+      "K3": 15,
+      "pre_step_common_mode_Rti_crossing_ohm": 8.51536504652414,
+      "pre_step_common_mode_tau_phi_crossing_s_at_Rti_0.05": 0.05945454943025342
+    }
+  ],
+  "additional_capacity_check_for_Eqs9_11_only": "At 48 V, 12 A and 100 V supply, a buck at duty <=1 permits at most 4.3333 ohm series resistance. The K3=10 common-mode threshold is above this headroom under the printed timescales.",
+  "limit": "This counterexample concerns the printed sufficient condition. It neither determines the authors' actual implementation nor rules out stable gain choices.",
+  "misconduct_inference": false,
+  "appendix_C_applied_model_caveat": {
+    "conditions": "Appendix C 0.25 S, chosen 15 A rating and Rti=0.05 ohm, 48 V/12 A.",
+    "Eqs9_11_common_mode_rightmost_real": 152.52666081569794,
+    "Eq13_literal_W_in_plant_rightmost_real": -9.71704971697634,
+    "use": "Distinct from the theorem counterexample: the factor W preceding theta-It in printed Eq. (13) is absent from Eqs. (9)–(11). Only the separate W=I case supports the theorem certificate."
+  },
+  "source": {
+    "doi": "10.1109/TPEL.2022.3202655",
+    "version": "Public author manuscript hosted by the University of Manchester, 13 PDF pages",
+    "url": "https://pure.manchester.ac.uk/ws/files/292427500/Final.pdf",
+    "source_pdf_sha256": "5e763f51b1f0cf093e24099d519273ee264aea856d06170ac27656969c51db79",
+    "page_numbering": "Manuscript PDF page count including title sheet."
+  },
+  "verification_kind": "method_counterexample",
+  "registered_pass": false,
+  "method_verified": true,
+  "full_paper": false,
+  "indexed_fig4_targets": {
+    "author_classification_for_K3_2.5_5_10_15": [
+      "stable",
+      "stable",
+      "stable",
+      "unstable"
+    ],
+    "locator": "Fig. 4 and accompanying text on manuscript PDF page 8",
+    "separate_scope": "The 100 Ω and 1 A theorem counterexample is distinct from the 4 Ω Appendix C example and does not test its reported trajectories."
+  }
+}

@@ -1,0 +1,481 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "Switched reconstruction bench · Fig. 6 c",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 55,
+      "y": 65,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DC",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 95,
+      "y": 215,
+      "rotate": 90,
+      "params": {
+        "v": 540
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "IDC",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 220,
+      "y": 195,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "Ha",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 345,
+      "y": 240,
+      "rotate": 0,
+      "params": {
+        "average": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Ia",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 550,
+      "y": 240,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "Ga",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1170,
+      "y": 300,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "1"
+    },
+    {
+      "id": "HOLDa",
+      "kind": "delay",
+      "model": "delay@1.0.0",
+      "x": 805,
+      "y": 900,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000004,
+        "initial": 0,
+        "init": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Hb",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 345,
+      "y": 390,
+      "rotate": 0,
+      "params": {
+        "average": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Ib",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 550,
+      "y": 390,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "Gb",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1170,
+      "y": 390,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "1"
+    },
+    {
+      "id": "HOLDb",
+      "kind": "delay",
+      "model": "delay@1.0.0",
+      "x": 805,
+      "y": 1000,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000004,
+        "initial": 0,
+        "init": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Hc",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 345,
+      "y": 540,
+      "rotate": 0,
+      "params": {
+        "average": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Ic",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 550,
+      "y": 540,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "Gc",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1170,
+      "y": 480,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "1"
+    },
+    {
+      "id": "HOLDc",
+      "kind": "delay",
+      "model": "delay@1.0.0",
+      "x": 805,
+      "y": 1100,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000004,
+        "initial": 0,
+        "init": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "M",
+      "kind": "synchronousMotor",
+      "model": "synchronousMotor@1.0.0",
+      "x": 840,
+      "y": 385,
+      "rotate": 0,
+      "params": {
+        "rs": 0.18,
+        "ld": 0.0042,
+        "lq": 0.0101,
+        "flux": 0.27729677693590093,
+        "we": 157.07963267948966,
+        "angle": 0,
+        "shaftMode": 0,
+        "pairs": 2,
+        "j": 0.02,
+        "b": 0.001,
+        "w0": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "PWM",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 630,
+      "y": 680,
+      "rotate": 0,
+      "params": {
+        "ts": 5e-7,
+        "nin": 3,
+        "nout": 8
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=round(t/Ts)-250*floor(round(t/Ts)/250);\nstate[1]=-10;\nstate[2]=0;\nstate[3]=in[0]*(1)+in[1]*(0);\nstate[2]=(state[3]>state[1])?0:state[2];\nstate[1]=fmax(state[1],state[3]);\nstate[3]=in[0]*(0.5000000000000001)+in[1]*(0.8660254037844386);\nstate[2]=(state[3]>state[1])?1:state[2];\nstate[1]=fmax(state[1],state[3]);\nstate[3]=in[0]*(-0.4999999999999998)+in[1]*(0.8660254037844387);\nstate[2]=(state[3]>state[1])?2:state[2];\nstate[1]=fmax(state[1],state[3]);\nstate[3]=in[0]*(-1)+in[1]*(1.2246467991473532e-16);\nstate[2]=(state[3]>state[1])?3:state[2];\nstate[1]=fmax(state[1],state[3]);\nstate[3]=in[0]*(-0.5000000000000004)+in[1]*(-0.8660254037844385);\nstate[2]=(state[3]>state[1])?4:state[2];\nstate[1]=fmax(state[1],state[3]);\nstate[3]=in[0]*(0.5000000000000001)+in[1]*(-0.8660254037844386);\nstate[2]=(state[3]>state[1])?5:state[2];\nstate[1]=fmax(state[1],state[3]);\nstate[3]=-in[0]*sin(state[2]*1.0471975511966)+in[1]*cos(state[2]*1.0471975511966);\nstate[3]=state[3]/sqrt(3);\nstate[4]=(state[1]<0.38)?0:(state[1]<0.42?1:(state[1]<0.54?2:3));\nstate[5]=(state[4]<2)?3:0;\nstate[6]=5;\nstate[7]=(state[4]==1)?0:((state[4]==2)?3:1);\nstate[8]=1;\nstate[9]=(state[4]==0)?(1-2*state[1])/3:(state[4]==1?(1+0.08-2*state[1])/3:(state[4]==2?-1+0.24+2*state[1]:-1+2*state[1]));\nstate[10]=(state[4]==0)?(1+state[1])/3-state[3]:(state[4]==1?(1-0.16+state[1])/3-state[3]:(state[4]==2?1-0.16-state[1]-state[3]:1-state[1]-state[3]));\nstate[11]=(state[4]==1 || state[4]==2)?0.08:1-state[9]-state[10];\nstate[12]=round(250*state[9]);\nstate[13]=round(250*(state[9]+state[10]));\nstate[14]=round(250*(state[9]+state[10]+state[11]));\nstate[15]=(state[0]<state[12])?state[5]:(state[0]<state[13]?state[6]:(state[0]<state[14]?state[7]:state[8]));\nstate[15]=state[15]+state[2]-6*floor((state[15]+state[2])/6);\nstate[16]=(state[0]==floor(state[12]/2) || state[0]==floor((state[12]+state[13])/2) || ((state[4]==0 || state[4]==3)?state[0]==floor((state[13]+250)/2):state[0]==floor((state[14]+250)/2)));\nstate[17]=(state[16] && (state[15]==0 || state[15]==3))?((state[15]==0)?in[2]:-in[2]):state[17];\nstate[18]=(state[16] && (state[15]==2 || state[15]==5))?((state[15]==2)?in[2]:-in[2]):state[18];\nstate[19]=(state[16] && (state[15]==4 || state[15]==1))?((state[15]==4)?in[2]:-in[2]):state[19];\nout[0]=(state[15]==0 || state[15]==1 || state[15]==5);\nout[1]=(state[15]==1 || state[15]==2 || state[15]==3);\nout[2]=(state[15]==3 || state[15]==4 || state[15]==5);\nout[3]=state[17];\nout[4]=state[18];\nout[5]=state[19];\nout[6]=state[4];\nout[7]=state[16];"
+    },
+    {
+      "id": "FOC",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 960,
+      "y": 700,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000125,
+        "nin": 3,
+        "nout": 5
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=0.5;\nout[1]=.05;\nout[2]=0;\nout[3]=0;\nout[4]=0;"
+    },
+    {
+      "id": "ANGLE",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1160,
+      "y": 625,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "rad"
+    },
+    {
+      "id": "SAMPLEA",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1170,
+      "y": 715,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "SAMPLEB",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1170,
+      "y": 815,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "SAMPLEC",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1170,
+      "y": 915,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    }
+  ],
+  "wires": [
+    {
+      "a": "PWM.y0",
+      "b": "Ha.g",
+      "via": []
+    },
+    {
+      "a": "PWM.y0",
+      "b": "Ga.u",
+      "via": []
+    },
+    {
+      "a": "PWM.y3",
+      "b": "HOLDa.u",
+      "via": []
+    },
+    {
+      "a": "HOLDa.y",
+      "b": "FOC.u0",
+      "via": []
+    },
+    {
+      "a": "PWM.y1",
+      "b": "Hb.g",
+      "via": []
+    },
+    {
+      "a": "PWM.y1",
+      "b": "Gb.u",
+      "via": []
+    },
+    {
+      "a": "PWM.y4",
+      "b": "HOLDb.u",
+      "via": []
+    },
+    {
+      "a": "HOLDb.y",
+      "b": "FOC.u1",
+      "via": []
+    },
+    {
+      "a": "PWM.y2",
+      "b": "Hc.g",
+      "via": []
+    },
+    {
+      "a": "PWM.y2",
+      "b": "Gc.u",
+      "via": []
+    },
+    {
+      "a": "PWM.y5",
+      "b": "HOLDc.u",
+      "via": []
+    },
+    {
+      "a": "HOLDc.y",
+      "b": "FOC.u2",
+      "via": []
+    },
+    {
+      "a": "FOC.y0",
+      "b": "PWM.u0",
+      "via": []
+    },
+    {
+      "a": "FOC.y1",
+      "b": "PWM.u1",
+      "via": []
+    },
+    {
+      "a": "IDC.y",
+      "b": "PWM.u2",
+      "via": []
+    },
+    {
+      "a": "FOC.y2",
+      "b": "ANGLE.u",
+      "via": []
+    },
+    {
+      "a": "PWM.y3",
+      "b": "SAMPLEA.u",
+      "via": []
+    },
+    {
+      "a": "PWM.y4",
+      "b": "SAMPLEB.u",
+      "via": []
+    },
+    {
+      "a": "PWM.y5",
+      "b": "SAMPLEC.u",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "DC.n",
+      "via": []
+    },
+    {
+      "a": "DC.n",
+      "b": "Ha.n",
+      "via": []
+    },
+    {
+      "a": "Ha.n",
+      "b": "Ha.b",
+      "via": []
+    },
+    {
+      "a": "Ha.n",
+      "b": "Hb.b",
+      "via": []
+    },
+    {
+      "a": "Hb.b",
+      "b": "Hb.n",
+      "via": []
+    },
+    {
+      "a": "Hb.n",
+      "b": "Hc.b",
+      "via": []
+    },
+    {
+      "a": "Hc.b",
+      "b": "Hc.n",
+      "via": []
+    },
+    {
+      "a": "DC.p",
+      "b": "IDC.p",
+      "via": []
+    },
+    {
+      "a": "IDC.n",
+      "b": "Ha.p",
+      "via": []
+    },
+    {
+      "a": "Ha.p",
+      "b": "Hb.p",
+      "via": []
+    },
+    {
+      "a": "Hb.p",
+      "b": "Hc.p",
+      "via": []
+    },
+    {
+      "a": "Ha.a",
+      "b": "Ia.p",
+      "via": []
+    },
+    {
+      "a": "Ia.n",
+      "b": "M.a",
+      "via": []
+    },
+    {
+      "a": "Hb.a",
+      "b": "Ib.p",
+      "via": []
+    },
+    {
+      "a": "Ib.n",
+      "b": "M.b",
+      "via": []
+    },
+    {
+      "a": "Hc.a",
+      "b": "Ic.p",
+      "via": []
+    },
+    {
+      "a": "Ic.n",
+      "b": "M.c",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 5e-7,
+    "stop": 0.001,
+    "stride": 1,
+    "method": "be",
+    "align": false
+  },
+  "paper": null
+}

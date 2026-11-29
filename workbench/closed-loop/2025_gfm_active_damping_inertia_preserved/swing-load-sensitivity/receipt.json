@@ -1,0 +1,66 @@
+{
+  "project": "swing-load-sensitivity.peproj.json",
+  "sha256": "e5ae5f41cd32f1360ad48460c9f275620eb37839d03174cfa8ac8f7853e4e1b6",
+  "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+  "dt": 1e-05,
+  "half_dt": 5e-06,
+  "controller_sample_s": 0.0001,
+  "trace_sha256": "ab9d947f38dbacbb1e134994fb0170e1ee1e63494506cc38bfac896340cf7f4f",
+  "half_trace_sha256": "0371c7c917eb8467b33efb9f2b3a79af32388eb433a048ec3c215f0b78a385ef",
+  "identical": true,
+  "samples": 11501,
+  "half_samples": 11501,
+  "parts": 33,
+  "wires": 58,
+  "signals": [
+    "OMEGA.y",
+    "POWER.y",
+    "FA.y",
+    "CA.y",
+    "GA.y",
+    "FB.y",
+    "CB.y",
+    "GB.y",
+    "FC.y",
+    "CC.y",
+    "GC.y"
+  ],
+  "compensator": "swing",
+  "event": "load",
+  "inner_loop_bandwidth_design_hz": {
+    "v": 130,
+    "i": 450
+  },
+  "observations": {
+    "primary": {
+      "pre_voltage_amplitude_V": 179.62924734440043,
+      "pre_scheme_power_W": 418.9896225530439,
+      "predicted_quiescent_power_W": 418.9903610348726,
+      "quiescent_power_max_error_W": 0.0016815311655022924,
+      "pre_frequency_offset_rad_s": 1.8284167681799443e-06,
+      "RoCoF_rad_s2": [
+        10.69604710765675,
+        9.748362697616468,
+        8.150167894618054
+      ],
+      "steady_added_load_W": 415.0463356875274,
+      "removed_power_recovery_error_W": 0.00018294977695632042,
+      "steady_frequency_offset_rad_s": -2.9527056677715255
+    },
+    "fine": {
+      "pre_voltage_amplitude_V": 179.62924630160308,
+      "pre_scheme_power_W": 418.98969604342557,
+      "predicted_quiescent_power_W": 418.9903610348726,
+      "quiescent_power_max_error_W": 0.0016127425573131404,
+      "pre_frequency_offset_rad_s": 3.590963829198836e-06,
+      "RoCoF_rad_s2": [
+        10.696359448271297,
+        9.748500302139693,
+        8.15021889530674
+      ],
+      "steady_added_load_W": 415.0464578549574,
+      "removed_power_recovery_error_W": 0.00018801152140213162,
+      "steady_frequency_offset_rad_s": -2.952707114600884
+    }
+  }
+}
