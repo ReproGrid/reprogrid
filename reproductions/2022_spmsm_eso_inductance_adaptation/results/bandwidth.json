@@ -1,0 +1,97 @@
+{
+  "doi": "10.1109/TIE.2021.3095816",
+  "channel": "lumped disturbance to estimated disturbance; fixed input gain, decoupled axis, zero initial perturbation",
+  "inputs": {
+    "design_Hz": 100.0,
+    "Ts_s": 0.0001,
+    "Ld_H": 0.0057,
+    "Lq_H": 0.0057,
+    "beta1": -888.5765876316732,
+    "beta2": -62831.853071795864
+  },
+  "registered_comparisons": [
+    {
+      "source": "Section IV and Fig. 6, manuscript p. 6",
+      "quantity": "inverse inductance",
+      "unit": "1/H",
+      "reference": 175,
+      "model": 175.43859649122805,
+      "absolute_tolerance": 2,
+      "passes": true
+    },
+    {
+      "source": "Eq. (21), manuscript p. 5, design setting on p. 6",
+      "quantity": "continuous half-power bandwidth",
+      "unit": "Hz",
+      "reference": 100,
+      "model": 12.21877996388892,
+      "absolute_tolerance": 2,
+      "passes": false
+    }
+  ],
+  "discretization_check": {
+    "source": "Eq. (26) and Table II",
+    "sampled_cutoff_Hz": 12.274408460975557,
+    "original_100Hz_band_satisfied": false,
+    "dt_poles_real_imag": [
+      [
+        0.9188887177356018,
+        0.0
+      ],
+      [
+        0.9922536235012309,
+        0.0
+      ]
+    ]
+  },
+  "sensitivity": [
+    {
+      "period_us": 0.0,
+      "cutoff_hz": 12.21877996388892,
+      "gain_at_100Hz_dB": -20.28851266885816,
+      "conditional_beta2_multiplier_98_100_102Hz": [
+        6.158143557050685,
+        6.283185307179585,
+        6.409483537279294
+      ]
+    },
+    {
+      "period_us": 50.0,
+      "cutoff_hz": 12.246490635862909,
+      "gain_at_100Hz_dB": -20.20486852534697,
+      "conditional_beta2_multiplier_98_100_102Hz": [
+        6.0260133151760344,
+        6.1456522141583125,
+        6.266441204421245
+      ]
+    },
+    {
+      "period_us": 100.0,
+      "cutoff_hz": 12.274408460975557,
+      "gain_at_100Hz_dB": -20.119174290427758,
+      "conditional_beta2_multiplier_98_100_102Hz": [
+        5.897639898577789,
+        6.012116507062801,
+        6.127646766840697
+      ]
+    },
+    {
+      "period_us": 200.0,
+      "cutoff_hz": 12.330875904651311,
+      "gain_at_100Hz_dB": -19.94159225457082,
+      "conditional_beta2_multiplier_98_100_102Hz": [
+        5.651673900574311,
+        5.756499477658956,
+        5.862212271153021
+      ]
+    }
+  ],
+  "independent_check": {
+    "method": "100 Hz sinusoidal excitation of the Euler state recurrence, directly estimated complex gain after transient",
+    "gain_real_imag": [
+      -0.05397620422901185,
+      -0.08255841109411047
+    ],
+    "complex_gain_absolute_difference": 1.0500451862475693e-16
+  }
+}
