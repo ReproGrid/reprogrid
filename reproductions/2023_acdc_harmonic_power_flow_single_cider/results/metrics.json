@@ -1,0 +1,45 @@
+{
+  "nominal_dc_pp_v": 34.63758074946145,
+  "top_6th_dc_voltage_peak_v": 15.793803014311894,
+  "periodic_matrix_residual": 3.4888216760009527e-09,
+  "dc_and_current_td_max_error": [
+    4.5616275201609824e-08,
+    2.6660075036488706e-08
+  ],
+  "dc_frozen_changes_grid_current_rms_a": 16.795124678746255,
+  "exact_power_balance_error_w": 1.4551915228366852e-11,
+  "fixed_fundamental_linearization_residual": 2.8857539291493595e-07,
+  "fixed_fundamental_linearization_peak_dc_voltage_error_v": 0.9862384399294797,
+  "source_validation_error_pu": {
+    "published_grid_5th_pu_max_abs_error": 0.000262,
+    "published_dc_6th_pu_max_abs_error": 0.000227,
+    "reported_dc_only_even": true
+  },
+  "grid_harmonic_sweep": [
+    {
+      "scale": 0.5,
+      "mean_dc_v": 900.0000000000002,
+      "dc_ripple_pp_v": 17.531914324716126,
+      "periodic_residual": 3.970696525357198e-06
+    },
+    {
+      "scale": 1,
+      "mean_dc_v": 899.9999999999999,
+      "dc_ripple_pp_v": 34.63758074946145,
+      "periodic_residual": 3.4888216760009527e-09
+    },
+    {
+      "scale": 1.5,
+      "mean_dc_v": 899.9999999999999,
+      "dc_ripple_pp_v": 51.30825495093984,
+      "periodic_residual": 2.8230715543031693e-09
+    }
+  ],
+  "checks": {
+    "published_dc_and_periodic_current_model": true,
+    "nonlinear_harmonic_time_models_agree": true,
+    "exact_instantaneous_power_balance": true,
+    "dc_link_coupling_recovered": true,
+    "spectral_truncation_reduces_error": true
+  }
+}

@@ -1,0 +1,287 @@
+{
+  "checks": {
+    "analytical_cosine_powers_and_original_physical_PCC_match": true,
+    "jacobian_of_saturated_pendulum_matches_perturbation": true,
+    "pair_of_full_voltage_angle_equations_matches_reduced_model": true,
+    "load_reactance_switches_the_locally_stable_current_angle": true,
+    "both_source_current_limiter_maps_retain_the_same_saturated_magnitude": true
+  },
+  "Imax_pu_from_56_A": 1.0973714047668635,
+  "cases": {
+    "inductive": {
+      "Zeq_ohm": [
+        1.0495077638685077,
+        1.8393593950424962
+      ],
+      "equilibria": [
+        {
+          "phase_deg": 0.0,
+          "eig_per_s": [
+            -0.7230525174623494,
+            -481.96925517484533
+          ],
+          "eig_imag_per_s": [
+            0.0,
+            0.0
+          ],
+          "P_each_W": [
+            9873.769042474914,
+            9873.769042474914
+          ],
+          "pcc_phase_peak_V": 237.1838872082933,
+          "each_common_frequency_Hz": [
+            49.93443712455196,
+            49.93443712455196
+          ],
+          "potential_relative_pu": 0.0
+        },
+        {
+          "phase_deg": 180.0,
+          "eig_per_s": [
+            0.7208927744570133,
+            -483.4132004667647
+          ],
+          "eig_imag_per_s": [
+            0.0,
+            0.0
+          ],
+          "P_each_W": [
+            -1.0596068561798378e-12,
+            1.059606856179838e-12
+          ],
+          "pcc_phase_peak_V": 1.4523324413948164e-14,
+          "each_common_frequency_Hz": [
+            50.0,
+            50.0
+          ],
+          "potential_relative_pu": 1.153646212570653
+        }
+      ],
+      "literal_eq2_pole_RHP_per_s": -0.0022981109664215182,
+      "slope_boundary_scan": [
+        [
+          -1.25,
+          0.18042491310978903
+        ],
+        [
+          -1,
+          0.0
+        ],
+        [
+          -0.75,
+          -0.18055989563202957
+        ],
+        [
+          0,
+          -0.7230525174623494
+        ],
+        [
+          0.5,
+          -1.085394770954622
+        ]
+      ],
+      "maximum_reduced_vs_full_relative_angle_deg": 5.4547307925769676e-11,
+      "final_current_phase_deg": 0.01540838952638306,
+      "local_reactance_over_Hertz": [
+        [
+          49,
+          1.8026728582124867
+        ],
+        [
+          49.9,
+          1.835691018891181
+        ],
+        [
+          50,
+          1.8393593950424962
+        ],
+        [
+          50.1,
+          1.843027709068738
+        ],
+        [
+          51,
+          1.8760397193710139
+        ]
+      ],
+      "largest_energy_increment": -1.222596779371088e-07
+    },
+    "capacitive": {
+      "Zeq_ohm": [
+        1.2560210210686162,
+        -3.665412331899063
+      ],
+      "equilibria": [
+        {
+          "phase_deg": 0.0,
+          "eig_per_s": [
+            1.434453023577646,
+            -484.1267607158853
+          ],
+          "eig_imag_per_s": [
+            0.0,
+            0.0
+          ],
+          "P_each_W": [
+            11816.645766213536,
+            11816.645766213536
+          ],
+          "pcc_phase_peak_V": 433.95969790148786,
+          "each_common_frequency_Hz": [
+            49.921536216691806,
+            49.921536216691806
+          ],
+          "potential_relative_pu": -0.0
+        },
+        {
+          "phase_deg": 180.0,
+          "eig_per_s": [
+            -1.4430298968655393,
+            -481.24927779544214
+          ],
+          "eig_imag_per_s": [
+            0.0,
+            0.0
+          ],
+          "P_each_W": [
+            2.111548209705174e-12,
+            -2.111548209705174e-12
+          ],
+          "pcc_phase_peak_V": 2.6572367749700475e-14,
+          "each_common_frequency_Hz": [
+            50.0,
+            50.0
+          ],
+          "potential_relative_pu": -2.298946614567091
+        }
+      ],
+      "literal_eq2_pole_RHP_per_s": 0.004579531481226695,
+      "slope_boundary_scan": [
+        [
+          -1.25,
+          -0.35994738942440563
+        ],
+        [
+          -1,
+          0.0
+        ],
+        [
+          -0.75,
+          0.35941135716808503
+        ],
+        [
+          0,
+          1.434453023577646
+        ],
+        [
+          0.5,
+          2.1485106126120286
+        ]
+      ],
+      "maximum_reduced_vs_full_relative_angle_deg": 4.105024246841747e-09,
+      "final_current_phase_deg": 179.97400428223008,
+      "local_reactance_over_Hertz": [
+        [
+          49,
+          -3.739349715342639
+        ],
+        [
+          49.9,
+          -3.6726749958304996
+        ],
+        [
+          50,
+          -3.665412331899063
+        ],
+        [
+          50.1,
+          -3.6581781706834144
+        ],
+        [
+          51,
+          -3.594326291723871
+        ]
+      ],
+      "largest_energy_increment": -1.3927489135312499e-06
+    },
+    "resistive": {
+      "Zeq_ohm": [
+        50.0,
+        0.0
+      ],
+      "equilibria": [
+        {
+          "phase_deg": 0.0,
+          "eig_per_s": [
+            0.0,
+            -482.6923076923077
+          ],
+          "eig_imag_per_s": [
+            0.0,
+            0.0
+          ],
+          "P_each_W": [
+            470399.99999999977,
+            470399.99999999977
+          ],
+          "pcc_phase_peak_V": 5599.999999999999,
+          "each_common_frequency_Hz": [
+            46.876494023904385,
+            46.876494023904385
+          ],
+          "potential_relative_pu": 0.0
+        },
+        {
+          "phase_deg": 180.0,
+          "eig_per_s": [
+            0.0,
+            -482.6923076923077
+          ],
+          "eig_imag_per_s": [
+            0.0,
+            0.0
+          ],
+          "P_each_W": [
+            0.0,
+            3.527435008820687e-27
+          ],
+          "pcc_phase_peak_V": 3.429011037612588e-13,
+          "each_common_frequency_Hz": [
+            50.0,
+            50.0
+          ],
+          "potential_relative_pu": 0.0
+        }
+      ],
+      "literal_eq2_pole_RHP_per_s": 0.0,
+      "slope_boundary_scan": [
+        [
+          -1.25,
+          0.0
+        ],
+        [
+          -1,
+          0.0
+        ],
+        [
+          -0.75,
+          0.0
+        ],
+        [
+          0,
+          0.0
+        ],
+        [
+          0.5,
+          0.0
+        ]
+      ]
+    }
+  },
+  "source_summary": {
+    "paper_Iamp_A": 56,
+    "paper_inductive_stable_deg": 0,
+    "paper_capacitive_stable_deg": 180,
+    "paper_initial_R_ohm": 50
+  }
+}

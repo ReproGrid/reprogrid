@@ -1,0 +1,179 @@
+{
+  "doi": "10.1109/TIE.2025.3574533",
+  "pub": {
+    "S_VA": 600,
+    "Vgrid_peak": 70,
+    "freq_Hz": 50,
+    "Lf_H": 0.003,
+    "Rg_ohm": 1,
+    "Vdc_V": 100,
+    "Vref_V": 70,
+    "sigma_S": 0.04,
+    "epsilon": 0.2,
+    "ki": 10,
+    "kv": 1,
+    "Tsw_s": 0.0001
+  },
+  "study": {
+    "dwell_s": 0.3,
+    "step_assumed_Vmin_V": 55,
+    "sag_cases": [
+      {
+        "P_W": 350,
+        "Q_var": 0,
+        "Vmin_V": 55,
+        "Vg": [
+          1,
+          0.7,
+          0.5,
+          0.2
+        ]
+      },
+      {
+        "P_W": 350,
+        "Q_var": 0,
+        "Vmin_V": 41,
+        "Vg": [
+          1,
+          0.7,
+          0.5,
+          0.35
+        ]
+      },
+      {
+        "P_W": 200,
+        "Q_var": 0,
+        "Vmin_V": 41,
+        "Vg": [
+          1,
+          0.7,
+          0.5,
+          0.2
+        ]
+      },
+      {
+        "P_W": 350,
+        "Q_var": 200,
+        "Vmin_V": 55,
+        "Vg": [
+          1,
+          0.7,
+          0.5,
+          0.2
+        ]
+      }
+    ]
+  },
+  "assumptions": {
+    "experiment": "Nominal Table II and paper sag/test setpoints are retained. Undisclosed trigger phase is fixed to a grid cosine peak with 0.3 s dwell. RK4 at the original 100 microseconds is independently checked against adaptive integration. The reported experiment's DSP integration, protection and exact current limit are not disclosed.",
+    "classic": "Set the classic level from fundamental damping balance for a 70 V ideal sine. Scaling the scalar voltage scales threshold and waveform together, so relative harmonics and frequency are invariant under the threshold scale.",
+    "modulation": "Ideal PWM averaged voltage is k_v x. Separately clip its instantaneous magnitude to the nominal 100 V DC link for case 2. No clip level is inferred from the experimental traces."
+  },
+  "figures": [
+    {
+      "name": "tddz_voc_harmonics_gain_and_sag.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Time in steady regime (s)",
+            "ylabel": "Oscillator voltage (V)"
+          },
+          "series": [
+            {
+              "trace": "vacuum",
+              "x": 0,
+              "y": 2,
+              "label": "TDDZ, εσ=1"
+            },
+            {
+              "trace": "vacuum",
+              "x": 0,
+              "y": 4,
+              "label": "Classic, εσ=1"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Frequency (Hz)",
+            "ylabel": "Linear-stage gain (V/A)",
+            "xscale": "log"
+          },
+          "series": [
+            {
+              "trace": "linear",
+              "x": 0,
+              "y": 1,
+              "label": "x / input"
+            },
+            {
+              "trace": "linear",
+              "x": 0,
+              "y": 2,
+              "label": "y / input"
+            },
+            {
+              "trace": "linear",
+              "x": 0,
+              "y": 3,
+              "label": "Joint Euclidean"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Cycle-average output active power (W)"
+          },
+          "series": [
+            {
+              "trace": "sag1",
+              "x": 0,
+              "y": 3,
+              "label": "Fig. 8 conditions"
+            },
+            {
+              "trace": "sag2",
+              "x": 0,
+              "y": 3,
+              "label": "Fig. 9 conditions"
+            },
+            {
+              "trace": "sag3",
+              "x": 0,
+              "y": 3,
+              "label": "Fig. 10 conditions"
+            },
+            {
+              "trace": "sag4",
+              "x": 0,
+              "y": 3,
+              "label": "Fig. 11 conditions"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Fig. 7 step average power (W)"
+          },
+          "horizontal": [
+            600
+          ],
+          "series": [
+            {
+              "trace": "Pstep",
+              "x": 0,
+              "y": 3,
+              "label": "0 → 600 W"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

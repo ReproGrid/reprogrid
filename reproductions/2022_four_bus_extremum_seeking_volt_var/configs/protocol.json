@@ -1,0 +1,205 @@
+{
+  "doi": "10.1109/TPWRS.2021.3093831",
+  "pub": {
+    "base_MVA": 6,
+    "line_bases_kV": [
+      12.47,
+      4.16
+    ],
+    "line_lengths_ft": [
+      2000,
+      2500
+    ],
+    "transformer_z_pu": [
+      0.01,
+      0.06
+    ],
+    "phase_wire_geometry_ft": [
+      [
+        -4,
+        28
+      ],
+      [
+        -1.5,
+        28
+      ],
+      [
+        3,
+        28
+      ],
+      [
+        0,
+        24
+      ]
+    ],
+    "wire_R_ohm_mile": [
+      0.306,
+      0.306,
+      0.306,
+      0.592
+    ],
+    "wire_GMR_ft": [
+      0.0244,
+      0.0244,
+      0.0244,
+      0.00814
+    ],
+    "I2_voltage_penalty_range_pu": [
+      0.95,
+      1.05
+    ],
+    "load_MW": [
+      1.4,
+      5.4
+    ],
+    "load_Mvar": [
+      0.678,
+      2.615
+    ],
+    "reverse_bus4_load_Mvar": -1.775,
+    "PV_MW": [
+      2,
+      3
+    ],
+    "PV_MVA": [
+      2.4,
+      3.6
+    ],
+    "inner_s": 30,
+    "outer_steps": 10,
+    "fast_outer_steps": 8,
+    "droop_endpoints_pu": [
+      0.88,
+      1.12
+    ],
+    "Vref_bounds_pu": [
+      0.95,
+      1.05
+    ]
+  },
+  "study": {
+    "droop_deadband_pu": 0.02,
+    "filter_mu": 0.3,
+    "Q_SSE_gain_per_pu": 0.4,
+    "Q_large_pu": 0.04,
+    "dither_amplitude_pu": 0.003,
+    "dither_period_steps": 24,
+    "washout_per_step": 0.12,
+    "ES_gain_per_step": 0.65,
+    "V_penalty": 12,
+    "mu_levels": [
+      0.12,
+      0.3,
+      0.7,
+      1.0
+    ],
+    "SSE_gain_levels": [
+      0.2,
+      0.4,
+      0.8
+    ],
+    "dither_phase_offsets_deg": [
+      0,
+      90,
+      180
+    ],
+    "length_steps": 576,
+    "base_v_pu": 1.0
+  },
+  "assumptions": {
+    "electric": "The OpenDSS source supplies original conductor geometry. Modified Carson 60 Hz coefficients and neutral Kron reduction are applied before equal-voltage positive-sequence projection. The transformer base convention absorbs its 30-degree rotation. The balanced feeder, source stiffness and constant P/Q are as in the benchmark. Use a 50% I/50% Z load only as in the paper's robustness case.",
+    "controls": "The paper fixes the 30 s inner and 10× outer loops, 8-step fast update, reference interval and approved voltage thresholds. The dither frequency/amplitude, washout corner, filter and integrator gains, voltage-penalty weight and actual 24 h profiles are unavailable. All these declared settings are fixed before computing outcomes and swept where relevant. The two original 0.88–1.12 droop endpoints are distinct from the 0.95–1.05 voltage constraint.",
+    "signals": "A six-window piecewise input with full rated, no PV, rapid PV loss, reverse-net-load and recovery points uses original Table II powers. Native OpenDSS modifications and Fig. 5 samples are not provided. The I² objective is normalized by the relevant current base squared. The implemented washout follows the causal Fig. 2 transfer function and is separately compared with the literal printed Eq. (1)."
+  },
+  "figures": [
+    {
+      "name": "extremum_seeking_four_bus_topology_and_control.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Time (h)",
+            "ylabel": "Bus 4 voltage (p.u.)"
+          },
+          "series": [
+            {
+              "trace": "traditional",
+              "x": 0,
+              "y": 2,
+              "label": "Traditional VVC"
+            },
+            {
+              "trace": "adaptive",
+              "x": 0,
+              "y": 2,
+              "label": "ES adaptive VVC"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (h)",
+            "ylabel": "PV4 reactive power (Mvar)"
+          },
+          "series": [
+            {
+              "trace": "traditional",
+              "x": 0,
+              "y": 4,
+              "label": "Traditional VVC"
+            },
+            {
+              "trace": "adaptive",
+              "x": 0,
+              "y": 4,
+              "label": "ES adaptive VVC"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (h)",
+            "ylabel": "Total technical losses (kW)"
+          },
+          "series": [
+            {
+              "trace": "traditional",
+              "x": 0,
+              "y": 7,
+              "label": "Traditional VVC"
+            },
+            {
+              "trace": "adaptive",
+              "x": 0,
+              "y": 7,
+              "label": "ES adaptive VVC"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (h)",
+            "ylabel": "ES center (p.u.)"
+          },
+          "series": [
+            {
+              "trace": "adaptive",
+              "x": 0,
+              "y": 5,
+              "label": "Bus 3"
+            },
+            {
+              "trace": "adaptive",
+              "x": 0,
+              "y": 6,
+              "label": "Bus 4"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

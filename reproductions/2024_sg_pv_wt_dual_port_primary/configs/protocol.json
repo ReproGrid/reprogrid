@@ -1,0 +1,218 @@
+{
+  "doi": "10.1109/TPWRS.2024.3381003",
+  "pub": {
+    "S_base_MW": 100,
+    "f_base": 50,
+    "sample": 0.0001,
+    "sample_delay": 0.0001,
+    "p_step": 0.075,
+    "t_step": 5,
+    "pv_mpp": 1.37,
+    "pv_frac_A": 0.95,
+    "pv_frac_C": 0.9561,
+    "wt_frac_A_B": 0.9173,
+    "ksg": 0.05,
+    "kpv": 0.05,
+    "kwt": 0.0333,
+    "kw_pv_mpp": 0.2,
+    "kw_gsc_wt_mpp": 0.1,
+    "kw_msc_wt_mpp": 2,
+    "SG_H_ref6": 3.7,
+    "SG_tg_ref6": 5,
+    "WT_J_ref8": 35328000,
+    "WT_omega_ref8": 1.37,
+    "WT_rating_MW": 5,
+    "WT_count": 10,
+    "WT_C_ref8": 0.03188,
+    "WT_Vdc_ref8": 7920,
+    "PV_C_ref6": 0.008,
+    "PV_Vdc_ref6": 2440,
+    "reference_module_count": 100,
+    "grid_transformer_L_ref6": 0.08,
+    "grid_transformer_rating_ref6_MVA": 210,
+    "edges": [
+      [
+        0,
+        6
+      ],
+      [
+        1,
+        7
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        8,
+        7
+      ],
+      [
+        7,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        3,
+        4
+      ]
+    ]
+  },
+  "study": {
+    "duration": 40,
+    "ac_branch_x_base": 0.1,
+    "ac_branch_x_scan": [
+      0.05,
+      0.1,
+      0.2
+    ],
+    "msc_x": 0.12,
+    "kw_curtailed": [
+      0.12,
+      0.1,
+      0.1
+    ],
+    "kpd": [
+      0.0005,
+      0.001,
+      0.002
+    ],
+    "WT_MPP_pu": [
+      0.45,
+      0.5,
+      0.75
+    ],
+    "inject_bus": [
+      5,
+      7,
+      8
+    ]
+  },
+  "assumptions": {
+    "scope": "Original Fig.9 AC graph including buses 6–9 ring and MSC/PMSG AC branch, associated two DC-link nodes. Use linear incremental active-power model Sections II–IV around source scenario. Stiff voltage amplitude and lossless AC network as source reduction assumptions.",
+    "coefficients": "Published effective droop and MPP-mode gains are used. Values not listed for curtailed-mode kp/komega, individual AC cable X, load-step location and PV DC-link sizing are tested over preregistered values. Use Table I [6] and [8] for inertia, transformer and capacitor component choices, as source Section VI describes. Source large case Table II is not used as official small-case gains.",
+    "cases": "At MPP incremental slope is zero. Holding local converter energy steady fixes primary power increment to zero at that renewable. This model reads steady slope, frequency, and transient DC-energy exchange; no numerical claim to reproduce its switching waveform or exact curved MPPT excursion."
+  },
+  "figures": [
+    {
+      "name": "dual_port_primary_response.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "SG frequency deviation (Hz)"
+          },
+          "vertical": [
+            5
+          ],
+          "series": [
+            {
+              "trace": "A",
+              "x": 0,
+              "y": 1,
+              "label": "Both curtailed"
+            },
+            {
+              "trace": "B",
+              "x": 0,
+              "y": 1,
+              "label": "PV at MPP"
+            },
+            {
+              "trace": "C",
+              "x": 0,
+              "y": 1,
+              "label": "WT at MPP"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "PV and WT change (pu)"
+          },
+          "vertical": [
+            5
+          ],
+          "series": [
+            {
+              "trace": "A",
+              "x": 0,
+              "y": 3,
+              "label": "PV"
+            },
+            {
+              "trace": "A",
+              "x": 0,
+              "y": 4,
+              "label": "WT"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "DC-link voltage deviation (pu)"
+          },
+          "vertical": [
+            5
+          ],
+          "series": [
+            {
+              "trace": "A",
+              "x": 0,
+              "y": 5,
+              "label": "PV link"
+            },
+            {
+              "trace": "A",
+              "x": 0,
+              "y": 6,
+              "label": "WT link"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Gain k_p (seconds)",
+            "ylabel": "Max real finite non-gauge root (1/s)"
+          },
+          "horizontal": [
+            0
+          ],
+          "series": [
+            {
+              "trace": "gain",
+              "x": 0,
+              "y": 1,
+              "label": "Both curtailed"
+            },
+            {
+              "trace": "gain",
+              "x": 0,
+              "y": 2,
+              "label": "PV at MPP"
+            },
+            {
+              "trace": "gain",
+              "x": 0,
+              "y": 3,
+              "label": "WT at MPP"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

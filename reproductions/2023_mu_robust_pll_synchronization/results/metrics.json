@@ -1,0 +1,323 @@
+{
+  "checks": {
+    "published_nominal_formula_equals_standard_three_state_PLL": true,
+    "independent_dynamic_compensator_interconnection_matches_nominal_poles_and_transfer": true,
+    "source_in_loop_LPF_reduces_balanced_disk_phase_margin": true,
+    "all_original_reduced_mu_nominal_modes_have_negative_real_part": true,
+    "original_5ms_effect_can_be_integrated_with_physical_delay_buffer": true
+  },
+  "linear_loop_analysis": {
+    "baseline": {
+      "disk": {
+        "alpha": 0.23397803040579343,
+        "DGM": [
+          0.7905279038368231,
+          1.264977485483441
+        ],
+        "DPM_deg": 13.345291138501224,
+        "worst_frequency_Hz": 12.705741052085418
+      },
+      "exact_delay_margins": [
+        {
+          "frequency_Hz": 12.666918965828229,
+          "phase_advance_to_instability_deg": 13.34207482814216,
+          "additional_delay_ms": 2.9258353248364917
+        }
+      ],
+      "nominal_poles_real_imag": [
+        [
+          -10.543029112291492,
+          78.89778555909905
+        ],
+        [
+          -10.543029112291492,
+          -78.89778555909905
+        ],
+        [
+          -78.913941775417,
+          0.0
+        ]
+      ]
+    },
+    "robust": {
+      "disk": {
+        "alpha": 1.9979075049638775,
+        "DGM": [
+          0.000523397560730067,
+          1910.593543090149
+        ],
+        "DPM_deg": 89.94002306300226,
+        "worst_frequency_Hz": 0.04080061098616432
+      },
+      "exact_delay_margins": [
+        {
+          "frequency_Hz": 0.0070160504555262845,
+          "phase_advance_to_instability_deg": 89.96823411417252,
+          "additional_delay_ms": 35620.00630018427
+        }
+      ],
+      "nominal_poles_real_imag": [
+        [
+          -187398.58426566265,
+          0.0
+        ],
+        [
+          -99.38257798556053,
+          0.0
+        ],
+        [
+          -0.04410903797373967,
+          0.0
+        ],
+        [
+          -2.8210470314384595,
+          0.0
+        ],
+        [
+          -1.319089162588025,
+          0.0
+        ],
+        [
+          -62.53291111962499,
+          0.0
+        ]
+      ]
+    },
+    "without_LPF": {
+      "alpha": 0.98473444708684,
+      "DGM": [
+        0.3401527241071913,
+        2.939855920968233
+      ],
+      "DPM_deg": 52.428246858368055,
+      "worst_frequency_Hz": 11.23742138918283
+    }
+  },
+  "uncertainty_sweep": [
+    {
+      "scheme": "baseline",
+      "detector_gain": 0.5,
+      "assumed_Wuc": 1.0,
+      "rightmost_pole_real_per_s": -6.478687686242679
+    },
+    {
+      "scheme": "baseline",
+      "detector_gain": 0.75,
+      "assumed_Wuc": 1.0,
+      "rightmost_pole_real_per_s": -8.794956103003802
+    },
+    {
+      "scheme": "baseline",
+      "detector_gain": 1,
+      "assumed_Wuc": 1.0,
+      "rightmost_pole_real_per_s": -10.543029112291492
+    },
+    {
+      "scheme": "baseline",
+      "detector_gain": 1.25,
+      "assumed_Wuc": 1.0,
+      "rightmost_pole_real_per_s": -11.851062983767624
+    },
+    {
+      "scheme": "baseline",
+      "detector_gain": 1.5,
+      "assumed_Wuc": 1.0,
+      "rightmost_pole_real_per_s": -12.839908275323577
+    },
+    {
+      "scheme": "robust",
+      "detector_gain": 0.5,
+      "assumed_Wuc": 0.001,
+      "rightmost_pole_real_per_s": -1.3369547603381366
+    },
+    {
+      "scheme": "robust",
+      "detector_gain": 0.5,
+      "assumed_Wuc": 0.01,
+      "rightmost_pole_real_per_s": -1.3624004942212293
+    },
+    {
+      "scheme": "robust",
+      "detector_gain": 0.5,
+      "assumed_Wuc": 0.5,
+      "rightmost_pole_real_per_s": -0.04410905515217677
+    },
+    {
+      "scheme": "robust",
+      "detector_gain": 0.5,
+      "assumed_Wuc": 1,
+      "rightmost_pole_real_per_s": -0.02204812528341985
+    },
+    {
+      "scheme": "robust",
+      "detector_gain": 0.5,
+      "assumed_Wuc": 1.5,
+      "rightmost_pole_real_per_s": -0.0146973567905508
+    },
+    {
+      "scheme": "robust",
+      "detector_gain": 0.75,
+      "assumed_Wuc": 0.001,
+      "rightmost_pole_real_per_s": -1.336588905704555
+    },
+    {
+      "scheme": "robust",
+      "detector_gain": 0.75,
+      "assumed_Wuc": 0.01,
+      "rightmost_pole_real_per_s": -1.3471389567382401
+    },
+    {
+      "scheme": "robust",
+      "detector_gain": 0.75,
+      "assumed_Wuc": 0.5,
+      "rightmost_pole_real_per_s": -0.06618336739810436
+    },
+    {
+      "scheme": "robust",
+      "detector_gain": 0.75,
+      "assumed_Wuc": 1,
+      "rightmost_pole_real_per_s": -0.033076947202308526
+    },
+    {
+      "scheme": "robust",
+      "detector_gain": 0.75,
+      "assumed_Wuc": 1.5,
+      "rightmost_pole_real_per_s": -0.02204812385376643
+    },
+    {
+      "scheme": "robust",
+      "detector_gain": 1,
+      "assumed_Wuc": 0.001,
+      "rightmost_pole_real_per_s": -1.3364117282860024
+    },
+    {
+      "scheme": "robust",
+      "detector_gain": 1,
+      "assumed_Wuc": 0.01,
+      "rightmost_pole_real_per_s": -1.3430580253916908
+    },
+    {
+      "scheme": "robust",
+      "detector_gain": 1,
+      "assumed_Wuc": 0.5,
+      "rightmost_pole_real_per_s": -0.08827169771922866
+    },
+    {
+      "scheme": "robust",
+      "detector_gain": 1,
+      "assumed_Wuc": 1,
+      "rightmost_pole_real_per_s": -0.04410903797373967
+    },
+    {
+      "scheme": "robust",
+      "detector_gain": 1,
+      "assumed_Wuc": 1.5,
+      "rightmost_pole_real_per_s": -0.029400311114263087
+    },
+    {
+      "scheme": "robust",
+      "detector_gain": 1.25,
+      "assumed_Wuc": 0.001,
+      "rightmost_pole_real_per_s": -1.336307191990427
+    },
+    {
+      "scheme": "robust",
+      "detector_gain": 1.25,
+      "assumed_Wuc": 0.01,
+      "rightmost_pole_real_per_s": -1.341154226103517
+    },
+    {
+      "scheme": "robust",
+      "detector_gain": 1.25,
+      "assumed_Wuc": 0.5,
+      "rightmost_pole_real_per_s": -0.110374722049326
+    },
+    {
+      "scheme": "robust",
+      "detector_gain": 1.25,
+      "assumed_Wuc": 1,
+      "rightmost_pole_real_per_s": -0.0551444726168354
+    },
+    {
+      "scheme": "robust",
+      "detector_gain": 1.25,
+      "assumed_Wuc": 1.5,
+      "rightmost_pole_real_per_s": -0.036753939958708105
+    },
+    {
+      "scheme": "robust",
+      "detector_gain": 1.5,
+      "assumed_Wuc": 0.001,
+      "rightmost_pole_real_per_s": -1.336238223217703
+    },
+    {
+      "scheme": "robust",
+      "detector_gain": 1.5,
+      "assumed_Wuc": 0.01,
+      "rightmost_pole_real_per_s": -1.340051145265577
+    },
+    {
+      "scheme": "robust",
+      "detector_gain": 1.5,
+      "assumed_Wuc": 0.5,
+      "rightmost_pole_real_per_s": -0.13249316506372086
+    },
+    {
+      "scheme": "robust",
+      "detector_gain": 1.5,
+      "assumed_Wuc": 1,
+      "rightmost_pole_real_per_s": -0.0661833286944003
+    },
+    {
+      "scheme": "robust",
+      "detector_gain": 1.5,
+      "assumed_Wuc": 1.5,
+      "rightmost_pole_real_per_s": -0.04410903224760859
+    }
+  ],
+  "declared_dynamic_cases": {
+    "base_0ms": {
+      "tail_Hz_RMS": 0.07244384142994695,
+      "phase_step_peak_abs_rad": 0.017717082619526526,
+      "mean_phase_tail_rad": 0.010042810262838212,
+      "frequency_peak_abs_Hz": 0.186022225404526
+    },
+    "base_5ms": {
+      "tail_Hz_RMS": 9.146266397879675,
+      "phase_step_peak_abs_rad": 0.09009091801226339,
+      "mean_phase_tail_rad": -0.052752629964300364,
+      "frequency_peak_abs_Hz": 20.651246431426628
+    },
+    "robust_0ms": {
+      "tail_Hz_RMS": 0.00029605378425630856,
+      "phase_step_peak_abs_rad": 0.00015067762266049152,
+      "mean_phase_tail_rad": 0.00029301711422126696,
+      "frequency_peak_abs_Hz": 0.0004763268962656312
+    },
+    "robust_5ms": {
+      "tail_Hz_RMS": 0.00029604758555559454,
+      "phase_step_peak_abs_rad": 0.00015070983767416951,
+      "mean_phase_tail_rad": 0.0002930797521037591,
+      "frequency_peak_abs_Hz": 0.0004763652123566786
+    },
+    "robust_Wuc_0p01_5ms": {
+      "tail_Hz_RMS": 0.0261415531273436,
+      "phase_step_peak_abs_rad": 0.007901103998828648,
+      "mean_phase_tail_rad": 0.009574918424568184,
+      "frequency_peak_abs_Hz": 0.03880583745181324
+    }
+  },
+  "source": {
+    "DGM_no_LPF": [
+      0.34,
+      2.9
+    ],
+    "DPM_no_LPF_deg": 52,
+    "DGM_inloop_LPF": [
+      0.79,
+      1.3
+    ],
+    "DPM_inloop_LPF_deg": 13,
+    "Fig11_delay_ms": 5
+  }
+}

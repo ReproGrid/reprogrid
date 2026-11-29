@@ -1,0 +1,48 @@
+{
+  "doi": "10.1109/TIE.2020.3026271",
+  "table_i": {
+    "pole_pairs": 3,
+    "rated_nm": 7.1,
+    "rated_kw": 1.1,
+    "r_ohm": [
+      8.2,
+      7.9,
+      8.2
+    ],
+    "leak_h": [
+      0.0185,
+      0.0103,
+      0.0185
+    ],
+    "mag_h": 0.0105,
+    "pm_flux_wb": 0.265,
+    "rated_rms_a": 1.5,
+    "inertia_kg_m2": 0.0133
+  },
+  "test_bench": {
+    "dc_v": 450,
+    "sample_hz": 10000,
+    "pi_theoretical_hz": 600,
+    "pi_theoretical_overshoot": 0.2,
+    "step_torque_nm": [
+      -12.5,
+      12.5
+    ],
+    "constant_speed_rpm": 1500,
+    "dq_current_limit_a": 3.5
+  },
+  "assumptions": {
+    "duration_s": 0.02,
+    "pi_bandwidth_sweep_hz": [
+      400,
+      600,
+      800
+    ],
+    "voltage_scale": [
+      0.8660254037844386,
+      1.0
+    ],
+    "integrator_backcalc_rad_s": 1000,
+    "note": "Use the work's original -12.5/+12.5 Nm and 1500 rpm benchmark. PI gains are reconstructed to meet the disclosed isolated 600 Hz and 20% design targets, not taken from experiment traces. Use 450/sqrt(3) voltage-vector cap in the nominal SVPWM case; sensitivity uses a sinusoidal carrier 450/2. The original integrator recovery is not published."
+  }
+}

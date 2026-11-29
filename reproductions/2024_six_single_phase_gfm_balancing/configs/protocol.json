@@ -1,0 +1,203 @@
+{
+  "doi": "10.1109/TPEL.2023.3327234",
+  "table_I": {
+    "units_per_phase": 2,
+    "va_per_phase": 1000,
+    "va_unit": 500,
+    "nominal_v_rms": 80,
+    "f_hz": 60,
+    "fsw_hz": 20000,
+    "lf_h": 0.003,
+    "cf_f": 2e-05,
+    "l_out_h": 0.00094,
+    "r_out_ohm": 0.28,
+    "ratio": [
+      480,
+      208
+    ],
+    "zp": [
+      0.605,
+      0.334
+    ],
+    "zs": [
+      0.605,
+      0.334
+    ],
+    "zmag": [
+      7340,
+      3590
+    ],
+    "primary_r": 22,
+    "secondary_light_r": 66,
+    "secondary_heavy_r": 33,
+    "df_hz": 0.5,
+    "dv_fraction": 0.05,
+    "filter_hz": 10
+  },
+  "study": {
+    "unbalance_grid_count": 41,
+    "load_step_s": 0.6,
+    "initial_phase": [
+      0,
+      1.1,
+      2.9
+    ],
+    "heterogeneous_f_hz": [
+      0.5,
+      0.4,
+      0.3,
+      0.4,
+      0.5,
+      0.3
+    ],
+    "heterogeneous_v_fraction": [
+      0.05,
+      0.04,
+      0.06,
+      0.05,
+      0.04,
+      0.05
+    ]
+  },
+  "assumptions": {
+    "circuit": "Original Fig. 7 and Eqs. (3), (41)–(44) represented by RMS phasors. Inner L/C switching controllers not part of original Eq. (21) analysis. The exact Table I network uses stated leakage and turns ratio. Show reduced inductive sensitivity separately because printed resistance ratios are appreciable.",
+    "initialization": "Use no external power dispatch offset in the full phasor transient. Comparison uses nominal loaded powers as alternate predispatch. Time for the light-to-heavy step unreported and assumed .6 s. Other-start phases are chosen deterministically; reported opposite sequence outcome is measured numerically from the same network.",
+    "scope": "Physical power with identical within-phase filter outputs uses the source-side port of Eq. (44), and net mesh current checks material. Infinite-bus signals absent. This is off-line quasi-steady power-flow/droop integration and a Lyapunov check of the article's original large-signal phase equation."
+  },
+  "figures": [
+    {
+      "name": "six_single_phase_gfm_balance.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Phase difference (deg)",
+            "ylim": [
+              -190,
+              190
+            ]
+          },
+          "vertical": [
+            0.6
+          ],
+          "series": [
+            {
+              "trace": "nominal",
+              "x": 0,
+              "y": 1,
+              "label": "B−A"
+            },
+            {
+              "trace": "nominal",
+              "x": 0,
+              "y": 2,
+              "label": "C−A"
+            },
+            {
+              "trace": "mismatch",
+              "x": 0,
+              "y": 1,
+              "label": "B−A with gain/impedance spread"
+            },
+            {
+              "trace": "mismatch",
+              "x": 0,
+              "y": 2,
+              "label": "C−A with gain/impedance spread"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Source P (W)"
+          },
+          "vertical": [
+            0.6
+          ],
+          "series": [
+            {
+              "trace": "nominal",
+              "x": 0,
+              "y": 3,
+              "label": "A1"
+            },
+            {
+              "trace": "nominal",
+              "x": 0,
+              "y": 4,
+              "label": "A2"
+            },
+            {
+              "trace": "mismatch",
+              "x": 0,
+              "y": 3,
+              "label": "A1, nonidentical"
+            },
+            {
+              "trace": "mismatch",
+              "x": 0,
+              "y": 4,
+              "label": "A2, nonidentical"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Initial B−A (rad)",
+            "ylabel": "Initial C−A (rad)"
+          },
+          "series": [
+            {
+              "trace": "basin_pos",
+              "x": 0,
+              "y": 1,
+              "label": "Positive orientation",
+              "scatter": true
+            },
+            {
+              "trace": "basin_neg",
+              "x": 0,
+              "y": 1,
+              "label": "Negative orientation",
+              "scatter": true
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Negative/positive sequence magnitude ratio"
+          },
+          "vertical": [
+            0.6
+          ],
+          "series": [
+            {
+              "trace": "nominal",
+              "x": 0,
+              "y": 9,
+              "label": "Identical"
+            },
+            {
+              "trace": "mismatch",
+              "x": 0,
+              "y": 9,
+              "label": "Nonidentical"
+            },
+            {
+              "trace": "predispatch",
+              "x": 0,
+              "y": 9,
+              "label": "Predispatched"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

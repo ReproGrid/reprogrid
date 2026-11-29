@@ -1,0 +1,741 @@
+{
+  "checks": {
+    "original_appendix_transfer_matches_independent_rotating_circuit": true,
+    "phase_delay_power_error_and_network_equilibrium_close_independently": true,
+    "classic_Q_tracking_error_increases_with_delay_at_fixed_original_parameters": true,
+    "new_dq_has_zero_steady_state_delay_error_when_nonlinear_magnitude_loop_is_disabled": true,
+    "original_power_step_FF_runs_with_fixed_parameters_and_retains_steady_active_power": true
+  },
+  "original_delay_cases": [
+    {
+      "delay_us": 0,
+      "conditions": [
+        {
+          "eta_pu": 0.1,
+          "use_only_grid_inductance": false,
+          "classic": false,
+          "Vm_pu": 1.0,
+          "P_actual_pu": 0.0,
+          "Q_actual_pu": 0.0,
+          "P_Q_check_closure": 0.0
+        },
+        {
+          "eta_pu": 0.1,
+          "use_only_grid_inductance": false,
+          "classic": true,
+          "Vm_pu": 1.0,
+          "P_actual_pu": 0.0,
+          "Q_actual_pu": 0.0,
+          "P_Q_check_closure": 0.0
+        },
+        {
+          "eta_pu": 0.1,
+          "use_only_grid_inductance": true,
+          "classic": false,
+          "Vm_pu": 1.0,
+          "P_actual_pu": 0.0,
+          "Q_actual_pu": 0.0,
+          "P_Q_check_closure": 0.0
+        },
+        {
+          "eta_pu": 0.1,
+          "use_only_grid_inductance": true,
+          "classic": true,
+          "Vm_pu": 1.0,
+          "P_actual_pu": 0.0,
+          "Q_actual_pu": 0.0,
+          "P_Q_check_closure": 0.0
+        },
+        {
+          "eta_pu": 0.2,
+          "use_only_grid_inductance": false,
+          "classic": false,
+          "Vm_pu": 1.0,
+          "P_actual_pu": 0.0,
+          "Q_actual_pu": 0.0,
+          "P_Q_check_closure": 0.0
+        },
+        {
+          "eta_pu": 0.2,
+          "use_only_grid_inductance": false,
+          "classic": true,
+          "Vm_pu": 1.0,
+          "P_actual_pu": 0.0,
+          "Q_actual_pu": 0.0,
+          "P_Q_check_closure": 0.0
+        },
+        {
+          "eta_pu": 0.2,
+          "use_only_grid_inductance": true,
+          "classic": false,
+          "Vm_pu": 1.0,
+          "P_actual_pu": 0.0,
+          "Q_actual_pu": 0.0,
+          "P_Q_check_closure": 0.0
+        },
+        {
+          "eta_pu": 0.2,
+          "use_only_grid_inductance": true,
+          "classic": true,
+          "Vm_pu": 1.0,
+          "P_actual_pu": 0.0,
+          "Q_actual_pu": 0.0,
+          "P_Q_check_closure": 0.0
+        },
+        {
+          "eta_pu": 0.3,
+          "use_only_grid_inductance": false,
+          "classic": false,
+          "Vm_pu": 1.0,
+          "P_actual_pu": 0.0,
+          "Q_actual_pu": 0.0,
+          "P_Q_check_closure": 0.0
+        },
+        {
+          "eta_pu": 0.3,
+          "use_only_grid_inductance": false,
+          "classic": true,
+          "Vm_pu": 1.0,
+          "P_actual_pu": 0.0,
+          "Q_actual_pu": 0.0,
+          "P_Q_check_closure": 0.0
+        },
+        {
+          "eta_pu": 0.3,
+          "use_only_grid_inductance": true,
+          "classic": false,
+          "Vm_pu": 1.0,
+          "P_actual_pu": 0.0,
+          "Q_actual_pu": 0.0,
+          "P_Q_check_closure": 0.0
+        },
+        {
+          "eta_pu": 0.3,
+          "use_only_grid_inductance": true,
+          "classic": true,
+          "Vm_pu": 1.0,
+          "P_actual_pu": 0.0,
+          "Q_actual_pu": 0.0,
+          "P_Q_check_closure": 0.0
+        }
+      ]
+    },
+    {
+      "delay_us": 50,
+      "conditions": [
+        {
+          "eta_pu": 0.1,
+          "use_only_grid_inductance": false,
+          "classic": false,
+          "Vm_pu": 1.0,
+          "P_actual_pu": 0.0,
+          "Q_actual_pu": 0.0,
+          "P_Q_check_closure": 0.0
+        },
+        {
+          "eta_pu": 0.1,
+          "use_only_grid_inductance": false,
+          "classic": true,
+          "Vm_pu": 1.0875973920935018,
+          "P_actual_pu": -0.0014592750045399631,
+          "Q_actual_pu": 0.1857968438506821,
+          "P_Q_check_closure": 2.3161359416382117e-14
+        },
+        {
+          "eta_pu": 0.1,
+          "use_only_grid_inductance": true,
+          "classic": false,
+          "Vm_pu": 1.0,
+          "P_actual_pu": 0.0,
+          "Q_actual_pu": 0.0,
+          "P_Q_check_closure": 0.0
+        },
+        {
+          "eta_pu": 0.1,
+          "use_only_grid_inductance": true,
+          "classic": true,
+          "Vm_pu": 1.0530071969839487,
+          "P_actual_pu": -0.0013679288451164489,
+          "Q_actual_pu": 0.17416652875440206,
+          "P_Q_check_closure": 1.026406815570102e-15
+        },
+        {
+          "eta_pu": 0.2,
+          "use_only_grid_inductance": false,
+          "classic": false,
+          "Vm_pu": 1.0,
+          "P_actual_pu": 0.0,
+          "Q_actual_pu": 0.0,
+          "P_Q_check_closure": 0.0
+        },
+        {
+          "eta_pu": 0.2,
+          "use_only_grid_inductance": false,
+          "classic": true,
+          "Vm_pu": 1.041960926422988,
+          "P_actual_pu": -0.00066968982317866,
+          "Q_actual_pu": 0.08526580330668666,
+          "P_Q_check_closure": 1.6381491162312263e-16
+        },
+        {
+          "eta_pu": 0.2,
+          "use_only_grid_inductance": true,
+          "classic": false,
+          "Vm_pu": 1.0,
+          "P_actual_pu": 0.0,
+          "Q_actual_pu": 0.0,
+          "P_Q_check_closure": 0.0
+        },
+        {
+          "eta_pu": 0.2,
+          "use_only_grid_inductance": true,
+          "classic": true,
+          "Vm_pu": 1.025819316493539,
+          "P_actual_pu": -0.0006491014485329863,
+          "Q_actual_pu": 0.08264446393112361,
+          "P_Q_check_closure": 2.9967444150649244e-16
+        },
+        {
+          "eta_pu": 0.3,
+          "use_only_grid_inductance": false,
+          "classic": false,
+          "Vm_pu": 1.0,
+          "P_actual_pu": 0.0,
+          "Q_actual_pu": 0.0,
+          "P_Q_check_closure": 0.0
+        },
+        {
+          "eta_pu": 0.3,
+          "use_only_grid_inductance": false,
+          "classic": true,
+          "Vm_pu": 1.0275880897572172,
+          "P_actual_pu": -0.0004342278734278454,
+          "Q_actual_pu": 0.05528647317689289,
+          "P_Q_check_closure": 3.151705597673441e-16
+        },
+        {
+          "eta_pu": 0.3,
+          "use_only_grid_inductance": true,
+          "classic": false,
+          "Vm_pu": 1.0,
+          "P_actual_pu": 0.0,
+          "Q_actual_pu": 0.0,
+          "P_Q_check_closure": 0.0
+        },
+        {
+          "eta_pu": 0.3,
+          "use_only_grid_inductance": true,
+          "classic": true,
+          "Vm_pu": 1.0170660048619649,
+          "P_actual_pu": -0.00042538076760785716,
+          "Q_actual_pu": 0.05416004783998512,
+          "P_Q_check_closure": 3.336413400568619e-16
+        }
+      ]
+    },
+    {
+      "delay_us": 100,
+      "conditions": [
+        {
+          "eta_pu": 0.1,
+          "use_only_grid_inductance": false,
+          "classic": false,
+          "Vm_pu": 1.0,
+          "P_actual_pu": 0.0,
+          "Q_actual_pu": 0.0,
+          "P_Q_check_closure": 0.0
+        },
+        {
+          "eta_pu": 0.1,
+          "use_only_grid_inductance": false,
+          "classic": true,
+          "Vm_pu": 1.1919817388652227,
+          "P_actual_pu": -0.007010891309995663,
+          "Q_actual_pu": 0.44629049344145943,
+          "P_Q_check_closure": 2.7778469944270575e-16
+        },
+        {
+          "eta_pu": 0.1,
+          "use_only_grid_inductance": true,
+          "classic": false,
+          "Vm_pu": 1.0,
+          "P_actual_pu": 0.0,
+          "Q_actual_pu": 0.0,
+          "P_Q_check_closure": 0.0
+        },
+        {
+          "eta_pu": 0.1,
+          "use_only_grid_inductance": true,
+          "classic": true,
+          "Vm_pu": 1.1119315962800973,
+          "P_actual_pu": -0.006100847545165974,
+          "Q_actual_pu": 0.3883600730568673,
+          "P_Q_check_closure": 1.1369838727621963e-15
+        },
+        {
+          "eta_pu": 0.2,
+          "use_only_grid_inductance": false,
+          "classic": false,
+          "Vm_pu": 1.0,
+          "P_actual_pu": 0.0,
+          "Q_actual_pu": 0.0,
+          "P_Q_check_closure": 0.0
+        },
+        {
+          "eta_pu": 0.2,
+          "use_only_grid_inductance": false,
+          "classic": true,
+          "Vm_pu": 1.0875848668139398,
+          "P_actual_pu": -0.0029183027638455144,
+          "Q_actual_pu": 0.18576964366124915,
+          "P_Q_check_closure": 1.8493673274576868e-13
+        },
+        {
+          "eta_pu": 0.2,
+          "use_only_grid_inductance": true,
+          "classic": false,
+          "Vm_pu": 1.0,
+          "P_actual_pu": 0.0,
+          "Q_actual_pu": 0.0,
+          "P_Q_check_closure": 0.0
+        },
+        {
+          "eta_pu": 0.2,
+          "use_only_grid_inductance": true,
+          "classic": true,
+          "Vm_pu": 1.0530000372955552,
+          "P_actual_pu": -0.002735651730960367,
+          "Q_actual_pu": 0.17414267414900456,
+          "P_Q_check_closure": 8.11978160456034e-15
+        },
+        {
+          "eta_pu": 0.3,
+          "use_only_grid_inductance": false,
+          "classic": false,
+          "Vm_pu": 1.0,
+          "P_actual_pu": 0.0,
+          "Q_actual_pu": 0.0,
+          "P_Q_check_closure": 0.0
+        },
+        {
+          "eta_pu": 0.3,
+          "use_only_grid_inductance": false,
+          "classic": true,
+          "Vm_pu": 1.0567338051775066,
+          "P_actual_pu": -0.001836724322466087,
+          "Q_actual_pu": 0.11691988478225974,
+          "P_Q_check_closure": 8.244372308754071e-15
+        },
+        {
+          "eta_pu": 0.3,
+          "use_only_grid_inductance": true,
+          "classic": false,
+          "Vm_pu": 1.0,
+          "P_actual_pu": 0.0,
+          "Q_actual_pu": 0.0,
+          "P_Q_check_closure": 0.0
+        },
+        {
+          "eta_pu": 0.3,
+          "use_only_grid_inductance": true,
+          "classic": true,
+          "Vm_pu": 1.0347200526344014,
+          "P_actual_pu": -0.0017609965567887639,
+          "Q_actual_pu": 0.11209930200495721,
+          "P_Q_check_closure": 1.1576565099629644e-14
+        }
+      ]
+    },
+    {
+      "delay_us": 200,
+      "conditions": [
+        {
+          "eta_pu": 0.1,
+          "use_only_grid_inductance": false,
+          "classic": false,
+          "Vm_pu": 1.0,
+          "P_actual_pu": 0.0,
+          "Q_actual_pu": 0.0,
+          "P_Q_check_closure": 0.0
+        },
+        {
+          "eta_pu": 0.1,
+          "use_only_grid_inductance": false,
+          "classic": true,
+          "Vm_pu": 1.4746981569425093,
+          "P_actual_pu": -0.0429134206896776,
+          "Q_actual_pu": 1.3655271876868966,
+          "P_Q_check_closure": 2.2247786310271853e-16
+        },
+        {
+          "eta_pu": 0.1,
+          "use_only_grid_inductance": true,
+          "classic": false,
+          "Vm_pu": 1.0,
+          "P_actual_pu": 0.0,
+          "Q_actual_pu": 0.0,
+          "P_Q_check_closure": 0.0
+        },
+        {
+          "eta_pu": 0.1,
+          "use_only_grid_inductance": true,
+          "classic": true,
+          "Vm_pu": 1.2518881724388717,
+          "P_actual_pu": -0.030925585584143087,
+          "Q_actual_pu": 0.9840680894600263,
+          "P_Q_check_closure": 2.227212004505268e-16
+        },
+        {
+          "eta_pu": 0.2,
+          "use_only_grid_inductance": false,
+          "classic": false,
+          "Vm_pu": 1.0,
+          "P_actual_pu": 0.0,
+          "Q_actual_pu": 0.0,
+          "P_Q_check_closure": 0.0
+        },
+        {
+          "eta_pu": 0.2,
+          "use_only_grid_inductance": false,
+          "classic": true,
+          "Vm_pu": 1.1918525815089862,
+          "P_actual_pu": -0.014015285418007383,
+          "Q_actual_pu": 0.4459736132403992,
+          "P_Q_check_closure": 5.721958498152797e-17
+        },
+        {
+          "eta_pu": 0.2,
+          "use_only_grid_inductance": true,
+          "classic": false,
+          "Vm_pu": 1.0,
+          "P_actual_pu": 0.0,
+          "Q_actual_pu": 0.0,
+          "P_Q_check_closure": 0.0
+        },
+        {
+          "eta_pu": 0.2,
+          "use_only_grid_inductance": true,
+          "classic": true,
+          "Vm_pu": 1.1118650325571526,
+          "P_actual_pu": -0.01219722423079528,
+          "Q_actual_pu": 0.3881219682277851,
+          "P_Q_check_closure": 2.0206364052201326e-16
+        },
+        {
+          "eta_pu": 0.3,
+          "use_only_grid_inductance": false,
+          "classic": false,
+          "Vm_pu": 1.0,
+          "P_actual_pu": 0.0,
+          "Q_actual_pu": 0.0,
+          "P_Q_check_closure": 0.0
+        },
+        {
+          "eta_pu": 0.3,
+          "use_only_grid_inductance": false,
+          "classic": true,
+          "Vm_pu": 1.1202187011666818,
+          "P_actual_pu": -0.00825412880392915,
+          "Q_actual_pu": 0.2626506372899321,
+          "P_Q_check_closure": 1.6653345369377348e-16
+        },
+        {
+          "eta_pu": 0.3,
+          "use_only_grid_inductance": true,
+          "classic": false,
+          "Vm_pu": 1.0,
+          "P_actual_pu": 0.0,
+          "Q_actual_pu": 0.0,
+          "P_Q_check_closure": 0.0
+        },
+        {
+          "eta_pu": 0.3,
+          "use_only_grid_inductance": true,
+          "classic": true,
+          "Vm_pu": 1.0718973337716404,
+          "P_actual_pu": -0.007557392631443789,
+          "Q_actual_pu": 0.24048013277963262,
+          "P_Q_check_closure": 5.704071012387903e-13
+        }
+      ]
+    }
+  ],
+  "nominal_delay_Q_error_pu": [
+    0.0,
+    0.08526580330668666,
+    0.18576964366124915,
+    0.4459736132403992
+  ],
+  "source_classic_Q_reference_steps_150us": [
+    {
+      "Qref_pu": 0,
+      "classic": true,
+      "Q_actual_pu": 0.18572431727503613,
+      "V_terminal_pu": 1.0875639943838507
+    },
+    {
+      "Qref_pu": 0,
+      "classic": false,
+      "Q_actual_pu": 0.0,
+      "V_terminal_pu": 1.0
+    },
+    {
+      "Qref_pu": 0.1,
+      "classic": true,
+      "Q_actual_pu": 0.3028595177131918,
+      "V_terminal_pu": 1.1366274236667797
+    },
+    {
+      "Qref_pu": 0.1,
+      "classic": false,
+      "Q_actual_pu": 0.1000000000000001,
+      "V_terminal_pu": 1.048887009190956
+    },
+    {
+      "Qref_pu": 0.2,
+      "classic": true,
+      "Q_actual_pu": 0.41935242614323953,
+      "V_terminal_pu": 1.1819297301048584
+    },
+    {
+      "Qref_pu": 0.2,
+      "classic": false,
+      "Q_actual_pu": 0.19999999999999987,
+      "V_terminal_pu": 1.0937624926830465
+    },
+    {
+      "Qref_pu": 0.3,
+      "classic": true,
+      "Q_actual_pu": 0.5353314007961628,
+      "V_terminal_pu": 1.2242225526007584
+    },
+    {
+      "Qref_pu": 0.3,
+      "classic": false,
+      "Q_actual_pu": 0.3,
+      "V_terminal_pu": 1.1354768654921887
+    }
+  ],
+  "virtual_resistance_loss_from_source_current": [
+    {
+      "Pref_pu": 0,
+      "experimental_current_pu": 0,
+      "declared_current_squared_Rv_P_delta": [
+        [
+          0.08,
+          0.0
+        ],
+        [
+          0.15,
+          0.0
+        ],
+        [
+          0.3,
+          0.0
+        ]
+      ]
+    },
+    {
+      "Pref_pu": 0.2,
+      "experimental_current_pu": 0.233,
+      "declared_current_squared_Rv_P_delta": [
+        [
+          0.08,
+          0.004343120000000001
+        ],
+        [
+          0.15,
+          0.00814335
+        ],
+        [
+          0.3,
+          0.0162867
+        ]
+      ]
+    },
+    {
+      "Pref_pu": 0.4,
+      "experimental_current_pu": 0.42,
+      "declared_current_squared_Rv_P_delta": [
+        [
+          0.08,
+          0.014111999999999998
+        ],
+        [
+          0.15,
+          0.026459999999999994
+        ],
+        [
+          0.3,
+          0.05291999999999999
+        ]
+      ]
+    },
+    {
+      "Pref_pu": 0.6,
+      "experimental_current_pu": 0.617,
+      "declared_current_squared_Rv_P_delta": [
+        [
+          0.08,
+          0.030455120000000002
+        ],
+        [
+          0.15,
+          0.05710335
+        ],
+        [
+          0.3,
+          0.1142067
+        ]
+      ]
+    }
+  ],
+  "power_step_and_frequency_dip": {
+    "Rv0.08_TffNone": {
+      "rise_10_to_90_percent_s": 0.026000000000000002,
+      "voltage_domain_exit_s": null,
+      "frequency_dip_domain_exit_s": null,
+      "pref_step_settling_s": null,
+      "P_peak_0p8_pu": 1.5661935751377614,
+      "P_final_0p8_pu": 0.9203404255548713,
+      "frequency_dip_peak_P_pu": 1.6465888121467738,
+      "frequency_dip_final_P_pu": 0.14876764866176542
+    },
+    "Rv0.08_Tff0.002": {
+      "rise_10_to_90_percent_s": 0.00325,
+      "voltage_domain_exit_s": 0.32475425371146915,
+      "frequency_dip_domain_exit_s": 0.5984207196174713,
+      "pref_step_settling_s": null,
+      "P_peak_0p8_pu": 2.8023749198305854,
+      "P_final_0p8_pu": 2.586316593720553,
+      "frequency_dip_peak_P_pu": 2.9375914263916485,
+      "frequency_dip_final_P_pu": 2.3866024668365693
+    },
+    "Rv0.08_Tff0.01": {
+      "rise_10_to_90_percent_s": 0.005281250000000001,
+      "voltage_domain_exit_s": 0.41420566781539503,
+      "frequency_dip_domain_exit_s": 0.5685749326036197,
+      "pref_step_settling_s": null,
+      "P_peak_0p8_pu": 2.9257373259682313,
+      "P_final_0p8_pu": 2.014980270403852,
+      "frequency_dip_peak_P_pu": 2.841950806019616,
+      "frequency_dip_final_P_pu": 2.351800367235172
+    },
+    "Rv0.08_Tff0.03": {
+      "rise_10_to_90_percent_s": 0.006906250000000001,
+      "voltage_domain_exit_s": 0.6022365293048164,
+      "frequency_dip_domain_exit_s": null,
+      "pref_step_settling_s": null,
+      "P_peak_0p8_pu": 2.801627151415649,
+      "P_final_0p8_pu": 2.801627151415649,
+      "frequency_dip_peak_P_pu": 2.3641600483845737,
+      "frequency_dip_final_P_pu": 0.07366282798435903
+    },
+    "Rv0.15_TffNone": {
+      "rise_10_to_90_percent_s": 0.0479375,
+      "voltage_domain_exit_s": null,
+      "frequency_dip_domain_exit_s": null,
+      "pref_step_settling_s": 0.07475000000000001,
+      "P_peak_0p8_pu": 0.8000000018797233,
+      "P_final_0p8_pu": 0.7999999999593318,
+      "frequency_dip_peak_P_pu": 0.781186224596619,
+      "frequency_dip_final_P_pu": 0.7807608730176221
+    },
+    "Rv0.15_Tff0.002": {
+      "rise_10_to_90_percent_s": 0.00365625,
+      "voltage_domain_exit_s": null,
+      "frequency_dip_domain_exit_s": null,
+      "pref_step_settling_s": 0.10562500000000001,
+      "P_peak_0p8_pu": 0.942137136790147,
+      "P_final_0p8_pu": 0.8000000009718186,
+      "frequency_dip_peak_P_pu": 0.7836616956952593,
+      "frequency_dip_final_P_pu": 0.7807608729506789
+    },
+    "Rv0.15_Tff0.01": {
+      "rise_10_to_90_percent_s": 0.005687500000000002,
+      "voltage_domain_exit_s": null,
+      "frequency_dip_domain_exit_s": null,
+      "pref_step_settling_s": 0.08206250000000001,
+      "P_peak_0p8_pu": 0.8740282009706346,
+      "P_final_0p8_pu": 0.7999999991854625,
+      "frequency_dip_peak_P_pu": 0.7844168511963867,
+      "frequency_dip_final_P_pu": 0.7807608733165096
+    },
+    "Rv0.15_Tff0.03": {
+      "rise_10_to_90_percent_s": 0.008125,
+      "voltage_domain_exit_s": null,
+      "frequency_dip_domain_exit_s": null,
+      "pref_step_settling_s": 0.10603125000000001,
+      "P_peak_0p8_pu": 0.8304444845571276,
+      "P_final_0p8_pu": 0.8000000024044673,
+      "frequency_dip_peak_P_pu": 0.7836843851028662,
+      "frequency_dip_final_P_pu": 0.7807608731210451
+    },
+    "Rv0.3_TffNone": {
+      "rise_10_to_90_percent_s": 0.054843750000000004,
+      "voltage_domain_exit_s": null,
+      "frequency_dip_domain_exit_s": null,
+      "pref_step_settling_s": 0.08368750000000001,
+      "P_peak_0p8_pu": 0.7999999997005062,
+      "P_final_0p8_pu": 0.7999999997005062,
+      "frequency_dip_peak_P_pu": 0.780760938363998,
+      "frequency_dip_final_P_pu": 0.7807608730247684
+    },
+    "Rv0.3_Tff0.002": {
+      "rise_10_to_90_percent_s": 0.0052812499999999995,
+      "voltage_domain_exit_s": null,
+      "frequency_dip_domain_exit_s": null,
+      "pref_step_settling_s": 0.034125,
+      "P_peak_0p8_pu": 0.8673800501433041,
+      "P_final_0p8_pu": 0.7999999999988676,
+      "frequency_dip_peak_P_pu": 0.7808803931437625,
+      "frequency_dip_final_P_pu": 0.7807608730254185
+    },
+    "Rv0.3_Tff0.01": {
+      "rise_10_to_90_percent_s": 0.007718750000000002,
+      "voltage_domain_exit_s": null,
+      "frequency_dip_domain_exit_s": null,
+      "pref_step_settling_s": 0.02925,
+      "P_peak_0p8_pu": 0.8433563004379226,
+      "P_final_0p8_pu": 0.800000000013645,
+      "frequency_dip_peak_P_pu": 0.7811188834665883,
+      "frequency_dip_final_P_pu": 0.7807608730271591
+    },
+    "Rv0.3_Tff0.03": {
+      "rise_10_to_90_percent_s": 0.011375,
+      "voltage_domain_exit_s": null,
+      "frequency_dip_domain_exit_s": null,
+      "pref_step_settling_s": 0.0885625,
+      "P_peak_0p8_pu": 0.8106351431168682,
+      "P_final_0p8_pu": 0.8000000091295754,
+      "frequency_dip_peak_P_pu": 0.7816641304797632,
+      "frequency_dip_final_P_pu": 0.7807608734687196
+    }
+  },
+  "source": {
+    "classic_theory_Q_abs_pu": [
+      0,
+      0.088,
+      0.191,
+      0.457
+    ],
+    "Q_reference_pu": [
+      0,
+      0.1,
+      0.2,
+      0.3
+    ],
+    "P_reference_pu": [
+      0,
+      0.2,
+      0.4,
+      0.6
+    ],
+    "classic_current_pu": [
+      0,
+      0.233,
+      0.42,
+      0.617
+    ]
+  }
+}

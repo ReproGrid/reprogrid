@@ -1,0 +1,77 @@
+{
+  "doi": "10.1109/TPEL.2018.2822769",
+  "scope": "PMSM Table II, Eqs. (1)–(25), Figs. 3–7 and 10–15. Reconstruct the observer transfer functions and continuous and sampled flux estimation. Fixed center is supplied from the stated test speed.",
+  "source_conditions": {
+    "fig5_omega_rad_s": 314.1592653589793,
+    "lpf_cutoff_rad_s": 100,
+    "sogi_k": 1.414,
+    "second_k1": 1.56,
+    "second_k2": 3.11,
+    "stated_settling_s": 0.018,
+    "observer_sampling_hz": 10000,
+    "speed_loop_hz": 1000,
+    "steady_speed_rpm": [
+      400,
+      2000
+    ],
+    "fig12_lpf_error_rad": 0.4,
+    "fig12_soifo_error_rad": 0.15,
+    "fig12_second_error_rad": 0.13
+  },
+  "table_ii": {
+    "psi_f_wb": 0.35,
+    "rated_speed_rpm": 2000,
+    "pole_pairs": 3,
+    "ld_h": 0.005,
+    "lq_h": 0.005,
+    "rs_ohm": 0.8,
+    "rated_torque_nm": 14,
+    "inertia_kg_m2": 0.000378
+  },
+  "assumption_values": {
+    "dc_voltage_offsets_v": [
+      1,
+      -0.5
+    ],
+    "resistance_error_fraction": 0.2,
+    "harmonic_order_relative_emf": [
+      [
+        5,
+        0.05
+      ],
+      [
+        7,
+        0.03
+      ]
+    ],
+    "center_frequency_ratio": [
+      0.95,
+      1,
+      1.05
+    ],
+    "coefficient_precision_rpm": [
+      50,
+      100,
+      200,
+      400,
+      1000,
+      2000
+    ]
+  },
+  "assumptions": {
+    "motor": "At fixed mechanical speed, construct voltage and current from the Table II surface-mounted PMSM stationary-frame equation. Evaluate no load with zero ideal torque and rated load using the Table II torque constant.",
+    "input": "No original voltage/current traces or offset magnitudes are supplied. Diagnostic DC offsets, harmonics and resistance error are separate declared inputs; the clean waveform uses the original Table II motor.",
+    "frequency": "The Fig. 5 center is fixed for Bode verification. For fixed-speed runs only use the electrical frequency of the published mechanical test setpoint, as stated input to the observer. The FLL coefficient Gamma and the current/speed PI firmware are unavailable.",
+    "discrete": "Primary check uses the paper's non-prewarped Tustin coefficients and float64. Coefficient quantization to float32 is a separate arithmetic sensitivity; compare the same transfer function realized directly and as four scaled physical states."
+  },
+  "numerics": {
+    "bode_rad_s": [
+      0.1,
+      1000000
+    ],
+    "bode_points": 1001,
+    "waveform_s": 1.0,
+    "tail_cycles": 6,
+    "settling_band_fraction": 0.02
+  }
+}

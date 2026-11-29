@@ -1,0 +1,145 @@
+{
+  "doi": "10.1109/TPWRS.2022.3221209",
+  "scope": "Single inverter and one R–L grid branch, Fig. 1. Recompute equations (3)–(11), Fig. 4 and post-fault guards for experimental Table III durations.",
+  "table_i": {
+    "grid_phase_rms_v": 77,
+    "omega_rad_s": 314.1592653589793,
+    "active_reference_w": 2560,
+    "active_reference_pu": 0.8,
+    "voltage_reference_pu": 1,
+    "cf_f": 1.5e-05,
+    "lf_h": 0.0015,
+    "droop_kp_pu": 0.01,
+    "imax_pu": 1.2,
+    "voltage_pi_pu": [
+      0.5,
+      20
+    ],
+    "current_pi_pu": [
+      2,
+      10
+    ],
+    "sampling_hz": 10000,
+    "pwm_hz": 10000,
+    "sets": {
+      "1": {
+        "lg_h": 0.005,
+        "rg_ohm": 0.2,
+        "limit_phi_rad": 0
+      },
+      "2": {
+        "lg_h": 0.011,
+        "rg_ohm": 0.3,
+        "limit_phi_rad": 0
+      },
+      "3": {
+        "lg_h": 0.011,
+        "rg_ohm": 0.3,
+        "limit_phi_rad": -1.4
+      }
+    }
+  },
+  "table_iii": [
+    {
+      "case": 1,
+      "set": "1",
+      "fault_s": 0.2,
+      "paper_outcome": "normal",
+      "paper_stable": true
+    },
+    {
+      "case": 2,
+      "set": "1",
+      "fault_s": 0.4,
+      "paper_outcome": "latched",
+      "paper_stable": true
+    },
+    {
+      "case": 3,
+      "set": "2",
+      "fault_s": 0.15,
+      "paper_outcome": "latched",
+      "paper_stable": true
+    },
+    {
+      "case": 4,
+      "set": "2",
+      "fault_s": 0.25,
+      "paper_outcome": "latched",
+      "paper_stable": true
+    },
+    {
+      "case": 5,
+      "set": "3",
+      "fault_s": 0.25,
+      "paper_outcome": "oscillation",
+      "paper_stable": false
+    },
+    {
+      "case": 6,
+      "set": "3",
+      "fault_s": 0.7,
+      "paper_outcome": "oscillation_then_normal",
+      "paper_stable": true
+    },
+    {
+      "case": 7,
+      "set": "3",
+      "fault_s": 1.0,
+      "paper_outcome": "normal",
+      "paper_stable": true
+    }
+  ],
+  "fig4": {
+    "x_over_r": 12.5,
+    "scr_range": [
+      1,
+      7
+    ],
+    "phi_range_rad": [
+      -1.5707963267948966,
+      0
+    ],
+    "scr_points": 151,
+    "phi_points": 123,
+    "raster_spots": [
+      [
+        1.3,
+        0
+      ],
+      [
+        3.54,
+        0
+      ],
+      [
+        6.8,
+        0
+      ],
+      [
+        1.61,
+        -1.4
+      ],
+      [
+        3,
+        -0.5
+      ],
+      [
+        5,
+        -1
+      ]
+    ]
+  },
+  "numerics": {
+    "post_horizon_s": 8,
+    "ode_max_step_s": 0.02,
+    "rtol": 2e-11,
+    "atol": 2e-12,
+    "result_dt_s": 0.002
+  },
+  "assumptions": {
+    "phase_rate": "Interpret the Table I per-unit frequency gain on the 100 pi rad/s base. The paper's quoted SCR of 3.54 and 1.61 matches 1/Xg, so use this for Fig. 4, with exact SI in the three individual cable sets.",
+    "fault": "Retain the printed shunt capacitor and cable ESR. Set grid voltage to 0 during the listed intervals, keep current-limited mode through the fault, and preserve the angle at clearance.",
+    "guards": "Use Eq. (6) for entry and Eq. (7) for exit. Stop on the first angle in the simultaneous-guard zone. The scalar model supports detecting that zone, and its dynamics there requires the original inner controls.",
+    "independent_replay": "Repeat the well-defined phases at the paper's 10 kHz switching check rate with a midpoint phase step. Stop at the same dual-guard condition. Do not extend the algebraic switch model into a physical switching waveform."
+  }
+}

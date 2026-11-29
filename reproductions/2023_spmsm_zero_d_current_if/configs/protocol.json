@@ -1,0 +1,169 @@
+{
+  "doi": "10.1109/TPEL.2023.3246361",
+  "pub": {
+    "p": 4,
+    "R": 1.2,
+    "L": 0.0055,
+    "psi": 0.1213,
+    "J": 0.0125,
+    "rated_rpm": 4500,
+    "rated_torque": 5.8,
+    "rated_rms_A": 7.4,
+    "fs": 8000,
+    "ki_current": 1921,
+    "kp_current": 10.6,
+    "tau_fcl": 0.0637,
+    "fcl_gain_numerator": 40,
+    "CCL_P": 100,
+    "CCL_I": 4000,
+    "I0": 10
+  },
+  "study": {
+    "friction": 0.003,
+    "friction_scan": [
+      0.001,
+      0.003,
+      0.007
+    ],
+    "vdc": 540,
+    "vdc_scan": [
+      400,
+      540,
+      650
+    ],
+    "rpm": [
+      450,
+      4500
+    ],
+    "angle_bias_deg": [
+      0,
+      2,
+      5
+    ],
+    "time_s": 2.0,
+    "on_s": 0.35,
+    "off_s": 1.3
+  },
+  "assumptions": {
+    "init": "Use initialized source Fig. 3 current loops and known-angle ride-through test. Exact Table I motor and recorded 8 kHz gains. Known speed estimator phase with deterministic error offsets 0, 2, 5 degrees. This does not emulate the unavailable back-EMF PLL design.",
+    "missing": "B_m absent, named 0.003 N m s/rad (0.001–0.007). Vdc absent, use 540 V and 400–650 V. Reproduce 5.8 N m steps at 450/4500 rpm with explicit test times and initial steady state. PI discretized with one-sample explicit integration, SVM averaged and demand clipped to inscribed voltage circle. CCL current positive clamp 0–twice I0.",
+    "plots": "Directions of root locus verified by Fig. 8 reduced theory and exact separate full averaged sampled plant. No tuning to encoder waveform."
+  },
+  "figures": [
+    {
+      "name": "source_if_load_and_root_locus.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Electrical-machine speed (rpm)"
+          },
+          "vertical": [
+            0.35,
+            1.3
+          ],
+          "series": [
+            {
+              "trace": "cold",
+              "x": 0,
+              "y": 1,
+              "label": "450 rpm, FCL only"
+            },
+            {
+              "trace": "low",
+              "x": 0,
+              "y": 1,
+              "label": "450 rpm, FCL + CCL"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Rotor d-axis current (A)"
+          },
+          "vertical": [
+            0.35,
+            1.3
+          ],
+          "series": [
+            {
+              "trace": "cold",
+              "x": 0,
+              "y": 2,
+              "label": "450 rpm, FCL only"
+            },
+            {
+              "trace": "low",
+              "x": 0,
+              "y": 2,
+              "label": "450 rpm, FCL + CCL"
+            },
+            {
+              "trace": "high",
+              "x": 0,
+              "y": 2,
+              "label": "4500 rpm, FCL + CCL"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Rotor q-axis current (A)"
+          },
+          "vertical": [
+            0.35,
+            1.3
+          ],
+          "series": [
+            {
+              "trace": "low",
+              "x": 0,
+              "y": 3,
+              "label": "450 rpm"
+            },
+            {
+              "trace": "high",
+              "x": 0,
+              "y": 3,
+              "label": "4500 rpm"
+            },
+            {
+              "trace": "lowdc",
+              "x": 0,
+              "y": 3,
+              "label": "4500 rpm, 400 V assumed dc"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Real pole (1/s)",
+            "ylabel": "Imaginary pole (rad/s)",
+            "xlim": [
+              -220,
+              10
+            ]
+          },
+          "vertical": [
+            0
+          ],
+          "series": [
+            {
+              "trace": "locus",
+              "x": 0,
+              "y": 1,
+              "label": "Analytic CCL locus",
+              "scatter": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

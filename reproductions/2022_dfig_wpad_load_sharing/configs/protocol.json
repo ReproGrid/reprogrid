@@ -1,0 +1,49 @@
+{
+  "doi": "10.1109/TSTE.2022.3189529",
+  "table_ii": {
+    "branch_r_ohm": 0.1,
+    "branch_x_ohm": 0.05,
+    "frequency_hz": 50,
+    "voltage_ll_rms_v": 380,
+    "each_dfig_rating_w": 10000,
+    "power_droop_rad_per_s_per_w": 7.85e-05,
+    "reactive_droop_v_per_var": 0.000158,
+    "stator_rs_ohm": 0.455,
+    "stator_ls_h": 0.084,
+    "rotor_rr_ohm": 0.62,
+    "rotor_lr_h": 0.085,
+    "mutual_l_h": 0.078,
+    "pole_pairs": 2
+  },
+  "fig12": {
+    "bess_injection_w": -2500,
+    "load_step_w": 2000,
+    "time_s": 26,
+    "shared_step_each_w": 1000,
+    "reported_hz_drop": 0.012
+  },
+  "assumptions": {
+    "baseline_pcc_load_w": [
+      7500,
+      11500,
+      13500
+    ],
+    "q_to_p": [
+      0,
+      0.2,
+      0.4
+    ],
+    "r_scale": [
+      0,
+      1,
+      2
+    ],
+    "main_load_w": 11500,
+    "rotor_speed_rad_s": [
+      150,
+      180,
+      210
+    ],
+    "named_modes": "Freeze the common rotor PI correction on the primary time scale. Use ideal positive-sequence source ports and a unity-PF charging BESS as disclosed. Baseline load and Q are not specified for Fig. 12."
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "title": "Voltage recovery and reactive power",
+  "doi": "10.1109/tpwrs.2024.3504267",
+  "panels": [
+    {
+      "axes": {
+        "title": "PCC voltage",
+        "xlabel": "Time (s)",
+        "ylabel": "Voltage (pu)"
+      },
+      "series": [
+        {
+          "trace": "literal",
+          "x": 0,
+          "y": 3,
+          "label": "Eq. 10 literal"
+        },
+        {
+          "trace": "signed",
+          "x": 0,
+          "y": 3,
+          "label": "Reactive support"
+        },
+        {
+          "trace": "hysteretic",
+          "x": 0,
+          "y": 3,
+          "label": "Reactive support, 0.01 hysteresis"
+        }
+      ]
+    },
+    {
+      "axes": {
+        "title": "Repeated mode operation",
+        "xlabel": "Time (s)",
+        "ylabel": "Reactive power (pu)"
+      },
+      "series": [
+        {
+          "trace": "hysteretic",
+          "x": 0,
+          "y": 5,
+          "label": "Kp 0.10"
+        },
+        {
+          "trace": "higher_kp",
+          "x": 0,
+          "y": 5,
+          "label": "Kp 0.15"
+        },
+        {
+          "trace": "forced_LVRT",
+          "x": 0,
+          "y": 5,
+          "label": "LVRT held"
+        }
+      ]
+    }
+  ]
+}

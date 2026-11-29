@@ -1,0 +1,121 @@
+{
+  "checks": {
+    "original_Eq33_Eq34_algebraic_disturbance_zero_recovers_for_both_channels": true,
+    "state_integration_independently_recovers_ideal_cancellation": true,
+    "published_1200Hz_and_100us_delay_leave_finite_excursion": true,
+    "balanced_phase_products_sum_to_zero_independent_of_grid_angle": true,
+    "disturbance_sign_and_load_change_have_correct_original_prepost_values": true
+  },
+  "source": {
+    "source_default_DC_V": 60,
+    "source_grid_step_V": [
+      60,
+      50
+    ],
+    "source_dsp_switch_frequency_Hz": 10000,
+    "source_ideal_dc_effect": "zero dynamic",
+    "source_conventional_dip_V": 15
+  },
+  "original_transients": {
+    "sag": {
+      "feedback": {
+        "peak_DC_excursion_V": 1.1859336667006488,
+        "DC_peak_time_ms": 46.800000000000004
+      },
+      "ideal": {
+        "peak_DC_excursion_V": 0.0,
+        "DC_peak_time_ms": 0.0
+      },
+      "realistic": {
+        "peak_DC_excursion_V": 0.10596924561830434,
+        "DC_peak_time_ms": 40.6
+      }
+    },
+    "rise": {
+      "feedback": {
+        "peak_DC_excursion_V": 1.1859336667006488,
+        "DC_peak_time_ms": 46.800000000000004
+      },
+      "ideal": {
+        "peak_DC_excursion_V": 0.0,
+        "DC_peak_time_ms": 0.0
+      },
+      "realistic": {
+        "peak_DC_excursion_V": 0.10596924561830434,
+        "DC_peak_time_ms": 40.6
+      }
+    },
+    "load": {
+      "feedback": {
+        "peak_DC_excursion_V": 4.807327825110008,
+        "DC_peak_time_ms": 48.7
+      },
+      "ideal": {
+        "peak_DC_excursion_V": 0.0,
+        "DC_peak_time_ms": 0.0
+      },
+      "realistic": {
+        "peak_DC_excursion_V": 0.33800847834805836,
+        "DC_peak_time_ms": 40.5
+      }
+    }
+  },
+  "time_and_L_sensitivity": {
+    "L0.7_delay0": {
+      "peak_V": 0.07797626271479174
+    },
+    "L0.7_delay0.5": {
+      "peak_V": 0.10073718686047783
+    },
+    "L0.7_delay1": {
+      "peak_V": 0.12325594480432756
+    },
+    "L0.7_delay1.5": {
+      "peak_V": 0.14559923437361277
+    },
+    "L0.7_delay2": {
+      "peak_V": 0.16811799237080294
+    },
+    "L1_delay0": {
+      "peak_V": 0.060623054644999286
+    },
+    "L1_delay0.5": {
+      "peak_V": 0.08341854026175355
+    },
+    "L1_delay1": {
+      "peak_V": 0.10596924561830434
+    },
+    "L1_delay1.5": {
+      "peak_V": 0.1287292212412865
+    },
+    "L1_delay2": {
+      "peak_V": 0.1512799264093161
+    },
+    "L1.3_delay0": {
+      "peak_V": 0.04394211043950236
+    },
+    "L1.3_delay0.5": {
+      "peak_V": 0.06676723239621651
+    },
+    "L1.3_delay1": {
+      "peak_V": 0.08934455772042327
+    },
+    "L1.3_delay1.5": {
+      "peak_V": 0.1120496893722489
+    },
+    "L1.3_delay2": {
+      "peak_V": 0.1346270145208166
+    }
+  },
+  "load_topology_sensitivity": {
+    "0": 13.384636289516436,
+    "0.1": 12.560895275589075,
+    "1": 7.846112340088844
+  },
+  "modulator_estimate_sensitivity": {
+    "-0.1": 0.2288563080466588,
+    "0": 0.10596924561830434,
+    "0.1": 0.25126133674646667
+  },
+  "exact_feedforward_cancellation_residual": 7.105427357601002e-15
+}

@@ -1,0 +1,426 @@
+{
+  "bases": {
+    "zbase_ohm": 5.5584375,
+    "pbase_w": 3200.0,
+    "phase_rms_v": 77
+  },
+  "sets": {
+    "1": {
+      "r_pu": 0.035981334682633384,
+      "x_pu": 0.2825967417632917,
+      "scr": 3.5386112159694276,
+      "phi_rad": 0,
+      "b_cap_pu": 0.026193519623157024,
+      "zones": {
+        "hold": [
+          [
+            0.319085513231224,
+            0.3438008303628357
+          ],
+          [
+            0.3438008303628357,
+            5.937485464918927
+          ],
+          [
+            5.937485464918927,
+            6.165069178263815
+          ]
+        ],
+        "normal": [
+          [
+            0.0,
+            0.319085513231224
+          ],
+          [
+            6.165069178263815,
+            6.283185307179586
+          ]
+        ],
+        "oscillation": []
+      },
+      "class": "normal",
+      "oscillation_length_rad": 0,
+      "normal_equilibria": {
+        "stable_wrapped_rad": 0.22841639483146814,
+        "unstable_wrapped_rad": 3.166461333935081
+      },
+      "limited_equilibria": {
+        "stable_wrapped_rad": 5.377931554055451,
+        "unstable_wrapped_rad": 0.9033547412263111
+      }
+    },
+    "2": {
+      "r_pu": 0.05397200202395007,
+      "x_pu": 0.6217128318792416,
+      "scr": 1.6084596436224674,
+      "phi_rad": 0,
+      "b_cap_pu": 0.026193519623157024,
+      "zones": {
+        "hold": [
+          [
+            0.0,
+            0.7725969324181166
+          ],
+          [
+            0.7725969324181166,
+            5.507714136793446
+          ],
+          [
+            5.507714136793446,
+            6.283185307179586
+          ]
+        ],
+        "normal": [],
+        "oscillation": []
+      },
+      "class": "empty",
+      "oscillation_length_rad": 0,
+      "normal_equilibria": {
+        "stable_wrapped_rad": 0.5120707052807933,
+        "unstable_wrapped_rad": 2.802711325254743
+      },
+      "limited_equilibria": {
+        "stable_wrapped_rad": 5.341976362269093,
+        "unstable_wrapped_rad": 0.9383347069424696
+      }
+    },
+    "3": {
+      "r_pu": 0.05397200202395007,
+      "x_pu": 0.6217128318792416,
+      "scr": 1.6084596436224674,
+      "phi_rad": -1.4,
+      "b_cap_pu": 0.026193519623157024,
+      "zones": {
+        "hold": [
+          [
+            0.0,
+            0.053722048312153214
+          ],
+          [
+            2.562408059799968,
+            5.507714136793446
+          ],
+          [
+            5.507714136793446,
+            6.283185307179586
+          ]
+        ],
+        "normal": [
+          [
+            0.053722048312153214,
+            0.7725969324181166
+          ]
+        ],
+        "oscillation": [
+          [
+            0.7725969324181166,
+            2.562408059799968
+          ]
+        ]
+      },
+      "class": "oscillation",
+      "oscillation_length_rad": 1.7898111273818516,
+      "normal_equilibria": {
+        "stable_wrapped_rad": 0.5120707052807933,
+        "unstable_wrapped_rad": 2.802711325254743
+      },
+      "limited_equilibria": {
+        "stable_wrapped_rad": 0.45879105508950624,
+        "unstable_wrapped_rad": 2.3383347069424696
+      }
+    }
+  },
+  "cases": {
+    "1": {
+      "case": 1,
+      "set": "1",
+      "fault_s": 0.2,
+      "paper_outcome": "normal",
+      "paper_stable": true,
+      "outcome": "normal",
+      "final_angle_rad": 0.22841639483146828,
+      "events": [
+        {
+          "time_post_s": 0.42096212537590905,
+          "angle_rad": 0.31908551323122253,
+          "event": "enter_normal"
+        }
+      ],
+      "final_rate_rad_s": -2.092721098805179e-15,
+      "relative_phase_turns": -0.07474112611718856,
+      "prefault_rad": 0.2284163948314681,
+      "clearing_rad": 0.6980287402930438,
+      "fault_power_pu": 0.05258873882811436,
+      "independent_sampled": {
+        "outcome": "normal",
+        "end_s": 8.0,
+        "end_angle_rad": 0.2284163948314807
+      },
+      "reproduces_paper_initial_mode_or_settled_class": true,
+      "release_s": 0.42096212537590905
+    },
+    "2": {
+      "case": 2,
+      "set": "1",
+      "fault_s": 0.4,
+      "paper_outcome": "latched",
+      "paper_stable": true,
+      "outcome": "latched",
+      "final_angle_rad": 5.37793155361921,
+      "events": [],
+      "final_rate_rad_s": 1.3022783662149255e-09,
+      "relative_phase_turns": 0.6700885398133383,
+      "prefault_rad": 0.2284163948314681,
+      "clearing_rad": 1.1676410857546196,
+      "fault_power_pu": 0.05258873882811436,
+      "independent_sampled": {
+        "outcome": "latched",
+        "end_s": 8.0,
+        "end_angle_rad": 5.377931553619209
+      },
+      "reproduces_paper_initial_mode_or_settled_class": true,
+      "release_s": null
+    },
+    "3": {
+      "case": 3,
+      "set": "2",
+      "fault_s": 0.15,
+      "paper_outcome": "latched",
+      "paper_stable": true,
+      "outcome": "latched",
+      "final_angle_rad": -0.9412089443963232,
+      "events": [],
+      "final_rate_rad_s": -1.590998888677333e-09,
+      "relative_phase_turns": -0.28527308793567063,
+      "prefault_rad": 0.5120707052807932,
+      "clearing_rad": 0.8512147302548325,
+      "fault_power_pu": 0.0803140267373391,
+      "independent_sampled": {
+        "outcome": "latched",
+        "end_s": 8.0,
+        "end_angle_rad": -0.9412089443963221
+      },
+      "reproduces_paper_initial_mode_or_settled_class": true,
+      "release_s": null
+    },
+    "4": {
+      "case": 4,
+      "set": "2",
+      "fault_s": 0.25,
+      "paper_outcome": "latched",
+      "paper_stable": true,
+      "outcome": "latched",
+      "final_angle_rad": 5.341976361919582,
+      "events": [],
+      "final_rate_rad_s": 1.0814914072750818e-09,
+      "relative_phase_turns": 0.6787426132637373,
+      "prefault_rad": 0.5120707052807932,
+      "clearing_rad": 1.077310746904192,
+      "fault_power_pu": 0.0803140267373391,
+      "independent_sampled": {
+        "outcome": "latched",
+        "end_s": 8.0,
+        "end_angle_rad": 5.341976361919584
+      },
+      "reproduces_paper_initial_mode_or_settled_class": true,
+      "release_s": null
+    },
+    "5": {
+      "case": 5,
+      "set": "3",
+      "fault_s": 0.25,
+      "paper_outcome": "oscillation",
+      "paper_stable": false,
+      "outcome": "oscillation_zone",
+      "final_angle_rad": 1.0773107469041923,
+      "events": [
+        {
+          "time_post_s": 0.0,
+          "angle_rad": 1.0773107469041923,
+          "event": "simultaneous_guards"
+        }
+      ],
+      "final_rate_rad_s": null,
+      "relative_phase_turns": 0.0,
+      "prefault_rad": 0.5120707052807932,
+      "clearing_rad": 1.0773107469041923,
+      "fault_power_pu": 0.08031402673733903,
+      "independent_sampled": {
+        "outcome": "oscillation_zone",
+        "end_s": 0.0,
+        "end_angle_rad": 1.0773107469041923
+      },
+      "reproduces_paper_initial_mode_or_settled_class": true,
+      "release_s": null
+    },
+    "6": {
+      "case": 6,
+      "set": "3",
+      "fault_s": 0.7,
+      "paper_outcome": "oscillation_then_normal",
+      "paper_stable": true,
+      "outcome": "oscillation_zone",
+      "final_angle_rad": 2.09474282182631,
+      "events": [
+        {
+          "time_post_s": 0.0,
+          "angle_rad": 2.09474282182631,
+          "event": "simultaneous_guards"
+        }
+      ],
+      "final_rate_rad_s": null,
+      "relative_phase_turns": 0.0,
+      "prefault_rad": 0.5120707052807932,
+      "clearing_rad": 2.09474282182631,
+      "fault_power_pu": 0.08031402673733903,
+      "independent_sampled": {
+        "outcome": "oscillation_zone",
+        "end_s": 0.0,
+        "end_angle_rad": 2.09474282182631
+      },
+      "reproduces_paper_initial_mode_or_settled_class": true,
+      "release_s": null
+    },
+    "7": {
+      "case": 7,
+      "set": "3",
+      "fault_s": 1.0,
+      "paper_outcome": "normal",
+      "paper_stable": true,
+      "outcome": "normal",
+      "final_angle_rad": 6.795256012460375,
+      "events": [
+        {
+          "time_post_s": 0.9549660425470452,
+          "angle_rad": 6.33690735549174,
+          "event": "enter_normal"
+        }
+      ],
+      "final_rate_rad_s": 2.1275997837852654e-14,
+      "relative_phase_turns": 0.6401570133686688,
+      "prefault_rad": 0.5120707052807932,
+      "clearing_rad": 2.7730308717743894,
+      "fault_power_pu": 0.08031402673733903,
+      "independent_sampled": {
+        "outcome": "normal",
+        "end_s": 8.0,
+        "end_angle_rad": 6.7952560124594115
+      },
+      "reproduces_paper_initial_mode_or_settled_class": true,
+      "release_s": 0.9549660425470452
+    }
+  },
+  "source_timings": {
+    "1": 0.4,
+    "7": 0.8
+  },
+  "fig4": {
+    "d_axis_empty_set_boundary_scr": 1.7489256055442641,
+    "d_axis_oscillation_onset_scr": [
+      5.932826995849609,
+      5.932832717895508
+    ],
+    "published_raster_comparison": [
+      {
+        "scr": 1.3,
+        "phi_rad": 0,
+        "map_class": "empty",
+        "oscillation_length_rad": 0.0,
+        "calculated_map_class": "empty",
+        "calculated_oscillation_length_rad": 0
+      },
+      {
+        "scr": 3.54,
+        "phi_rad": 0,
+        "map_class": "normal",
+        "oscillation_length_rad": 0.0,
+        "calculated_map_class": "normal",
+        "calculated_oscillation_length_rad": 0
+      },
+      {
+        "scr": 6.8,
+        "phi_rad": 0,
+        "map_class": "oscillation",
+        "oscillation_length_rad": 0.030353982300884957,
+        "calculated_map_class": "oscillation",
+        "calculated_oscillation_length_rad": 0.012413347411591502
+      },
+      {
+        "scr": 1.61,
+        "phi_rad": -1.4,
+        "map_class": "oscillation",
+        "oscillation_length_rad": 1.7767256637168145,
+        "calculated_map_class": "oscillation",
+        "calculated_oscillation_length_rad": 1.7861171744576976
+      },
+      {
+        "scr": 3,
+        "phi_rad": -0.5,
+        "map_class": "oscillation",
+        "oscillation_length_rad": 0.5636283185840708,
+        "calculated_map_class": "oscillation",
+        "calculated_oscillation_length_rad": 0.555928462036436
+      },
+      {
+        "scr": 5,
+        "phi_rad": -1,
+        "map_class": "oscillation",
+        "oscillation_length_rad": 1.3452212389380533,
+        "calculated_map_class": "oscillation",
+        "calculated_oscillation_length_rad": 1.3633833399557322
+      }
+    ],
+    "d_axis_allowable_exit_length_at_scr_3p54_rad": 0.31549743079685655
+  },
+  "set1_fault_duration_to_limited_uep_s": 0.2874448906284417,
+  "set3_clearance_duration_in_oscillation_zone_s": [
+    [
+      0.11522813669971006,
+      0.906843643202673
+    ]
+  ],
+  "trace_columns": [
+    "seconds_from_clearance",
+    "unwrapped_angle_rad",
+    "power_pu",
+    "limited_flag"
+  ],
+  "checks": {
+    "set1_guard_0_phasor_affine_form": true,
+    "set1_guard_1_phasor_affine_form": true,
+    "set1_circuit_vs_equations_3_and_4": true,
+    "set1_sets_partition_period": true,
+    "set2_guard_0_phasor_affine_form": true,
+    "set2_guard_1_phasor_affine_form": true,
+    "set2_circuit_vs_equations_3_and_4": true,
+    "set2_sets_partition_period": true,
+    "set3_guard_0_phasor_affine_form": true,
+    "set3_guard_1_phasor_affine_form": true,
+    "set3_circuit_vs_equations_3_and_4": true,
+    "set3_sets_partition_period": true,
+    "fig4_at_scr_1.3_phi_0_map_class": true,
+    "fig4_at_scr_3.54_phi_0_map_class": true,
+    "fig4_at_scr_6.8_phi_0_map_class": true,
+    "fig4_at_scr_6.8_phi_0_oscillation_width_within_readback_resolution": true,
+    "fig4_at_scr_1.61_phi_-1.4_map_class": true,
+    "fig4_at_scr_1.61_phi_-1.4_oscillation_width_within_readback_resolution": true,
+    "fig4_at_scr_3_phi_-0.5_map_class": true,
+    "fig4_at_scr_3_phi_-0.5_oscillation_width_within_readback_resolution": true,
+    "fig4_at_scr_5_phi_-1_map_class": true,
+    "fig4_at_scr_5_phi_-1_oscillation_width_within_readback_resolution": true,
+    "case1_sampled_classification": true,
+    "case1_sampled_final_angle": true,
+    "case2_sampled_classification": true,
+    "case2_sampled_final_angle": true,
+    "case3_sampled_classification": true,
+    "case3_sampled_final_angle": true,
+    "case4_sampled_classification": true,
+    "case4_sampled_final_angle": true,
+    "case5_sampled_classification": true,
+    "case5_sampled_final_angle": true,
+    "case6_sampled_classification": true,
+    "case6_sampled_final_angle": true,
+    "case7_sampled_classification": true,
+    "case7_sampled_final_angle": true
+  }
+}

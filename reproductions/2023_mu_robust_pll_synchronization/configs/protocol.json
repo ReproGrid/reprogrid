@@ -1,0 +1,192 @@
+{
+  "doi": "10.1109/TII.2022.3180074",
+  "pub": {
+    "base_Hz": 60,
+    "samples_Hz": 8000,
+    "PLL_PI": [
+      80,
+      5000
+    ],
+    "LPF_rad_s": 100,
+    "Ac": [
+      [
+        -1.495,
+        0.4639,
+        0
+      ],
+      [
+        0.4639,
+        -2.689,
+        -0.2123
+      ],
+      [
+        0,
+        -0.2123,
+        -100.5
+      ]
+    ],
+    "Bc": [
+      [
+        0.3162,
+        -0.3215
+      ],
+      [
+        1.778,
+        -0.9269
+      ],
+      [
+        10,
+        4.953
+      ]
+    ],
+    "Cc": [
+      -0.3215,
+      -0.9269,
+      4.953
+    ],
+    "Dc": [
+      0,
+      -23.42
+    ],
+    "rated_W": 30000,
+    "line_RMS_V": 400,
+    "Lf_H": 0.001,
+    "Rf_ohm": 0.1,
+    "Cf_F": 5e-05
+  },
+  "study": {
+    "duration_s": 0.95,
+    "phase_step_rad": 0.01,
+    "step_time_s": 0.1,
+    "normalized_harmonic_pu": 0.06,
+    "harmonic_on_s": 0.45,
+    "voltage_gain": [
+      0.5,
+      0.75,
+      1,
+      1.25,
+      1.5
+    ],
+    "Wuc": [
+      0.001,
+      0.01,
+      0.5,
+      1,
+      1.5
+    ]
+  },
+  "assumptions": {
+    "original_feedback": "Use Eq. (11) and (15) exact public reduced third-order compensator with positive injection into the detector before the low-pass filter, and y=[ψ,Δω]. W_uc numerical value absent; for the primary run use unity actuation and independently sweep 0.001–1.5. In the uncertain runs ΔM denotes the positive total voltage detector gain.",
+    "scope": "Local synchronizer is the model of the original GFD-VSC in Fig. 2. Fig. 11 tests a 5 ms phase feedback delay, applied in the time domain using a sampled history buffer and exact discretization of the stiff linear portion. The .01 rad phase step and .06 pu 120 Hz detector distortion are independent declared inputs with unchanged published gains. Full microgrid dynamics, high-order μ synthesis and weighting files remain unavailable."
+  },
+  "figures": [
+    {
+      "name": "mu_robust_pll_delay_and_detector_gain.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Frequency (Hz)",
+            "ylabel": "Closed angle tracking gain (dB)",
+            "xscale": "log"
+          },
+          "series": [
+            {
+              "trace": "frequency",
+              "x": 0,
+              "y": 1,
+              "label": "Basic without LPF"
+            },
+            {
+              "trace": "frequency",
+              "x": 0,
+              "y": 2,
+              "label": "Basic with LPF"
+            },
+            {
+              "trace": "frequency",
+              "x": 0,
+              "y": 3,
+              "label": "Published μ compensation"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Estimated phase deviation (rad)",
+            "xlim": [
+              0,
+              0.45
+            ]
+          },
+          "series": [
+            {
+              "trace": "base_0ms",
+              "x": 0,
+              "y": 1,
+              "label": "Base LPF, no delay"
+            },
+            {
+              "trace": "robust_0ms",
+              "x": 0,
+              "y": 1,
+              "label": "μ, no delay"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Estimated Δf (Hz)",
+            "xlim": [
+              0.08,
+              0.45
+            ]
+          },
+          "series": [
+            {
+              "trace": "base_5ms",
+              "x": 0,
+              "y": 2,
+              "label": "Base LPF, 5 ms"
+            },
+            {
+              "trace": "robust_5ms",
+              "x": 0,
+              "y": 2,
+              "label": "μ, 5 ms"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Estimated Δf with 120 Hz detector distortion",
+            "xlim": [
+              0.45,
+              0.95
+            ]
+          },
+          "series": [
+            {
+              "trace": "base_0ms",
+              "x": 0,
+              "y": 2,
+              "label": "Base LPF"
+            },
+            {
+              "trace": "robust_0ms",
+              "x": 0,
+              "y": 2,
+              "label": "μ"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

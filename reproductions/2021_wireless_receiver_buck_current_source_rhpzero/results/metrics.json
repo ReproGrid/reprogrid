@@ -1,0 +1,138 @@
+{
+  "checks": {
+    "closed_form_source_transfer_functions_match_state_space": true,
+    "same_RHP_zero_appears_in_output_voltage_and_inductor_current": true,
+    "stable_prototype_PI_and_unstable_high_gain_for_original_current_source": true,
+    "nested_original_published_gains_give_LHP_poles": true,
+    "switched_rectifier_and_average_both_show_initial_inverse_voltage_step": true
+  },
+  "source": {
+    "source_RHP_zero_Hz": 189,
+    "source_LHP_zero_Hz": 568,
+    "source_inner_cross_Hz": 20000,
+    "source_outer_cross_Hz": 217,
+    "reported_step_vdc_increase_V": 1.85,
+    "reported_initial_vo_drop_V": 0.49
+  },
+  "nominal_equilibrium": [
+    17.82535362629228,
+    1.2732395447351628,
+    8.91267681314614
+  ],
+  "zero_Hz": [
+    189.47017034749445,
+    -568.4105110424833
+  ],
+  "source_formula_max_relative_error": 1.497300090198227e-15,
+  "averaged_step": {
+    "dc_final_rise_V": 1.8336363723838112,
+    "initial_inductor_current_minimum_A": -0.2734665847961415,
+    "initial_output_voltage_minimum_V": -0.5367640069136996,
+    "output_voltage_final_rise_V": 0.4221662930382788
+  },
+  "pwm_rectifier_phase_sensitivity": {
+    "0": {
+      "dc_final_rise_V": 1.8347430867704446,
+      "initial_inductor_current_minimum_A": -0.2755195855657018,
+      "initial_output_voltage_minimum_V": -0.5370435023101905,
+      "output_voltage_final_rise_V": 0.4219915078239609
+    },
+    "0.25": {
+      "dc_final_rise_V": 1.8345917202180182,
+      "initial_inductor_current_minimum_A": -0.280472561145066,
+      "initial_output_voltage_minimum_V": -0.5368645187491676,
+      "output_voltage_final_rise_V": 0.4223196176365125
+    },
+    "0.5": {
+      "dc_final_rise_V": 1.8347430867735852,
+      "initial_inductor_current_minimum_A": -0.2856045387708357,
+      "initial_output_voltage_minimum_V": -0.5365650435789391,
+      "output_voltage_final_rise_V": 0.4224583830400288
+    },
+    "0.75": {
+      "dc_final_rise_V": 1.8321973769721502,
+      "initial_inductor_current_minimum_A": -0.2659793489063873,
+      "initial_output_voltage_minimum_V": -0.5366492528877629,
+      "output_voltage_final_rise_V": 0.42189199789134335
+    }
+  },
+  "single_PI": {
+    "0.016": {
+      "currentfed_max_pole_per_s": -182.86850778132927,
+      "voltagefed_max_pole_per_s": -138.8551143173852
+    },
+    "0.1": {
+      "currentfed_max_pole_per_s": 6406.049888691268,
+      "voltagefed_max_pole_per_s": -64.07749331571083
+    }
+  },
+  "nested_PI_max_pole_per_s": -2066.2354502043686,
+  "loop_margins": {
+    "inner": [
+      {
+        "Hz": 19606.76951132732,
+        "phase_margin_deg": 52.99480880380517
+      }
+    ],
+    "outer": [
+      {
+        "Hz": 165.45448122892236,
+        "phase_margin_deg": 49.30541322396102
+      }
+    ]
+  },
+  "source_impedance_sensitivity": [
+    {
+      "assumed_Norton_R_ohm": null,
+      "derived_duty_output_zero_Hz": 189.47017034749445,
+      "direct_response_at_zero": 0.0
+    },
+    {
+      "assumed_Norton_R_ohm": 200,
+      "derived_duty_output_zero_Hz": 162.94434649884522,
+      "direct_response_at_zero": 0.0
+    },
+    {
+      "assumed_Norton_R_ohm": 100,
+      "derived_duty_output_zero_Hz": 136.41852265019597,
+      "direct_response_at_zero": 1.3571585161186304e-15
+    },
+    {
+      "assumed_Norton_R_ohm": 40,
+      "derived_duty_output_zero_Hz": 56.841051104248315,
+      "direct_response_at_zero": 0.0
+    },
+    {
+      "assumed_Norton_R_ohm": 28,
+      "derived_duty_output_zero_Hz": 0.0,
+      "direct_response_at_zero": 0.0
+    },
+    {
+      "assumed_Norton_R_ohm": 20,
+      "derived_duty_output_zero_Hz": -75.7880681389978,
+      "direct_response_at_zero": 0.0
+    }
+  ],
+  "input_capacitor_sensitivity": [
+    {
+      "cap_F": 1e-05,
+      "RHP_zero_Hz": 568.4105110424833
+    },
+    {
+      "cap_F": 2e-05,
+      "RHP_zero_Hz": 284.20525552124167
+    },
+    {
+      "cap_F": 3e-05,
+      "RHP_zero_Hz": 189.47017034749445
+    },
+    {
+      "cap_F": 6e-05,
+      "RHP_zero_Hz": 94.73508517374722
+    },
+    {
+      "cap_F": 9e-05,
+      "RHP_zero_Hz": 63.15672344916481
+    }
+  ]
+}

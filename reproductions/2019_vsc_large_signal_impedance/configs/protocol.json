@@ -1,0 +1,49 @@
+{
+  "doi": "10.1109/TSTE.2019.2903478",
+  "table_i": {
+    "vdc_v": 500,
+    "pcc_phase_peak_v": 169.7,
+    "phase_peak_current_a": 15,
+    "frequency_hz": 60,
+    "switching_hz": 10000,
+    "delay_us": 100,
+    "k_decouple": 0.006,
+    "inductor_h": 0.004,
+    "current_p": 0.07,
+    "current_i": 142.97,
+    "pll_p": 0.13,
+    "pll_i": 4.11,
+    "pwm_gain": 0.5
+  },
+  "original_figures": {
+    "pwm_ratios": [
+      0,
+      0.6,
+      0.7
+    ],
+    "circle_ratios": [
+      0.4,
+      0.5
+    ],
+    "analysis_frequency_hz": [
+      50,
+      4000
+    ]
+  },
+  "assumptions": {
+    "quadrature_points": 1024,
+    "impedance_frequency_points": 145,
+    "independent_phases_n": 900,
+    "gain_probe_hz": [
+      200,
+      800,
+      1600
+    ],
+    "pole_delay_sweep_us": [
+      75,
+      100,
+      150
+    ],
+    "note": "Common normalized hard limiter at ±1. Treat phase torus exactly for PWM and compare with the article's asymptotic circular limiter. Phase components and RMS/peak are defined by Table I, with no fitted coefficients. Compare Eq. (10) as printed and with the fundamental gain indicated in its preceding paragraph."
+  }
+}

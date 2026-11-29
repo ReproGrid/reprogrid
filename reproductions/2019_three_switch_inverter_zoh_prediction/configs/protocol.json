@@ -1,0 +1,110 @@
+{
+  "doi": "10.1109/TIE.2018.2829680",
+  "pub": {
+    "Vin": 100.0,
+    "Vm": 100.0,
+    "R": 50.0,
+    "C": 1e-06,
+    "Ccoupling": 3e-05,
+    "L": 0.0012,
+    "Lx": 0.0036,
+    "f": 50.0,
+    "Ts": 2.5e-05,
+    "iout_sat": 14.7,
+    "ix_sat": 17.7,
+    "weight": 9.9
+  },
+  "study": {
+    "initial": [
+      100.0,
+      50.0,
+      3.0,
+      2.0,
+      1.0,
+      100.0,
+      100.0
+    ],
+    "resistance": [
+      0,
+      0.001,
+      0.01,
+      0.1
+    ]
+  },
+  "assumptions": {
+    "topology": "Fig. 1 与 Fig. 3(a)，物理 L1 连接上层 C2 与 B，L2 连接下层 C1 与 C。子模型按原式每相 50 Ω 对 N 或对浮置负载中点，报告两者。100 V 输入由 Fig. 8 平均值及 Eqs. (1)–(3) 直接读取。初始两个耦合电容 100 V 和各电感 1–3 A 用于单/双周期预测，非原示波绝对初态。",
+    "control": "Eq. (18) 按原文章文字解释，电感幅值超过 0.5 饱和值才惩罚，否则无惩罚。Table II 的权重 9.9，8×8 全枚举以及原简化同开关和单步独立对照。只用原 Fig. 3(a) 单/双固定模式段作为有能量核验的实物计算。",
+    "gap": "原没有元件 ESR、死区、体二极管和中间电容硬开关事件的完整模型，也无 MCU 固件。四级 ESR、两种中点和耦合电容保持假设单列。按 Eq. (12) 全部八个矩阵预测，不把预测当作八模式实物开关。"
+  },
+  "figures": [
+    {
+      "name": "mode_1_and_waveform.png",
+      "layout": [
+        1,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "title": "Mode 1 two-sample prediction",
+            "xlabel": "Time (µs)",
+            "ylabel": "Voltage (V)"
+          },
+          "series": [
+            {
+              "trace": "terminal",
+              "x": 0,
+              "y": 1,
+              "label": "B topology"
+            },
+            {
+              "trace": "terminal",
+              "x": 0,
+              "y": 2,
+              "label": "C topology"
+            },
+            {
+              "trace": "terminal",
+              "x": 0,
+              "y": 3,
+              "label": "B Eq. 12"
+            },
+            {
+              "trace": "terminal",
+              "x": 0,
+              "y": 4,
+              "label": "C Eq. 12"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "title": "Original line voltage references",
+            "xlabel": "Time (s)",
+            "ylabel": "Voltage (V)"
+          },
+          "series": [
+            {
+              "trace": "refs",
+              "x": 0,
+              "y": 1,
+              "label": "AB"
+            },
+            {
+              "trace": "refs",
+              "x": 0,
+              "y": 2,
+              "label": "BC"
+            },
+            {
+              "trace": "refs",
+              "x": 0,
+              "y": 3,
+              "label": "CA"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

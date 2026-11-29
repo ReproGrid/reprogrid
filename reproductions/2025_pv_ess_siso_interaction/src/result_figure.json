@@ -1,0 +1,63 @@
+{
+  "title": "PV–storage interaction and angle gain",
+  "doi": "10.1109/tste.2024.3471801",
+  "panels": [
+    {
+      "axes": {
+        "xlabel": "Frequency (Hz)",
+        "ylabel": "PLL effective loop (dB)",
+        "xscale": "log"
+      },
+      "horizontal": [
+        0
+      ],
+      "series": [
+        {
+          "trace": "pv_margins",
+          "x": 0,
+          "y": 1,
+          "label": "PV alone, SCR 2.5"
+        },
+        {
+          "trace": "pv_margins",
+          "x": 0,
+          "y": 2,
+          "label": "PV alone, SCR 6"
+        },
+        {
+          "trace": "pv_margins",
+          "x": 0,
+          "y": 3,
+          "label": "PV alone, SCR 30"
+        },
+        {
+          "trace": "pv_margins",
+          "x": 0,
+          "y": 4,
+          "label": "Hybrid, SCR 2.5"
+        }
+      ]
+    },
+    {
+      "axes": {
+        "xlabel": "Frequency (Hz)",
+        "ylabel": "Dynamic angle gain (dB)",
+        "xscale": "log"
+      },
+      "series": [
+        {
+          "trace": "angle",
+          "x": 0,
+          "y": 1,
+          "label": "Grid to PV"
+        },
+        {
+          "trace": "angle",
+          "x": 0,
+          "y": 2,
+          "label": "Grid to ESS"
+        }
+      ]
+    }
+  ]
+}

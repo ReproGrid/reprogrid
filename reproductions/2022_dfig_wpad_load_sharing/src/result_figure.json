@@ -1,0 +1,38 @@
+{
+  "title": "Load-step frequency sensitivity",
+  "doi": "10.1109/tste.2022.3189529",
+  "panels": [
+    {
+      "axes": {
+        "xlabel": "Added load (kW)",
+        "ylabel": "Primary frequency drop (mHz)"
+      },
+      "series": [
+        {
+          "trace": "loss_sweep_hz",
+          "label": "Feeder R × 0",
+          "x_trace": "step_w",
+          "y_row": 0,
+          "x_multiplier": 0.001,
+          "y_multiplier": 1000
+        },
+        {
+          "trace": "loss_sweep_hz",
+          "label": "Feeder R × 1",
+          "x_trace": "step_w",
+          "y_row": 1,
+          "x_multiplier": 0.001,
+          "y_multiplier": 1000
+        },
+        {
+          "trace": "loss_sweep_hz",
+          "label": "Feeder R × 2",
+          "x_trace": "step_w",
+          "y_row": 2,
+          "x_multiplier": 0.001,
+          "y_multiplier": 1000
+        }
+      ]
+    }
+  ]
+}

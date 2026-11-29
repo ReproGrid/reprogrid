@@ -1,0 +1,78 @@
+{
+  "title": "Motion-tracking error and q-axis current",
+  "doi": "10.1109/tie.2024.3384527",
+  "panels": [
+    {
+      "axes": {
+        "xlabel": "Time (s)",
+        "ylabel": "Case I position error (rad)",
+        "xlim": [
+          0,
+          0.32
+        ]
+      },
+      "series": [
+        {
+          "trace": "I_CBF",
+          "x": 0,
+          "y": 3,
+          "label": "CBF"
+        },
+        {
+          "trace": "I_baseline",
+          "x": 0,
+          "y": 3,
+          "label": "Baseline"
+        },
+        {
+          "trace": "I_PPC",
+          "x": 0,
+          "y": 3,
+          "label": "PPC"
+        },
+        {
+          "trace": "I_CBF",
+          "x": 0,
+          "y": 5,
+          "label": "Lower envelope",
+          "style": "--"
+        },
+        {
+          "trace": "I_CBF",
+          "x": 0,
+          "y": 6,
+          "label": "Upper envelope",
+          "style": "--"
+        }
+      ]
+    },
+    {
+      "axes": {
+        "xlabel": "Time (s)",
+        "ylabel": "Case II q current (A)",
+        "xlim": [
+          0,
+          0.2
+        ]
+      },
+      "series": [
+        {
+          "trace": "II_CBF",
+          "x": 0,
+          "y": 4,
+          "label": "CBF"
+        },
+        {
+          "trace": "II_baseline",
+          "x": 0,
+          "y": 4,
+          "label": "Baseline"
+        }
+      ],
+      "horizontal": [
+        -10,
+        10
+      ]
+    }
+  ]
+}

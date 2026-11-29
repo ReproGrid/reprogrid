@@ -1,0 +1,403 @@
+{
+  "checks": {
+    "all_published_stages_at_original_available_power_are_exercised": true,
+    "thevenin_equilibrium_and_original_current_limit_preserved": true,
+    "independent_rectangular_phasor_voltage_feasibility_matches_three_theorems": true,
+    "published_A_and_B_theory_recovered_with_file_values": true,
+    "published_stage_S3_prevents_synchronization_loss_under_saturated_reactive_priority": true
+  },
+  "source": {
+    "caseA_volt_pu": 0.55,
+    "caseB_theoretical_pu": 0.5157,
+    "caseB_simulated_pu": 0.5145,
+    "caseC_theoretical_pu": 0.1557,
+    "caseC_simulated_pu": 0.1532
+  },
+  "cases": {
+    "A": {
+      "stage": "S1",
+      "positive_voltage_pu": 0.55,
+      "angle_deg": 0.0,
+      "command_dq_pu": [
+        1.3416407864998738,
+        -0.6708203932499369
+      ],
+      "active_power_kW": 184.47560814373267,
+      "I_pu": 1.5,
+      "actual_V2_pu_without_neg_current": 0.3,
+      "independent_polygon_V_pu": 0.55,
+      "circuit_kvl_residual_pu": 2.797017236392931e-17,
+      "declared_droop_roots": {
+        "1": [
+          0.5474611547510614
+        ],
+        "2": [
+          0.5464585352372321
+        ],
+        "4": [
+          0.44391091295332913
+        ]
+      },
+      "voltage_at_10_ms_after_controller_start_sensitivity": [
+        [
+          0,
+          0.55
+        ],
+        [
+          3,
+          0.5446489009979122
+        ],
+        [
+          10,
+          0.4948180838242836
+        ]
+      ]
+    },
+    "B": {
+      "stage": "S2",
+      "positive_voltage_pu": 0.5156999786054322,
+      "angle_deg": -12.065345486818462,
+      "command_dq_pu": [
+        0.7399651266845729,
+        -1.3047802923445326
+      ],
+      "active_power_kW": 95.40000000000005,
+      "I_pu": 1.5,
+      "actual_V2_pu_without_neg_current": 0.3,
+      "independent_polygon_V_pu": 0.5156999786054309,
+      "circuit_kvl_residual_pu": 6.938893903907228e-17,
+      "declared_droop_roots": {
+        "1": [
+          0.49195494652212746
+        ],
+        "2": [
+          0.5075644564294255
+        ],
+        "4": [
+          0.44391091295332913
+        ]
+      },
+      "voltage_at_10_ms_after_controller_start_sensitivity": [
+        [
+          0,
+          0.5156999786054322
+        ],
+        [
+          3,
+          0.5112659814144008
+        ],
+        [
+          10,
+          0.4708913855259966
+        ]
+      ]
+    },
+    "C": {
+      "stage": "S3",
+      "positive_voltage_pu": 0.155764747718986,
+      "angle_deg": -26.565051177077976,
+      "command_dq_pu": [
+        0.593202257591032,
+        -0.6966011287955158
+      ],
+      "active_power_kW": 23.100000000000012,
+      "I_pu": 0.9149546715823051,
+      "actual_V2_pu_without_neg_current": 0,
+      "independent_polygon_V_pu": 0.15576474771898596,
+      "circuit_kvl_residual_pu": 0.0,
+      "declared_droop_roots": {
+        "1": [
+          0.15459344151870627
+        ],
+        "2": [],
+        "4": []
+      },
+      "voltage_at_10_ms_after_controller_start_sensitivity": [
+        [
+          0,
+          0.155764747718986
+        ],
+        [
+          3,
+          0.15276595200244963
+        ],
+        [
+          10,
+          0.12547759783731732
+        ]
+      ]
+    }
+  },
+  "grid_error_sensitivity": {
+    "('A', 'Vg', -0.2)": {
+      "prediction_stage": "S1",
+      "physically_synchronized": true,
+      "actual_P_pu": 0.7379024325749307,
+      "actual_V_pu": 0.55
+    },
+    "('A', 'Vg', -0.1)": {
+      "prediction_stage": "S1",
+      "physically_synchronized": true,
+      "actual_P_pu": 0.7379024325749307,
+      "actual_V_pu": 0.55
+    },
+    "('A', 'Vg', 0)": {
+      "prediction_stage": "S1",
+      "physically_synchronized": true,
+      "actual_P_pu": 0.7379024325749307,
+      "actual_V_pu": 0.55
+    },
+    "('A', 'Vg', 0.1)": {
+      "prediction_stage": "S1",
+      "physically_synchronized": true,
+      "actual_P_pu": 0.7379024325749307,
+      "actual_V_pu": 0.55
+    },
+    "('A', 'Vg', 0.2)": {
+      "prediction_stage": "S1",
+      "physically_synchronized": true,
+      "actual_P_pu": 0.7379024325749307,
+      "actual_V_pu": 0.55
+    },
+    "('A', 'R', -0.2)": {
+      "prediction_stage": "S1",
+      "physically_synchronized": true,
+      "actual_P_pu": 0.6984174646187166,
+      "actual_V_pu": 0.5490714319593153
+    },
+    "('A', 'R', -0.1)": {
+      "prediction_stage": "S1",
+      "physically_synchronized": true,
+      "actual_P_pu": 0.7209245262302741,
+      "actual_V_pu": 0.5498053541950506
+    },
+    "('A', 'R', 0)": {
+      "prediction_stage": "S1",
+      "physically_synchronized": true,
+      "actual_P_pu": 0.7379024325749307,
+      "actual_V_pu": 0.55
+    },
+    "('A', 'R', 0.1)": {
+      "prediction_stage": "S1",
+      "physically_synchronized": true,
+      "actual_P_pu": 0.7508593860130002,
+      "actual_V_pu": 0.5498586958121257
+    },
+    "('A', 'R', 0.2)": {
+      "prediction_stage": "S1",
+      "physically_synchronized": true,
+      "actual_P_pu": 0.760861926006744,
+      "actual_V_pu": 0.5495113910048707
+    },
+    "('A', 'X', -0.2)": {
+      "prediction_stage": "S1",
+      "physically_synchronized": true,
+      "actual_P_pu": 0.765001449594459,
+      "actual_V_pu": 0.5492878511683947
+    },
+    "('A', 'X', -0.1)": {
+      "prediction_stage": "S1",
+      "physically_synchronized": true,
+      "actual_P_pu": 0.752100551040863,
+      "actual_V_pu": 0.5498284276828156
+    },
+    "('A', 'X', 0)": {
+      "prediction_stage": "S1",
+      "physically_synchronized": true,
+      "actual_P_pu": 0.7379024325749307,
+      "actual_V_pu": 0.55
+    },
+    "('A', 'X', 0.1)": {
+      "prediction_stage": "S1",
+      "physically_synchronized": true,
+      "actual_P_pu": 0.7226699411441023,
+      "actual_V_pu": 0.5498416040977496
+    },
+    "('A', 'X', 0.2)": {
+      "prediction_stage": "S1",
+      "physically_synchronized": true,
+      "actual_P_pu": 0.7066505272151269,
+      "actual_V_pu": 0.54939269742113
+    },
+    "('B', 'Vg', -0.2)": {
+      "prediction_stage": "S2",
+      "physically_synchronized": true,
+      "actual_P_pu": 0.4518054420524758,
+      "actual_V_pu": 0.5254366727281509
+    },
+    "('B', 'Vg', -0.1)": {
+      "prediction_stage": "S2",
+      "physically_synchronized": true,
+      "actual_P_pu": 0.4141324365431439,
+      "actual_V_pu": 0.5203424955528015
+    },
+    "('B', 'Vg', 0)": {
+      "prediction_stage": "S2",
+      "physically_synchronized": true,
+      "actual_P_pu": 0.38160000000000016,
+      "actual_V_pu": 0.5156999786054322
+    },
+    "('B', 'Vg', 0.1)": {
+      "prediction_stage": "S2",
+      "physically_synchronized": true,
+      "actual_P_pu": 0.35333625195297547,
+      "actual_V_pu": 0.5114876399862034
+    },
+    "('B', 'Vg', 0.2)": {
+      "prediction_stage": "S2",
+      "physically_synchronized": true,
+      "actual_P_pu": 0.3286304073515776,
+      "actual_V_pu": 0.5076705720210837
+    },
+    "('B', 'R', -0.2)": {
+      "prediction_stage": "S2",
+      "physically_synchronized": true,
+      "actual_P_pu": 0.38857282792686654,
+      "actual_V_pu": 0.5167137054126041
+    },
+    "('B', 'R', -0.1)": {
+      "prediction_stage": "S2",
+      "physically_synchronized": true,
+      "actual_P_pu": 0.3848636815934801,
+      "actual_V_pu": 0.5161757216691414
+    },
+    "('B', 'R', 0)": {
+      "prediction_stage": "S2",
+      "physically_synchronized": true,
+      "actual_P_pu": 0.38160000000000016,
+      "actual_V_pu": 0.5156999786054322
+    },
+    "('B', 'R', 0.1)": {
+      "prediction_stage": "S2",
+      "physically_synchronized": true,
+      "actual_P_pu": 0.37875126070234943,
+      "actual_V_pu": 0.5152829102365577
+    },
+    "('B', 'R', 0.2)": {
+      "prediction_stage": "S2",
+      "physically_synchronized": true,
+      "actual_P_pu": 0.37629195226568407,
+      "actual_V_pu": 0.5149215004363535
+    },
+    "('B', 'X', -0.2)": {
+      "prediction_stage": "S2",
+      "physically_synchronized": true,
+      "actual_P_pu": 0.39148789461733885,
+      "actual_V_pu": 0.5171344988142834
+    },
+    "('B', 'X', -0.1)": {
+      "prediction_stage": "S2",
+      "physically_synchronized": true,
+      "actual_P_pu": 0.38649219516900046,
+      "actual_V_pu": 0.5164122785634213
+    },
+    "('B', 'X', 0)": {
+      "prediction_stage": "S2",
+      "physically_synchronized": true,
+      "actual_P_pu": 0.38160000000000016,
+      "actual_V_pu": 0.5156999786054322
+    },
+    "('B', 'X', 0.1)": {
+      "prediction_stage": "S2",
+      "physically_synchronized": true,
+      "actual_P_pu": 0.3768089815835774,
+      "actual_V_pu": 0.5149975851582597
+    },
+    "('B', 'X', 0.2)": {
+      "prediction_stage": "S2",
+      "physically_synchronized": true,
+      "actual_P_pu": 0.372116831380423,
+      "actual_V_pu": 0.514305068744991
+    },
+    "('C', 'Vg', -0.2)": {
+      "prediction_stage": "S3",
+      "physically_synchronized": true,
+      "actual_P_pu": 0.10364111607534873,
+      "actual_V_pu": 0.16099115180715098
+    },
+    "('C', 'Vg', -0.1)": {
+      "prediction_stage": "S3",
+      "physically_synchronized": true,
+      "actual_P_pu": 0.09785814327437548,
+      "actual_V_pu": 0.15840329339938952
+    },
+    "('C', 'Vg', 0)": {
+      "prediction_stage": "S3",
+      "physically_synchronized": true,
+      "actual_P_pu": 0.09240000000000004,
+      "actual_V_pu": 0.155764747718986
+    },
+    "('C', 'Vg', 0.1)": {
+      "prediction_stage": "S3",
+      "physically_synchronized": true,
+      "actual_P_pu": 0.08723657020667053,
+      "actual_V_pu": 0.15305316456680876
+    },
+    "('C', 'Vg', 0.2)": {
+      "prediction_stage": "S3",
+      "physically_synchronized": true,
+      "actual_P_pu": 0.08233761099306854,
+      "actual_V_pu": 0.1502422174777395
+    },
+    "('C', 'R', -0.2)": {
+      "prediction_stage": "S3",
+      "physically_synchronized": true,
+      "actual_P_pu": 0.0900825455259,
+      "actual_V_pu": 0.15016766529659759
+    },
+    "('C', 'R', -0.1)": {
+      "prediction_stage": "S3",
+      "physically_synchronized": true,
+      "actual_P_pu": 0.09286044823861143,
+      "actual_V_pu": 0.1552830051652814
+    },
+    "('C', 'R', 0)": {
+      "prediction_stage": "S3",
+      "physically_synchronized": true,
+      "actual_P_pu": 0.09240000000000004,
+      "actual_V_pu": 0.155764747718986
+    },
+    "('C', 'R', 0.1)": {
+      "prediction_stage": "S3",
+      "physically_synchronized": true,
+      "actual_P_pu": 0.09062354259093283,
+      "actual_V_pu": 0.15448742745051308
+    },
+    "('C', 'R', 0.2)": {
+      "prediction_stage": "S3",
+      "physically_synchronized": true,
+      "actual_P_pu": 0.0882906776119849,
+      "actual_V_pu": 0.15249805667834831
+    },
+    "('C', 'X', -0.2)": {
+      "prediction_stage": "S3",
+      "physically_synchronized": true,
+      "actual_P_pu": 0.0968009661501257,
+      "actual_V_pu": 0.15719940027859158
+    },
+    "('C', 'X', -0.1)": {
+      "prediction_stage": "S3",
+      "physically_synchronized": true,
+      "actual_P_pu": 0.09482915252981095,
+      "actual_V_pu": 0.15679297849515675
+    },
+    "('C', 'X', 0)": {
+      "prediction_stage": "S3",
+      "physically_synchronized": true,
+      "actual_P_pu": 0.09240000000000004,
+      "actual_V_pu": 0.155764747718986
+    },
+    "('C', 'X', 0.1)": {
+      "prediction_stage": "S3",
+      "physically_synchronized": true,
+      "actual_P_pu": 0.08958124903492413,
+      "actual_V_pu": 0.1541516500599187
+    },
+    "('C', 'X', 0.2)": {
+      "prediction_stage": "S3",
+      "physically_synchronized": true,
+      "actual_P_pu": 0.08643486842959644,
+      "actual_V_pu": 0.15198496497916725
+    }
+  }
+}

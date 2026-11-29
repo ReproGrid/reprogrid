@@ -1,0 +1,182 @@
+{
+  "doi": "10.1109/TPWRS.2021.3121629",
+  "author_case": {
+    "vbase_peak": 230,
+    "sbase_phase": 3333.3333333333335,
+    "f_hz": 50,
+    "measurement_cutoff_hz": 5,
+    "x_ohm_per_km": 0.1587,
+    "distances_km": [
+      6,
+      100,
+      3
+    ],
+    "loads_r_x_ohm": [
+      [
+        1,
+        20
+      ],
+      [
+        1,
+        25
+      ],
+      [
+        4.75,
+        20
+      ],
+      [
+        12.58,
+        40
+      ]
+    ],
+    "ranges_z_load_pu": [
+      0.5,
+      2
+    ],
+    "nominal_m": 0.01,
+    "nominal_k": 1,
+    "nominal_rho": 1.3
+  },
+  "theorem_sweep": {
+    "rho": [
+      0.4,
+      2.5
+    ],
+    "k": [
+      0.3,
+      5
+    ],
+    "as_published_rho_worst": 1.3,
+    "as_published_k_worst": 0.3
+  },
+  "assumptions": {
+    "number_of_load_variations": 100,
+    "load_sample_seed": 3121629,
+    "note": "Circuit and filter inputs independently read from the authors' two four-node MATLAB files at the pinned commit. Exact replication for the no-load proportional/time-constant case. The paper does not give the random load seed; sample independent impedance multipliers uniformly over the stated range."
+  },
+  "figures": [
+    {
+      "name": "four_inverter_modal_decomposition_and_threshold.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Real part (s⁻¹)",
+            "ylabel": "Imaginary part (s⁻¹)",
+            "xlim": [
+              -40,
+              4
+            ],
+            "ylim": [
+              0,
+              85
+            ]
+          },
+          "vertical": [
+            0
+          ],
+          "series": [
+            {
+              "trace": "actual",
+              "x": 0,
+              "y": 1,
+              "label": "Author topology, loads varied",
+              "scatter": true
+            },
+            {
+              "trace": "prediction",
+              "x": 0,
+              "y": 1,
+              "label": "Corrected polynomial",
+              "scatter": true
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Generalized Laplacian eigenvalue µ",
+            "ylabel": "Rightmost nontrivial pole (s⁻¹)"
+          },
+          "horizontal": [
+            0
+          ],
+          "vertical": [
+            0.826
+          ],
+          "series": [
+            {
+              "trace": "literal",
+              "x": 0,
+              "y": 1,
+              "label": "From Eq. (8)"
+            },
+            {
+              "trace": "literal",
+              "x": 0,
+              "y": 2,
+              "label": "Literal Eq. (10)"
+            },
+            {
+              "trace": "literal",
+              "x": 0,
+              "y": 3,
+              "label": "Literal Eq. (9)"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Uniform R/X",
+            "ylabel": "Critical eigenvalue µ"
+          },
+          "series": [
+            {
+              "trace": "threshold",
+              "x": 0,
+              "y": 1,
+              "label": "k=0.3"
+            },
+            {
+              "trace": "threshold",
+              "x": 0,
+              "y": 2,
+              "label": "k=1"
+            },
+            {
+              "trace": "threshold",
+              "x": 0,
+              "y": 3,
+              "label": "k=5"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Droop gain multiplier",
+            "ylabel": "Rightmost nontrivial pole (s⁻¹)"
+          },
+          "horizontal": [
+            0
+          ],
+          "series": [
+            {
+              "trace": "droop",
+              "x": 0,
+              "y": 1,
+              "label": "Uniform R/X"
+            },
+            {
+              "trace": "droop",
+              "x": 0,
+              "y": 2,
+              "label": "R/X spread 0.4/1.3/2.5"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

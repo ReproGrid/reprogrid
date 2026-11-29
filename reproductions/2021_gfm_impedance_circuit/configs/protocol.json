@@ -1,0 +1,76 @@
+{
+  "doi": "10.1109/TPEL.2020.3015158",
+  "scope": "Fig. 4 controller, Fig. 16/17 impedance circuits, Table II and Eqs. (2)–(24). Single VSI, LCL filter and one grid line. Check Figs. 9, 11, 12, 14, 18, 23–26 at the model level.",
+  "table_ii": {
+    "s_base_va": 10000,
+    "v_base_v": 380,
+    "f_base_hz": 50,
+    "lf_pu": 0.0294,
+    "rf_pu": 0.0069,
+    "cf_pu": 0.2268,
+    "lc_pu": 0.0076,
+    "rc_pu": 0.0021,
+    "lline_pu": 0.0338,
+    "rline_pu": 0.0124,
+    "current_bandwidth_pu": 10,
+    "fv": 0.5,
+    "fi": 0.5,
+    "pf_droop_pu": 0.02,
+    "pf_filter_cutoff_hz": 2,
+    "xov_pu": 0.05,
+    "vo_pu": 1,
+    "vo_angle_deg": -0.86,
+    "vbus_pu": 1,
+    "vbus_angle_deg": -1.6,
+    "io_pu": 0.3031,
+    "io_angle_deg": 8.21,
+    "omega_operating_pu": 0.994
+  },
+  "source_figure_conditions": {
+    "fig12_equal_ff_gains": [
+      0,
+      0.5,
+      1
+    ],
+    "fig14_r_pu": 0.01,
+    "fig14_x_pu": 0.05,
+    "fig24_pf_gain_factor": 10,
+    "fig26_kiv_factor": 0.1
+  },
+  "assumptions": {
+    "timing": "The paper states Td=1.5 Ts but does not give Ts in Table II. Use zero delay as the exact analytic reference and perform independent 5, 10, 20 kHz assumed sampling branches. The frequency-domain delays are exact exponential factors.",
+    "pole_search": "Use Padé approximations of order 1, 3 and 5 to bracket model modes and refine reported poles in the exact delay characteristic. Report the frequency band and compare expansions, without claiming all delay poles.",
+    "linearization": "Use the Table II operating point for the P–f droop impedance even on controller gain sweeps. Q–V droop is disabled, following Sec. IV where the reported 0.05 pu outer virtual reactance supplies the Q–V behavior.",
+    "untabulated_virtual_impedances": "Initialize the inner and parallel virtual impedances to zero except during their dedicated equivalence tests. In Fig. 14 change only the indicated series physical branch or virtual branch."
+  },
+  "numerics": {
+    "assumed_sampling_hz": [
+      5000,
+      10000,
+      20000
+    ],
+    "pade_orders": [
+      1,
+      3,
+      5
+    ],
+    "mode_frequency_limit_hz": 10000,
+    "scan_hz": [
+      0.1,
+      10000
+    ],
+    "points_per_sign": 601,
+    "gain_sweep_pf_factors": [
+      1,
+      2,
+      5,
+      10
+    ],
+    "gain_sweep_kiv_factors": [
+      1,
+      0.5,
+      0.25,
+      0.1
+    ]
+  }
+}

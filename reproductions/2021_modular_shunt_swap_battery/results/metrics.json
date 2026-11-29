@@ -1,0 +1,226 @@
+{
+  "doi": "10.1109/TPEL.2021.3077501",
+  "checks": {
+    "independently_integrated_terminal_power_balances_energy": true,
+    "seven_source_voltage_levels": true,
+    "both_mixed_reference_frequencies_synthesized": true,
+    "mixed_frequency_leakage_is_bounded": true,
+    "string_swap_rate_matches_source": true,
+    "RL_load_keeps_current_continuous_at_swap": true,
+    "declared_snubber_range_produces_finite_voltage": true
+  },
+  "prototype_cases": {
+    "same": {
+      "frequency_Hz": [
+        50.0,
+        50.0
+      ],
+      "voltage_fundamental_amplitudes_V": [
+        59.993191818034575,
+        59.993191818034575
+      ],
+      "current_fundamental_amplitudes_A": [
+        4.957142556921915,
+        4.999432651502882
+      ],
+      "steady_RMS_A": [
+        3.5052776049511545,
+        3.59326655813475
+      ],
+      "terminal_work_J": [
+        44.23493759010795,
+        46.481433333333335
+      ],
+      "energy_balance_J": [
+        6.794859813696874e-13,
+        0.0
+      ],
+      "cross_fundamental_voltage_V": [
+        59.993191818034575,
+        59.993191818034575
+      ],
+      "measured_swap_count": 29,
+      "differential_tick_s": 1e-06,
+      "exact_bridge_levels": [
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0
+      ],
+      "maximum_closed_path_current_jump_A": 0.002470737472511697
+    },
+    "mixed": {
+      "frequency_Hz": [
+        50.0,
+        10.0
+      ],
+      "voltage_fundamental_amplitudes_V": [
+        59.993191818034575,
+        59.988907258913024
+      ],
+      "current_fundamental_amplitudes_A": [
+        4.957142556921915,
+        4.9973632941968775
+      ],
+      "steady_RMS_A": [
+        3.5052776049511545,
+        3.533717019322253
+      ],
+      "terminal_work_J": [
+        44.23493759010795,
+        44.953618780704886
+      ],
+      "energy_balance_J": [
+        6.794859813696874e-13,
+        1.1971188471938954e-13
+      ],
+      "cross_fundamental_voltage_V": [
+        7.639358421675468e-05,
+        0.013053630889832177
+      ],
+      "measured_swap_count": 29,
+      "differential_tick_s": 1e-06,
+      "exact_bridge_levels": [
+        -3.0,
+        -2.0,
+        -1.0,
+        0.0,
+        1.0,
+        2.0,
+        3.0
+      ],
+      "maximum_closed_path_current_jump_A": 0.002470737472511697
+    }
+  },
+  "snubber_sensitivity": [
+    {
+      "R_ohm": 0.1,
+      "C_F": 2e-06,
+      "dead_us": 2,
+      "max_switch_voltage_V": 79.85,
+      "final_current_A": 3.001236729756605
+    },
+    {
+      "R_ohm": 0.1,
+      "C_F": 2e-06,
+      "dead_us": 10,
+      "max_switch_voltage_V": 79.85,
+      "final_current_A": 3.000164600863089
+    },
+    {
+      "R_ohm": 0.1,
+      "C_F": 2e-06,
+      "dead_us": 50,
+      "max_switch_voltage_V": 79.85,
+      "final_current_A": 2.857183828697273
+    },
+    {
+      "R_ohm": 0.1,
+      "C_F": 4e-06,
+      "dead_us": 2,
+      "max_switch_voltage_V": 79.85,
+      "final_current_A": 3.0013865109084965
+    },
+    {
+      "R_ohm": 0.1,
+      "C_F": 4e-06,
+      "dead_us": 10,
+      "max_switch_voltage_V": 79.85,
+      "final_current_A": 3.0038855044165023
+    },
+    {
+      "R_ohm": 0.1,
+      "C_F": 4e-06,
+      "dead_us": 50,
+      "max_switch_voltage_V": 79.85,
+      "final_current_A": 2.946263594541733
+    },
+    {
+      "R_ohm": 0.1,
+      "C_F": 8e-06,
+      "dead_us": 2,
+      "max_switch_voltage_V": 79.85,
+      "final_current_A": 3.0014614024202215
+    },
+    {
+      "R_ohm": 0.1,
+      "C_F": 8e-06,
+      "dead_us": 10,
+      "max_switch_voltage_V": 79.85,
+      "final_current_A": 3.005746536644143
+    },
+    {
+      "R_ohm": 0.1,
+      "C_F": 8e-06,
+      "dead_us": 50,
+      "max_switch_voltage_V": 79.85,
+      "final_current_A": 2.9911509080169543
+    },
+    {
+      "R_ohm": 0.2,
+      "C_F": 2e-06,
+      "dead_us": 2,
+      "max_switch_voltage_V": 79.7,
+      "final_current_A": 3.0011768633629266
+    },
+    {
+      "R_ohm": 0.2,
+      "C_F": 2e-06,
+      "dead_us": 10,
+      "max_switch_voltage_V": 79.7,
+      "final_current_A": 2.9998683170308857
+    },
+    {
+      "R_ohm": 0.2,
+      "C_F": 2e-06,
+      "dead_us": 50,
+      "max_switch_voltage_V": 79.7,
+      "final_current_A": 2.8558206342547674
+    },
+    {
+      "R_ohm": 0.2,
+      "C_F": 4e-06,
+      "dead_us": 2,
+      "max_switch_voltage_V": 79.7,
+      "final_current_A": 3.001326642519435
+    },
+    {
+      "R_ohm": 0.2,
+      "C_F": 4e-06,
+      "dead_us": 10,
+      "max_switch_voltage_V": 79.7,
+      "final_current_A": 3.0035889735652357
+    },
+    {
+      "R_ohm": 0.2,
+      "C_F": 4e-06,
+      "dead_us": 50,
+      "max_switch_voltage_V": 79.7,
+      "final_current_A": 2.944871291563055
+    },
+    {
+      "R_ohm": 0.2,
+      "C_F": 8e-06,
+      "dead_us": 2,
+      "max_switch_voltage_V": 79.7,
+      "final_current_A": 3.0014015330334574
+    },
+    {
+      "R_ohm": 0.2,
+      "C_F": 8e-06,
+      "dead_us": 10,
+      "max_switch_voltage_V": 79.7,
+      "final_current_A": 3.0054498822486044
+    },
+    {
+      "R_ohm": 0.2,
+      "C_F": 8e-06,
+      "dead_us": 50,
+      "max_switch_voltage_V": 79.7,
+      "final_current_A": 2.9897439478191736
+    }
+  ]
+}

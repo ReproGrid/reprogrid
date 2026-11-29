@@ -1,0 +1,168 @@
+{
+  "doi": "10.1109/TPEL.2023.3334486",
+  "pub": {
+    "inertia_kg_m2": [
+      125,
+      28.16,
+      24.49,
+      2.59,
+      4.74,
+      36.62
+    ],
+    "stiffness_Nm_rad": [
+      9225310,
+      178929,
+      28829095,
+      1426670,
+      3305736
+    ],
+    "shaft_damping_Nms_rad": [
+      725,
+      725,
+      725,
+      725,
+      725
+    ],
+    "gain_K": 18131.7,
+    "cross_Hz": 50,
+    "design_modal_Hz": 9.42,
+    "GM_dB": 3,
+    "allowed_phase_deg": 10
+  },
+  "study": {
+    "simulation_dt_s": 0.0002,
+    "shaft2_relative": [
+      0.7,
+      0.85,
+      1.0,
+      1.15,
+      1.3
+    ],
+    "propeller_torque_slope_Nms": [
+      0,
+      25,
+      100
+    ]
+  },
+  "assumptions": {
+    "AC_drive": "Use the original section III unity torque servo and original 6-inertia/5-shaft data. The rotor-flux current inner loop and electromagnetic prototype are excluded from this scope.",
+    "mechanical": "Operate about normalized propeller torque on each shaft. The original simulation also uses a speed-squared propeller load. Its numerical operating slope is unreported here, so use zero in the normal-mode study with 25/100 N m s/rad in a declared sensitivity. Apply original ventilation waveform and 10, 15, 20 s schedule. Electromagnetic and shaft torques in the reduced-drive replay are normalized to the pre-test shaft torque."
+  },
+  "figures": [
+    {
+      "name": "six_mass_nonideal_gi_torsional_modes.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Frequency (Hz)",
+            "ylabel": "Return-ratio magnitude (dB)",
+            "xscale": "log"
+          },
+          "horizontal": [
+            0
+          ],
+          "vertical": [
+            50
+          ],
+          "series": [
+            {
+              "trace": "freq",
+              "x": 0,
+              "y": 1,
+              "label": "Differentiator"
+            },
+            {
+              "trace": "freq",
+              "x": 0,
+              "y": 2,
+              "label": "GI low design"
+            },
+            {
+              "trace": "freq",
+              "x": 0,
+              "y": 3,
+              "label": "GI high design"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Frequency (Hz)",
+            "ylabel": "Return-ratio phase (deg)",
+            "xscale": "log"
+          },
+          "horizontal": [
+            -180
+          ],
+          "series": [
+            {
+              "trace": "phase",
+              "x": 0,
+              "y": 1,
+              "label": "Differentiator"
+            },
+            {
+              "trace": "phase",
+              "x": 0,
+              "y": 2,
+              "label": "GI low design"
+            },
+            {
+              "trace": "phase",
+              "x": 0,
+              "y": 3,
+              "label": "GI high design"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Ventilation test time (s)",
+            "ylabel": "Second shaft torque (pu)"
+          },
+          "series": [
+            {
+              "trace": "ventilation",
+              "x": 0,
+              "y": 2,
+              "label": "Original event schedule"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Actual shaft 2 stiffness / nominal",
+            "ylabel": "Rightmost torsional pole (1/s)"
+          },
+          "horizontal": [
+            0
+          ],
+          "series": [
+            {
+              "trace": "stiffness",
+              "x": 0,
+              "y": 1,
+              "label": "Open"
+            },
+            {
+              "trace": "stiffness",
+              "x": 0,
+              "y": 2,
+              "label": "Differentiator"
+            },
+            {
+              "trace": "stiffness",
+              "x": 0,
+              "y": 3,
+              "label": "Nonideal GI"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

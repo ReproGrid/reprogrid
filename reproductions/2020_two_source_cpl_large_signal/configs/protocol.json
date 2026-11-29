@@ -1,0 +1,199 @@
+{
+  "doi": "10.1109/TSG.2020.2998041",
+  "pub": {
+    "tableIV": {
+      "Vs_V": [
+        100,
+        100
+      ],
+      "Rp_ohm": [
+        0.6,
+        0.6
+      ],
+      "Rq_ohm": [
+        0.9,
+        0.9
+      ],
+      "Rt_ohm": [
+        3,
+        3
+      ],
+      "Lq_H": [
+        1,
+        1
+      ],
+      "Lt_H": [
+        0.5,
+        0.5
+      ],
+      "Cb_F": [
+        5,
+        5
+      ],
+      "CL_F": 1,
+      "RL_ohm": 2,
+      "cpl_W": [
+        800,
+        805,
+        810,
+        825
+      ]
+    },
+    "tableVII": {
+      "Vs_V": [
+        100,
+        100
+      ],
+      "Rp_ohm": [
+        0.6,
+        0.6
+      ],
+      "Rq_ohm": [
+        0.9,
+        0.9
+      ],
+      "Rt_ohm": [
+        4,
+        4
+      ],
+      "Lq_H": [
+        0.01,
+        0.01
+      ],
+      "Lt_H": [
+        0.5,
+        0.5
+      ],
+      "Cb_F": [
+        0.1,
+        0.1
+      ],
+      "CL_F": 0.1,
+      "RL_ohm": 20,
+      "cpl_W": [
+        500
+      ]
+    }
+  },
+  "study": {
+    "plug_s": 20,
+    "end_s": 200,
+    "alternate_plug_s": 3,
+    "CPL_min_V": 10,
+    "physical_stop_V": 1,
+    "CPL_cutoff_V_sensitivity": [
+      8,
+      10,
+      15,
+      20
+    ]
+  },
+  "assumptions": {
+    "cpl": "Preserve original Fig. 7 two-source wiring and all Table IV/VII elements, including each R_p in parallel with the L_q/R_q branch. The original Fig. 1 bounded-current CPL uses I=P/max(V,Vmin). Vmin is not listed in the simulation Tables IV and VII. Use 10 V and report 8, 15 and 20 V as separate low-voltage sensitivity. Halt below 1 V for physical validity instead of emitting negative nominal bus operating points.",
+    "criterion": "R_p has algebraic current, represented by zero inductance only in the original weighted matrix. Retain source linear branch orientation of γ, and independently obtain the positive operating point equations by DC source conductance. Table VI switched hardware is separate; replay paper's Table VII exact average model."
+  },
+  "figures": [
+    {
+      "name": "two_source_dc_microgrid_cpl_branch_limit.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "PoL voltage (V)"
+          },
+          "vertical": [
+            20
+          ],
+          "series": [
+            {
+              "trace": "tableIV_800",
+              "x": 0,
+              "y": 7,
+              "label": "800 W"
+            },
+            {
+              "trace": "tableIV_805",
+              "x": 0,
+              "y": 7,
+              "label": "805 W"
+            },
+            {
+              "trace": "tableIV_810",
+              "x": 0,
+              "y": 7,
+              "label": "810 W"
+            },
+            {
+              "trace": "tableIV_825",
+              "x": 0,
+              "y": 7,
+              "label": "825 W"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "PoL voltage (V)",
+            "ylabel": "Net supportable CPL (W)"
+          },
+          "horizontal": [
+            805,
+            810
+          ],
+          "series": [
+            {
+              "trace": "loadline",
+              "x": 0,
+              "y": 1,
+              "label": "Original circuit"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Table VII PoL voltage (V)"
+          },
+          "vertical": [
+            3
+          ],
+          "series": [
+            {
+              "trace": "tableVII_500",
+              "x": 0,
+              "y": 7,
+              "label": "Original 500 W"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Table VII source line current (A)"
+          },
+          "vertical": [
+            3
+          ],
+          "series": [
+            {
+              "trace": "tableVII_500",
+              "x": 0,
+              "y": 3,
+              "label": "Source 1"
+            },
+            {
+              "trace": "tableVII_500",
+              "x": 0,
+              "y": 4,
+              "label": "Source 2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "doi": "10.1109/TPWRS.2021.3133715",
+  "pub": {
+    "S_W": 250000,
+    "voltage_LV_VLL": 250,
+    "voltage_HV_VLL": 25000,
+    "dc_voltage_V": 480,
+    "frequency_Hz": 60,
+    "pre_SCR": 20,
+    "post_SCR": 10,
+    "R_X": 2,
+    "Imax_pu": 1.5,
+    "measure_cycles": 3,
+    "trigger_s": 2.0065,
+    "cases": [
+      [
+        "A",
+        0.4,
+        241.4,
+        0.3
+      ],
+      [
+        "B",
+        0.4,
+        95.4,
+        0.3
+      ],
+      [
+        "C",
+        0.08,
+        23.1,
+        0
+      ]
+    ]
+  },
+  "study": {
+    "assumed_reactive_droop_k": [
+      1,
+      2,
+      4
+    ],
+    "assumed_average_current_tau_ms": [
+      0,
+      3,
+      10
+    ],
+    "declared_fractional_grid_model_errors": [
+      -0.2,
+      -0.1,
+      0,
+      0.1,
+      0.2
+    ]
+  },
+  "assumptions": {
+    "scope": "In the final published version, the station is a 250 kW single-stage PV system with PCC Thévenin model. Use the source bases, A/B negative-sequence sag retained as fixed disturbance, and original 1.5 pu positive-sequence current limit. Power per unit absorbs the 3/2 dq physical scale.",
+    "nominal": "The published available powers, not a newly tuned PV array, are the constraints. The source closed-loop current PI, loss model and PV free operating curve were not given, so comparison is exact steady-state and section-specific average current responsiveness.",
+    "robustness": "For open-loop sensitivity, independently perturb the assumed grid voltage or impedance estimate, apply its analytical dq command back to the true physical PCC and examine AC feasibility and power cap. No tuning to transients.",
+    "droop": "Use reactive priority with alternative declared droop gains where not shown in the g-ODVS test setup. Retain estimated-to-true error scenarios and source synchronization boundary."
+  },
+  "figures": [
+    {
+      "name": "godvs_original_three_stages_and_robustness.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Available PV power (kW)",
+            "ylabel": "Best positive-sequence voltage (pu)"
+          },
+          "series": [
+            {
+              "trace": "power_sweep",
+              "x": 0,
+              "y": 1,
+              "label": "Vg=0.4 pu"
+            },
+            {
+              "trace": "power_sweep",
+              "x": 0,
+              "y": 2,
+              "label": "Vg=0.08 pu"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time from disturbance (ms)",
+            "ylabel": "PCC positive-sequence voltage (pu)"
+          },
+          "series": [
+            {
+              "trace": "trajectory_A",
+              "x": 0,
+              "y": 1,
+              "label": "A / S1"
+            },
+            {
+              "trace": "trajectory_B",
+              "x": 0,
+              "y": 1,
+              "label": "B / S2"
+            },
+            {
+              "trace": "trajectory_C",
+              "x": 0,
+              "y": 1,
+              "label": "C / S3"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Current capability (pu)",
+            "ylabel": "Best PCC voltage (pu), Case C"
+          },
+          "series": [
+            {
+              "trace": "current_sweep",
+              "x": 0,
+              "y": 1,
+              "label": "Analytical"
+            },
+            {
+              "trace": "current_sweep",
+              "x": 0,
+              "y": 2,
+              "label": "Independent feasible circle",
+              "style": "."
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Estimated grid voltage error (%)",
+            "ylabel": "True PCC magnitude (pu)"
+          },
+          "series": [
+            {
+              "trace": "V_error",
+              "x": 0,
+              "y": 1,
+              "label": "A"
+            },
+            {
+              "trace": "V_error",
+              "x": 0,
+              "y": 2,
+              "label": "B"
+            },
+            {
+              "trace": "V_error",
+              "x": 0,
+              "y": 3,
+              "label": "C"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

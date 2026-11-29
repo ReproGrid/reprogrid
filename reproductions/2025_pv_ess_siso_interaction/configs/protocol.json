@@ -1,0 +1,182 @@
+{
+  "doi": "10.1109/TSTE.2024.3471801",
+  "appendix_B": {
+    "base_hz": 50,
+    "base_va": 100000000,
+    "base_line_v": 380,
+    "l_x_pu": [
+      0.15,
+      0.01,
+      0.4
+    ],
+    "dc_pi": [
+      2.5,
+      80
+    ],
+    "pll_pi": [
+      2.3,
+      35
+    ],
+    "pv_current_pi": [
+      0.4,
+      30
+    ],
+    "pv_feedforward": 0.5,
+    "gf_inertia": 0.5,
+    "gf_damping": 65,
+    "gf_voltage_pi": [
+      30,
+      500
+    ],
+    "gf_feedforward": 1,
+    "gf_ff_s": 0.001
+  },
+  "figs5_11": {
+    "scr": [
+      2.5,
+      6,
+      30
+    ],
+    "lv_x_pu": [
+      0.05,
+      0.1,
+      0.2
+    ],
+    "p_pv_pu": [
+      0.4,
+      0.6,
+      0.8,
+      1.0
+    ],
+    "p_ess_pu": 0.0,
+    "v_ess_pu": 1.0
+  },
+  "assumptions": {
+    "filter": "Published LC values are missing. Use AC filter reactances 0.1 pu and PV capacitive susceptance 0.05 pu, followed by 0.5×/2× sensitivities. For ESS adopt the published Eq. (5) omission of Cf2 as the baseline and test Appendix A.4–A.5 with 0.05 pu shunt explicitly. ESS current PI equals published PV PI in baseline, with proportional/integral gain scaled together in sensitivity.",
+    "base_conversion": "Network dynamics use s/ωbase with physical seconds. PLL uses Eq. (7) evaluated on voltage pu. PSC base uses torque normalization, so dθ/dt=ωbase*ωpu; the literal insertion of per-unit J and D under the printed 1/ωbase is treated as a separate sensitivity. The independent phases are found from exact rated AC network using unity PV PF and zero ESS P; ESS terminal magnitude 1 pu. Assess effect of approximation GFM series Lline2 negligible.",
+    "scope": "Low-frequency GFL DC dynamics are omitted just as in the paper Sec. II-B. Computed crossover values are conditional, and Nyquist plots of multi-loop response are not independent stability verdicts without open-loop pole counts."
+  },
+  "figures": [
+    {
+      "name": "pv_ess_siso_interaction.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Frequency (Hz)",
+            "ylabel": "PLL effective loop (dB)",
+            "xscale": "log"
+          },
+          "horizontal": [
+            0
+          ],
+          "series": [
+            {
+              "trace": "pv_margins",
+              "x": 0,
+              "y": 1,
+              "label": "PV alone, SCR 2.5"
+            },
+            {
+              "trace": "pv_margins",
+              "x": 0,
+              "y": 2,
+              "label": "PV alone, SCR 6"
+            },
+            {
+              "trace": "pv_margins",
+              "x": 0,
+              "y": 3,
+              "label": "PV alone, SCR 30"
+            },
+            {
+              "trace": "pv_margins",
+              "x": 0,
+              "y": 4,
+              "label": "Hybrid, SCR 2.5"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Frequency (Hz)",
+            "ylabel": "Dynamic angle gain (dB)",
+            "xscale": "log"
+          },
+          "series": [
+            {
+              "trace": "angle",
+              "x": 0,
+              "y": 1,
+              "label": "Grid to PV"
+            },
+            {
+              "trace": "angle",
+              "x": 0,
+              "y": 2,
+              "label": "Grid to ESS"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Nyquist real part",
+            "ylabel": "Nyquist imaginary part",
+            "xlim": [
+              -4,
+              2
+            ],
+            "ylim": [
+              -4,
+              4
+            ]
+          },
+          "series": [
+            {
+              "trace": "nyquist",
+              "x": 0,
+              "y": 1,
+              "label": "LV = 0.05 pu"
+            },
+            {
+              "trace": "nyquist",
+              "x": 2,
+              "y": 3,
+              "label": "LV = 0.1 pu"
+            },
+            {
+              "trace": "nyquist",
+              "x": 4,
+              "y": 5,
+              "label": "LV = 0.2 pu"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Frequency (Hz)",
+            "ylabel": "ESS terminal admittance (dB)",
+            "xscale": "log"
+          },
+          "series": [
+            {
+              "trace": "admittance",
+              "x": 0,
+              "y": 1,
+              "label": "Eq. 5"
+            },
+            {
+              "trace": "admittance",
+              "x": 0,
+              "y": 2,
+              "label": "Appendix A, Cf2 retained"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "doi": "10.1109/TPEL.2021.3106045",
+  "table_II": {
+    "S_va": 12500,
+    "rated_line_v_rms": 400,
+    "rated_i_rms_a": 18,
+    "vdc_v": 650,
+    "base_hz": 50,
+    "L_pu": 0.081,
+    "R_pu": 0.04,
+    "C_pu": 0.036,
+    "switching_hz": 5000,
+    "sampling_hz": 10000,
+    "I_limit_pu": 1.5
+  },
+  "controller": {
+    "Ra": 0.2,
+    "Kp": 0.05,
+    "M": 1000,
+    "Ba": 5,
+    "alpha_a": 0.1,
+    "Eref_pu": 1
+  },
+  "grid_case": {
+    "SCR": 1,
+    "initial_hz": 50,
+    "final_hz": 49,
+    "ramp_hz_s": 5,
+    "reference_pu": 0,
+    "duration_s": 1.5
+  },
+  "assumptions": {
+    "Xg_pu_sensitivity": [
+      0.5,
+      1,
+      1.5
+    ],
+    "grid_R_pu": 0,
+    "note": "RMS/peak nominal parameters are expressed with kappa=1 in normalized power. SCR=1 is treated as purely inductive. Use the paper's recommended PCC low-pass H for the q-current scaling filter. Average continuous tests of the grid-connected ramp, with current-vector saturation."
+  },
+  "figures": [
+    {
+      "name": "pll_gfm_and_psc_frequency_ramp.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Frequency (Hz)"
+          },
+          "series": [
+            {
+              "trace": "psc",
+              "x": 0,
+              "y": 2,
+              "label": "Grid"
+            },
+            {
+              "trace": "psc",
+              "x": 0,
+              "y": 3,
+              "label": "PSC"
+            },
+            {
+              "trace": "pll",
+              "x": 0,
+              "y": 3,
+              "label": "PLL GFM",
+              "style": "--"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Active power (pu)"
+          },
+          "series": [
+            {
+              "trace": "psc",
+              "x": 0,
+              "y": 1,
+              "label": "PSC"
+            },
+            {
+              "trace": "pll",
+              "x": 0,
+              "y": 1,
+              "label": "PLL GFM",
+              "style": "--"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Q-axis converter current (pu)"
+          },
+          "series": [
+            {
+              "trace": "psc",
+              "x": 0,
+              "y": 4,
+              "label": "PSC"
+            },
+            {
+              "trace": "pll",
+              "x": 0,
+              "y": 4,
+              "label": "PLL GFM",
+              "style": "--"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Grid reactance (pu)",
+            "ylabel": "Power RMS disagreement (pu)"
+          },
+          "series": [
+            {
+              "trace": "grid_sweep",
+              "x": 0,
+              "y": 1,
+              "label": "PSC versus PLL GFM"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

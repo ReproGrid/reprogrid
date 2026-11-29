@@ -1,0 +1,176 @@
+{
+  "doi": "10.1109/TPEL.2021.3099622",
+  "pub": {
+    "vac_peak_V": 60,
+    "vdc_ref_V": 60,
+    "load_R_ohm": 20,
+    "grid_Hz": 50,
+    "input_L_H": 0.005,
+    "input_C_F": 9.4e-06,
+    "CDC_F": 0.00094,
+    "LDC_H": 0.0025,
+    "fs_Hz": 10000,
+    "inner_PR_Kp": 0.8,
+    "inner_PR_Kr": 10,
+    "inner_closed_bw_Hz": 1200,
+    "root_locus_Kup": [
+      0.08,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4
+    ],
+    "Kui": 10,
+    "event_s": 0.04,
+    "drop_V": -10,
+    "rise_V": 10,
+    "load_event_initial_V": 90,
+    "load_old_R": 30,
+    "load_new_R": 20
+  },
+  "study": {
+    "declared_nominal_Kup": 0.2,
+    "current_delay_periods": [
+      0,
+      0.5,
+      1,
+      1.5,
+      2
+    ],
+    "assumed_DC_inductance_gain": [
+      0.7,
+      1,
+      1.3
+    ],
+    "assumed_feedforward_modulation_error": [
+      -0.1,
+      0,
+      0.1
+    ],
+    "declared_parallel_load_series_R_ohm": [
+      0,
+      0.1,
+      1
+    ],
+    "end_s": 0.2
+  },
+  "assumptions": {
+    "plant": "Follow the printed Eq. (24)–(35) small signal blocks with original Table II values and the modulator m computed from Eq. (15). The printed dynamical R is the published 20 ohm parameter. Independently record the impact of placing the observed R as a physical shunt across C_dc in the circuit, as drawn in Fig. 8. No measured damping resistor is assumed.",
+    "loops": "Inner-loop PR settings and the 1200 Hz specified bandwidth are published, but measured loop and PWM gain/damping are not. Use a declared first-order closed-current approximation at that bandwidth, with ideal H=1 retained as the exact theoretical check. Use the published outer sweep k_ui=10 and representative k_up=0.2 from Fig. 5. The delay sensitivity is exact input timing in the small-signal model and separately e^(−sT) in the frequency test.",
+    "events": "Keep original grid steps 60 to 50 and 60 to 70 V and 90 V load 30 to 20 ohm. For the 90 V increase, i_load change is 1.5 A and modulation ratio is 1. No PWM saturation or measured THD is inferred.",
+    "phase_audit": "Independently reconstruct the exactly balanced phase voltage and current product at 50 Hz. Compare direct phase sum, sequence-based active power identity and Eq. (8) sinusoid."
+  },
+  "figures": [
+    {
+      "name": "csc_zero_dc_disturbance_and_feedforward_sensitivity.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Time (ms)",
+            "ylabel": "DC voltage (V), original sag"
+          },
+          "series": [
+            {
+              "trace": "sag_feedback",
+              "x": 0,
+              "y": 1,
+              "label": "Feedback only"
+            },
+            {
+              "trace": "sag_ideal",
+              "x": 0,
+              "y": 1,
+              "label": "Ideal cancellation"
+            },
+            {
+              "trace": "sag_realistic",
+              "x": 0,
+              "y": 1,
+              "label": "1200 Hz inner and 1 period delay"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (ms)",
+            "ylabel": "DC voltage (V), 90 V load change"
+          },
+          "series": [
+            {
+              "trace": "load_feedback",
+              "x": 0,
+              "y": 1,
+              "label": "Feedback only"
+            },
+            {
+              "trace": "load_ideal",
+              "x": 0,
+              "y": 1,
+              "label": "Ideal cancellation"
+            },
+            {
+              "trace": "load_realistic",
+              "x": 0,
+              "y": 1,
+              "label": "1200 Hz inner and 1 period delay"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Frequency (Hz)",
+            "ylabel": "Grid voltage disturbance gain (dB)",
+            "xscale": "log"
+          },
+          "series": [
+            {
+              "trace": "bode",
+              "x": 0,
+              "y": 1,
+              "label": "Feedback only"
+            },
+            {
+              "trace": "bode",
+              "x": 0,
+              "y": 2,
+              "label": "1200 Hz inner"
+            },
+            {
+              "trace": "bode",
+              "x": 0,
+              "y": 3,
+              "label": "1200 Hz inner and 1 period delay"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (ms)",
+            "ylabel": "Normalized balanced inductor power"
+          },
+          "series": [
+            {
+              "trace": "phase_power",
+              "x": 0,
+              "y": 1,
+              "label": "Sum of three phases"
+            },
+            {
+              "trace": "phase_power",
+              "x": 0,
+              "y": 2,
+              "label": "Literal Eq. (8)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

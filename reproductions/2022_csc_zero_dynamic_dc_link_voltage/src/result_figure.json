@@ -1,0 +1,59 @@
+{
+  "title": "DC-link response and grid disturbances",
+  "doi": "10.1109/tpel.2021.3099622",
+  "panels": [
+    {
+      "axes": {
+        "xlabel": "Time (ms)",
+        "ylabel": "DC voltage (V), original sag"
+      },
+      "series": [
+        {
+          "trace": "sag_feedback",
+          "x": 0,
+          "y": 1,
+          "label": "Feedback only"
+        },
+        {
+          "trace": "sag_ideal",
+          "x": 0,
+          "y": 1,
+          "label": "Ideal cancellation"
+        },
+        {
+          "trace": "sag_realistic",
+          "x": 0,
+          "y": 1,
+          "label": "1200 Hz inner and 1 period delay"
+        }
+      ]
+    },
+    {
+      "axes": {
+        "xlabel": "Frequency (Hz)",
+        "ylabel": "Grid voltage disturbance gain (dB)",
+        "xscale": "log"
+      },
+      "series": [
+        {
+          "trace": "bode",
+          "x": 0,
+          "y": 1,
+          "label": "Feedback only"
+        },
+        {
+          "trace": "bode",
+          "x": 0,
+          "y": 2,
+          "label": "1200 Hz inner"
+        },
+        {
+          "trace": "bode",
+          "x": 0,
+          "y": 3,
+          "label": "1200 Hz inner and 1 period delay"
+        }
+      ]
+    }
+  ]
+}

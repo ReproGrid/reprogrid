@@ -1,0 +1,161 @@
+{
+  "doi": "10.1109/TIE.2023.3253946",
+  "source": {
+    "grid_v_LL": 480,
+    "grid_hz": 60,
+    "rated_VA": 120000,
+    "load_P_W": 180000,
+    "load_Q_var": 80000,
+    "Lg_H": 1.5e-05,
+    "Lline_H": 0.0002,
+    "Rline_ohm": 0.00055,
+    "Lgrid_H": 3e-05,
+    "Rgrid_ohm": 0.005,
+    "n_rad_s_per_kw": 0.025,
+    "m_V_per_kvar": 0.192,
+    "mint_V_s_per_kvar": 0.01,
+    "tau_s": 0.033
+  },
+  "study": {
+    "Rg_extra_ohm": [
+      0,
+      0.00025,
+      0.001
+    ],
+    "status_delay_s": [
+      0,
+      0.02,
+      0.1
+    ],
+    "close_phase_deg": [
+      0,
+      5,
+      10
+    ],
+    "island_s": 0.0,
+    "close_s": 0.4,
+    "end_s": 0.8,
+    "dt": 0.0004
+  },
+  "assumptions": {
+    "power": "Use original 480 V L-L RMS, Eq. (8)–(16) phase-peak dq and equal 90 kW/40 kvar post-island references. The original load is balanced fixed impedance rated at 480 V. Added filter series resistance Rg,i unknown, so executed over 0–1 mΩ.",
+    "switching": "Reproduce source electromagnetic reduced model and state retention. Upon opening, original reduced model removes grid-current state and recomputes load current by algebraic KCL. Upon closing, grid branch current is initialized to zero, and the source phase is set to measured PCC angle plus tested mismatch. Switch-status mismatch durations are declared extensions.",
+    "scope": "No Figs. 10–15 hardware waveforms. Retain separate on-grid integrator state and continuity audit. This ODE omits PCC and inner-filter states, particularly important if instantaneous switching current is assessed."
+  },
+  "figures": [
+    {
+      "name": "dual_gfm_transfer_and_continuity.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Active power (kW)"
+          },
+          "vertical": [
+            0,
+            0.4
+          ],
+          "series": [
+            {
+              "trace": "base",
+              "x": 0,
+              "y": 1,
+              "label": "One GFM"
+            },
+            {
+              "trace": "base",
+              "x": 0,
+              "y": 3,
+              "label": "Grid"
+            },
+            {
+              "trace": "base",
+              "x": 0,
+              "y": 4,
+              "label": "Load"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "PCC voltage (V line-line RMS)"
+          },
+          "vertical": [
+            0,
+            0.4
+          ],
+          "series": [
+            {
+              "trace": "base",
+              "x": 0,
+              "y": 5,
+              "label": "Nominal"
+            },
+            {
+              "trace": "late",
+              "x": 0,
+              "y": 5,
+              "label": "Status 100 ms delayed"
+            },
+            {
+              "trace": "mismatch",
+              "x": 0,
+              "y": 5,
+              "label": "10° reclosing mismatch"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "RMS load current (A)",
+            "xlim": [
+              -0.012,
+              0.055
+            ]
+          },
+          "vertical": [
+            0
+          ],
+          "series": [
+            {
+              "trace": "base",
+              "x": 0,
+              "y": 6,
+              "label": "Original reduced-model projection"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "GFM q output (kvar)"
+          },
+          "vertical": [
+            0,
+            0.4
+          ],
+          "series": [
+            {
+              "trace": "base",
+              "x": 0,
+              "y": 7,
+              "label": "Original loop"
+            },
+            {
+              "trace": "late",
+              "x": 0,
+              "y": 7,
+              "label": "100 ms stale signal"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

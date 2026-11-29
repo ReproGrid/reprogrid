@@ -1,0 +1,52 @@
+{
+  "doi": "10.1109/TPEL.2024.3424296",
+  "table_iv": {
+    "grid_hz": 50,
+    "rated_w": 3000,
+    "line_v_rms": 190.5,
+    "zbase_ohm": 12.1,
+    "lf_h": 0.003,
+    "cf_f": 1e-05,
+    "dc_v": 600,
+    "sample_hz": 10000
+  },
+  "figures_7_10": {
+    "scr": 20,
+    "kp_lpf_pu": 0.05,
+    "lpf_hz": 5,
+    "kp_vr_pu": [
+      0.03,
+      0.2
+    ],
+    "ra_pu": 0.2,
+    "vr_cutoff_hz": [
+      5,
+      7.5,
+      10
+    ]
+  },
+  "assumptions": {
+    "grid_x_r_ratio": [
+      5,
+      10,
+      20
+    ],
+    "filter_r_pu": [
+      0,
+      0.01
+    ],
+    "scr_sweep": [
+      2,
+      5,
+      10,
+      20,
+      50
+    ],
+    "nominal_magnitudes_pu": [
+      1,
+      1
+    ],
+    "step_pu": 0.05,
+    "note": "Initial alignment (small power angle) and E=Vg=1 pu. Figure 7 uses SCR 20 but line/filter resistance and measurement point are unclear. Include the measured filter or an explicitly ideal POC voltage."
+  }
+}

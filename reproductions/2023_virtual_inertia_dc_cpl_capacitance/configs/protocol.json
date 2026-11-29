@@ -1,0 +1,193 @@
+{
+  "doi": "10.1109/TPEL.2023.3243138",
+  "source": {
+    "Vn_V": 200,
+    "single_K_ohm": 0.2,
+    "single_L_H": 0.001,
+    "single_C_F": 0.014,
+    "single_P_W": 46000,
+    "single_P_step_W": [
+      43000,
+      45000
+    ],
+    "single_W_rad_s": [
+      0,
+      715,
+      404,
+      125
+    ],
+    "large_inertia_P_step_W": [
+      13000,
+      15000
+    ],
+    "design_C_F": [
+      0.014,
+      0.027
+    ],
+    "design_P_W": 30000,
+    "design_step_W": [
+      28000,
+      30000
+    ],
+    "design_heavy_step_W": [
+      34000,
+      36000
+    ],
+    "design_alpha": 1.3,
+    "triple_L_H": [
+      0.004,
+      0.004,
+      0.002
+    ],
+    "triple_K_ohm": [
+      1,
+      1,
+      0.5
+    ],
+    "triple_C_F": 0.008,
+    "triple_P_W": 36000,
+    "triple_W_rad_s": [
+      0,
+      1047,
+      591,
+      251
+    ],
+    "triple_P_step_W": [
+      34000,
+      36000
+    ],
+    "triple_large_inertia_P_step_W": [
+      16000,
+      18000
+    ]
+  },
+  "study": {
+    "line_resistance_ohm": [
+      0,
+      0.002,
+      0.01
+    ],
+    "triple_filter_bandwidth_scales": [
+      0.8,
+      1,
+      1.2
+    ],
+    "transient_s": 0.8,
+    "roa_horizon_s": 0.8,
+    "roa_step_s": 0.00016
+  },
+  "assumptions": {
+    "models": "Article Eq.(4), Fig. 1 and Fig. 9 model ideal instantaneous regulated voltage sources downstream of outer droop filtering. Unpublished HIL current/voltage loops, sample/hold and PWM are outside these models. Baseline uses algebraic droop. Sweep series resistance only as declared.",
+    "steps": "Use printed load values with centered displayed event time t=0. Integration stops if the CPL bus voltage hits the declared 15 V guard, outside intended operation. Finite-window attraction grid uses fixed initial reference displacement zero and absolute 1 A/1 V convergence at 0.8 s.",
+    "bands": "Use published test bandwidths (715, 404, 125, 1047, 591 and 251 rad/s) and independently check Eq.(26)–(27) at the stated steady-state powers. Do not choose a frequency to align a graph."
+  },
+  "figures": [
+    {
+      "name": "dc_virtual_inertia_original_cpl_cases.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Outer filter (rad/s)",
+            "ylabel": "Capacitance at stability boundary (mF)"
+          },
+          "horizontal": [
+            14
+          ],
+          "series": [
+            {
+              "trace": "c_bounds",
+              "x": 0,
+              "y": 1,
+              "label": "Table I, 46 kW"
+            },
+            {
+              "trace": "c_bounds",
+              "x": 0,
+              "y": 2,
+              "label": "Table III, aggregate"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time after published load step (s)",
+            "ylabel": "Bus voltage (V)"
+          },
+          "series": [
+            {
+              "trace": "single",
+              "x": 0,
+              "y": 1,
+              "label": "Algebraic droop"
+            },
+            {
+              "trace": "single",
+              "x": 0,
+              "y": 2,
+              "label": "715 rad/s"
+            },
+            {
+              "trace": "single",
+              "x": 0,
+              "y": 3,
+              "label": "404 rad/s"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time after published load step (s)",
+            "ylabel": "Bus voltage (V)"
+          },
+          "series": [
+            {
+              "trace": "triple",
+              "x": 0,
+              "y": 1,
+              "label": "Algebraic droop"
+            },
+            {
+              "trace": "triple",
+              "x": 0,
+              "y": 2,
+              "label": "1047 rad/s"
+            },
+            {
+              "trace": "triple",
+              "x": 0,
+              "y": 3,
+              "label": "591 rad/s"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "CPL power (kW)",
+            "ylabel": "Rightmost pole (1/s)"
+          },
+          "horizontal": [
+            0
+          ],
+          "series": [
+            {
+              "trace": "poles",
+              "x": 0,
+              "y": 1,
+              "label": "14 mF, 125 rad/s"
+            },
+            {
+              "trace": "poles",
+              "x": 0,
+              "y": 2,
+              "label": "27 mF, 125 rad/s"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

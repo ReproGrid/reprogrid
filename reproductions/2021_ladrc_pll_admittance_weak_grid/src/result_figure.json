@@ -1,0 +1,56 @@
+{
+  "title": "PLL admittance and weak-grid modes",
+  "doi": "10.1109/tie.2020.3044789",
+  "panels": [
+    {
+      "axes": {
+        "xlabel": "Positive sequence perturbation f (Hz)",
+        "ylabel": "Magnitude of Y11 (dB)",
+        "xscale": "log"
+      },
+      "series": [
+        {
+          "trace": "admittance",
+          "x": 0,
+          "y": 1,
+          "label": "LADRC PLL"
+        },
+        {
+          "trace": "admittance",
+          "x": 0,
+          "y": 2,
+          "label": "PI PLL"
+        }
+      ]
+    },
+    {
+      "axes": {
+        "xlabel": "SCR",
+        "ylabel": "Rightmost real part (1/s)"
+      },
+      "horizontal": [
+        0
+      ],
+      "series": [
+        {
+          "trace": "scr",
+          "x": 0,
+          "y": 1,
+          "label": "LADRC, Rg=0"
+        },
+        {
+          "trace": "scr",
+          "x": 0,
+          "y": 2,
+          "label": "PI, Rg=0"
+        },
+        {
+          "trace": "scr",
+          "x": 0,
+          "y": 3,
+          "label": "LADRC, R/X=0.2"
+        }
+      ]
+    }
+  ]
+}

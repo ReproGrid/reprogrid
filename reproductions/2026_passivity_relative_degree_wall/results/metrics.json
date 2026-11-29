@@ -1,0 +1,126 @@
+{
+  "doi": "10.1109/TPWRS.2026.3731445",
+  "checks": {
+    "unit_relative_degree_has_nonnegative_real_response": true,
+    "higher_degree_examples_cross_negative_real_region": true,
+    "transfer_and_state_space_for_degree_two_agree": true,
+    "CB_zero_and_positive_B_Gram_in_minimal_model": true,
+    "closed_loop_poles_match_cubic_formula": true,
+    "normalized_conditions_different_stability": true,
+    "full_inverse_recovers_original_reference": true
+  },
+  "normalized_degree_sweep": {
+    "first_negative_real_approx_rad_s": [
+      null,
+      1.0077048141361045,
+      0.5798735951008316,
+      0.41686938347033553
+    ],
+    "minimum_real_each": [
+      9.999999999000001e-11,
+      -0.12499692086281339,
+      -0.25,
+      -0.34655770442717587
+    ],
+    "degree_4_real_dc_and_at_upper_grid": [
+      1.0,
+      9.99999999e-21
+    ]
+  },
+  "passivity_index": {
+    "minimum_real_differential": -0.1269501355673435,
+    "minimum_real_dynamic": 1.9999999967999977e-09,
+    "minimum_real_with_one_lag": -0.1941749155115309,
+    "minimum_real_with_exact_delay": -0.8241559009997478,
+    "network_H": 1.0,
+    "minimum_real_transformed_network": -0.0007872438995686715,
+    "LC_and_delay_sensitivity": [
+      [
+        0.7,
+        0.0,
+        1.9999999967999986e-09
+      ],
+      [
+        0.7,
+        0.0002,
+        -0.9852500843112812
+      ],
+      [
+        0.7,
+        0.0005,
+        -1.3426492169680784
+      ],
+      [
+        1.0,
+        0.0,
+        1.9999999967999977e-09
+      ],
+      [
+        1.0,
+        0.0002,
+        -0.8241559009997478
+      ],
+      [
+        1.0,
+        0.0005,
+        -1.2450913953878189
+      ],
+      [
+        1.3,
+        0.0,
+        1.9999999967999973e-09
+      ],
+      [
+        1.3,
+        0.0002,
+        -0.7084157100577436
+      ],
+      [
+        1.3,
+        0.0005,
+        -1.1491270850727031
+      ]
+    ]
+  },
+  "SCR_sweep": {
+    "3": {
+      "maximum_pole_real_per_s": -0.2788752148462965,
+      "poles": [
+        [
+          -2.442249570307409,
+          0.0
+        ],
+        [
+          -0.2788752148462965,
+          1.2490247664834064
+        ],
+        [
+          -0.2788752148462965,
+          -1.2490247664834064
+        ]
+      ],
+      "step_end": 0.752847508934244,
+      "dc_gain": 0.75
+    },
+    "10": {
+      "maximum_pole_real_per_s": 0.07721734501594202,
+      "poles": [
+        [
+          -3.154434690031884,
+          0.0
+        ],
+        [
+          0.07721734501594202,
+          1.8657951723620636
+        ],
+        [
+          0.07721734501594202,
+          -1.8657951723620636
+        ]
+      ],
+      "step_end": 2.84506276109104,
+      "dc_gain": 0.9090909090909091
+    }
+  },
+  "critical_normalized_SCR": 8
+}

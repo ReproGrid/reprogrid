@@ -1,0 +1,197 @@
+{
+  "doi": "10.1109/TPWRS.2023.3266730",
+  "pub": {
+    "agents": 6,
+    "AC_agents": 3,
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        2,
+        5
+      ]
+    ],
+    "leader": 0,
+    "BILPC_observer": 2,
+    "energy_scale": 3600,
+    "reduced_graph_break": [
+      [
+        0,
+        1
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "late_graph_break": [
+      [
+        0,
+        3
+      ]
+    ],
+    "switch_sec": [
+      10,
+      30,
+      60
+    ],
+    "P_step_s": 50,
+    "Q_step_s": 80,
+    "P_Q_step": 0.5,
+    "delay_original_s": [
+      0.5,
+      1.0
+    ]
+  },
+  "study": {
+    "duration_s": 100,
+    "gain": [
+      0.5,
+      1,
+      2
+    ],
+    "base_gain": 1,
+    "dt": 0.01,
+    "delay_length_s": 16,
+    "heterogeneous_gains": [
+      1,
+      0.5,
+      1,
+      1,
+      5,
+      25
+    ],
+    "allocation_baseline_pu": 2.5,
+    "allocation_Q_pu": 1
+  },
+  "assumptions": {
+    "parameters": "Preserve original Fig. 5 communication links, six BESS agents, two subgrids, pin and one BILPC. Original virtual SOC initial values, normalized baseload and controller gain have no numerical table; declare values and gain .5/1/2. The SOC sign comparison uses identical starts.",
+    "scope": "Source E/P/Q and droop integrator equations used for the real-time control layer. Load balance is imposed by the P/Q mean after the source .5 pu events and complement at the link converter. Absolute electrical voltages, currents, loss and switch simulations not inferred.",
+    "delay": "Use full uniform delay in each feedback channel as Eq. (16) assumes, and independent method of steps on original pinned graph. Original link timing is taken from source for failure case, not packet protocol simulation."
+  },
+  "figures": [
+    {
+      "name": "hybrid_bess_graph_and_delay.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Difference from global average P (pu)"
+          },
+          "vertical": [
+            30,
+            50,
+            60,
+            80
+          ],
+          "series": [
+            {
+              "trace": "failure",
+              "x": 0,
+              "y": 1,
+              "label": "Link failures as in original"
+            },
+            {
+              "trace": "healthy",
+              "x": 0,
+              "y": 1,
+              "label": "Healthy graph"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Total virtual energy difference (pu)"
+          },
+          "series": [
+            {
+              "trace": "failure",
+              "x": 0,
+              "y": 2,
+              "label": "Physical minus P/3600"
+            },
+            {
+              "trace": "failure",
+              "x": 0,
+              "y": 3,
+              "label": "Literal matrix A plus P/3600"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Uniform delay (s)",
+            "ylabel": "Rightmost DDE root (1/s)"
+          },
+          "horizontal": [
+            0
+          ],
+          "series": [
+            {
+              "trace": "delay_scan",
+              "x": 0,
+              "y": 1,
+              "label": "g=.5"
+            },
+            {
+              "trace": "delay_scan",
+              "x": 0,
+              "y": 2,
+              "label": "g=1"
+            },
+            {
+              "trace": "delay_scan",
+              "x": 0,
+              "y": 3,
+              "label": "g=2"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "High mode magnitude for 500 ms",
+            "yscale": "log"
+          },
+          "series": [
+            {
+              "trace": "delay_replay",
+              "x": 0,
+              "y": 1,
+              "label": "gain .5"
+            },
+            {
+              "trace": "delay_replay",
+              "x": 0,
+              "y": 2,
+              "label": "gain 1"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

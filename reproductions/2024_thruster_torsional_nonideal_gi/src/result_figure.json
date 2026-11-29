@@ -1,0 +1,53 @@
+{
+  "title": "Drive-loop gain and shaft torque",
+  "doi": "10.1109/tpel.2023.3334486",
+  "panels": [
+    {
+      "axes": {
+        "xlabel": "Frequency (Hz)",
+        "ylabel": "Return-ratio magnitude (dB)",
+        "xscale": "log"
+      },
+      "horizontal": [
+        0
+      ],
+      "vertical": [
+        50
+      ],
+      "series": [
+        {
+          "trace": "freq",
+          "x": 0,
+          "y": 1,
+          "label": "Differentiator"
+        },
+        {
+          "trace": "freq",
+          "x": 0,
+          "y": 2,
+          "label": "GI low design"
+        },
+        {
+          "trace": "freq",
+          "x": 0,
+          "y": 3,
+          "label": "GI high design"
+        }
+      ]
+    },
+    {
+      "axes": {
+        "xlabel": "Ventilation test time (s)",
+        "ylabel": "Second shaft torque (pu)"
+      },
+      "series": [
+        {
+          "trace": "ventilation",
+          "x": 0,
+          "y": 2,
+          "label": "Original event schedule"
+        }
+      ]
+    }
+  ]
+}

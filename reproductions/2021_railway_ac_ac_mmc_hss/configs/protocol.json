@@ -1,0 +1,146 @@
+{
+  "doi": "10.1109/TTE.2020.3043819",
+  "table_I": {
+    "grid_ll_rms": 15000,
+    "rail_rms": 15000,
+    "grid_hz": 50,
+    "rail_hz": 16.666666666666668,
+    "cap_nom": 30000,
+    "submodules": 15,
+    "l_arm": 0.002,
+    "r_arm": 0.5,
+    "c_sub": 0.015
+  },
+  "assumptions": {
+    "rail_current_peak_fig3_a": 3000,
+    "load_scalers": [
+      0.8,
+      1,
+      1.2
+    ],
+    "harmonic_orders": [
+      3,
+      6,
+      10,
+      16
+    ],
+    "base_order_primary": 16,
+    "n_time": 1024,
+    "note": "The Fig. 3 load and stationary modulation spectrum are not specified. Take 3000 A from the published railway-current envelope as a declared approximate input only, and vary the resulting resistor ±20%. Calculate fixed bipolar averaged modulation from the nominal input/output voltage and forward power balance, including published arm R and L. This implements the steady-state HSS portion with explicit assumptions, separate from the unpublished closed-loop waveforms."
+  },
+  "figures": [
+    {
+      "name": "railway_mmc_six_arm_harmonics.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Time (ms)",
+            "ylabel": "Phase A capacitor stack voltage (kV)"
+          },
+          "series": [
+            {
+              "trace": "voltage",
+              "x": 0,
+              "y": 1,
+              "label": "HSS upper arm"
+            },
+            {
+              "trace": "voltage",
+              "x": 0,
+              "y": 2,
+              "label": "Nonlinear-time integration",
+              "style": "--"
+            },
+            {
+              "trace": "voltage",
+              "x": 0,
+              "y": 3,
+              "label": "HSS lower arm"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Frequency (Hz)",
+            "ylabel": "Phase A stack voltage peak component (V)"
+          },
+          "series": [
+            {
+              "trace": "spectrum",
+              "x": 0,
+              "y": 1,
+              "label": "HSS",
+              "scatter": true
+            },
+            {
+              "trace": "spectrum",
+              "x": 0,
+              "y": 2,
+              "label": "Time DFT",
+              "scatter": true
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (ms)",
+            "ylabel": "Rail and arm currents (kA)"
+          },
+          "series": [
+            {
+              "trace": "current",
+              "x": 0,
+              "y": 1,
+              "label": "Rail current"
+            },
+            {
+              "trace": "current",
+              "x": 0,
+              "y": 2,
+              "label": "Phase A upper"
+            },
+            {
+              "trace": "current",
+              "x": 0,
+              "y": 3,
+              "label": "Phase A lower"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "HSS truncation order",
+            "ylabel": "Truncated cap spectrum error (V)"
+          },
+          "series": [
+            {
+              "trace": "convergence",
+              "x": 0,
+              "y": 1,
+              "label": "33.3 Hz",
+              "scatter": true
+            },
+            {
+              "trace": "convergence",
+              "x": 0,
+              "y": 2,
+              "label": "66.7 Hz",
+              "scatter": true
+            },
+            {
+              "trace": "convergence",
+              "x": 0,
+              "y": 3,
+              "label": "100 Hz",
+              "scatter": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

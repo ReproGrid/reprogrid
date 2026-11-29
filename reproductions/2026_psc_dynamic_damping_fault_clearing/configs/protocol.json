@@ -1,0 +1,168 @@
+{
+  "doi": "10.1109/TIE.2026.3734418",
+  "table_I": {
+    "s_va": 500,
+    "vdc": 300,
+    "phase_rms": 50,
+    "w_nom": 314,
+    "rg": 0.01,
+    "xg": 0.47,
+    "lf_pu": 0.14,
+    "cf_pu": 0.03,
+    "kd": 30,
+    "kp": 0.01,
+    "inertia": 10,
+    "i_max": 1.5,
+    "z_vi_mag": 0.1,
+    "z_vi_phase_deg": 80
+  },
+  "table_III": {
+    "grid_pre": 1,
+    "grid_during": 0.3,
+    "grid_post": 1,
+    "phase_jump_deg": [
+      60,
+      30
+    ]
+  },
+  "assumptions": {
+    "source_e_pu": 1,
+    "p_reference_pu": 1,
+    "p_reference_sensitivity": [
+      0.9,
+      1.1
+    ],
+    "post_voltage_sensitivity": 0.8,
+    "settling_horizon_s": 8,
+    "duration_max_s": 1.5,
+    "bisection_steps": 11,
+    "note": "Constant internal voltage magnitude 1 pu. Fig. 6 shows active reference 1 pu; apply it in Fig. 9 and test ±10%. Fig. 9 applies positive phase displacement at fault initiation, held through clearing in the baseline. Compute omega-continuous switching and the native Fig. 3 integrator-continuous switching as separate models. The 0.8 pu recovery of Fig. 6 is an additional sensitivity for case I."
+  },
+  "figures": [
+    {
+      "name": "psc_dynamic_damping_and_critical_clearing.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Power angle (rad)",
+            "ylabel": "Power at the converter PCC (pu)"
+          },
+          "series": [
+            {
+              "trace": "power",
+              "x": 0,
+              "y": 1,
+              "label": "1 pu grid"
+            },
+            {
+              "trace": "power",
+              "x": 0,
+              "y": 2,
+              "label": "1 pu grid, with CL"
+            },
+            {
+              "trace": "power",
+              "x": 0,
+              "y": 3,
+              "label": "0.3 pu grid"
+            },
+            {
+              "trace": "power",
+              "x": 0,
+              "y": 4,
+              "label": "0.3 pu grid, with CL"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Power angle (rad)",
+            "ylabel": "Equivalent damping (pu)"
+          },
+          "horizontal": [
+            0
+          ],
+          "series": [
+            {
+              "trace": "damp",
+              "x": 0,
+              "y": 1,
+              "label": "LPF"
+            },
+            {
+              "trace": "damp",
+              "x": 0,
+              "y": 2,
+              "label": "PI"
+            },
+            {
+              "trace": "damp",
+              "x": 0,
+              "y": 3,
+              "label": "LL"
+            },
+            {
+              "trace": "damp",
+              "x": 0,
+              "y": 4,
+              "label": "LL with CL"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Table IV row/case (1–12)",
+            "ylabel": "Critical duration (ms)"
+          },
+          "series": [
+            {
+              "trace": "cct",
+              "x": 0,
+              "y": 1,
+              "label": "Original CCTR",
+              "scatter": true
+            },
+            {
+              "trace": "cct",
+              "x": 0,
+              "y": 2,
+              "label": "Frequency continuous",
+              "scatter": true
+            },
+            {
+              "trace": "cct",
+              "x": 0,
+              "y": 3,
+              "label": "Integrator continuous",
+              "scatter": true
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Fault time (s)",
+            "ylabel": "Internal frequency deviation (pu)"
+          },
+          "series": [
+            {
+              "trace": "transient",
+              "x": 0,
+              "y": 1,
+              "label": "PI frequency continuous"
+            },
+            {
+              "trace": "transient",
+              "x": 0,
+              "y": 2,
+              "label": "PI integrator continuous"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

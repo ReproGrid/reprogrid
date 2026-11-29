@@ -1,0 +1,156 @@
+{
+  "doi": "10.1109/TIE.2020.3044789",
+  "published": {
+    "L_H": 0.00015,
+    "C_F": 0.0005,
+    "R_damping_ohm": 0.02,
+    "Cdc_F": 0.01,
+    "I_dc_A": 1153.85,
+    "switching_Hz": 4500,
+    "V_pcc_peak": 563.38,
+    "f_Hz": 50,
+    "i_q_ref_A": 0,
+    "Vdc_V": 1300,
+    "Kp_c": 0.000308,
+    "Ki_c": 0.55,
+    "Kp_v": 5.21,
+    "Ki_v": 719.99,
+    "Kd": 7.25e-05,
+    "Kpwm": 0.5,
+    "b_0": -563,
+    "wc": 120,
+    "wo": 180,
+    "k_p": -120,
+    "pi_pll_kp": 0.089,
+    "pi_pll_ki": 33.28,
+    "SCR": [
+      3,
+      2,
+      1.5,
+      1.2
+    ]
+  },
+  "study": {
+    "grid_R_over_X": [
+      0,
+      0.05,
+      0.2
+    ],
+    "observer_speed_scales": [
+      0.5,
+      1,
+      1.5
+    ],
+    "command_bandwidth_scales": [
+      0.6,
+      1,
+      1.4
+    ]
+  },
+  "assumptions": {
+    "SCR": "The source provides the SCRs and the circuit, without a numerical Rg/Xg. Compute |Zg|=Vll²/(Pdc*SCR) with Pdc from Table I. Use lossless grid and sweep R/X=0.05, 0.2. For each SCR hold the nominal published PCC phasor via the equivalent source phasor. This does not recreate an undisclosed fixed-grid-voltage setpoint.",
+    "model": "Use the published averaged PWM gain, source current and Eq.(23) DC power balance, and include the passive series-damped capacitor branch at the PCC. Without a DSP timing file leave delays outside the nominal continuous model. Show the difference between the small-signal phase equation and analytical frequency model."
+  },
+  "figures": [
+    {
+      "name": "original_ladrc_pll_coupled_admittance.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Positive sequence perturbation f (Hz)",
+            "ylabel": "Magnitude of Y11 (dB)",
+            "xscale": "log"
+          },
+          "series": [
+            {
+              "trace": "admittance",
+              "x": 0,
+              "y": 1,
+              "label": "LADRC PLL"
+            },
+            {
+              "trace": "admittance",
+              "x": 0,
+              "y": 2,
+              "label": "PI PLL"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Positive sequence perturbation f (Hz)",
+            "ylabel": "Magnitude of Y12 (dB)",
+            "xscale": "log"
+          },
+          "series": [
+            {
+              "trace": "admittance",
+              "x": 0,
+              "y": 3,
+              "label": "LADRC PLL"
+            },
+            {
+              "trace": "admittance",
+              "x": 0,
+              "y": 4,
+              "label": "PI PLL"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "SCR",
+            "ylabel": "Rightmost real part (1/s)"
+          },
+          "horizontal": [
+            0
+          ],
+          "series": [
+            {
+              "trace": "scr",
+              "x": 0,
+              "y": 1,
+              "label": "LADRC, Rg=0"
+            },
+            {
+              "trace": "scr",
+              "x": 0,
+              "y": 2,
+              "label": "PI, Rg=0"
+            },
+            {
+              "trace": "scr",
+              "x": 0,
+              "y": 3,
+              "label": "LADRC, R/X=0.2"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Real return determinant",
+            "ylabel": "Imaginary return determinant"
+          },
+          "series": [
+            {
+              "trace": "return",
+              "x": 0,
+              "y": 1,
+              "label": "LADRC, SCR 1.2"
+            },
+            {
+              "trace": "return",
+              "x": 2,
+              "y": 3,
+              "label": "PI, SCR 1.2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

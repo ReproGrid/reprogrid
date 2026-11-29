@@ -1,0 +1,363 @@
+{
+  "checks": {
+    "original_four_state_energy_balance_is_preserved": true,
+    "source_zero_dynamic_FBL_slope_changes_sign_over_a_cycle": true,
+    "record_both_original_systems_and_hold_settings": true,
+    "source_Lyapunov_buffer_control_runs_with_bounded_modulation_and_reaches_nominal_voltage": true,
+    "the_actual_buffer_energy_is_sensitive_to_average_input_power": true
+  },
+  "two_original_systems": {
+    "sim_2kW": {
+      "LP_continuous": {
+        "viable_duration_s": 0.12000000000000001,
+        "declared_physical_domain_exit": false,
+        "dc_ripple_pp_V": 9.734813522571926,
+        "max_dc_error_V": 4.98235932999836,
+        "ripple_branch_min_max_V": [
+          221.0551414820907,
+          336.8977752400705
+        ],
+        "buffer_dc_mean_V": 282.0130879299532,
+        "buffer_mean_change_first_to_last_cycle_V": 5.083634969380512,
+        "b_current_approx_rms_difference_A": 0.09342675655400692,
+        "u2_saturation_fraction": 0.0,
+        "energy_reconciliation_max_J": 3.3355362916154263e-10
+      },
+      "LP_sampled": {
+        "viable_duration_s": 0.12000000000000001,
+        "declared_physical_domain_exit": false,
+        "dc_ripple_pp_V": 9.314420467031255,
+        "max_dc_error_V": 5.151186319511908,
+        "ripple_branch_min_max_V": [
+          223.5966260305423,
+          337.91296217073574
+        ],
+        "buffer_dc_mean_V": 283.7012197604856,
+        "buffer_mean_change_first_to_last_cycle_V": 6.0505175389612305,
+        "b_current_approx_rms_difference_A": 0.14426275987286993,
+        "u2_saturation_fraction": 0.0,
+        "energy_reconciliation_max_J": 2.9890170338831012e-09
+      },
+      "FBL": {
+        "viable_duration_s": 0.00048000000000000007,
+        "declared_physical_domain_exit": true
+      }
+    },
+    "lab_300W": {
+      "LP_continuous": {
+        "viable_duration_s": 0.12000000000000001,
+        "declared_physical_domain_exit": false,
+        "dc_ripple_pp_V": 1.4667211060361183,
+        "max_dc_error_V": 0.7408880498152826,
+        "ripple_branch_min_max_V": [
+          243.36303672686537,
+          312.8655385608079
+        ],
+        "buffer_dc_mean_V": 279.19129689263366,
+        "buffer_mean_change_first_to_last_cycle_V": 0.22609124037865058,
+        "b_current_approx_rms_difference_A": 0.00888999274570929,
+        "u2_saturation_fraction": 0.0,
+        "energy_reconciliation_max_J": 8.210494506499799e-10
+      },
+      "LP_sampled": {
+        "viable_duration_s": 0.12000000000000001,
+        "declared_physical_domain_exit": false,
+        "dc_ripple_pp_V": 1.3267988980904306,
+        "max_dc_error_V": 0.7015173273908886,
+        "ripple_branch_min_max_V": [
+          244.47209134100711,
+          313.64393294346144
+        ],
+        "buffer_dc_mean_V": 280.1235276861966,
+        "buffer_mean_change_first_to_last_cycle_V": 0.8263873233742061,
+        "b_current_approx_rms_difference_A": 0.0025162922364054003,
+        "u2_saturation_fraction": 0.0,
+        "energy_reconciliation_max_J": 4.3791636983314675e-11
+      },
+      "FBL": {
+        "viable_duration_s": 0.0005600000000000001,
+        "declared_physical_domain_exit": true
+      }
+    }
+  },
+  "source_zero_dynamics": {
+    "sim_2kW": {
+      "0": {
+        "source_zero_dynamic_operating_buffer_current_A": -7.124107288639007,
+        "buffer_power_W": -2000.0000000000002,
+        "local_FBL_current_eigenvalue_per_s": 131355.3719008265,
+        "LP_nominal_condition_A_local_pole_per_s": -12566.370614359172
+      },
+      "0.005": {
+        "source_zero_dynamic_operating_buffer_current_A": 7.1617558231980984,
+        "buffer_power_W": 2000.0,
+        "local_FBL_current_eigenvalue_per_s": -129977.96143250688,
+        "LP_nominal_condition_A_local_pole_per_s": -12566.370614359172
+      }
+    },
+    "lab_300W": {
+      "0": {
+        "source_zero_dynamic_operating_buffer_current_A": -1.069654126925966,
+        "buffer_power_W": -300.0,
+        "local_FBL_current_eigenvalue_per_s": 140214.493009826,
+        "LP_nominal_condition_A_local_pole_per_s": -12566.370614359172
+      },
+      "0.005": {
+        "source_zero_dynamic_operating_buffer_current_A": 1.0732118761861535,
+        "buffer_power_W": 300.0,
+        "local_FBL_current_eigenvalue_per_s": -139286.3982557711,
+        "LP_nominal_condition_A_local_pole_per_s": -12566.370614359172
+      }
+    }
+  },
+  "sensitivities": {
+    "sim_2kW": {
+      "buffer_initial_energy_cases": {
+        "0.55": {
+          "viable_duration_s": 0.12000000000000001,
+          "declared_physical_domain_exit": false,
+          "dc_ripple_pp_V": 9.302834145157988,
+          "max_dc_error_V": 5.389598127209126,
+          "ripple_branch_min_max_V": [
+            147.8545807932034,
+            293.76156186655584
+          ],
+          "buffer_dc_mean_V": 226.96653081165212,
+          "buffer_mean_change_first_to_last_cycle_V": 12.220287289286944,
+          "b_current_approx_rms_difference_A": 0.5065683799089108,
+          "u2_saturation_fraction": 0.0,
+          "energy_reconciliation_max_J": 3.2010127881676453e-09
+        },
+        "0.65": {
+          "viable_duration_s": 0.12000000000000001,
+          "declared_physical_domain_exit": false,
+          "dc_ripple_pp_V": 9.316102207049312,
+          "max_dc_error_V": 5.219410411339936,
+          "ripple_branch_min_max_V": [
+            199.12993692944136,
+            322.34658285022084
+          ],
+          "buffer_dc_mean_V": 264.43188238001824,
+          "buffer_mean_change_first_to_last_cycle_V": 7.423385922819705,
+          "b_current_approx_rms_difference_A": 0.2034860117367909,
+          "u2_saturation_fraction": 0.0,
+          "energy_reconciliation_max_J": 3.0337989898043816e-09
+        },
+        "0.7": {
+          "viable_duration_s": 0.12000000000000001,
+          "declared_physical_domain_exit": false,
+          "dc_ripple_pp_V": 9.314420467031255,
+          "max_dc_error_V": 5.151186319511908,
+          "ripple_branch_min_max_V": [
+            223.5966260305423,
+            337.91296217073574
+          ],
+          "buffer_dc_mean_V": 283.7012197604856,
+          "buffer_mean_change_first_to_last_cycle_V": 6.0505175389612305,
+          "b_current_approx_rms_difference_A": 0.14426275987286993,
+          "u2_saturation_fraction": 0.0,
+          "energy_reconciliation_max_J": 2.9890170338831012e-09
+        },
+        "0.8": {
+          "viable_duration_s": 0.12000000000000001,
+          "declared_physical_domain_exit": false,
+          "dc_ripple_pp_V": 9.296931108924014,
+          "max_dc_error_V": 5.039782541578859,
+          "ripple_branch_min_max_V": [
+            270.8249050076888,
+            370.7250597305591
+          ],
+          "buffer_dc_mean_V": 322.738844491881,
+          "buffer_mean_change_first_to_last_cycle_V": 4.264063627151131,
+          "b_current_approx_rms_difference_A": 0.08416974838438757,
+          "u2_saturation_fraction": 0.0,
+          "energy_reconciliation_max_J": 2.9439011228760137e-09
+        }
+      }
+    },
+    "lab_300W": {
+      "buffer_initial_energy_cases": {
+        "0.55": {
+          "viable_duration_s": 0.12000000000000001,
+          "declared_physical_domain_exit": false,
+          "dc_ripple_pp_V": 1.3318591535512496,
+          "max_dc_error_V": 0.7243085953292052,
+          "ripple_branch_min_max_V": [
+            172.7988218413204,
+            261.68860738157565
+          ],
+          "buffer_dc_mean_V": 219.50896640236544,
+          "buffer_mean_change_first_to_last_cycle_V": 1.291354155390536,
+          "b_current_approx_rms_difference_A": 0.0021000920654559397,
+          "u2_saturation_fraction": 0.0,
+          "energy_reconciliation_max_J": 5.339284570027303e-11
+        },
+        "0.65": {
+          "viable_duration_s": 0.12000000000000001,
+          "declared_physical_domain_exit": false,
+          "dc_ripple_pp_V": 1.3278351570775726,
+          "max_dc_error_V": 0.7074610476757925,
+          "ripple_branch_min_max_V": [
+            221.33461026996503,
+            295.97109268820134
+          ],
+          "buffer_dc_mean_V": 259.9918727952599,
+          "buffer_mean_change_first_to_last_cycle_V": 0.9398734834238667,
+          "b_current_approx_rms_difference_A": 0.0021114110559401307,
+          "u2_saturation_fraction": 0.0,
+          "energy_reconciliation_max_J": 4.609601589322665e-11
+        },
+        "0.7": {
+          "viable_duration_s": 0.12000000000000001,
+          "declared_physical_domain_exit": false,
+          "dc_ripple_pp_V": 1.3267988980904306,
+          "max_dc_error_V": 0.7015173273908886,
+          "ripple_branch_min_max_V": [
+            244.47209134100711,
+            313.64393294346144
+          ],
+          "buffer_dc_mean_V": 280.1235276861966,
+          "buffer_mean_change_first_to_last_cycle_V": 0.8263873233742061,
+          "b_current_approx_rms_difference_A": 0.0025162922364054003,
+          "u2_saturation_fraction": 0.0,
+          "energy_reconciliation_max_J": 4.3791636983314675e-11
+        },
+        "0.8": {
+          "viable_duration_s": 0.12000000000000001,
+          "declared_physical_domain_exit": false,
+          "dc_ripple_pp_V": 1.3252094115613318,
+          "max_dc_error_V": 0.6926325285326129,
+          "ripple_branch_min_max_V": [
+            289.37212136005576,
+            349.76597084608267
+          ],
+          "buffer_dc_mean_V": 320.2779029580222,
+          "buffer_mean_change_first_to_last_cycle_V": 0.6649376323069873,
+          "b_current_approx_rms_difference_A": 0.0028999703338060023,
+          "u2_saturation_fraction": 0.0,
+          "energy_reconciliation_max_J": 4.055333846508802e-11
+        }
+      }
+    },
+    "300_or_2000_W_main_parameters": {
+      "FBL_divide_by_ib": {
+        "0.002": {
+          "viable_duration_s": 0.00048000000000000007,
+          "declared_physical_domain_exit": true
+        },
+        "0.02": {
+          "viable_duration_s": 0.00048000000000000007,
+          "declared_physical_domain_exit": true
+        },
+        "0.2": {
+          "viable_duration_s": 0.00048000000000000007,
+          "declared_physical_domain_exit": true
+        }
+      },
+      "estimated_Lb": {
+        "0.75": {
+          "viable_duration_s": 0.12000000000000001,
+          "declared_physical_domain_exit": false,
+          "dc_ripple_pp_V": 12.856481997526998,
+          "max_dc_error_V": 7.022175658775723,
+          "ripple_branch_min_max_V": [
+            225.4338639118241,
+            339.31065171646964
+          ],
+          "buffer_dc_mean_V": 285.3005650028315,
+          "buffer_mean_change_first_to_last_cycle_V": 7.672175649119367,
+          "b_current_approx_rms_difference_A": 0.18392262688357275,
+          "u2_saturation_fraction": 0.0,
+          "energy_reconciliation_max_J": 3.0326710032113624e-09
+        },
+        "1": {
+          "viable_duration_s": 0.12000000000000001,
+          "declared_physical_domain_exit": false,
+          "dc_ripple_pp_V": 9.314420467031255,
+          "max_dc_error_V": 5.151186319511908,
+          "ripple_branch_min_max_V": [
+            223.5966260305423,
+            337.91296217073574
+          ],
+          "buffer_dc_mean_V": 283.7012197604856,
+          "buffer_mean_change_first_to_last_cycle_V": 6.0505175389612305,
+          "b_current_approx_rms_difference_A": 0.14426275987286993,
+          "u2_saturation_fraction": 0.0,
+          "energy_reconciliation_max_J": 2.9890170338831012e-09
+        },
+        "1.25": {
+          "viable_duration_s": 0.12000000000000001,
+          "declared_physical_domain_exit": false,
+          "dc_ripple_pp_V": 7.184370888376691,
+          "max_dc_error_V": 4.027486936510854,
+          "ripple_branch_min_max_V": [
+            222.4857631612655,
+            337.06248693279866
+          ],
+          "buffer_dc_mean_V": 282.7313961321126,
+          "buffer_mean_change_first_to_last_cycle_V": 5.067510638688702,
+          "b_current_approx_rms_difference_A": 0.1221593837418381,
+          "u2_saturation_fraction": 0.0,
+          "energy_reconciliation_max_J": 2.962906364700757e-09
+        }
+      }
+    }
+  },
+  "power_reference_mismatch": {
+    "0.98": {
+      "viable_duration_s": 0.12000000000000001,
+      "declared_physical_domain_exit": false,
+      "dc_ripple_pp_V": 9.334535913429306,
+      "max_dc_error_V": 5.693159030578954,
+      "ripple_branch_min_max_V": [
+        87.08908305563527,
+        267.72243755958345
+      ],
+      "buffer_dc_mean_V": 190.42616217373157,
+      "buffer_mean_change_first_to_last_cycle_V": -80.1766826892891,
+      "b_current_approx_rms_difference_A": 2.76147155939502,
+      "u2_saturation_fraction": 0.0,
+      "energy_reconciliation_max_J": 3.0639988324310252e-09
+    },
+    "1.0": {
+      "viable_duration_s": 0.12000000000000001,
+      "declared_physical_domain_exit": false,
+      "dc_ripple_pp_V": 9.314420467031255,
+      "max_dc_error_V": 5.151186319511908,
+      "ripple_branch_min_max_V": [
+        223.5966260305423,
+        337.91296217073574
+      ],
+      "buffer_dc_mean_V": 283.7012197604856,
+      "buffer_mean_change_first_to_last_cycle_V": 6.0505175389612305,
+      "b_current_approx_rms_difference_A": 0.14426275987286993,
+      "u2_saturation_fraction": 0.0,
+      "energy_reconciliation_max_J": 2.9890170338831012e-09
+    },
+    "1.02": {
+      "viable_duration_s": 0.12000000000000001,
+      "declared_physical_domain_exit": false,
+      "dc_ripple_pp_V": 9.429878967460638,
+      "max_dc_error_V": 5.014195758954429,
+      "ripple_branch_min_max_V": [
+        299.4687331259631,
+        400.8798727286797
+      ],
+      "buffer_dc_mean_V": 352.31713926951414,
+      "buffer_mean_change_first_to_last_cycle_V": 67.8496284832205,
+      "b_current_approx_rms_difference_A": 1.1880917476430033,
+      "u2_saturation_fraction": 0.04,
+      "energy_reconciliation_max_J": 3.0581635002135954e-09
+    }
+  },
+  "source": {
+    "source_operation_dc_V": 400,
+    "source_sim_power_W": 2000,
+    "source_operating_dc_ripple_peak_to_peak_V_approx": 9,
+    "source_loop_bw_Hz": [
+      2500,
+      400,
+      2000
+    ]
+  }
+}

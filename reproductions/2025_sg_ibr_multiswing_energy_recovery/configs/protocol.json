@@ -1,0 +1,271 @@
+{
+  "doi": "10.1109/TPWRS.2024.3460421",
+  "pub": {
+    "base_MVA": 1000,
+    "SG_MVA": 600,
+    "f_Hz": 50,
+    "D": 10,
+    "TJ_s": 8,
+    "Xs_transient_pu": [
+      0.15,
+      0.25
+    ],
+    "Ys_imag_pu": -2.18,
+    "Yw_imag_pu": -10,
+    "Yg_imag_pu": -1.08,
+    "GSC_PLL": [
+      50,
+      900
+    ],
+    "GSC_current": [
+      1,
+      10
+    ],
+    "GSC_outer": [
+      0.5,
+      10
+    ],
+    "fault_s": 0.5,
+    "clear_s": 0.7,
+    "cases": [
+      [
+        "1",
+        650,
+        50,
+        0,
+        [
+          0.5,
+          0.7
+        ],
+        [
+          "instant"
+        ]
+      ],
+      [
+        "2",
+        650,
+        50,
+        0,
+        [
+          0,
+          0.1
+        ],
+        [
+          "instant"
+        ]
+      ],
+      [
+        "3",
+        450,
+        250,
+        5,
+        [
+          0.7,
+          1.2
+        ],
+        [
+          "instant"
+        ]
+      ],
+      [
+        "4",
+        450,
+        250,
+        25,
+        [
+          0,
+          0.5
+        ],
+        [
+          "instant"
+        ]
+      ],
+      [
+        "5",
+        650,
+        50,
+        0,
+        [
+          0.7
+        ],
+        [
+          "instant",
+          5
+        ]
+      ],
+      [
+        "6",
+        650,
+        50,
+        0,
+        [
+          0.5
+        ],
+        [
+          "instant",
+          1
+        ]
+      ],
+      [
+        "7",
+        650,
+        50,
+        0,
+        [
+          0.2
+        ],
+        [
+          "instant",
+          0.4
+        ]
+      ]
+    ]
+  },
+  "study": {
+    "assumed_E_pu": [
+      1,
+      1.07,
+      1.15
+    ],
+    "assumed_voltage_base_kV": [
+      220,
+      345,
+      500
+    ],
+    "assumed_fault_distance": [
+      0.2,
+      0.5,
+      0.8
+    ],
+    "assumed_lvrt_K": [
+      1,
+      2,
+      4
+    ],
+    "assumed_sg_base_factor": [
+      0.6,
+      1
+    ],
+    "nominal_E_pu": 1.07,
+    "nominal_V_base_kV": 345,
+    "nominal_fault_distance": 0.5,
+    "nominal_LVRT_Q_slope": 2,
+    "end_s": 6,
+    "dt_s": 0.001
+  },
+  "assumptions": {
+    "network": "Original Table I gives Ys,Yw,Yg and two parallel lines. The fault divides one original physical line into two segments, with one phase-symmetric resistive shunt. Unknown fault location and voltage base are declared and varied. Use the original cleared network restoration per text to represent the letter's energy analysis, and remove the faulted line in a separate sensitivity.",
+    "equilibrium": "Use source Pm and IBR pre-event P on common 1000 MVA bases. SG E and pre-fault infinite-bus voltage are declared, E is varied. Solve positive-voltage algebraic PLL branch at IBR terminal including Yw, without the fast controls as in Eq. (1). Freeze source unity PF before/outside fault. Interpret sigma as retained fraction of pre-fault id, then exercise absolute system-pu reserve alternative.",
+    "LVRT": "Voltage droop K for reactive current is not specified, so disclose [1,2,4]. Effective maximum dq current is 1.2 system pu, a declared capacity consistent with exercising the 1.2 entry; preserve 1.0 and 1.5 in sensitivity. Recovery withdraws reactive current immediately and uses published ramp rates.",
+    "common_base": "Keep TJ=8 and D=10 in nominal, per literal equations. Another variant converts a 600 MVA machine base onto 1000 MVA. Compute actual energy change from the original KCL and decompose the path integral using Eq. (7)–(13)."
+  },
+  "figures": [
+    {
+      "name": "sg_ibr_fault_energy_and_recovery.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Rotor angle (deg)"
+          },
+          "series": [
+            {
+              "trace": "7_0.2_instant",
+              "x": 0,
+              "y": 1,
+              "label": "Case 7 instant"
+            },
+            {
+              "trace": "7_0.2_0.4",
+              "x": 0,
+              "y": 1,
+              "label": "Case 7 0.4 pu/s"
+            },
+            {
+              "trace": "6_0.5_1",
+              "x": 0,
+              "y": 1,
+              "label": "Case 6 1 pu/s"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Rotor angle (deg)",
+            "ylabel": "Speed deviation (pu)"
+          },
+          "series": [
+            {
+              "trace": "1_0.5_instant",
+              "x": 1,
+              "y": 2,
+              "label": "Case 1 σ=0.5"
+            },
+            {
+              "trace": "1_0.7_instant",
+              "x": 1,
+              "y": 2,
+              "label": "Case 1 σ=0.7"
+            },
+            {
+              "trace": "2_0_instant",
+              "x": 1,
+              "y": 2,
+              "label": "Case 2 σ=0"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Cumulative IBR transient-energy contribution (pu rad)"
+          },
+          "series": [
+            {
+              "trace": "5_0.7_5",
+              "x": 0,
+              "y": 5,
+              "label": "Case 5 5 pu/s"
+            },
+            {
+              "trace": "6_0.5_1",
+              "x": 0,
+              "y": 5,
+              "label": "Case 6 1 pu/s"
+            },
+            {
+              "trace": "7_0.2_0.4",
+              "x": 0,
+              "y": 5,
+              "label": "Case 7 0.4 pu/s"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Case 7 current (pu) or voltage (pu)"
+          },
+          "series": [
+            {
+              "trace": "7_0.2_0.4",
+              "x": 0,
+              "y": 3,
+              "label": "d current"
+            },
+            {
+              "trace": "7_0.2_0.4",
+              "x": 0,
+              "y": 4,
+              "label": "IBR terminal voltage"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

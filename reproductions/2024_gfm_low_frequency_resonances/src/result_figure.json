@@ -1,0 +1,38 @@
+{
+  "title": "Low-frequency power-loop transients",
+  "doi": "10.1109/tpel.2024.3424296",
+  "panels": [
+    {
+      "axes": {
+        "xlabel": "Time (s)",
+        "ylabel": "Active power increment (pu)",
+        "ylim": [
+          -0.04,
+          0.12
+        ]
+      },
+      "series": [
+        {
+          "trace": "direct",
+          "label": "Direct droop",
+          "x_trace": "t_s"
+        },
+        {
+          "trace": "lpf",
+          "label": "Droop + LPF",
+          "x_trace": "t_s"
+        },
+        {
+          "trace": "vr_0.03_7.5",
+          "label": "VR, kp = 0.03",
+          "x_trace": "t_s"
+        },
+        {
+          "trace": "vr_0.2_7.5",
+          "label": "VR, kp = 0.2",
+          "x_trace": "t_s"
+        }
+      ]
+    }
+  ]
+}

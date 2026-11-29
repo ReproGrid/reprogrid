@@ -1,0 +1,80 @@
+{
+  "title": "Phase balancing and source power",
+  "doi": "10.1109/tpel.2023.3327234",
+  "panels": [
+    {
+      "axes": {
+        "xlabel": "Time (s)",
+        "ylabel": "Phase difference (deg)",
+        "ylim": [
+          -190,
+          190
+        ]
+      },
+      "vertical": [
+        0.6
+      ],
+      "series": [
+        {
+          "trace": "nominal",
+          "x": 0,
+          "y": 1,
+          "label": "B−A"
+        },
+        {
+          "trace": "nominal",
+          "x": 0,
+          "y": 2,
+          "label": "C−A"
+        },
+        {
+          "trace": "mismatch",
+          "x": 0,
+          "y": 1,
+          "label": "B−A with gain/impedance spread"
+        },
+        {
+          "trace": "mismatch",
+          "x": 0,
+          "y": 2,
+          "label": "C−A with gain/impedance spread"
+        }
+      ]
+    },
+    {
+      "axes": {
+        "xlabel": "Time (s)",
+        "ylabel": "Source P (W)"
+      },
+      "vertical": [
+        0.6
+      ],
+      "series": [
+        {
+          "trace": "nominal",
+          "x": 0,
+          "y": 3,
+          "label": "A1"
+        },
+        {
+          "trace": "nominal",
+          "x": 0,
+          "y": 4,
+          "label": "A2"
+        },
+        {
+          "trace": "mismatch",
+          "x": 0,
+          "y": 3,
+          "label": "A1, nonidentical"
+        },
+        {
+          "trace": "mismatch",
+          "x": 0,
+          "y": 4,
+          "label": "A2, nonidentical"
+        }
+      ]
+    }
+  ]
+}

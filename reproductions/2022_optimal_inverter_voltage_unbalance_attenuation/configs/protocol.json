@@ -1,0 +1,175 @@
+{
+  "doi": "10.1109/TSTE.2022.3163074",
+  "pub": {
+    "rated_W": 250000,
+    "grid_rms_ll_primary_V": 250,
+    "grid_rms_ll_secondary_V": 25000,
+    "dc_V": 480,
+    "f_Hz": 60,
+    "scr_pre": 20,
+    "scr_post": 10,
+    "r_over_x": 2,
+    "max_current_pu": 1.5,
+    "measure_cycles": 3,
+    "promotion_cycles": 20,
+    "sag_time_s": 2,
+    "positive_post_pu": 0.5,
+    "negative_angle_deg": 50,
+    "cases": [
+      [
+        "A1",
+        0.1,
+        0
+      ],
+      [
+        "A2",
+        0.1,
+        0.3
+      ],
+      [
+        "B",
+        0.3,
+        0.3
+      ],
+      [
+        "C",
+        0.3,
+        0.1
+      ],
+      [
+        "D",
+        0.3,
+        0.19
+      ]
+    ]
+  },
+  "study": {
+    "loss_equivalent_storage_capacity_pu": [
+      0,
+      0.005,
+      0.01,
+      0.02,
+      0.03,
+      0.05
+    ],
+    "post_scr": [
+      8,
+      10,
+      12
+    ],
+    "r_over_x": [
+      0.5,
+      1,
+      2,
+      4
+    ],
+    "current_response_ms": [
+      0,
+      1,
+      4,
+      10
+    ]
+  },
+  "assumptions": {
+    "basis": "Use the original normalized three-phase power/voltage/current bases. The factor 3/2 in Eq. (1c) applies to physical peak dq quantities and is included in the per-unit power base, so per-unit P = V Id, in agreement with the independent Case B source anchor.",
+    "average_model": "The original line is a negative-sequence Thevenin grid and the positive-sequence current is zero after voltage-sag triggering. Case waveforms are reconstructed directly from positive- and negative-sequence phasors. The original PWM, DC-link capacitance, notch, and inner-current dynamics are unpublished. A labeled incremental first-order current command response is exercised at 0, 1, 4 and 10 ms.",
+    "loss": "Use lossless power constraint for all nominal cases. On Case D increase the available AC absorption by declared p_loss, i.e., DC storage limit minus p_loss. No particular p_loss is assigned to the original hardware."
+  },
+  "figures": [
+    {
+      "name": "optimal_negative_sequence_control.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Available negative-sequence active power absorption (pu)",
+            "ylabel": "Optimal negative-sequence voltage (pu)"
+          },
+          "series": [
+            {
+              "trace": "capacity_curve",
+              "x": 0,
+              "y": 1,
+              "label": "OVUA, Vg− = 0.30 pu"
+            },
+            {
+              "trace": "capacity_curve",
+              "x": 0,
+              "y": 2,
+              "label": "Unconstrained O2 voltage"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time since triggering (ms)",
+            "ylabel": "Negative-sequence voltage (pu)"
+          },
+          "series": [
+            {
+              "trace": "transient_A1",
+              "x": 0,
+              "y": 1,
+              "label": "A1, zero storage"
+            },
+            {
+              "trace": "transient_B",
+              "x": 0,
+              "y": 1,
+              "label": "B, 0.30 pu storage"
+            },
+            {
+              "trace": "transient_C",
+              "x": 0,
+              "y": 1,
+              "label": "C, 0.10 pu storage"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (ms)",
+            "ylabel": "Phase PCC voltages, B (pu)"
+          },
+          "series": [
+            {
+              "trace": "wave_B",
+              "x": 0,
+              "y": 1,
+              "label": "PCC a"
+            },
+            {
+              "trace": "wave_B",
+              "x": 0,
+              "y": 2,
+              "label": "PCC b"
+            },
+            {
+              "trace": "wave_B",
+              "x": 0,
+              "y": 3,
+              "label": "PCC c"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Effective AC absorption due to losses (pu)",
+            "ylabel": "Case D negative-sequence voltage (pu)"
+          },
+          "series": [
+            {
+              "trace": "loss_scan",
+              "x": 0,
+              "y": 1,
+              "label": "After declared 20-cycle review"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

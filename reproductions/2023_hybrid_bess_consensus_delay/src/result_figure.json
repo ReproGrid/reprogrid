@@ -1,0 +1,61 @@
+{
+  "title": "Storage consensus under communication delay",
+  "doi": "10.1109/tpwrs.2023.3266730",
+  "panels": [
+    {
+      "axes": {
+        "xlabel": "Time (s)",
+        "ylabel": "Difference from global average P (pu)"
+      },
+      "vertical": [
+        30,
+        50,
+        60,
+        80
+      ],
+      "series": [
+        {
+          "trace": "failure",
+          "x": 0,
+          "y": 1,
+          "label": "Link failures as in original"
+        },
+        {
+          "trace": "healthy",
+          "x": 0,
+          "y": 1,
+          "label": "Healthy graph"
+        }
+      ]
+    },
+    {
+      "axes": {
+        "xlabel": "Uniform delay (s)",
+        "ylabel": "Rightmost DDE root (1/s)"
+      },
+      "horizontal": [
+        0
+      ],
+      "series": [
+        {
+          "trace": "delay_scan",
+          "x": 0,
+          "y": 1,
+          "label": "g=.5"
+        },
+        {
+          "trace": "delay_scan",
+          "x": 0,
+          "y": 2,
+          "label": "g=1"
+        },
+        {
+          "trace": "delay_scan",
+          "x": 0,
+          "y": 3,
+          "label": "g=2"
+        }
+      ]
+    }
+  ]
+}

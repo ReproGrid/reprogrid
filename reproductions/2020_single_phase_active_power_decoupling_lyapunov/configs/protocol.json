@@ -1,0 +1,181 @@
+{
+  "doi": "10.1109/TPEL.2019.2921416",
+  "pub": {
+    "grid_rms_V": 220,
+    "f_Hz": 50,
+    "Vdc_ref_V": 400,
+    "fs_Hz": 25000,
+    "f_bw_Hz": [
+      2500,
+      400,
+      2000
+    ],
+    "systems": [
+      {
+        "name": "sim_2kW",
+        "power_W": 2000,
+        "Lac_H": 0.001,
+        "Cdc_F": 2e-05,
+        "Lb_H": 0.0003,
+        "Cb_F": 0.0002
+      },
+      {
+        "name": "lab_300W",
+        "power_W": 300,
+        "Lac_H": 0.007,
+        "Cdc_F": 2e-05,
+        "Lb_H": 0.00187,
+        "Cb_F": 5e-05
+      }
+    ]
+  },
+  "study": {
+    "nominal_buffer_center_fraction": 0.7,
+    "initial_buffer_fraction": [
+      0.55,
+      0.65,
+      0.7,
+      0.8
+    ],
+    "controller_Lb_tolerance": [
+      0.75,
+      1,
+      1.25
+    ],
+    "assumed_reference_input_power_factor": [
+      0.98,
+      1,
+      1.02
+    ],
+    "FBL_singularity_regularization_A": [
+      0.002,
+      0.02,
+      0.2
+    ],
+    "nominal_regularization_A": 0.02,
+    "nominal_initial_ib_error_A": 1,
+    "duration_s": 0.12,
+    "rk_substeps": 6
+  },
+  "assumptions": {
+    "parameter_source": "Both original component tables and prescribed bandwidths are used. The DC load is original constant current. Clarke scaling does not appear because this is a single-phase physical model.",
+    "buffer": "The buffer initial energy is not numerically specified. Use declared mean-energy voltage fraction 0.70 of Vdc, with 0.55 to 0.80 sensitivity. Compare Eq. (9)–(10) with the exact four-state averaged energy, including the ripple inductor. The outer mean-energy PI/notch in Fig. 7 is not specified, so nominal vdc and AC current references are prescribed and power balance errors separately quantified.",
+    "modulation": "Both control laws use original duty limits −1≤u1≤1 and 0≤u2≤1, initial conditions drawn from the energy estimate, and ideal averaged plant. Original FBL formula is singular at ib=0; track its analytic local slopes and independently run a labeled regularized limited implementation. Use original 25 kHz for zero-order hold where specified. No hardware switching or THD claim.",
+    "conditions": "LP outer dynamics relies on Condition A and assumes Lb ẋ i_b^R negligible. Check source first-order comparison and sensitivity to controller Lb and average input-power mismatch without tuning the PI."
+  },
+  "figures": [
+    {
+      "name": "single_phase_power_buffer_original_apd.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Time (ms)",
+            "ylabel": "DC bus voltage (V)"
+          },
+          "series": [
+            {
+              "trace": "sim_2kW_LP_continuous",
+              "x": 0,
+              "y": 2,
+              "label": "LP continuous"
+            },
+            {
+              "trace": "sim_2kW_LP_sampled",
+              "x": 0,
+              "y": 2,
+              "label": "LP with 25 kHz hold"
+            },
+            {
+              "trace": "sim_2kW_FBL",
+              "x": 0,
+              "y": 2,
+              "label": "Limited FBL with ε=0.02 A"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (ms)",
+            "ylabel": "Buffer voltage (V)"
+          },
+          "series": [
+            {
+              "trace": "sim_2kW_LP_continuous",
+              "x": 0,
+              "y": 4,
+              "label": "2 kW LP averaged"
+            },
+            {
+              "trace": "sim_2kW_LP_continuous",
+              "x": 0,
+              "y": 9,
+              "label": "Original energy estimate Eq. 9"
+            },
+            {
+              "trace": "lab_300W_LP_continuous",
+              "x": 0,
+              "y": 4,
+              "label": "300 W LP averaged"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (ms)",
+            "ylabel": "Buffer current (A)"
+          },
+          "series": [
+            {
+              "trace": "sim_2kW_LP_continuous",
+              "x": 0,
+              "y": 3,
+              "label": "LP continuous"
+            },
+            {
+              "trace": "sim_2kW_LP_sampled",
+              "x": 0,
+              "y": 3,
+              "label": "LP 25 kHz"
+            },
+            {
+              "trace": "sim_2kW_LP_continuous",
+              "x": 0,
+              "y": 8,
+              "label": "Eq. 10 estimate"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (ms)",
+            "ylabel": "Buffer voltage (V)"
+          },
+          "series": [
+            {
+              "trace": "mismatch_0.98",
+              "x": 0,
+              "y": 4,
+              "label": "98% average input"
+            },
+            {
+              "trace": "mismatch_1.0",
+              "x": 0,
+              "y": 4,
+              "label": "100% average input"
+            },
+            {
+              "trace": "mismatch_1.02",
+              "x": 0,
+              "y": 4,
+              "label": "102% average input"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,436 @@
+{
+  "checks": {
+    "original_OpenDSS_Carson_sequence_projection": true,
+    "radial_branch_sweep_independent_nodal_solver": true,
+    "complex_power_balance_all_controls": true,
+    "original_topology_and_local_cross_response_test": true,
+    "voltage_droop_limits_fixed_and_reference_search_bounds": true,
+    "literal_equation_vs_causal_block_diagram_disagreement": true
+  },
+  "source": {
+    "original_load_P_kW": [
+      1400,
+      5400
+    ],
+    "original_load_Q_kvar": [
+      678,
+      2615
+    ],
+    "original_reverse_Q4_kvar": -1775,
+    "original_inverter_kVA": [
+      2400,
+      3600
+    ],
+    "inner_s": 30,
+    "outer_steps": 10
+  },
+  "line_Z1_ohm_mile": [
+    0.306069981460661,
+    0.6270002468213481
+  ],
+  "phase_matrix_source": "Original OpenDSS four-wire geometry plus neutral Kron reduction",
+  "equivalent_radial_branch_z_pu": [
+    [
+      0.00447337342889189,
+      0.009163937706840342
+    ],
+    [
+      0.01,
+      0.06
+    ],
+    [
+      0.05024483362529866,
+      0.10292915017087022
+    ]
+  ],
+  "traditional": {
+    "minimum_voltage_pu": [
+      0.9234097157131854,
+      0.8030386774404027
+    ],
+    "max_voltage_pu": [
+      1.0238874600335464,
+      1.0586025417948108
+    ],
+    "voltage_violation_samples": 442,
+    "mean_technical_loss_kW": 166.95760814750338,
+    "max_sample_reactive_change_Mvar": [
+      1.4325579440730172,
+      3.7956149960127212
+    ]
+  },
+  "adaptive": {
+    "minimum_voltage_pu": [
+      0.9251476296876611,
+      0.789410204773675
+    ],
+    "max_voltage_pu": [
+      1.0446148079225253,
+      1.0912378481834646
+    ],
+    "voltage_violation_samples": 52,
+    "mean_technical_loss_kW": 146.26133617460349,
+    "max_sample_reactive_change_Mvar": [
+      0.8125487496903534,
+      1.3725486287862008
+    ]
+  },
+  "zip_50I_50Z": {
+    "minimum_voltage_pu": [
+      0.9435128732779015,
+      0.8382234055936307
+    ],
+    "max_voltage_pu": [
+      1.0445959030421683,
+      1.0900443813542418
+    ],
+    "voltage_violation_samples": 48,
+    "mean_technical_loss_kW": 132.408451642022,
+    "max_sample_reactive_change_Mvar": [
+      0.34996040783111604,
+      1.3877336901572974
+    ]
+  },
+  "max_nodal_crosscheck_pu": 1.7033342824047918e-12,
+  "max_complex_power_residual_pu": 2.4669318592959298e-12,
+  "minimum_convex_denomEq16_pu": [
+    0.7102179027769331,
+    0.6572064299901474
+  ],
+  "global_loss_minimum_snapshot_hessian_eigenvalue": 0.019562202164301646,
+  "reference_points": {
+    "0": {
+      "PV_MW": [
+        0.0,
+        0.0
+      ],
+      "ES_Q_Mvar": [
+        0.0,
+        0.0
+      ],
+      "centralized_feasible": true,
+      "centralized_Q_Mvar": [
+        2.4,
+        3.2340145826182276
+      ],
+      "centralized_loss_kW": 397.54994099259756,
+      "actual_loss_kW": 658.8014684763033
+    },
+    "190": {
+      "PV_MW": [
+        1.7999999999999998,
+        2.55
+      ],
+      "ES_Q_Mvar": [
+        1.5874507866387542,
+        2.5411611519146122
+      ],
+      "centralized_feasible": true,
+      "centralized_Q_Mvar": [
+        0.7817087832207807,
+        2.296886861025988
+      ],
+      "centralized_loss_kW": 41.49443545807243,
+      "actual_loss_kW": 44.62252841093787
+    },
+    "196": {
+      "PV_MW": [
+        0.4,
+        0.6000000000000001
+      ],
+      "ES_Q_Mvar": [
+        1.6192375172975402,
+        2.7559154616656354
+      ],
+      "centralized_feasible": true,
+      "centralized_Q_Mvar": [
+        1.6155429040051401,
+        2.51683295456118
+      ],
+      "centralized_loss_kW": 204.84397645928738,
+      "actual_loss_kW": 205.51785362993812
+    },
+    "317": {
+      "PV_MW": [
+        1.7999999999999998,
+        2.55
+      ],
+      "ES_Q_Mvar": [
+        1.5874507866387542,
+        2.5411611519146122
+      ],
+      "centralized_feasible": true,
+      "centralized_Q_Mvar": [
+        0.7817087832207807,
+        2.296886861025988
+      ],
+      "centralized_loss_kW": 41.49443545807243,
+      "actual_loss_kW": 44.62252841093787
+    },
+    "390": {
+      "PV_MW": [
+        2.0,
+        3.0
+      ],
+      "ES_Q_Mvar": [
+        0.9417229603087445,
+        -0.8222592737449073
+      ],
+      "centralized_feasible": true,
+      "centralized_Q_Mvar": [
+        0.39112147690076615,
+        -0.9762448486609251
+      ],
+      "centralized_loss_kW": 3.8139911015847328,
+      "actual_loss_kW": 5.1760679638928355
+    },
+    "510": {
+      "PV_MW": [
+        0.4,
+        0.0
+      ],
+      "ES_Q_Mvar": [
+        2.3664319105004257,
+        3.5999998307693266
+      ],
+      "centralized_feasible": true,
+      "centralized_Q_Mvar": [
+        2.3664319132398464,
+        3.2253184459459825
+      ],
+      "centralized_loss_kW": 383.18131132479306,
+      "actual_loss_kW": 384.8704712939429
+    },
+    "575": {
+      "PV_MW": [
+        1.3,
+        1.9500000000000002
+      ],
+      "ES_Q_Mvar": [
+        2.0174241001832005,
+        3.026136150274802
+      ],
+      "centralized_feasible": true,
+      "centralized_Q_Mvar": [
+        0.7422938730299133,
+        2.040028473589571
+      ],
+      "centralized_loss_kW": 47.229000176364764,
+      "actual_loss_kW": 66.8495609048342
+    }
+  },
+  "local_I_squared_jacobian_per_puQ": {
+    "0": [
+      [
+        -2.180519624128685,
+        -2.8786411830017395
+      ],
+      [
+        -0.3719283145020568,
+        -2.3184966366218696
+      ]
+    ],
+    "190": [
+      [
+        0.39670193999613573,
+        0.3953357998756623
+      ],
+      [
+        -0.016312683823183072,
+        0.06592559277235344
+      ]
+    ],
+    "196": [
+      [
+        0.32531614885811244,
+        0.32957657941645735
+      ],
+      [
+        -0.069549681491754,
+        0.01605208602983854
+      ]
+    ],
+    "317": [
+      [
+        0.39670193999613573,
+        0.3953357998756623
+      ],
+      [
+        -0.016312683823183072,
+        0.06592559277235344
+      ]
+    ],
+    "390": [
+      [
+        0.22783052922338562,
+        0.22563928637579775
+      ],
+      [
+        -8.8719871108988e-05,
+        0.04970035937184951
+      ]
+    ],
+    "510": [
+      [
+        0.5122827486325754,
+        0.5217618570751981
+      ],
+      [
+        -0.13169579761163064,
+        0.027041444666808797
+      ]
+    ],
+    "575": [
+      [
+        0.7582585651422223,
+        0.7435377279652043
+      ],
+      [
+        -0.019005274030925445,
+        0.29255831334312754
+      ]
+    ]
+  },
+  "reactive_dither_demodulated_gradients": {
+    "0": [
+      -5.059832600387006,
+      -2.6908013075071118
+    ],
+    "90": [
+      -2.180642199699503,
+      -0.3719765235870813
+    ],
+    "180": [
+      0.6981744242319752,
+      1.9466683437015735
+    ]
+  },
+  "traditional_low_voltage_local_spectral_radius_by_mu": {
+    "0.12": 0.88,
+    "0.3": 0.7,
+    "0.7": 0.30000000000000004,
+    "1.0": 0.2578414878717794
+  },
+  "inertia_sensitivity": {
+    "0.12": {
+      "minimum_voltage_pu": [
+        0.924779173267754,
+        0.7807852220039785
+      ],
+      "max_voltage_pu": [
+        1.0446148079225253,
+        1.0912378481834646
+      ],
+      "voltage_violation_samples": 66,
+      "mean_technical_loss_kW": 148.1103467152185,
+      "max_sample_reactive_change_Mvar": [
+        0.8123726211127233,
+        1.0588128531077219
+      ]
+    },
+    "0.3": {
+      "minimum_voltage_pu": [
+        0.9251476296876611,
+        0.789410204773675
+      ],
+      "max_voltage_pu": [
+        1.0446148079225253,
+        1.0912378481834646
+      ],
+      "voltage_violation_samples": 52,
+      "mean_technical_loss_kW": 146.26133617460349,
+      "max_sample_reactive_change_Mvar": [
+        0.8125487496903534,
+        1.3725486287862008
+      ]
+    },
+    "0.7": {
+      "minimum_voltage_pu": [
+        0.9251476296876611,
+        0.7926045335483919
+      ],
+      "max_voltage_pu": [
+        1.0446148079225253,
+        1.0912378481834646
+      ],
+      "voltage_violation_samples": 49,
+      "mean_technical_loss_kW": 145.7130687917356,
+      "max_sample_reactive_change_Mvar": [
+        0.9904725647702671,
+        3.155537597233749
+      ]
+    },
+    "1.0": {
+      "minimum_voltage_pu": [
+        0.9251476296876611,
+        0.7942611475558901
+      ],
+      "max_voltage_pu": [
+        1.0446148079225253,
+        1.0912378481834646
+      ],
+      "voltage_violation_samples": 43,
+      "mean_technical_loss_kW": 146.96723805510754,
+      "max_sample_reactive_change_Mvar": [
+        1.4149608068146675,
+        4.465967314668228
+      ]
+    }
+  },
+  "SSE_gain_sensitivity": {
+    "0.2": {
+      "minimum_voltage_pu": [
+        0.9251476296876611,
+        0.796848205599474
+      ],
+      "max_voltage_pu": [
+        1.0446148079225253,
+        1.0912378481834646
+      ],
+      "voltage_violation_samples": 88,
+      "mean_technical_loss_kW": 147.5430636705116,
+      "max_sample_reactive_change_Mvar": [
+        0.5096775047078483,
+        1.2757066106456731
+      ]
+    },
+    "0.4": {
+      "minimum_voltage_pu": [
+        0.9251476296876611,
+        0.789410204773675
+      ],
+      "max_voltage_pu": [
+        1.0446148079225253,
+        1.0912378481834646
+      ],
+      "voltage_violation_samples": 52,
+      "mean_technical_loss_kW": 146.26133617460349,
+      "max_sample_reactive_change_Mvar": [
+        0.8125487496903534,
+        1.3725486287862008
+      ]
+    },
+    "0.8": {
+      "minimum_voltage_pu": [
+        0.9251476296876611,
+        0.7888633343491893
+      ],
+      "max_voltage_pu": [
+        1.0446148079225253,
+        1.0912378481834646
+      ],
+      "voltage_violation_samples": 36,
+      "mean_technical_loss_kW": 145.5346866001134,
+      "max_sample_reactive_change_Mvar": [
+        0.8125492133609322,
+        1.3759756042991964
+      ]
+    }
+  },
+  "washout": {
+    "stable_fig2_ZOH_pole": 0.8869204367171575,
+    "literal_eq1_ZOH_pole": 1.1274968515793757,
+    "decay_fig2_after_one_period": 0.05613476283413366,
+    "growth_eq1_after_one_period": 17.814273179612215
+  }
+}

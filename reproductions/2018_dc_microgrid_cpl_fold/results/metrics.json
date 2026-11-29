@@ -1,0 +1,105 @@
+{
+  "checks": {
+    "nodal_laplacian_row_sums": true,
+    "published_rounded_schur_complement": true,
+    "four_original_existence_classes": true,
+    "fold_is_positive_convex_infeasibility_certificate": true,
+    "two_full_network_equilibria_vs_reduced": true,
+    "reference_voltages_vs_printed_points": true,
+    "two_independent_characteristic_methods": true,
+    "b_bounds_and_actual_root_boundary": true,
+    "original_post_step_classes": true,
+    "refinement_repeats_loss_time": true
+  },
+  "folds": {
+    "low": {
+      "minimum_reference_v": 89.62295076404403,
+      "fold_weakest_voltage_v": 42.58465959854582,
+      "constraint_residual": 3.431921413721284e-12,
+      "smallest_eigenvalue_at_fold": -7.904400123281474e-14,
+      "null_vector_min": 0.3032971580449913,
+      "null_vector_voltage_coefficient": 0.9281953832013936
+    },
+    "high": {
+      "minimum_reference_v": 135.41866222494966,
+      "fold_weakest_voltage_v": 62.72188416401861,
+      "constraint_residual": 2.6645352591003757e-13,
+      "smallest_eigenvalue_at_fold": -4.079293858369729e-15,
+      "null_vector_min": 0.31102916378964907,
+      "null_vector_voltage_coefficient": 0.9294961211418533
+    }
+  },
+  "cases": {
+    "89.64": {
+      "high_branch": true,
+      "load_voltages_v": [
+        43.574698354203036,
+        43.49114500680127,
+        47.23853233500464,
+        56.59121321884796,
+        44.32568427120833,
+        52.05210328752356
+      ]
+    },
+    "89.6": {
+      "high_branch": false
+    },
+    "135.51": {
+      "high_branch": true,
+      "load_voltages_v": [
+        70.15486090245903,
+        65.98565091991716,
+        71.77093712883008,
+        84.23260335729712,
+        65.42844669955403,
+        75.49834009633041
+      ]
+    },
+    "135.4": {
+      "high_branch": false
+    }
+  },
+  "transients": {
+    "6": {
+      "first_lost_load_flow_s": null,
+      "refined_loss_time_s": null,
+      "terminal_min_load_v": 43.49121647186225
+    },
+    "7": {
+      "first_lost_load_flow_s": 0.055,
+      "refined_loss_time_s": 0.055025000000000004,
+      "terminal_min_load_v": 29.3866026492051
+    }
+  },
+  "exact_vs_published_max_v": 0.005139097540961757,
+  "stability": {
+    "5": {
+      "certificate_b0": 0.062332945025452384,
+      "numerical_hopf_b": 0.0670745569462146,
+      "j_vs_quadratic_max_per_s": 1.0651734752565509e-11,
+      "j_vs_literal_equation_42_max_per_s": 200.43807818559196,
+      "largest_real_per_s": -161.4433679242917
+    },
+    "6": {
+      "certificate_b0": 0.0021488025056870634,
+      "numerical_hopf_b": 0.002288338578980253,
+      "j_vs_quadratic_max_per_s": 6.460173901894164e-12,
+      "j_vs_literal_equation_42_max_per_s": 373.61626431531784,
+      "largest_real_per_s": -65.26248620696418
+    }
+  },
+  "line_resistance_fold_sensitivity": {
+    "0.9": {
+      "low": 87.60514602646892,
+      "high": 132.48464360427178
+    },
+    "1": {
+      "low": 89.62295076404408,
+      "high": 135.41866222494966
+    },
+    "1.1": {
+      "low": 91.60061627203373,
+      "high": 138.29484029488998
+    }
+  }
+}

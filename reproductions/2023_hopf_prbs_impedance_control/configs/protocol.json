@@ -1,0 +1,189 @@
+{
+  "doi": "10.1109/TSG.2023.3260721",
+  "pub": {
+    "Vll": 400,
+    "f": 50,
+    "S": 15000,
+    "Lf1": 0.0016,
+    "Lf2": 0.0012,
+    "Cf": 1.5e-05,
+    "Rd": 2.1,
+    "fsw": 15000,
+    "xi": 8.26,
+    "C": 0.2779,
+    "L": 3.645e-05,
+    "Kv": 230.94,
+    "Ki": 0.0462,
+    "Kdelta": 0.000533,
+    "Nbits": 11,
+    "rounds": 2,
+    "fs": 10000,
+    "N": 4000,
+    "prbs_pu": 0.02,
+    "fund_pu": 0.005,
+    "weight50": 1000000,
+    "reference": [
+      4000,
+      2000
+    ],
+    "z_initial": [
+      0.57,
+      0.927
+    ],
+    "original_estimate": [
+      0.585,
+      0.935
+    ],
+    "z_after_graph_read": [
+      0.32,
+      0.62
+    ],
+    "z_for_agreement": [
+      0.56,
+      2.87
+    ],
+    "estimate_interval_s": [
+      2.5,
+      2.9
+    ],
+    "events": [
+      3.5,
+      10,
+      12.5
+    ]
+  },
+  "study": {
+    "noise": [
+      0,
+      0.001,
+      0.005
+    ],
+    "seed": 187,
+    "sign_variants": [
+      1,
+      -1
+    ],
+    "max_freq_Hz": 1666.666666666667,
+    "duration": 15,
+    "measurement_z_mode": [
+      0,
+      1
+    ]
+  },
+  "assumptions": {
+    "measurement": "Case Study 2 grid branch is driven through the original LCL. Perturbations are treated as periodic small signals for the ideal network. Time buffers use Hann as in Eq. (20); noise is deterministic Gaussian, swept in volts and amps. Raw field buffers unavailable; the 50 Hz component is coherent by design. Later Z is read from Fig.18 within its plotted precision.",
+    "power_loop": "Use original Fig. 3 simple Thevenin equivalent for nonlinear AHO dynamics. External Z is measured at PCC; both Z alone (Equation (19)'s estimator input) and Z plus the series LCL reactance are considered for the power-loop port. Denote actual phase-reference rotation consistently with Eqs. (2),(5), retain literal alternatives for (3),(27). Adaptive controller starts at reported 3.5 s.",
+    "timing": "Connection at 1 s is initialized to the conventional settled branch to isolate power tracking. Original voltage magnitude is phase RMS 400/sqrt(3) in phasor Eq. (9), gains printed. The ideal LCL estimator is separate from slow phasor power control."
+  },
+  "figures": [
+    {
+      "name": "aho_identification_and_tracking.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Frequency (Hz)",
+            "ylabel": "Grid impedance magnitude (ohm)",
+            "xscale": "log"
+          },
+          "series": [
+            {
+              "trace": "wsid",
+              "x": 0,
+              "y": 1,
+              "label": "Hann FFT ratio"
+            },
+            {
+              "trace": "wsid",
+              "x": 0,
+              "y": 2,
+              "label": "Complex real-constrained fit"
+            },
+            {
+              "trace": "wsid",
+              "x": 0,
+              "y": 3,
+              "label": "Thevenin truth"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Active power (kW)"
+          },
+          "vertical": [
+            3.5,
+            10,
+            12.5
+          ],
+          "series": [
+            {
+              "trace": "aho",
+              "x": 0,
+              "y": 1,
+              "label": "Adapted V, corrected integration sign"
+            },
+            {
+              "trace": "aho",
+              "x": 0,
+              "y": 3,
+              "label": "Recompute only on estimator update"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Reactive power (kvar)"
+          },
+          "vertical": [
+            3.5,
+            10,
+            12.5
+          ],
+          "series": [
+            {
+              "trace": "aho",
+              "x": 0,
+              "y": 2,
+              "label": "Adapted V, corrected integration sign"
+            },
+            {
+              "trace": "aho",
+              "x": 0,
+              "y": 4,
+              "label": "Recompute only on estimator update"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Resistance estimation error (% of grid R)",
+            "ylabel": "Rightmost AHO pole (1/s)"
+          },
+          "horizontal": [
+            0
+          ],
+          "series": [
+            {
+              "trace": "sensitivity",
+              "x": 0,
+              "y": 1,
+              "label": "Source Eq. (27) direct sign"
+            },
+            {
+              "trace": "sensitivity",
+              "x": 0,
+              "y": 2,
+              "label": "Sign from negative feedback"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "doi": "10.1109/TSG.2022.3216910",
+  "table_I_III": {
+    "f_hz": 50,
+    "grid_phase_rms_v": 230,
+    "grid_z_abs": 0.195,
+    "grid_r_x_ratio": 6.207,
+    "p_w": 50000,
+    "q_var": 16400,
+    "vdc": 900,
+    "power_rating_va": 60000,
+    "ld_a_h": 0.000325,
+    "ld_g_h": 0.000325,
+    "ra": 0.00102,
+    "rg": 0.00102,
+    "cf": 9.03e-05,
+    "cdc": 0.00031,
+    "kfb": [
+      9.56,
+      0.569,
+      0.23,
+      10
+    ],
+    "tfb": [
+      0.000147,
+      0.000897,
+      0.001,
+      0.003
+    ],
+    "kft": [
+      1,
+      0,
+      1,
+      1
+    ]
+  },
+  "table_II_harmonics": [
+    [
+      5,
+      0.06,
+      0.39269908169872414
+    ],
+    [
+      7,
+      0.05,
+      0.2617993877991494
+    ],
+    [
+      11,
+      0.035,
+      0.19634954084936207
+    ],
+    [
+      13,
+      0.03,
+      0.39269908169872414
+    ],
+    [
+      17,
+      0.02,
+      0.2617993877991494
+    ],
+    [
+      19,
+      0.015,
+      0.19634954084936207
+    ],
+    [
+      23,
+      0.015,
+      0.19634954084936207
+    ]
+  ],
+  "assumptions": {
+    "orders": [
+      5,
+      9,
+      17
+    ],
+    "measurement_time_s": 0.3,
+    "fundamental_nominal": 1,
+    "test_disturbance_scaling": [
+      0.5,
+      1,
+      1.5
+    ],
+    "note": "Model the exact original resource LCL and DC hardware in power-invariant synchronous coordinates. Use the Table III feedback and feedthrough data and zero unlisted KFF. Use an ideal synchronous reference; phase-sequence rotations follow the integer harmonics on balanced three-phase voltage. Solve fixed-point harmonic collocation and the independent averaged time-domain ODE, with a frozen-DC comparison."
+  },
+  "figures": [
+    {
+      "name": "single_cider_periodic_harmonic_and_dc_interaction.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Time in 6f period (ms)",
+            "ylabel": "DC link voltage (V)"
+          },
+          "series": [
+            {
+              "trace": "wave",
+              "x": 0,
+              "y": 1,
+              "label": "Harmonic solve"
+            },
+            {
+              "trace": "wave",
+              "x": 0,
+              "y": 2,
+              "label": "Independent time ODE",
+              "style": "--"
+            },
+            {
+              "trace": "wave",
+              "x": 0,
+              "y": 3,
+              "label": "Frozen DC"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "DC harmonic number",
+            "ylabel": "DC harmonic peak (V)"
+          },
+          "series": [
+            {
+              "trace": "harmonic",
+              "x": 0,
+              "y": 1,
+              "label": "Original harmonics",
+              "scatter": true
+            },
+            {
+              "trace": "harmonic",
+              "x": 0,
+              "y": 2,
+              "label": "Half harmonics",
+              "scatter": true
+            },
+            {
+              "trace": "harmonic",
+              "x": 0,
+              "y": 3,
+              "label": "1.5× harmonics",
+              "scatter": true
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time in 6f period (ms)",
+            "ylabel": "Grid D-axis current (A)"
+          },
+          "series": [
+            {
+              "trace": "wave",
+              "x": 0,
+              "y": 4,
+              "label": "Harmonic solve"
+            },
+            {
+              "trace": "wave",
+              "x": 0,
+              "y": 5,
+              "label": "Independent time ODE",
+              "style": "--"
+            },
+            {
+              "trace": "wave",
+              "x": 0,
+              "y": 6,
+              "label": "Frozen DC"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Harmonic node count",
+            "ylabel": "DC-link RMS waveform error (V)",
+            "yscale": "log"
+          },
+          "series": [
+            {
+              "trace": "conv",
+              "x": 0,
+              "y": 1,
+              "label": "Spectral periodic convergence",
+              "scatter": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

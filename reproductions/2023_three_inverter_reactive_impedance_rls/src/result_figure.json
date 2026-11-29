@@ -1,0 +1,57 @@
+{
+  "title": "Impedance estimation and frequency response",
+  "doi": "10.1109/tie.2022.3167141",
+  "panels": [
+    {
+      "axes": {
+        "xlabel": "Estimator sampling time (µs)",
+        "ylabel": "Maximum relative impedance error (%)"
+      },
+      "series": [
+        {
+          "trace": "rls",
+          "x": 0,
+          "y": 1,
+          "label": "Euler RLS, time-aligned"
+        },
+        {
+          "trace": "rls",
+          "x": 0,
+          "y": 2,
+          "label": "One sample sensor delay"
+        },
+        {
+          "trace": "rls",
+          "x": 0,
+          "y": 3,
+          "label": "Synchronous phasor check"
+        }
+      ]
+    },
+    {
+      "axes": {
+        "xlabel": "Frequency (Hz)",
+        "ylabel": "Virtual impedance magnitude (Ω)",
+        "xscale": "log",
+        "yscale": "log"
+      },
+      "vertical": [
+        50
+      ],
+      "series": [
+        {
+          "trace": "sogi",
+          "x": 0,
+          "y": 1,
+          "label": "Feeder 2 virtual impedance"
+        },
+        {
+          "trace": "sogi",
+          "x": 0,
+          "y": 2,
+          "label": "Feeder 3 virtual impedance"
+        }
+      ]
+    }
+  ]
+}

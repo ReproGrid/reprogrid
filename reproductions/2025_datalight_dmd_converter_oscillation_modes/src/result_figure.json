@@ -1,0 +1,49 @@
+{
+  "title": "Composite signal and estimated modes",
+  "doi": "10.1109/tpel.2025.3556387",
+  "panels": [
+    {
+      "axes": {
+        "xlabel": "Time (s)",
+        "ylabel": "Exact composite input (V)"
+      },
+      "series": [
+        {
+          "trace": "signal",
+          "x": 0,
+          "y": 1,
+          "label": "Original Eq. (17)"
+        }
+      ]
+    },
+    {
+      "axes": {
+        "xlabel": "Damping coefficient (1/s)",
+        "ylabel": "Frequency (Hz)"
+      },
+      "series": [
+        {
+          "trace": "mode_true",
+          "x": 0,
+          "y": 1,
+          "label": "Defined modes",
+          "style": "x"
+        },
+        {
+          "trace": "mode_DL40",
+          "x": 0,
+          "y": 1,
+          "label": "DL-DMD c=40",
+          "style": "+"
+        },
+        {
+          "trace": "mode_classic",
+          "x": 0,
+          "y": 1,
+          "label": "Conventional DMD h=32",
+          "style": "o"
+        }
+      ]
+    }
+  ]
+}

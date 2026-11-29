@@ -1,0 +1,110 @@
+{
+  "checks": {
+    "published_negative_admittances_match_independent_analytic_steps": true,
+    "abc_instantaneous_power_exactly_matches_original_2omega_split": true,
+    "one_phase_sag_positive_negative_and_zero_sequence_decomposition": true,
+    "SOGI_original_causal_sequence_and_voltage_cases_executed": true,
+    "original_nominal_power_and_steady_linear_response_checked": true
+  },
+  "source": {
+    "original_Yd_neg_d_neg_nums": [
+      -18.03,
+      -583.7
+    ],
+    "original_Yd_neg_q_neg_nums": [
+      -1.6,
+      -2115
+    ],
+    "reported_original_test_time_s": [
+      0.15,
+      0.35
+    ],
+    "reported_original_single_phase_sags": [
+      0.2,
+      0.7
+    ]
+  },
+  "negative_d_step": {
+    "plateau_d_A": -0.6550704118303567,
+    "plateau_q_A": -1.974811953292021,
+    "peak_d_negative_A": -1.3605882076449263,
+    "peak_q_negative_A": -2.1680638475805045,
+    "DC_100Hz_peak_ripple_A": 1.4915823089693687,
+    "original_base_P_W": 2120.1000000000004,
+    "nominal_vdc_efficiency_product_V": 371.94736842105266,
+    "mean_injected_active_W": 2103.4781238757287
+  },
+  "conditional_sag_inputs_and_published_channel_only": {
+    "0.2": {
+      "positive_and_negative_theoretical_delta_V": -12.733333333333334,
+      "SOGI_positive_plateau_mean_V": 178.26575030372172,
+      "SOGI_negative_d_plateau_mean_V": -10.933277132009618,
+      "negative_d_only_current_contribution_A": [
+        0.7076666987053364,
+        2.131659647514247
+      ],
+      "phase_reassembly_max_V": 8.526512829121202e-14
+    },
+    "0.7": {
+      "positive_and_negative_theoretical_delta_V": -44.56666666666666,
+      "SOGI_positive_plateau_mean_V": 146.43258060551173,
+      "SOGI_negative_d_plateau_mean_V": -42.76644683021692,
+      "negative_d_only_current_contribution_A": [
+        2.476833445468717,
+        7.460808766300044
+      ],
+      "phase_reassembly_max_V": 8.526512829121202e-14
+    }
+  },
+  "detector_gain_sensitivity": {
+    "0.5": {
+      "post_step_sogi_2pct_latency_ms": 48.450000000000024,
+      "maximum_artificial_positive_voltage_excursion_V": 1.2391247583090887
+    },
+    "1": {
+      "post_step_sogi_2pct_latency_ms": 21.525000000000016,
+      "maximum_artificial_positive_voltage_excursion_V": 2.113851553907807
+    },
+    "1.4142135623730951": {
+      "post_step_sogi_2pct_latency_ms": 12.375000000000025,
+      "maximum_artificial_positive_voltage_excursion_V": 2.6564469827865764
+    },
+    "2": {
+      "post_step_sogi_2pct_latency_ms": 16.775000000000013,
+      "maximum_artificial_positive_voltage_excursion_V": 3.2351751006269467
+    }
+  },
+  "grid_frequency_sensitivity": {
+    "47": {
+      "negative_d_voltage_mean_V": 13.869372549486659,
+      "negative_d_signal_std_V": 4.3082843884791515,
+      "positive_frame_frequency_Hz": 47.003312133257026
+    },
+    "50": {
+      "negative_d_voltage_mean_V": 13.599930090701566,
+      "negative_d_signal_std_V": 2.1239836780674362e-09,
+      "positive_frame_frequency_Hz": 50.00000000000001
+    },
+    "53": {
+      "negative_d_voltage_mean_V": 13.085587453967426,
+      "negative_d_signal_std_V": 3.794668206616436,
+      "positive_frame_frequency_Hz": 53.00434699675662
+    }
+  },
+  "source_figure_readback_voltage_sensitivity": {
+    "13": [
+      -0.6214296577946768,
+      -1.8740506329113924
+    ],
+    "13.6": [
+      -0.6547205323193916,
+      -1.9744462025316454
+    ],
+    "14": [
+      -0.6769144486692016,
+      -2.041376582278481
+    ]
+  },
+  "two_step_implementations_max_A": 4.707345624410664e-14,
+  "two_power_implementations_max_W": 2.2737367544323206e-12
+}

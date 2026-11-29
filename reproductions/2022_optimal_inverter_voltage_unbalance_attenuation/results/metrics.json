@@ -1,0 +1,444 @@
+{
+  "checks": {
+    "original_A1_to_D_classified_correctly": true,
+    "current_and_absorption_feasible_in_primary_and_parameter_scans": true,
+    "independent_rectangular_phasor_program_agrees_with_analytic_solution": true,
+    "source_B_C_lossless_case_numerics_reproduced": true,
+    "saturated_reactive_only_and_unmodified_O2_infeasible_in_A": true
+  },
+  "cases": {
+    "A1": {
+      "stage": "O1",
+      "V_negative_pu": 0.0,
+      "I_negative_pu": 1.0,
+      "P_negative_pu": 0.0,
+      "PCC_angle_grid_frame_deg": 0.0,
+      "I_pcc_frame_pu": [
+        -0.894427190999916,
+        0.447213595499958
+      ],
+      "independent_V_pu": 0.0,
+      "kvl_residual_pu": 3.3024913811100036e-18
+    },
+    "A2": {
+      "stage": "O1",
+      "V_negative_pu": 0.0,
+      "I_negative_pu": 1.0,
+      "P_negative_pu": 0.0,
+      "PCC_angle_grid_frame_deg": 0.0,
+      "I_pcc_frame_pu": [
+        -0.894427190999916,
+        0.447213595499958
+      ],
+      "independent_V_pu": 0.0,
+      "kvl_residual_pu": 3.3024913811100036e-18
+    },
+    "B": {
+      "stage": "O2",
+      "V_negative_pu": 0.15,
+      "I_negative_pu": 1.5,
+      "P_negative_pu": -0.20124611797498107,
+      "PCC_angle_grid_frame_deg": 0.0,
+      "I_pcc_frame_pu": [
+        -1.3416407864998738,
+        0.6708203932499369
+      ],
+      "independent_V_pu": 0.14999999999987304,
+      "kvl_residual_pu": 3.4581157171240736e-18
+    },
+    "C": {
+      "stage": "O3",
+      "V_negative_pu": 0.1694447388892878,
+      "I_negative_pu": 1.4999999999999998,
+      "P_negative_pu": -0.09999999999999999,
+      "PCC_angle_grid_frame_deg": 18.854698691064065,
+      "I_pcc_frame_pu": [
+        -0.590162908895851,
+        1.3790241988317633
+      ],
+      "independent_V_pu": 0.16944473888928757,
+      "kvl_residual_pu": 5.551115123125783e-17
+    },
+    "D": {
+      "stage": "O3",
+      "V_negative_pu": 0.1504220812878426,
+      "I_negative_pu": 1.5000000000000002,
+      "P_negative_pu": -0.19000000000000003,
+      "PCC_angle_grid_frame_deg": 3.0332616544429203,
+      "I_pcc_frame_pu": [
+        -1.2631124258706572,
+        0.8090407898314798
+      ],
+      "independent_V_pu": 0.15042208128784168,
+      "kvl_residual_pu": 2.797157557069881e-17
+    }
+  },
+  "post_impedance_pu": [
+    0.08944271909999159,
+    0.044721359549995794
+  ],
+  "minimum_loss_to_trigger_case_D_O2_pu": 0.011246117974981068,
+  "loss_sensitivity_case_D": [
+    [
+      0,
+      0.1504220812878426,
+      -0.19000000000000003,
+      "O3"
+    ],
+    [
+      0.005,
+      0.15013613474212273,
+      -0.19500000000000003,
+      "O3"
+    ],
+    [
+      0.01,
+      0.1500056809551581,
+      -0.20000000000000004,
+      "O3"
+    ],
+    [
+      0.02,
+      0.15,
+      -0.20124611797498107,
+      "O2"
+    ],
+    [
+      0.03,
+      0.15,
+      -0.20124611797498107,
+      "O2"
+    ],
+    [
+      0.05,
+      0.15,
+      -0.20124611797498107,
+      "O2"
+    ]
+  ],
+  "network_sensitivity_C": [
+    {
+      "SCR": 8,
+      "R_X": 0.5,
+      "stage": "O2",
+      "V_negative_pu": 0.11249999999999993,
+      "I_negative_pu": 1.5000000000000002,
+      "P_negative_pu": -0.07546729424061788,
+      "PCC_angle_grid_frame_deg": 0.0,
+      "I_pcc_frame_pu": [
+        -0.670820393249937,
+        1.341640786499874
+      ],
+      "independent_V_pu": 0.11249999998159668,
+      "kvl_residual_pu": 2.776063829821418e-17
+    },
+    {
+      "SCR": 8,
+      "R_X": 1,
+      "stage": "O3",
+      "V_negative_pu": 0.11336733883581317,
+      "I_negative_pu": 1.4999999999999998,
+      "P_negative_pu": -0.1000000000000002,
+      "PCC_angle_grid_frame_deg": 5.598839819455191,
+      "I_pcc_frame_pu": [
+        -0.8820882718683859,
+        1.2132272172318934
+      ],
+      "independent_V_pu": 0.11336733883581038,
+      "kvl_residual_pu": 1.0408340855860843e-17
+    },
+    {
+      "SCR": 8,
+      "R_X": 2,
+      "stage": "O3",
+      "V_negative_pu": 0.12304273961363926,
+      "I_negative_pu": 1.5,
+      "P_negative_pu": -0.09999999999999998,
+      "PCC_angle_grid_frame_deg": 18.566751261915275,
+      "I_pcc_frame_pu": [
+        -0.8127257269628854,
+        1.2607445787044453
+      ],
+      "independent_V_pu": 0.12304273961363886,
+      "kvl_residual_pu": 6.938893903907228e-18
+    },
+    {
+      "SCR": 8,
+      "R_X": 4,
+      "stage": "O3",
+      "V_negative_pu": 0.13946055078429848,
+      "I_negative_pu": 1.5,
+      "P_negative_pu": -0.1,
+      "PCC_angle_grid_frame_deg": 27.39425367987538,
+      "I_pcc_frame_pu": [
+        -0.7170486523796146,
+        1.3175132751211955
+      ],
+      "independent_V_pu": 0.1394605507842979,
+      "kvl_residual_pu": 3.925231146709438e-17
+    },
+    {
+      "SCR": 10,
+      "R_X": 0.5,
+      "stage": "O3",
+      "V_negative_pu": 0.1500003591686025,
+      "I_negative_pu": 1.5000000000000002,
+      "P_negative_pu": -0.09999999999999999,
+      "PCC_angle_grid_frame_deg": 0.08865953490128464,
+      "I_pcc_frame_pu": [
+        -0.666665070365589,
+        1.3437104167023657
+      ],
+      "independent_V_pu": 0.1500003591686009,
+      "kvl_residual_pu": 5.556592327109352e-17
+    },
+    {
+      "SCR": 10,
+      "R_X": 1,
+      "stage": "O3",
+      "V_negative_pu": 0.15435551613433157,
+      "I_negative_pu": 1.5000000000000002,
+      "P_negative_pu": -0.10000000000000007,
+      "PCC_angle_grid_frame_deg": 9.565553769907458,
+      "I_pcc_frame_pu": [
+        -0.6478550459639725,
+        1.3528798318472413
+      ],
+      "independent_V_pu": 0.15435551613433043,
+      "kvl_residual_pu": 2.8609792490763984e-17
+    },
+    {
+      "SCR": 10,
+      "R_X": 2,
+      "stage": "O3",
+      "V_negative_pu": 0.1694447388892878,
+      "I_negative_pu": 1.4999999999999998,
+      "P_negative_pu": -0.09999999999999999,
+      "PCC_angle_grid_frame_deg": 18.854698691064065,
+      "I_pcc_frame_pu": [
+        -0.590162908895851,
+        1.3790241988317633
+      ],
+      "independent_V_pu": 0.16944473888928757,
+      "kvl_residual_pu": 5.551115123125783e-17
+    },
+    {
+      "SCR": 10,
+      "R_X": 4,
+      "stage": "O3",
+      "V_negative_pu": 0.18791863230137798,
+      "I_negative_pu": 1.4999999999999998,
+      "P_negative_pu": -0.09999999999999995,
+      "PCC_angle_grid_frame_deg": 24.236180395047054,
+      "I_pcc_frame_pu": [
+        -0.5321452097396234,
+        1.402434125280461
+      ],
+      "independent_V_pu": 0.18791863230137704,
+      "kvl_residual_pu": 0.0
+    },
+    {
+      "SCR": 12,
+      "R_X": 0.5,
+      "stage": "O3",
+      "V_negative_pu": 0.17519585817073896,
+      "I_negative_pu": 1.5000000000000002,
+      "P_negative_pu": -0.10000000000000006,
+      "PCC_angle_grid_frame_deg": 1.7481858410587687,
+      "I_pcc_frame_pu": [
+        -0.570789749507343,
+        1.3871550244501678
+      ],
+      "independent_V_pu": 0.1751958581707385,
+      "kvl_residual_pu": 2.7755575615628914e-17
+    },
+    {
+      "SCR": 12,
+      "R_X": 1,
+      "stage": "O3",
+      "V_negative_pu": 0.18114801653545323,
+      "I_negative_pu": 1.5,
+      "P_negative_pu": -0.10000000000000005,
+      "PCC_angle_grid_frame_deg": 9.527442712672515,
+      "I_pcc_frame_pu": [
+        -0.5520347498832736,
+        1.3947249316339447
+      ],
+      "independent_V_pu": 0.1811480165354518,
+      "kvl_residual_pu": 2.0816681711721685e-17
+    },
+    {
+      "SCR": 12,
+      "R_X": 2,
+      "stage": "O3",
+      "V_negative_pu": 0.19686955924536886,
+      "I_negative_pu": 1.5,
+      "P_negative_pu": -0.09999999999999998,
+      "PCC_angle_grid_frame_deg": 16.71186587142337,
+      "I_pcc_frame_pu": [
+        -0.5079505454439744,
+        1.4113774276865736
+      ],
+      "independent_V_pu": 0.19686955924536872,
+      "kvl_residual_pu": 3.7367087251761353e-17
+    },
+    {
+      "SCR": 12,
+      "R_X": 4,
+      "stage": "O3",
+      "V_negative_pu": 0.2141626195987389,
+      "I_negative_pu": 1.5,
+      "P_negative_pu": -0.10000000000000003,
+      "PCC_angle_grid_frame_deg": 20.651580494162616,
+      "I_pcc_frame_pu": [
+        -0.4669348936213184,
+        1.4254724848690863
+      ],
+      "independent_V_pu": 0.21416261959873842,
+      "kvl_residual_pu": 1.962615573354719e-17
+    }
+  ],
+  "current_response_sensitivity": {
+    "A1": [
+      {
+        "assumed_inner_tau_ms": 0,
+        "V_10ms_after_start_pu": 3.3024913811100036e-18,
+        "peak_I_pu": 1.0000000000000002,
+        "worst_P_pu": 0.0
+      },
+      {
+        "assumed_inner_tau_ms": 1,
+        "V_10ms_after_start_pu": 4.539992976254625e-06,
+        "peak_I_pu": 1.0000000000000002,
+        "worst_P_pu": -0.02235963685945917
+      },
+      {
+        "assumed_inner_tau_ms": 4,
+        "V_10ms_after_start_pu": 0.008208499862389876,
+        "peak_I_pu": 0.9999996940976796,
+        "worst_P_pu": -0.02235963685945917
+      },
+      {
+        "assumed_inner_tau_ms": 10,
+        "V_10ms_after_start_pu": 0.036787944117144214,
+        "peak_I_pu": 0.9975212478233337,
+        "worst_P_pu": -0.022360457599847058
+      }
+    ],
+    "A2": [
+      {
+        "assumed_inner_tau_ms": 0,
+        "V_10ms_after_start_pu": 3.3024913811100036e-18,
+        "peak_I_pu": 1.0000000000000002,
+        "worst_P_pu": 0.0
+      },
+      {
+        "assumed_inner_tau_ms": 1,
+        "V_10ms_after_start_pu": 4.539992976254625e-06,
+        "peak_I_pu": 1.0000000000000002,
+        "worst_P_pu": -0.02235963685945917
+      },
+      {
+        "assumed_inner_tau_ms": 4,
+        "V_10ms_after_start_pu": 0.008208499862389876,
+        "peak_I_pu": 0.9999996940976796,
+        "worst_P_pu": -0.02235963685945917
+      },
+      {
+        "assumed_inner_tau_ms": 10,
+        "V_10ms_after_start_pu": 0.036787944117144214,
+        "peak_I_pu": 0.9975212478233337,
+        "worst_P_pu": -0.022360457599847058
+      }
+    ],
+    "B": [
+      {
+        "assumed_inner_tau_ms": 0,
+        "V_10ms_after_start_pu": 0.15,
+        "peak_I_pu": 1.5,
+        "worst_P_pu": -0.20124611797498107
+      },
+      {
+        "assumed_inner_tau_ms": 1,
+        "V_10ms_after_start_pu": 0.15000680998946436,
+        "peak_I_pu": 1.5,
+        "worst_P_pu": -0.20124611797498107
+      },
+      {
+        "assumed_inner_tau_ms": 4,
+        "V_10ms_after_start_pu": 0.16231274979358482,
+        "peak_I_pu": 1.4999995411465195,
+        "worst_P_pu": -0.2012461179749622
+      },
+      {
+        "assumed_inner_tau_ms": 10,
+        "V_10ms_after_start_pu": 0.20518191617571632,
+        "peak_I_pu": 1.4962818717350006,
+        "worst_P_pu": -0.20124488147609693
+      }
+    ],
+    "C": [
+      {
+        "assumed_inner_tau_ms": 0,
+        "V_10ms_after_start_pu": 0.16944473888928782,
+        "peak_I_pu": 1.4999999999999998,
+        "worst_P_pu": -0.10000000000000005
+      },
+      {
+        "assumed_inner_tau_ms": 1,
+        "V_10ms_after_start_pu": 0.1694499353140139,
+        "peak_I_pu": 1.4999999999999998,
+        "worst_P_pu": -0.11272919626636346
+      },
+      {
+        "assumed_inner_tau_ms": 4,
+        "V_10ms_after_start_pu": 0.17901697045293102,
+        "peak_I_pu": 1.499999541146519,
+        "worst_P_pu": -0.11273379364730064
+      },
+      {
+        "assumed_inner_tau_ms": 10,
+        "V_10ms_after_start_pu": 0.2145368218432568,
+        "peak_I_pu": 1.4962818717350002,
+        "worst_P_pu": -0.11273412918091374
+      }
+    ],
+    "D": [
+      {
+        "assumed_inner_tau_ms": 0,
+        "V_10ms_after_start_pu": 0.15042208128784257,
+        "peak_I_pu": 1.5000000000000002,
+        "worst_P_pu": -0.19
+      },
+      {
+        "assumed_inner_tau_ms": 1,
+        "V_10ms_after_start_pu": 0.150428853034766,
+        "peak_I_pu": 1.5000000000000002,
+        "worst_P_pu": -0.1901570383104869
+      },
+      {
+        "assumed_inner_tau_ms": 4,
+        "V_10ms_after_start_pu": 0.1626709030474861,
+        "peak_I_pu": 1.4999995411465195,
+        "worst_P_pu": -0.1901571139338744
+      },
+      {
+        "assumed_inner_tau_ms": 10,
+        "V_10ms_after_start_pu": 0.20537714872237112,
+        "peak_I_pu": 1.4962818717350008,
+        "worst_P_pu": -0.19015711417892367
+      }
+    ]
+  },
+  "A1_reactive_only_synchronization_excess_pu": 0.034164078649987384,
+  "A2_saturated_O2_infeasible_voltage_pu": -0.04999999999999999,
+  "source": {
+    "A1_A2_current_pu": 1,
+    "B_residual_V_pu": 0.15,
+    "B_boundary_P_pu": -0.2,
+    "C_lossless_residual_V_pu": 0.169,
+    "C_published_transient_residual_V_pu": 0.158,
+    "D_storage_pu": 0.19,
+    "D_promotion_cycles": 20
+  }
+}

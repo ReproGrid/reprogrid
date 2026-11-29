@@ -1,0 +1,61 @@
+{
+  "title": "Equivalent damping and frequency excursion",
+  "doi": "10.1109/tie.2026.3734418",
+  "panels": [
+    {
+      "axes": {
+        "xlabel": "Power angle (rad)",
+        "ylabel": "Equivalent damping (pu)"
+      },
+      "horizontal": [
+        0
+      ],
+      "series": [
+        {
+          "trace": "damp",
+          "x": 0,
+          "y": 1,
+          "label": "LPF"
+        },
+        {
+          "trace": "damp",
+          "x": 0,
+          "y": 2,
+          "label": "PI"
+        },
+        {
+          "trace": "damp",
+          "x": 0,
+          "y": 3,
+          "label": "LL"
+        },
+        {
+          "trace": "damp",
+          "x": 0,
+          "y": 4,
+          "label": "LL with CL"
+        }
+      ]
+    },
+    {
+      "axes": {
+        "xlabel": "Fault time (s)",
+        "ylabel": "Internal frequency deviation (pu)"
+      },
+      "series": [
+        {
+          "trace": "transient",
+          "x": 0,
+          "y": 1,
+          "label": "PI frequency continuous"
+        },
+        {
+          "trace": "transient",
+          "x": 0,
+          "y": 2,
+          "label": "PI integrator continuous"
+        }
+      ]
+    }
+  ]
+}

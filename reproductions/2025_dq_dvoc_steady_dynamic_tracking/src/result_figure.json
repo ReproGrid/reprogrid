@@ -1,0 +1,49 @@
+{
+  "title": "Reactive-power offset and active-power tracking",
+  "doi": "10.1109/tpel.2025.3556325",
+  "panels": [
+    {
+      "axes": {
+        "xlabel": "Digital delay (μs)",
+        "ylabel": "Steady reactive power excess (pu)"
+      },
+      "series": [
+        {
+          "trace": "Q_vs_delay",
+          "x": 0,
+          "y": 1,
+          "label": "Exact rotating equation"
+        },
+        {
+          "trace": "Q_vs_delay",
+          "x": 0,
+          "y": 2,
+          "label": "Table II theoretical"
+        }
+      ]
+    },
+    {
+      "axes": {
+        "xlabel": "Time after reference step (s)",
+        "ylabel": "Terminal active power (pu)"
+      },
+      "horizontal": [
+        0.8
+      ],
+      "series": [
+        {
+          "trace": "P_plain",
+          "x": 0,
+          "y": 1,
+          "label": "Without PAFF"
+        },
+        {
+          "trace": "P_paff",
+          "x": 0,
+          "y": 1,
+          "label": "With PAFF"
+        }
+      ]
+    }
+  ]
+}

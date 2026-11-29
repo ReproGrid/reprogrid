@@ -1,0 +1,162 @@
+{
+  "doi": "10.1109/TPEL.2026.3737970",
+  "table_III": {
+    "v_grid_label": 200,
+    "f_hz": 50,
+    "p_rated": 2000,
+    "vdc": 450,
+    "c_dc": 0.0015,
+    "lf": 0.005,
+    "rf": 0.05,
+    "cf": 3e-05,
+    "lg": 0.004,
+    "rg": 0.4
+  },
+  "table_I_II": {
+    "illustrative_gfl_ig_dq_pu": [
+      0.51,
+      0
+    ],
+    "illustrative_gfl_iref_dq_pu": [
+      0.55,
+      0
+    ],
+    "illustrative_gfl_vc_pu": [
+      0.92,
+      0
+    ],
+    "illustrative_mapped_vi_pu": [
+      0.94,
+      0.02
+    ],
+    "illustrative_mapped_phase_rad": -0.226,
+    "transfer_at_s": 2
+  },
+  "assumptions": {
+    "physical": "Orig. 200 V convention not stated; assume line-line RMS versus a separate phase-peak interpretation. PWM universal voltage ceiling Vdc/sqrt(3), no explicit modulation dynamics. Scope steady switching at declared equilibrium (0.51 nominal active power, Q=0), simulating the original LCL with local current and voltage feedback. Do not treat Table I's illustrative pu state as Table III SI state.",
+    "loop_design": "PI values determined from separate L/R and C design bandwidth targets, damping 0.707, not fit: 300 Hz current, 30 Hz voltage, 20 Hz PLL, 10 Hz power LPF, 2% frequency droop at rated P. Check current/voltage/PLL bandwidth combinations and pre/post power levels.",
+    "switch": "Mapping Eq. (8) rotates then preseeds control states. Compare continuous mapping to no-reset and partial resets with .226 rad phase mismatch as source scale of an angle. Unit of angle documented separately. Test later power-reference change and phase/magnitude errors."
+  },
+  "figures": [
+    {
+      "name": "state_mapping_mode_swap.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Converter phase-a current (A)"
+          },
+          "vertical": [
+            2
+          ],
+          "series": [
+            {
+              "trace": "gfl_to_gfm_mapped",
+              "x": 0,
+              "y": 1,
+              "label": "Complete mapping"
+            },
+            {
+              "trace": "gfl_to_gfm_none",
+              "x": 0,
+              "y": 1,
+              "label": "Direct transfer"
+            },
+            {
+              "trace": "gfl_to_gfm_phase",
+              "x": 0,
+              "y": 1,
+              "label": "Phase only"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "PCC phase-a voltage (V)"
+          },
+          "vertical": [
+            2
+          ],
+          "series": [
+            {
+              "trace": "gfl_to_gfm_mapped",
+              "x": 0,
+              "y": 2,
+              "label": "Complete mapping"
+            },
+            {
+              "trace": "gfl_to_gfm_none",
+              "x": 0,
+              "y": 2,
+              "label": "Direct transfer"
+            },
+            {
+              "trace": "gfl_to_gfm_amplitude",
+              "x": 0,
+              "y": 2,
+              "label": "Amplitude only"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Converter phase-a current (A)"
+          },
+          "vertical": [
+            2
+          ],
+          "series": [
+            {
+              "trace": "gfm_to_gfl_mapped",
+              "x": 0,
+              "y": 1,
+              "label": "Complete mapping"
+            },
+            {
+              "trace": "gfm_to_gfl_none",
+              "x": 0,
+              "y": 1,
+              "label": "Direct transfer"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "PCC active power (W)"
+          },
+          "vertical": [
+            2,
+            2.025
+          ],
+          "series": [
+            {
+              "trace": "gfl_to_gfm_mapped",
+              "x": 0,
+              "y": 3,
+              "label": "Fixed target"
+            },
+            {
+              "trace": "shift_at_switch",
+              "x": 0,
+              "y": 3,
+              "label": "New setpoint at transfer"
+            },
+            {
+              "trace": "shift_after_switch",
+              "x": 0,
+              "y": 3,
+              "label": "New setpoint after transfer"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

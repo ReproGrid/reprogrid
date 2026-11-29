@@ -1,0 +1,208 @@
+{
+  "doi": "10.1109/TPEL.2021.3077501",
+  "pub": {
+    "modules": 3,
+    "cell_V": 20.0,
+    "carrier_Hz": 10000.0,
+    "load_ohm": 12.0,
+    "inductance_H": 0.005,
+    "amplitude_V": 60.0,
+    "swaps_Hz": 100.0,
+    "same_Hz": [
+      50.0,
+      50.0
+    ],
+    "different_Hz": [
+      50.0,
+      10.0
+    ],
+    "published_full_power_deadtime_s": 0.05
+  },
+  "study": {
+    "split_sample_Hz": 1000000,
+    "duration_s": 0.3,
+    "analysis_at_s": 0.1,
+    "snubber_R_ohm": [
+      0.1,
+      0.2
+    ],
+    "snubber_C_F": [
+      2e-06,
+      4e-06,
+      8e-06
+    ],
+    "dead_us": [
+      2,
+      10,
+      50
+    ],
+    "snubber_initial": [
+      40.0,
+      -40.0,
+      3.0
+    ]
+  },
+  "assumptions": {
+    "modes": "Use the exact 3-cell 20 V full bridge string and 12 ohm/5 mH terminal from Fig. 15. Both Figs. 16 and 17 are evaluated using the source 10 kHz level-shifted carrier. Fig. 16 removes load L2; Fig. 17 retains both. Use source 100 Hz swap rate and synchronized carrier rotation.",
+    "limits": "Actual gated turn-on/off instants, bridge loss, and source output impedance are not disclosed. Main terminal results use ideal instantaneous switch assignment. Finite all-off deadtime is tested separately with a two-branch snubber and explicitly given representative source/current state. Do not transfer this timing to the full scale plant.",
+    "hardware": "The original experiment substituted stiff DC supplies for the batteries. This replay reports string/terminal measurements and does not estimate actual battery SOC."
+  },
+  "figures": [
+    {
+      "name": "dual_terminal_switched_prototype.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "title": "Fig. 16 same terminal frequency",
+            "xlabel": "Time (s)",
+            "ylabel": "Voltage (V)",
+            "xlim": [
+              0.09,
+              0.13
+            ]
+          },
+          "series": [
+            {
+              "trace": "same",
+              "x": 0,
+              "y": 3,
+              "label": "Grid terminal",
+              "style": "-"
+            },
+            {
+              "trace": "same",
+              "x": 0,
+              "y": 4,
+              "label": "Load terminal",
+              "style": "--"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "title": "One terminal without its 5 mH filter",
+            "xlabel": "Time (s)",
+            "ylabel": "Current (A)",
+            "xlim": [
+              0.09,
+              0.13
+            ]
+          },
+          "series": [
+            {
+              "trace": "same",
+              "x": 0,
+              "y": 7,
+              "label": "String 1",
+              "style": "-"
+            },
+            {
+              "trace": "same",
+              "x": 0,
+              "y": 8,
+              "label": "String 2",
+              "style": "--"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "title": "Fig. 17 different terminal frequencies",
+            "xlabel": "Time (s)",
+            "ylabel": "Voltage (V)",
+            "xlim": [
+              0.1,
+              0.2
+            ]
+          },
+          "series": [
+            {
+              "trace": "mixed",
+              "x": 0,
+              "y": 3,
+              "label": "50 Hz",
+              "style": "-"
+            },
+            {
+              "trace": "mixed",
+              "x": 0,
+              "y": 4,
+              "label": "10 Hz",
+              "style": "--"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "title": "Both terminals with 5 mH",
+            "xlabel": "Time (s)",
+            "ylabel": "Current (A)",
+            "xlim": [
+              0.1,
+              0.2
+            ]
+          },
+          "series": [
+            {
+              "trace": "mixed",
+              "x": 0,
+              "y": 5,
+              "label": "50 Hz",
+              "style": "-"
+            },
+            {
+              "trace": "mixed",
+              "x": 0,
+              "y": 6,
+              "label": "10 Hz",
+              "style": "--"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "snubber_dead_time.png",
+      "layout": [
+        1,
+        1
+      ],
+      "panels": [
+        {
+          "axes": {
+            "title": "Conditional all-off commutation",
+            "xlabel": "Time into all-off state (us)",
+            "ylabel": "Open branch voltage (V)"
+          },
+          "series": [
+            {
+              "trace": "dead_2",
+              "x": 0,
+              "y": 4,
+              "label": "2 us",
+              "style": "-"
+            },
+            {
+              "trace": "dead_10",
+              "x": 0,
+              "y": 4,
+              "label": "10 us",
+              "style": "-"
+            },
+            {
+              "trace": "dead_50",
+              "x": 0,
+              "y": 4,
+              "label": "50 us",
+              "style": "-"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "doi": "10.1109/TPWRS.2026.3731445",
+  "pub": {
+    "device_relative_degrees": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "pub_SCR": [
+      3,
+      10
+    ],
+    "device_network_sign": "negative_feedback",
+    "stages": [
+      "GRL",
+      "GVL",
+      "GIL",
+      "GDL"
+    ],
+    "operators": "differential P=I, Q=Gc, R=sI"
+  },
+  "study": {
+    "pole_tau": 1.0,
+    "SCR": [
+      3,
+      10
+    ],
+    "index_network_H": 1.0,
+    "stages": {
+      "DV": 0.05,
+      "tau": 0.04,
+      "kvp": 0.12,
+      "kvi": 50.0,
+      "kip": 3.0,
+      "kii": 400.0,
+      "Rf": 0.05,
+      "Lf": 0.002,
+      "Cf": 2e-05,
+      "Td": 0.0002
+    }
+  },
+  "assumptions": {
+    "normalization": "Fig. 2 describes relative degrees 1–4 and SCR 3 versus 10 without numerical transfer coefficients. Use cascaded unit-time first-order blocks and a real gain H=SCR. Per-stage nominal parameters are fixed before evaluation of (3) and (12). LC scale and exact-delay sweeps are included separately.",
+    "method": "Compute real parts of frequency-domain scalar transfer functions, check the closed-loop polynomial by independent roots, and explicitly compare dynamic network and device operators. Markov parameters are computed from a minimal two-state realization."
+  },
+  "figures": [
+    {
+      "name": "passivity_and_closed_loop.png",
+      "layout": [
+        1,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Angular frequency (rad/s)",
+            "ylabel": "Real part",
+            "xscale": "log",
+            "xlim": [
+              0.03,
+              25
+            ],
+            "title": "Ordinary positive realness"
+          },
+          "series": [
+            {
+              "trace": "cascade",
+              "x": 0,
+              "y": 1,
+              "label": "degree 1",
+              "style": "-"
+            },
+            {
+              "trace": "cascade",
+              "x": 0,
+              "y": 2,
+              "label": "degree 2",
+              "style": "-"
+            },
+            {
+              "trace": "cascade",
+              "x": 0,
+              "y": 3,
+              "label": "degree 3",
+              "style": "-"
+            },
+            {
+              "trace": "cascade",
+              "x": 0,
+              "y": 4,
+              "label": "degree 4",
+              "style": "-"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Normalized output",
+            "title": "Unity step, n=3"
+          },
+          "series": [
+            {
+              "trace": "scr3",
+              "x": 0,
+              "y": 1,
+              "label": "SCR 3",
+              "style": "-"
+            },
+            {
+              "trace": "scr10",
+              "x": 0,
+              "y": 1,
+              "label": "SCR 10",
+              "style": "--"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dynamic_index.png",
+      "layout": [
+        1,
+        1
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Angular frequency (rad/s)",
+            "ylabel": "Real part",
+            "xscale": "log",
+            "xlim": [
+              1,
+              100000.0
+            ],
+            "title": "Prescribed dynamic passivity index"
+          },
+          "series": [
+            {
+              "trace": "index",
+              "x": 0,
+              "y": 1,
+              "label": "Differential only",
+              "style": "-"
+            },
+            {
+              "trace": "index",
+              "x": 0,
+              "y": 2,
+              "label": "Eq. (12), device",
+              "style": "--"
+            },
+            {
+              "trace": "index",
+              "x": 0,
+              "y": 3,
+              "label": "Exact stage inverse",
+              "style": ":"
+            },
+            {
+              "trace": "index",
+              "x": 0,
+              "y": 4,
+              "label": "With extra lag",
+              "style": "-."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

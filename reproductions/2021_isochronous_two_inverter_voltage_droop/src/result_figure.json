@@ -1,0 +1,45 @@
+{
+  "title": "AC power and current sharing",
+  "doi": "10.1109/tsg.2020.3037159",
+  "panels": [
+    {
+      "axes": {
+        "title": "0.60 to 0.84 kVA original load step",
+        "xlabel": "Time (s)",
+        "ylabel": "AC power (W)"
+      },
+      "series": [
+        {
+          "trace": "reactive",
+          "x": 0,
+          "y": 2,
+          "label": "Inverter 1",
+          "style": "-"
+        },
+        {
+          "trace": "reactive",
+          "x": 0,
+          "y": 3,
+          "label": "Inverter 2",
+          "style": "--"
+        }
+      ]
+    },
+    {
+      "axes": {
+        "title": "Common-clock error sensitivity",
+        "xlabel": "Relative time skew (us)",
+        "ylabel": "RMS current (A)"
+      },
+      "series": [
+        {
+          "trace": "clock",
+          "x": 0,
+          "y": 3,
+          "label": "Circulating component",
+          "style": "-"
+        }
+      ]
+    }
+  ]
+}

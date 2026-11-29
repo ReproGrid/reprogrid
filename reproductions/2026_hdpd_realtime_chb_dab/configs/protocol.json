@@ -1,0 +1,156 @@
+{
+  "doi": "10.1109/TPEL.2025.3597458",
+  "table_III": {
+    "vac_v": 7200,
+    "fac_hz": 50,
+    "lac_h": 0.03,
+    "fchb_hz": 3000,
+    "fdab_hz": 10000,
+    "ratio": 10,
+    "leakage_sec_h": 1.4e-05,
+    "cin_f": 0.003,
+    "cout_f": 0.001,
+    "modules": 3,
+    "per_module_va": 80000,
+    "load_ohm": 1
+  },
+  "author_repo": {
+    "commit": "f49f03799eacae2e08c507bd839888fbbe7747fd",
+    "url": "https://github.com/ChenxiangGao-git/Data-Driven-Modeling/tree/f49f03799eacae2e08c507bd839888fbbe7747fd/CHB_DAB/CHB_DAB_TR",
+    "mat_sha256": "69db8e3710376be3fa4e358a106c955f47b0f566b2eb5030aee02f9442b62cbc",
+    "mat_dt_s": 1e-06,
+    "switch_r_ohm": 0.01,
+    "ac_series_r_ohm": 0.01,
+    "author_single_module_vac_peak_v": 4000
+  },
+  "cases": {
+    "duration_s": 0.004,
+    "fpga_dt_s": 2.5e-07,
+    "train_seed": 119,
+    "phase_periods": 0.03,
+    "phase_sensitivity_periods": [
+      0.03,
+      0.06
+    ],
+    "modulation_index": 0.85,
+    "capacitor_init_v": 4000,
+    "dc_init_v": 400
+  },
+  "assumptions": {
+    "note": "Table III topology and passives, author archive 0.01 Ω conduction resistance and primary-referred leakage L=1.4 mH. Fixed CPWM/SPS commands exercise the original software solver because paper PI and exact event timeline are not provided. Paper 7.2 kV treated as peak in the nominal software test and RMS as a separate sensitivity. No waveform-fit parameters are used."
+  },
+  "figures": [
+    {
+      "name": "hdpd_chb_dab_independent_emt.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Time (ms)",
+            "ylabel": "Three-module DC bus (V)"
+          },
+          "series": [
+            {
+              "trace": "time",
+              "x": 0,
+              "y": 1,
+              "x_multiplier": 1000,
+              "label": "Coupled HDPD"
+            },
+            {
+              "trace": "time",
+              "x": 0,
+              "y": 2,
+              "x_multiplier": 1000,
+              "label": "Monolithic EMT",
+              "style": "--"
+            },
+            {
+              "trace": "time",
+              "x": 0,
+              "y": 3,
+              "x_multiplier": 1000,
+              "label": "One-step lag"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (ms)",
+            "ylabel": "AC series current (A)"
+          },
+          "series": [
+            {
+              "trace": "time",
+              "x": 0,
+              "y": 4,
+              "x_multiplier": 1000,
+              "label": "Coupled HDPD"
+            },
+            {
+              "trace": "time",
+              "x": 0,
+              "y": 5,
+              "x_multiplier": 1000,
+              "label": "Monolithic EMT",
+              "style": "--"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (ms)",
+            "ylabel": "Leakage branch primary current (A)",
+            "xlim": [
+              0,
+              0.2
+            ]
+          },
+          "series": [
+            {
+              "trace": "time",
+              "x": 0,
+              "y": 6,
+              "x_multiplier": 1000,
+              "label": "Module 1"
+            },
+            {
+              "trace": "time",
+              "x": 0,
+              "y": 7,
+              "x_multiplier": 1000,
+              "label": "Module 2"
+            },
+            {
+              "trace": "time",
+              "x": 0,
+              "y": 8,
+              "x_multiplier": 1000,
+              "label": "Module 3"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time step (μs)",
+            "ylabel": "Partition error RMS (V)",
+            "xscale": "log",
+            "yscale": "log"
+          },
+          "series": [
+            {
+              "trace": "step_error",
+              "x": 0,
+              "y": 1,
+              "x_multiplier": 1000000,
+              "label": "DC bus error"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

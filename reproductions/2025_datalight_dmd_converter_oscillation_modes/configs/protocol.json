@@ -1,0 +1,152 @@
+{
+  "doi": "10.1109/TPEL.2025.3556387",
+  "pub": {
+    "sample_hz": 20000,
+    "duration_s": 0.16,
+    "base_hz": 50,
+    "modes": [
+      [
+        100,
+        0,
+        50
+      ],
+      [
+        30,
+        -4,
+        500
+      ],
+      [
+        20,
+        6,
+        1000
+      ]
+    ],
+    "dl_truncation": [
+      40,
+      80,
+      120,
+      199
+    ],
+    "delay_rows": [
+      32,
+      320,
+      640,
+      960
+    ],
+    "coefficient_cutoff_V": 1,
+    "reported_seconds": {
+      "DL40": 0.0013,
+      "DL80": 0.0031,
+      "DL120": 0.0045,
+      "DL199": 0.0114
+    }
+  },
+  "study": {
+    "additional_DL_c": [
+      5,
+      9,
+      10,
+      19,
+      20
+    ],
+    "assumed_cutoff_V": [
+      0.2,
+      0.5,
+      1,
+      2
+    ],
+    "assumed_noise_snr_dB": [
+      60,
+      40,
+      30
+    ],
+    "rng_seed": 3556387
+  },
+  "assumptions": {
+    "normalization": "Eq. (17) is sampled at the published 20 kHz and 0.16 s with no changes to amplitudes, frequencies, or growth rates. The amplitude threshold refers to the same 2/N bilateral FFT normalization as the 50 Hz plotted peak near 100 V. Also report sensitivity to alternative thresholds.",
+    "svd": "Extend real-valued transpose notation to a Hermitian transpose for complex Fourier snapshots. The SVD numerical rank is the usual machine-epsilon rule. Record the result of applying the literal transpose, the alternative raw snapshot pseudoinverse, and an independent differentiator identity.",
+    "timing": "Published offline timing includes the FFT and decomposition, with 0.16 s of data acquisition. Own timing is a separate hardware measurement verified with the same arrays and 3 repeats. Original measured resonance file and Imperix hardware timing are unavailable."
+  },
+  "figures": [
+    {
+      "name": "datalight_dmd_known_modes_and_bandwidth.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Exact composite input (V)"
+          },
+          "series": [
+            {
+              "trace": "signal",
+              "x": 0,
+              "y": 1,
+              "label": "Original Eq. (17)"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Damping coefficient (1/s)",
+            "ylabel": "Frequency (Hz)"
+          },
+          "series": [
+            {
+              "trace": "mode_true",
+              "x": 0,
+              "y": 1,
+              "label": "Defined modes",
+              "style": "x"
+            },
+            {
+              "trace": "mode_DL40",
+              "x": 0,
+              "y": 1,
+              "label": "DL-DMD c=40",
+              "style": "+"
+            },
+            {
+              "trace": "mode_classic",
+              "x": 0,
+              "y": 1,
+              "label": "Conventional DMD h=32",
+              "style": "o"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Truncation number c",
+            "ylabel": "Approximate bandwidth (Hz)"
+          },
+          "series": [
+            {
+              "trace": "bandwidth",
+              "x": 0,
+              "y": 1,
+              "label": "c f₀"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "DFT frequency (Hz)",
+            "ylabel": "First-frame bilateral amplitude (V)"
+          },
+          "series": [
+            {
+              "trace": "spectrum",
+              "x": 0,
+              "y": 1,
+              "label": "20 kHz, first 20 ms frame"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

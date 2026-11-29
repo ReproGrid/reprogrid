@@ -1,0 +1,60 @@
+{
+  "title": "DC-link ripple and grid current",
+  "doi": "10.1109/tsg.2022.3216910",
+  "panels": [
+    {
+      "axes": {
+        "xlabel": "Time in 6f period (ms)",
+        "ylabel": "DC link voltage (V)"
+      },
+      "series": [
+        {
+          "trace": "wave",
+          "x": 0,
+          "y": 1,
+          "label": "Harmonic solve"
+        },
+        {
+          "trace": "wave",
+          "x": 0,
+          "y": 2,
+          "label": "Independent time ODE",
+          "style": "--"
+        },
+        {
+          "trace": "wave",
+          "x": 0,
+          "y": 3,
+          "label": "Frozen DC"
+        }
+      ]
+    },
+    {
+      "axes": {
+        "xlabel": "Time in 6f period (ms)",
+        "ylabel": "Grid D-axis current (A)"
+      },
+      "series": [
+        {
+          "trace": "wave",
+          "x": 0,
+          "y": 4,
+          "label": "Harmonic solve"
+        },
+        {
+          "trace": "wave",
+          "x": 0,
+          "y": 5,
+          "label": "Independent time ODE",
+          "style": "--"
+        },
+        {
+          "trace": "wave",
+          "x": 0,
+          "y": 6,
+          "label": "Frozen DC"
+        }
+      ]
+    }
+  ]
+}

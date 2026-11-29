@@ -1,0 +1,155 @@
+{
+  "doi": "10.1109/TPEL.2020.3041006",
+  "pub": {
+    "input_I_peak_A": 1,
+    "f_sw_Hz": 200000,
+    "Lp_H": 0.00016,
+    "Ls_H": 0.00016,
+    "Cp_F": 3.96e-09,
+    "Cs_F": 3.96e-09,
+    "CDC_F": 3e-05,
+    "L_H": 7.7e-05,
+    "Co_F": 4e-05,
+    "load_R_ohm": 7,
+    "D0": 0.5,
+    "D1": 0.475,
+    "hardware_Ls_H": 0.000164,
+    "hardware_Cs_F": 3.86e-09,
+    "PI_single": {
+      "Kp": [
+        0.016,
+        0.1
+      ],
+      "Ki": 10
+    },
+    "PI_dual": {
+      "Kp": 0.5,
+      "Ki": 3142,
+      "Kdc": 2.3
+    }
+  },
+  "study": {
+    "assumed_input_Norton_R_ohm": [
+      null,
+      200,
+      100,
+      40,
+      28,
+      20
+    ],
+    "assumed_relative_PWM_phase_pu": [
+      0,
+      0.25,
+      0.5,
+      0.75
+    ],
+    "assumed_link_C_in_F": [
+      1e-05,
+      2e-05,
+      3e-05,
+      6e-05,
+      9e-05
+    ],
+    "duty_step_time_s": 0.0005,
+    "end_s": 0.004
+  },
+  "assumptions": {
+    "experiment": "Keep the original 200 kHz ideal rectified 1 A input, RLC network and 0.5→0.475 PWM perturbation. Pre-coil side is externally regulated to the published input current. Coil coupling and source inverter waveforms are unavailable.",
+    "timing": "Use exact propagators between PWM and rectifier events, including ideal full-wave sinus current. The relative source and switching phase is not given and is swept without selecting to match the scope capture.",
+    "controllers": "Use literal source Eq. (25)–(30). Negative DC gain of wireless duty-to-output requires reversed polarity from conventional voltage-source duty-to-output. Original single-loop Ki is kept at 10 for the gain change unless stated otherwise.",
+    "input_impedance": "Original rectifier model is an ideal current source. A declared finite shunt Norton impedance predicts how source stiffness changes the zero. This test does not assign a measured source impedance."
+  },
+  "figures": [
+    {
+      "name": "wireless_receiver_buck_rhp_zero_response.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Time (ms)",
+            "ylabel": "DC-link voltage (V)"
+          },
+          "series": [
+            {
+              "trace": "step",
+              "x": 0,
+              "y": 1,
+              "label": "Averaged"
+            },
+            {
+              "trace": "step",
+              "x": 0,
+              "y": 4,
+              "label": "Exact rectified PWM"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (ms)",
+            "ylabel": "Output voltage (V)"
+          },
+          "series": [
+            {
+              "trace": "step",
+              "x": 0,
+              "y": 3,
+              "label": "Averaged"
+            },
+            {
+              "trace": "step",
+              "x": 0,
+              "y": 6,
+              "label": "Exact rectified PWM"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Frequency (Hz)",
+            "ylabel": "Duty-to-output magnitude (dB)"
+          },
+          "series": [
+            {
+              "trace": "bode",
+              "x": 0,
+              "y": 1,
+              "label": "Current-source receiver"
+            },
+            {
+              "trace": "bode",
+              "x": 0,
+              "y": 2,
+              "label": "Conventional voltage source"
+            }
+          ],
+          "xscale": "log"
+        },
+        {
+          "axes": {
+            "xlabel": "Frequency (Hz)",
+            "ylabel": "Loop gain (dB)"
+          },
+          "series": [
+            {
+              "trace": "bode",
+              "x": 0,
+              "y": 3,
+              "label": "DC link inner loop"
+            },
+            {
+              "trace": "bode",
+              "x": 0,
+              "y": 4,
+              "label": "Voltage outer loop"
+            }
+          ],
+          "xscale": "log"
+        }
+      ]
+    }
+  ]
+}

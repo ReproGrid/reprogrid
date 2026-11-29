@@ -1,0 +1,186 @@
+{
+  "checks": {
+    "physical_nodal_CPL_matches_independent_root": true,
+    "matrix_update_matches_independent_prediction_identity": true,
+    "projection_keeps_all_runtime_gains_invertible": true,
+    "switch_index_reacts_to_exogenous_error_burst": true,
+    "all_plants_start_at_balanced_droop_equilibrium": true,
+    "source_event_and_lac_replay_finite": true
+  },
+  "transformed_regressor_error": 2.498001805406602e-16,
+  "cpl_nodal_voltage_difference_v": 2.192507508880226e-09,
+  "cases": [
+    {
+      "case": "nominal",
+      "tau": 0.025,
+      "filter_a": 0.65,
+      "rho": 0.00025,
+      "delay_samples": 1,
+      "Hz": 60,
+      "mean_tracking_rms_v": 0.3451763536785413,
+      "final_mean_v": [
+        299.84382318021574,
+        300.22458179237407,
+        299.97043296026106,
+        299.932957617604
+      ],
+      "min_output_v": 292.74440790179506,
+      "max_output_v": 300.54322243087574,
+      "clipped_samples": 0,
+      "initial_residual": 1.7683632336229493e-12
+    },
+    {
+      "case": "droop",
+      "tau": 0.025,
+      "filter_a": 0.65,
+      "rho": 0.00025,
+      "delay_samples": 1,
+      "Hz": 60,
+      "mean_tracking_rms_v": 7.123946325444774,
+      "final_mean_v": [
+        293.5422145592725,
+        295.9879115357107,
+        290.6625770786868,
+        289.9140794732462
+      ],
+      "min_output_v": 289.7956837367654,
+      "max_output_v": 297.5531975368898,
+      "clipped_samples": 0,
+      "initial_residual": 1.7683632336229493e-12
+    },
+    {
+      "case": "delay",
+      "tau": 0.025,
+      "filter_a": 0.65,
+      "rho": 0.00025,
+      "delay_samples": 20,
+      "Hz": 60,
+      "mean_tracking_rms_v": 1.2902228605313004,
+      "final_mean_v": [
+        299.84548698112735,
+        300.2187159336166,
+        299.984670002743,
+        299.93474729948406
+      ],
+      "min_output_v": 292.493263891243,
+      "max_output_v": 301.63552264282504,
+      "clipped_samples": 0,
+      "initial_residual": 1.7683632336229493e-12
+    },
+    {
+      "case": "short_delay",
+      "tau": 0.025,
+      "filter_a": 0.65,
+      "rho": 0.00025,
+      "delay_samples": 5,
+      "Hz": 60,
+      "mean_tracking_rms_v": 0.6490217551411372,
+      "final_mean_v": [
+        299.8454773727771,
+        300.1974036189165,
+        299.99292152453825,
+        299.9522959803838
+      ],
+      "min_output_v": 292.74440790179506,
+      "max_output_v": 301.34536629348463,
+      "clipped_samples": 0,
+      "initial_residual": 1.7683632336229493e-12
+    },
+    {
+      "case": "primary_0.012",
+      "tau": 0.012,
+      "filter_a": 0.65,
+      "rho": 0.00025,
+      "delay_samples": 1,
+      "Hz": 60,
+      "mean_tracking_rms_v": 0.33111874187029305,
+      "final_mean_v": [
+        299.8296547019893,
+        300.186592771883,
+        299.98377856103593,
+        299.96270285998753
+      ],
+      "min_output_v": 292.7444079017949,
+      "max_output_v": 300.54020671813106,
+      "clipped_samples": 0,
+      "initial_residual": 1.7683632336229493e-12
+    },
+    {
+      "case": "primary_0.05",
+      "tau": 0.05,
+      "filter_a": 0.65,
+      "rho": 0.00025,
+      "delay_samples": 1,
+      "Hz": 60,
+      "mean_tracking_rms_v": 0.36993879250733963,
+      "final_mean_v": [
+        299.82896027989045,
+        300.22390862094255,
+        299.98088547256685,
+        299.96288999721014
+      ],
+      "min_output_v": 292.7444079017954,
+      "max_output_v": 300.77163850276304,
+      "clipped_samples": 0,
+      "initial_residual": 1.7683632336229493e-12
+    },
+    {
+      "case": "other_filter",
+      "tau": 0.025,
+      "filter_a": 0.8,
+      "rho": 0.00025,
+      "delay_samples": 1,
+      "Hz": 60,
+      "mean_tracking_rms_v": 0.4760525451125222,
+      "final_mean_v": [
+        299.8396130917777,
+        300.3557873061826,
+        299.89980683116767,
+        299.819593893407
+      ],
+      "min_output_v": 292.74440790179506,
+      "max_output_v": 300.6968052288277,
+      "clipped_samples": 0,
+      "initial_residual": 1.7683632336229493e-12
+    },
+    {
+      "case": "other_rho",
+      "tau": 0.025,
+      "filter_a": 0.65,
+      "rho": 0.001,
+      "delay_samples": 1,
+      "Hz": 60,
+      "mean_tracking_rms_v": 0.706772263317204,
+      "final_mean_v": [
+        300.1405939449974,
+        300.78538924439,
+        299.461254655309,
+        299.2098831526647
+      ],
+      "min_output_v": 292.74440790179506,
+      "max_output_v": 301.07779526770946,
+      "clipped_samples": 0,
+      "initial_residual": 1.7683632336229493e-12
+    },
+    {
+      "case": "50Hz",
+      "tau": 0.025,
+      "filter_a": 0.65,
+      "rho": 0.00025,
+      "delay_samples": 1,
+      "Hz": 50,
+      "mean_tracking_rms_v": 0.33599575058119907,
+      "final_mean_v": [
+        299.8482137774232,
+        300.19715195050446,
+        299.97591888775855,
+        299.9628117321632
+      ],
+      "min_output_v": 292.70402395555556,
+      "max_output_v": 300.6059466903244,
+      "clipped_samples": 0,
+      "initial_residual": 1.5374368445009168e-12
+    }
+  ],
+  "switch_test_window_M": 20
+}

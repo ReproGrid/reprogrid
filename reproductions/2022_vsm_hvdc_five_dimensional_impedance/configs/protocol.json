@@ -1,0 +1,237 @@
+{
+  "doi": "10.1109/TIE.2021.3076711",
+  "pub": {
+    "grid_line_line_rms_V": 90000,
+    "pole_voltage_V": 100000,
+    "power_base_VA": 200000000,
+    "grid_Hz": 50,
+    "station_table_inductor_H": 0.005,
+    "line_dc_L_H": 0.0079,
+    "line_dc_R_ohm": 0.695,
+    "sampling_cutoff_Hz": 10000,
+    "fs_Hz": 2000,
+    "J_rec": 1089.8,
+    "J_inv": 5000,
+    "Dp_inv": 254650,
+    "virt_L_H": 0.005,
+    "virt_R_ohm": 0.2,
+    "Q_integral_K": 14286,
+    "Dq": 325,
+    "kpu": 91.5,
+    "kp_PR": 4.625e-05,
+    "kr_PR": 0.001,
+    "PR_cut_rad_s": 18.84955592153876,
+    "SCR_inv": 4,
+    "cases": [
+      [
+        "a",
+        3,
+        288,
+        326929,
+        0.005
+      ],
+      [
+        "b",
+        2,
+        288,
+        326929,
+        0.005
+      ],
+      [
+        "c",
+        2,
+        144,
+        326929,
+        0.005
+      ],
+      [
+        "d",
+        3,
+        288,
+        490390,
+        0.005
+      ],
+      [
+        "e",
+        3,
+        288,
+        490390,
+        0.0005
+      ],
+      [
+        "f",
+        3,
+        288,
+        523090,
+        0.005
+      ]
+    ]
+  },
+  "study": {
+    "nominal_power_pu": 0.8,
+    "nominal_X_R": 10,
+    "nominal_switch_period_delay": 1.5,
+    "nominal_filter_R_ohm": 0.05,
+    "missing_power_pu": [
+      0.5,
+      0.8,
+      1
+    ],
+    "missing_X_R": [
+      5,
+      10,
+      20
+    ],
+    "missing_converter_filter_R_ohm": [
+      0.01,
+      0.05,
+      0.2
+    ],
+    "missing_switch_period_delay": [
+      0,
+      0.5,
+      1.5,
+      2.0
+    ],
+    "assumed_converter_filter_L_H": [
+      0.0025,
+      0.005,
+      0.01
+    ]
+  },
+  "assumptions": {
+    "operating_point": "Use ±100 kV bipolar (200 kV rail to rail), source 90 kV RMS line-to-line, and derive same-power opposite station dq currents analytically at declared P=0.8 pu, Q=0. Vary the unpublished equilibrium loading, X/R, series filter L/R, and delay. Use the source 5 mH grid-side inductor as nominal station filter, with the external SCR impedance calculated at the original voltage and power bases.",
+    "controller": "Use actual published power gains, virtual impedance, sampling cutoff and PR current loop. Implement alpha-beta transfer shift Eq. (13) directly, with analytic exp delay. The equation for reactive power gives opposite signs for some entries of the printed Eq. (22)–(23). Record the literal source-matrix case and the signed power Jacobian alternative.",
+    "scope": "Calculate both hybrid 3×3 station impedances, termination Schur complements, original 5×5 line composition, and original Fig. 8 six cases. Return distances are sampled frequency indicators. A generalized Nyquist conclusion would also require open-loop pole provenance, which is not assumed from these samples.",
+    "data": "The RT-LAB impedance data, actual station steady-state currents, transformer ratio and implementation delay are absent. Sensitivities are independent placeholders and no source curve is used to identify them."
+  },
+  "figures": [
+    {
+      "name": "vsm_hvdc_impedance_and_five_dimensional_return.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Frequency (Hz)",
+            "ylabel": "DC terminated impedance real part (Ω)"
+          },
+          "series": [
+            {
+              "trace": "case_a",
+              "x": 0,
+              "y": 1,
+              "label": "Rectifier, 5 mF"
+            },
+            {
+              "trace": "case_a",
+              "x": 0,
+              "y": 2,
+              "label": "Inverter, 5 mF"
+            },
+            {
+              "trace": "case_e",
+              "x": 0,
+              "y": 1,
+              "label": "Rectifier, 0.5 mF"
+            },
+            {
+              "trace": "case_e",
+              "x": 0,
+              "y": 2,
+              "label": "Inverter, 0.5 mF"
+            }
+          ],
+          "xscale": "log"
+        },
+        {
+          "axes": {
+            "xlabel": "Frequency (Hz)",
+            "ylabel": "Min distance inverse eigenvalue to −1"
+          },
+          "series": [
+            {
+              "trace": "case_a",
+              "x": 0,
+              "y": 3,
+              "label": "SCRr=3"
+            },
+            {
+              "trace": "case_b",
+              "x": 0,
+              "y": 3,
+              "label": "SCRr=2"
+            },
+            {
+              "trace": "case_c",
+              "x": 0,
+              "y": 3,
+              "label": "SCRr=2, DC ki halved"
+            }
+          ],
+          "xscale": "log"
+        },
+        {
+          "axes": {
+            "xlabel": "Real part",
+            "ylabel": "Imaginary part"
+          },
+          "series": [
+            {
+              "trace": "loci_a",
+              "x": 0,
+              "y": 1,
+              "label": "SCRr=3",
+              "style": "."
+            },
+            {
+              "trace": "loci_b",
+              "x": 0,
+              "y": 1,
+              "label": "SCRr=2",
+              "style": "+"
+            },
+            {
+              "trace": "minus_one",
+              "x": 0,
+              "y": 1,
+              "label": "−1",
+              "style": "x"
+            }
+          ],
+          "xlim": [
+            -3,
+            2
+          ],
+          "ylim": [
+            -2,
+            2
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Frequency (Hz)",
+            "ylabel": "Rectifier d-d open/terminated difference (Ω)"
+          },
+          "series": [
+            {
+              "trace": "case_a",
+              "x": 0,
+              "y": 4,
+              "label": "5 mF"
+            },
+            {
+              "trace": "case_e",
+              "x": 0,
+              "y": 4,
+              "label": "0.5 mF"
+            }
+          ],
+          "xscale": "log"
+        }
+      ]
+    }
+  ]
+}

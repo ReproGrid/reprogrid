@@ -1,0 +1,55 @@
+{
+  "doi": "10.1109/TPEL.2022.3187402",
+  "table_i": {
+    "power_w": 600,
+    "voltage_peak_v": 40.8,
+    "frequency_hz": 60,
+    "vdc_v": 130,
+    "switching_hz": 10000,
+    "output_l_h": 0.0024,
+    "line_l_h": 0.006,
+    "power_gain": 15,
+    "radial_gain": {
+      "fast": 0.02,
+      "slow": 0.001
+    }
+  },
+  "section_iv": {
+    "p_ref_pu": 1,
+    "u_ref_pu": 1,
+    "short_branch_h": 0.001,
+    "ocf_switch_s": [
+      4,
+      8
+    ],
+    "scf_switch_s": [
+      2,
+      2.25
+    ]
+  },
+  "assumptions": {
+    "base_reactive_command_pu": 0,
+    "reactive_command_test_pu": [
+      -0.1,
+      0,
+      0.1
+    ],
+    "filter_cap_test_f": [
+      0,
+      5e-05,
+      0.0002
+    ],
+    "gate_gain_interpretations": [
+      "SI",
+      "per_unit"
+    ],
+    "precondition_s": 12,
+    "postfault_s": 4,
+    "reference_initial_u_pu": 1.01,
+    "sample_dt_s": 0.01,
+    "floor_u_pu": 0.02,
+    "solver_rtol": 1e-09,
+    "solver_atol": 5e-11,
+    "note": "Fundamental lossless phasors. The 1 mH is the retained branch-to-fault segment in Fig. 5. The unpublished filter capacitance is omitted in the reduced baseline and added in a sensitivity. Gains used literally in SI and in a declared alternative taken as per unit."
+  }
+}

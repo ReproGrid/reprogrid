@@ -1,0 +1,211 @@
+{
+  "checks": {
+    "two_independent_capacitor_implementations_share_lossless_threshold": true,
+    "two_terminal_RC_model_passes_energy_closure_with_resistive_losses": true,
+    "directional_thresholds_and_outcomes_at_source_740_V": true,
+    "original_fig12_thresholds_match_combined_not_single_capacitance": true,
+    "literal_and_rearranged_inequalities_give_explicit_different_predictions": true
+  },
+  "terminals": {
+    "0": {
+      "bad": {
+        "event_target_reached_by_deadline": false,
+        "V_j_at_deadline_V": 767.6262111210117,
+        "charge_time_s": 0.014597839312587995,
+        "initial_threshold_for_V_j_V": 752.8280016046162,
+        "line_energy_J_after_duration": 0.0,
+        "relative_energy_closure": 1.1479426474622668e-15
+      },
+      "good": {
+        "event_target_reached_by_deadline": true,
+        "V_j_at_deadline_V": 785.9707373687648,
+        "charge_time_s": 0.00866714346244345,
+        "initial_threshold_for_V_j_V": 733.655232380987,
+        "line_energy_J_after_duration": 0.0,
+        "relative_energy_closure": 1.1563834022230188e-15
+      }
+    },
+    "0.1": {
+      "bad": {
+        "event_target_reached_by_deadline": false,
+        "V_j_at_deadline_V": 767.7548558869403,
+        "charge_time_s": 0.014551763311591685,
+        "initial_threshold_for_V_j_V": 752.6965283096181,
+        "line_energy_J_after_duration": 0.01847490142491317,
+        "relative_energy_closure": 8.169386605382476e-11
+      },
+      "good": {
+        "event_target_reached_by_deadline": true,
+        "V_j_at_deadline_V": 786.0473905582505,
+        "charge_time_s": 0.00864988265570533,
+        "initial_threshold_for_V_j_V": 733.5731548280581,
+        "line_energy_J_after_duration": 0.006170566386841357,
+        "relative_energy_closure": 1.079514461507422e-10
+      }
+    },
+    "0.2": {
+      "bad": {
+        "event_target_reached_by_deadline": false,
+        "V_j_at_deadline_V": 767.883557844885,
+        "charge_time_s": 0.014505631770107257,
+        "initial_threshold_for_V_j_V": 752.5649599581483,
+        "line_energy_J_after_duration": 0.03687799176422381,
+        "relative_energy_closure": 7.421847619468262e-11
+      },
+      "good": {
+        "event_target_reached_by_deadline": true,
+        "V_j_at_deadline_V": 786.1240634088061,
+        "charge_time_s": 0.00863261687957671,
+        "initial_threshold_for_V_j_V": 733.4910397819425,
+        "line_energy_J_after_duration": 0.012315603535363033,
+        "relative_energy_closure": 1.0619887535825774e-10
+      }
+    }
+  },
+  "analytical_thresholds": {
+    "bad": {
+      "single_C_FigEq10_V": 724.6378405796926,
+      "two_C_V": 752.8280016046162
+    },
+    "good": {
+      "single_C_FigEq10_V": 684.1783393238929,
+      "two_C_V": 733.655232380987
+    }
+  },
+  "algebra_audit": {
+    "bad": {
+      "charging_required_W": 3647.9999999999995,
+      "P_ij_outgoing_W": 855,
+      "Eq9_Eq13_margin_W": -1148.9999999999995,
+      "Eq16_as_printed_margin_W": 6147.0
+    },
+    "good": {
+      "charging_required_W": 3647.9999999999995,
+      "P_ij_outgoing_W": -855,
+      "Eq9_Eq13_margin_W": 561.0000000000005,
+      "Eq16_as_printed_margin_W": 7857.0
+    }
+  },
+  "power_deadline_sensitivity": [
+    {
+      "active_power_fraction": 0.75,
+      "deadline_s": 0.005,
+      "bad": 771.0787897484926,
+      "good": 761.7824492596295
+    },
+    {
+      "active_power_fraction": 0.75,
+      "deadline_s": 0.01,
+      "bad": 762.0531477528323,
+      "good": 743.1184293233482
+    },
+    {
+      "active_power_fraction": 0.75,
+      "deadline_s": 0.015,
+      "bad": 752.9193183867711,
+      "good": 723.9734111139718
+    },
+    {
+      "active_power_fraction": 0.75,
+      "deadline_s": 0.02,
+      "bad": 743.6733153744324,
+      "good": 704.3081711864487
+    },
+    {
+      "active_power_fraction": 0.85,
+      "deadline_s": 0.005,
+      "bad": 769.2642588863725,
+      "good": 759.9457217459678
+    },
+    {
+      "active_power_fraction": 0.85,
+      "deadline_s": 0.01,
+      "bad": 758.3765555448032,
+      "good": 739.3476854633413
+    },
+    {
+      "active_power_fraction": 0.85,
+      "deadline_s": 0.015,
+      "bad": 747.3302482838494,
+      "good": 718.1591049342757
+    },
+    {
+      "active_power_fraction": 0.85,
+      "deadline_s": 0.02,
+      "bad": 736.1181970308844,
+      "good": 696.3260730433695
+    },
+    {
+      "active_power_fraction": 0.95,
+      "deadline_s": 0.005,
+      "bad": 767.4454377999781,
+      "good": 758.1045442417557
+    },
+    {
+      "active_power_fraction": 0.95,
+      "deadline_s": 0.01,
+      "bad": 754.6820522577704,
+      "good": 735.5576116117622
+    },
+    {
+      "active_power_fraction": 0.95,
+      "deadline_s": 0.015,
+      "bad": 741.6990629628704,
+      "good": 712.2973395991312
+    },
+    {
+      "active_power_fraction": 0.95,
+      "deadline_s": 0.02,
+      "bad": 728.4847287349269,
+      "good": 688.2514075539548
+    },
+    {
+      "active_power_fraction": 1.0,
+      "deadline_s": 0.005,
+      "bad": 766.5344088819496,
+      "good": 757.1822766018761
+    },
+    {
+      "active_power_fraction": 1.0,
+      "deadline_s": 0.01,
+      "bad": 752.8280016046162,
+      "good": 733.655232380987
+    },
+    {
+      "active_power_fraction": 1.0,
+      "deadline_s": 0.015,
+      "bad": 738.8673764621091,
+      "good": 709.3482924487801
+    },
+    {
+      "active_power_fraction": 1.0,
+      "deadline_s": 0.02,
+      "bad": 724.6378405796926,
+      "good": 684.1783393238929
+    }
+  ],
+  "initial_voltage_imbalance_sensitivity": [
+    {
+      "delta_initial_i_V": -10,
+      "bad": 763.064193987818,
+      "good": 781.4180961371205
+    },
+    {
+      "delta_initial_i_V": 0,
+      "bad": 767.8835578493317,
+      "good": 786.1240634071535
+    },
+    {
+      "delta_initial_i_V": 10,
+      "bad": 772.7051955495133,
+      "good": 790.8336357976017
+    }
+  ],
+  "source": {
+    "published_min_dc_precharge_bad_direction_V": 752.9,
+    "published_min_dc_precharge_good_direction_V": 733.7,
+    "precharge_case_V": 740,
+    "published_duration_s": 0.01,
+    "published_exchange_W": 855
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "title": "Converter current and PCC voltage",
+  "doi": "10.1109/tpel.2026.3737970",
+  "panels": [
+    {
+      "axes": {
+        "xlabel": "Time (s)",
+        "ylabel": "Converter phase-a current (A)"
+      },
+      "vertical": [
+        2
+      ],
+      "series": [
+        {
+          "trace": "gfl_to_gfm_mapped",
+          "x": 0,
+          "y": 1,
+          "label": "Complete mapping"
+        },
+        {
+          "trace": "gfl_to_gfm_none",
+          "x": 0,
+          "y": 1,
+          "label": "Direct transfer"
+        },
+        {
+          "trace": "gfl_to_gfm_phase",
+          "x": 0,
+          "y": 1,
+          "label": "Phase only"
+        }
+      ]
+    },
+    {
+      "axes": {
+        "xlabel": "Time (s)",
+        "ylabel": "PCC phase-a voltage (V)"
+      },
+      "vertical": [
+        2
+      ],
+      "series": [
+        {
+          "trace": "gfl_to_gfm_mapped",
+          "x": 0,
+          "y": 2,
+          "label": "Complete mapping"
+        },
+        {
+          "trace": "gfl_to_gfm_none",
+          "x": 0,
+          "y": 2,
+          "label": "Direct transfer"
+        },
+        {
+          "trace": "gfl_to_gfm_amplitude",
+          "x": 0,
+          "y": 2,
+          "label": "Amplitude only"
+        }
+      ]
+    }
+  ]
+}

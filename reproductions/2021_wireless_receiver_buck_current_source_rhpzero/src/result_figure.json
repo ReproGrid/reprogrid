@@ -1,0 +1,47 @@
+{
+  "title": "Receiver transient and duty-to-voltage gain",
+  "doi": "10.1109/tpel.2020.3041006",
+  "panels": [
+    {
+      "axes": {
+        "xlabel": "Time (ms)",
+        "ylabel": "DC-link voltage (V)"
+      },
+      "series": [
+        {
+          "trace": "step",
+          "x": 0,
+          "y": 1,
+          "label": "Averaged"
+        },
+        {
+          "trace": "step",
+          "x": 0,
+          "y": 4,
+          "label": "Exact rectified PWM"
+        }
+      ]
+    },
+    {
+      "axes": {
+        "xlabel": "Frequency (Hz)",
+        "ylabel": "Duty-to-output magnitude (dB)"
+      },
+      "series": [
+        {
+          "trace": "bode",
+          "x": 0,
+          "y": 1,
+          "label": "Current-source receiver"
+        },
+        {
+          "trace": "bode",
+          "x": 0,
+          "y": 2,
+          "label": "Conventional voltage source"
+        }
+      ],
+      "xscale": "log"
+    }
+  ]
+}

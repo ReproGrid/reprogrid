@@ -2,7 +2,7 @@
 
 面向电力电子与控制的独立复现项目。目录按构网控制与稳定性、PMSM 电流控制、实时仿真和数字孪生分组。每篇论文独立记录算法、证据、优点与局限、缺失信息以及 2–3 个视频条目。
 
-[项目网站（中英文）](https://reprogrid.org)
+[项目网站（中英文）](https://reprogrid.org) · [全部复跑包 / All replay packages](reproductions/README.md)
 
 ## 本地浏览
 
@@ -58,7 +58,7 @@ diff -r -x '._*' papers/rfpsc-linear/results /tmp/reprogrid-rfpsc
 
 [PMSM 延时抑制滑模观测器](reproductions/2020_pmsm_delay_smo)已完成资料审计，因缺少关键输入暂缓仿真。
 
-另外三篇资料审计记录了复跑缺口：[DC–DC 健康指标数字孪生](reproductions/2021_buck_dt_health/reports/REPORT.md)、[参数鲁棒性 PMSM 预测电流控制](reproductions/2019_pmsm_mpcc_robust/reports/REPORT.md)、[MAESO 辅助 PMSM 预测电流控制](reproductions/2023_pmsm_maeso_mpcc/reports/REPORT.md)。可在[投稿页](https://reprogrid.org/submit/)提供可分享的资料。
+以下资料审计记录了原实验的参数缺口。其中 MAESO 已另行公开固定转速观测器与电流优化复跑包。[DC–DC 健康指标数字孪生](reproductions/2021_buck_dt_health/reports/REPORT.md)、[参数鲁棒性 PMSM 预测电流控制](reproductions/2019_pmsm_mpcc_robust/reports/REPORT.md)、[MAESO 辅助 PMSM 预测电流控制](reproductions/2023_pmsm_maeso_mpcc/reports/REPORT.md)。可在[投稿页](https://reprogrid.org/submit/)提供可分享的资料。
 
 ## 增加论文
 

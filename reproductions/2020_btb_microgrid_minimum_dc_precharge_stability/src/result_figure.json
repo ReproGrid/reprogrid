@@ -1,0 +1,58 @@
+{
+  "title": "DC-link precharge and voltage recovery",
+  "doi": "10.1109/tpel.2020.2986695",
+  "panels": [
+    {
+      "axes": {
+        "xlabel": "Time after enabling (ms)",
+        "ylabel": "DC voltage (V)"
+      },
+      "series": [
+        {
+          "trace": "transient_0_bad",
+          "x": 0,
+          "y": 2,
+          "label": "MG2 to MG1, R=0"
+        },
+        {
+          "trace": "transient_0_good",
+          "x": 0,
+          "y": 2,
+          "label": "MG1 to MG2, R=0"
+        },
+        {
+          "trace": "transient_0_good",
+          "x": 0,
+          "y": 3,
+          "label": "Nominal 780 V"
+        }
+      ]
+    },
+    {
+      "axes": {
+        "xlabel": "Available charge interval (ms)",
+        "ylabel": "Minimum initial DC voltage (V)"
+      },
+      "series": [
+        {
+          "trace": "thresholds",
+          "x": 0,
+          "y": 1,
+          "label": "One terminal, MG2 to MG1"
+        },
+        {
+          "trace": "thresholds",
+          "x": 0,
+          "y": 2,
+          "label": "Both terminals, MG2 to MG1"
+        },
+        {
+          "trace": "thresholds",
+          "x": 0,
+          "y": 3,
+          "label": "Both terminals, MG1 to MG2"
+        }
+      ]
+    }
+  ]
+}

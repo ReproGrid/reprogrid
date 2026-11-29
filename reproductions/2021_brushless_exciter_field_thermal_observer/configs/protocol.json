@@ -1,0 +1,186 @@
+{
+  "doi": "10.1109/TPEL.2020.3017139",
+  "pub": {
+    "Vdc_V": 60,
+    "fs_Hz": 100000,
+    "max_duty": 0.99,
+    "primary_R_ohm": 0.027,
+    "secondary_R_ohm": 0.0095,
+    "primary_L_H": 2.6e-06,
+    "secondary_L_H": 2.185e-05,
+    "mutual_H": 6.06e-06,
+    "diode_threshold_V": 0.557,
+    "diode_R_ohm": 0.004,
+    "field_L_H": 0.13,
+    "field_R_20C_ohm": 5.08,
+    "rotor_C_F": 1.88e-07,
+    "thermal_C_J_K": 360,
+    "moving_average_samples": 100,
+    "copper_alpha_per_C": 0.00393
+  },
+  "study": {
+    "substeps_per_switch_cycle": 128,
+    "settle_cycles": 15000,
+    "measured_cycles": 80,
+    "duty_mapping": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      0.99
+    ],
+    "temperature_axis_C": [
+      20,
+      40,
+      60,
+      80,
+      100,
+      120,
+      160,
+      200
+    ],
+    "supplemental_C_F": [
+      9.4e-08,
+      1.88e-07,
+      3.29e-07
+    ],
+    "observer_sample_Hz": 4000,
+    "nominal_ramp_s": 0.12,
+    "initial_T_hat_C": 40,
+    "field_shape_per_s": 38,
+    "dc_shape_per_s": 48,
+    "temperature_gain_C_A_s": [
+      -20,
+      -80,
+      -160,
+      80
+    ],
+    "nominal_temp_gain_C_A_s": -80
+  },
+  "assumptions": {
+    "drive": "Use the original SPS H bridge, rotating coupled magnetic winding, bridge rectifier, and winding R-L. Rotor C=188 nF was recovered from the lead author's Chalmers dissertation (PDF pp. 122, 123, 126). The model retains the winding and diode losses. Unknown DC input-filter and MOSFET losses are excluded from the nominal stiff 60 V input. During rotor freewheel use the diode-threshold clamp; no semiconductor reverse-recovery parameters are inferred.",
+    "observer": "Generate the same requested duty and temperature mapping from the original physical circuit instead of fitting figure values. Observer gain magnitude, DSP update rate and ramp duration are declared. Derive correction sign using the sensitivity of measured DC current to copper resistance, exercise alternative magnitude and sign. The upper duty remains 0.99 per original 100 ns blanking.",
+    "secondary": "https://research.chalmers.se/publication/522780/file/522780_Fulltext.pdf"
+  },
+  "figures": [
+    {
+      "name": "brushless_excitation_hf_and_temperature_observer.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Bridge duty ratio",
+            "ylabel": "Field current (A)"
+          },
+          "series": [
+            {
+              "trace": "mapping_40C",
+              "x": 0,
+              "y": 1,
+              "label": "Original magnetic coupling and diode bridge"
+            },
+            {
+              "trace": "mapping_40C",
+              "x": 0,
+              "y": 3,
+              "label": "Published lossless limit"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Winding temperature (°C)",
+            "ylabel": "Input DC current (A)"
+          },
+          "series": [
+            {
+              "trace": "input_temp",
+              "x": 0,
+              "y": 1,
+              "label": "Duty 0.25"
+            },
+            {
+              "trace": "input_temp",
+              "x": 0,
+              "y": 2,
+              "label": "Duty 0.50"
+            },
+            {
+              "trace": "input_temp",
+              "x": 0,
+              "y": 3,
+              "label": "Duty 0.99"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Winding temperature (°C)"
+          },
+          "series": [
+            {
+              "trace": "T30",
+              "x": 0,
+              "y": 2,
+              "label": "30°C initial true"
+            },
+            {
+              "trace": "T30",
+              "x": 0,
+              "y": 3,
+              "label": "30°C estimate"
+            },
+            {
+              "trace": "T100",
+              "x": 0,
+              "y": 2,
+              "label": "100°C initial true"
+            },
+            {
+              "trace": "T100",
+              "x": 0,
+              "y": 3,
+              "label": "100°C estimate"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Field current (A)"
+          },
+          "series": [
+            {
+              "trace": "T30",
+              "x": 0,
+              "y": 4,
+              "label": "30°C true"
+            },
+            {
+              "trace": "T30",
+              "x": 0,
+              "y": 5,
+              "label": "30°C estimate"
+            },
+            {
+              "trace": "T100",
+              "x": 0,
+              "y": 4,
+              "label": "100°C true"
+            },
+            {
+              "trace": "T100",
+              "x": 0,
+              "y": 5,
+              "label": "100°C estimate"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

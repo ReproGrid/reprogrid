@@ -1,0 +1,105 @@
+{
+  "checks": {
+    "original_ESR_RLC_transfer_and_independent_states_match": true,
+    "exact_switch_interval_and_series_of_PWM_aliases_match": true,
+    "falling_edge_input_gain_matches_finite_difference_exact_nonlinear_cycle": true,
+    "symmetric_sampled_loop_gain_magnitude_about_half_sampling_rate": true,
+    "sampling_and_modulation_injection_locations_give_different_returns": true
+  },
+  "design_PI_3_duty_cases": [
+    {
+      "duty": 0.2,
+      "gain_crossing_Hz_and_PM_deg": [
+        [
+          456.09337999768894,
+          65.80743342761
+        ]
+      ],
+      "exact_sampled_pole_radius": 0.8663961433907985,
+      "avg_held_pole_radius": 0.85645046181459,
+      "sample_path_deviation_dB_10_250Hz_4p9kHz": [
+        -6.558542152625263,
+        0.6809343686373326,
+        -30.380403495938978
+      ]
+    },
+    {
+      "duty": 0.5,
+      "gain_crossing_Hz_and_PM_deg": [
+        [
+          684.9764824760649,
+          39.00835056726305
+        ]
+      ],
+      "exact_sampled_pole_radius": 0.9406622231673016,
+      "avg_held_pole_radius": 0.85645046181459,
+      "sample_path_deviation_dB_10_250Hz_4p9kHz": [
+        -18.29767674982708,
+        -1.4413020518464226,
+        -32.614218605538184
+      ]
+    },
+    {
+      "duty": 0.8,
+      "gain_crossing_Hz_and_PM_deg": [
+        [
+          491.1511544105216,
+          48.09973625996125
+        ]
+      ],
+      "exact_sampled_pole_radius": 0.8801402835753326,
+      "avg_held_pole_radius": 0.85645046181459,
+      "sample_path_deviation_dB_10_250Hz_4p9kHz": [
+        -1.5673294069846935,
+        -0.4073341674158171,
+        -30.773696522534326
+      ]
+    }
+  ],
+  "Fig14_original_and_shifted_case": [
+    {
+      "duty": 0.636,
+      "ADC_phase_Tsw": 0,
+      "edge_exact_radius": 1.0548279605173105,
+      "average_held_input_radius": 0.991407749453605
+    },
+    {
+      "duty": 0.636,
+      "ADC_phase_Tsw": -0.03,
+      "edge_exact_radius": 1.0456082545044227,
+      "average_held_input_radius": 0.991407749453605
+    },
+    {
+      "duty": 0.636,
+      "ADC_phase_Tsw": 0.03,
+      "edge_exact_radius": 1.0627151714028031,
+      "average_held_input_radius": 0.991407749453605
+    },
+    {
+      "duty": 0.6,
+      "ADC_phase_Tsw": 0,
+      "edge_exact_radius": 1.064127460401588,
+      "average_held_input_radius": 0.991407749453605
+    },
+    {
+      "duty": 0.6,
+      "ADC_phase_Tsw": -0.03,
+      "edge_exact_radius": 1.0565140656420025,
+      "average_held_input_radius": 0.991407749453605
+    },
+    {
+      "duty": 0.6,
+      "ADC_phase_Tsw": 0.03,
+      "edge_exact_radius": 1.0703435144029207,
+      "average_held_input_radius": 0.991407749453605
+    }
+  ],
+  "max_series_vs_lifted_error": 5.742899455956672e-10,
+  "max_input_column_difference": 6.148477282863496e-10,
+  "source": {
+    "Fig7_target_cross_Hz": 700,
+    "Fig7_target_PM_deg": 40,
+    "Fig14_claim_exact_unstable": true,
+    "Fig14_claim_average_stable": true
+  }
+}

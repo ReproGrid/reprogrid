@@ -1,0 +1,43 @@
+{
+  "doi": "10.1109/TSG.2022.3202646",
+  "case_1": {
+    "base_mva": 100,
+    "base_kv": 20,
+    "frequency_hz": 50,
+    "scr": 2,
+    "grid_inertia_s": 2,
+    "wind_mppt_pu": 0.8,
+    "initial_load_pu": 0.6,
+    "reported_underfreq_load_pu": 0.4,
+    "frequency_event_s": 2,
+    "grid_open_s": 3.6,
+    "droop_fraction_f": 0.02,
+    "droop_fraction_v": 0.1
+  },
+  "assumptions": {
+    "input_underfrequency_step_hz": [
+      0.1,
+      0.3,
+      0.5
+    ],
+    "main_input_drop_hz": 0.3,
+    "minimum_load_pu": 0.1,
+    "max_heater_power_pu": [
+      0.75,
+      1,
+      1.15
+    ],
+    "heater_r_pu": [
+      0.8,
+      1,
+      1.2
+    ],
+    "dc_energy_time_s": [
+      0.01,
+      0.04,
+      0.08
+    ],
+    "dc_power_servo_time_s": 0.05,
+    "note": "Secondary scheduling, DC capacitor, heater resistance and converter rating not specified. Base converter power equals system base for the main scenario. Frequency step inputs are independent sensitivity cases."
+  }
+}

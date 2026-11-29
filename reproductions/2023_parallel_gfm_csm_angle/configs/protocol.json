@@ -1,0 +1,149 @@
+{
+  "doi": "10.1109/TPEL.2023.3267624",
+  "pub": {
+    "line_RMS_V": 480,
+    "power_each_W": 30000,
+    "f_Hz": 50,
+    "dc_link_V": 900,
+    "filter_L_H": 0.002,
+    "filter_R_ohm": 0.001,
+    "existing_R_ohm": 50,
+    "new_R_ohm": 1,
+    "new_L_H": 0.0061,
+    "new_C_F": 0.00083,
+    "Imax_peak_A": 56,
+    "H_s": 0.26,
+    "D_pu": 251,
+    "Pref_pu": 0,
+    "K_voltage_PI": [
+      0.5,
+      20
+    ],
+    "K_current_PI": [
+      5,
+      500
+    ]
+  },
+  "study": {
+    "initial_relative_angle_deg": 5.0,
+    "duration_s": 8,
+    "frequency_Hz_sensitivity": [
+      49,
+      49.9,
+      50,
+      50.1,
+      51
+    ],
+    "gamma_offset_slope": [
+      -1.25,
+      -1,
+      -0.75,
+      0,
+      0.5
+    ]
+  },
+  "assumptions": {
+    "load": "Implement the 50 ohm preexisting load in parallel with the original 1 ohm series RL or RC connected at t1. In saturated current mode apply the ideal current-tracking assumptions of Eq. (8)–(12). The state is frequency deviation in pu and angle in electrical radians, with 2*pi*50 conversion. The published Eq. (2) written without base angular conversion is a separate time-scale sensitivity.",
+    "limiter": "At the original two current maps use stated clipping priority. Their gamma offsets in the actual HIL transient require unpublished current-controller states; frozen-offset trajectories and explicit slope sensitivity replicate the reported analytical limit, excluding unpublished converter PWM and mode-entry transients."
+  },
+  "figures": [
+    {
+      "name": "two_gfm_saturated_current_angle.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Time in saturated current mode (s)",
+            "ylabel": "Current phase difference (deg)"
+          },
+          "series": [
+            {
+              "trace": "cases",
+              "x": 0,
+              "y": 1,
+              "label": "Original RL"
+            },
+            {
+              "trace": "cases",
+              "x": 0,
+              "y": 3,
+              "label": "Original RC"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time in saturated current mode (s)",
+            "ylabel": "PCC phase peak voltage (V)"
+          },
+          "series": [
+            {
+              "trace": "cases",
+              "x": 0,
+              "y": 2,
+              "label": "Original RL"
+            },
+            {
+              "trace": "cases",
+              "x": 0,
+              "y": 4,
+              "label": "Original RC"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Current phase difference (deg)",
+            "ylabel": "Unit 1 active power (pu)"
+          },
+          "series": [
+            {
+              "trace": "power",
+              "x": 0,
+              "y": 1,
+              "label": "Original RL"
+            },
+            {
+              "trace": "power",
+              "x": 0,
+              "y": 2,
+              "label": "Original RC"
+            },
+            {
+              "trace": "power",
+              "x": 0,
+              "y": 3,
+              "label": "Preexisting 50 Ω"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Current angle-offset slope",
+            "ylabel": "Maximum pole real part (1/s)"
+          },
+          "horizontal": [
+            0
+          ],
+          "series": [
+            {
+              "trace": "angle_sensitivity",
+              "x": 0,
+              "y": 1,
+              "label": "Original RL"
+            },
+            {
+              "trace": "angle_sensitivity",
+              "x": 0,
+              "y": 2,
+              "label": "Original RC"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

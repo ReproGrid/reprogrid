@@ -1,0 +1,175 @@
+{
+  "doi": "10.1109/TPEL.2020.2986695",
+  "pub": {
+    "V_dc_ref_V": 780,
+    "C_each_F": 0.0006,
+    "V_ac_phase_peak_V": 326,
+    "f_nominal_Hz": 50,
+    "two_grid_rated_VA": 3354,
+    "R_dc_table_ohm": 0.1,
+    "R_dc_line_case1_ohm": 0.2,
+    "R_dc_analytic_ohm": 0,
+    "V_initial_source_V": 740,
+    "P_transfer_source_W": 855,
+    "charge_deadline_analytic_s": 0.01,
+    "current_PI": [
+      20,
+      300
+    ],
+    "dc_PI": [
+      5,
+      1787
+    ],
+    "two_ac_connection_impedance_ohm": [
+      [
+        0.9,
+        2.45
+      ],
+      [
+        1.8,
+        1.2
+      ]
+    ]
+  },
+  "study": {
+    "power_factor_available": [
+      0.75,
+      0.85,
+      0.95,
+      1.0
+    ],
+    "deadlines_s": [
+      0.005,
+      0.01,
+      0.015,
+      0.02
+    ],
+    "initial_dc_difference_V": [
+      -10,
+      0,
+      10
+    ],
+    "duration_s": 0.025
+  },
+  "assumptions": {
+    "source_case": "Use the published two MGs with one BTBC, keeping both DC capacitors and feeder, and the original AC signed 855 W exchange. The DC capacitors start equally charged at 740 V in the nominal numerical case. The source criterion uses Rdc=0, Table II gives 0.1 ohm and Fig. 4(a) labels 0.2 ohm.",
+    "power_cap": "The aggressive scalar charging estimate substitutes the donating AC microgrid rating in the paper. Treat the reported 3354 VA as a 3354 W upper bound with unit power factor, then vary available fraction. Keep AC feeder values sourced and quantify the achievable DC threshold. No claim of the full 81-state controlled AC response.",
+    "Eq16": "Use positive AC port power when injected from converter to grid, as in Fig. 3 arrows and Eq. (13). Independently rearrange Eqs. (9), (13) and (15). Compare to Eq. (16) as printed under the same signs.",
+    "missing": "Initial PI states, hard current limit implementation, OPAL-RT models, and raw AC voltage records were unavailable. Do not infer them from the published thresholds."
+  },
+  "figures": [
+    {
+      "name": "back_to_back_dc_precharge_direction_and_energy.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Time after enabling (ms)",
+            "ylabel": "DC voltage (V)"
+          },
+          "series": [
+            {
+              "trace": "transient_0_bad",
+              "x": 0,
+              "y": 2,
+              "label": "MG2 to MG1, R=0"
+            },
+            {
+              "trace": "transient_0_good",
+              "x": 0,
+              "y": 2,
+              "label": "MG1 to MG2, R=0"
+            },
+            {
+              "trace": "transient_0_good",
+              "x": 0,
+              "y": 3,
+              "label": "Nominal 780 V"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time after enabling (ms)",
+            "ylabel": "Two DC terminal voltages (V)"
+          },
+          "series": [
+            {
+              "trace": "transient_0.2_bad",
+              "x": 0,
+              "y": 1,
+              "label": "MG2 to MG1, terminal i"
+            },
+            {
+              "trace": "transient_0.2_bad",
+              "x": 0,
+              "y": 2,
+              "label": "MG2 to MG1, terminal j"
+            },
+            {
+              "trace": "transient_0.2_good",
+              "x": 0,
+              "y": 1,
+              "label": "MG1 to MG2, terminal i"
+            },
+            {
+              "trace": "transient_0.2_good",
+              "x": 0,
+              "y": 2,
+              "label": "MG1 to MG2, terminal j"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Available charge interval (ms)",
+            "ylabel": "Minimum initial DC voltage (V)"
+          },
+          "series": [
+            {
+              "trace": "thresholds",
+              "x": 0,
+              "y": 1,
+              "label": "One terminal, MG2 to MG1"
+            },
+            {
+              "trace": "thresholds",
+              "x": 0,
+              "y": 2,
+              "label": "Both terminals, MG2 to MG1"
+            },
+            {
+              "trace": "thresholds",
+              "x": 0,
+              "y": 3,
+              "label": "Both terminals, MG1 to MG2"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Transfer leaving terminal i (W)",
+            "ylabel": "Charging margin (W) at 740 V"
+          },
+          "series": [
+            {
+              "trace": "power_margins",
+              "x": 0,
+              "y": 1,
+              "label": "Direct Eq. (9), (13)"
+            },
+            {
+              "trace": "power_margins",
+              "x": 0,
+              "y": 2,
+              "label": "Literal Eq. (16)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

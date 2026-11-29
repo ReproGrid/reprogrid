@@ -1,0 +1,181 @@
+{
+  "doi": "10.1109/TPWRS.2022.3192302",
+  "pub": {
+    "MVA": 200,
+    "xl": 0.15,
+    "points": [
+      [
+        0.7,
+        0.25
+      ],
+      [
+        0,
+        0.7
+      ]
+    ],
+    "current_PI": [
+      0.19,
+      4
+    ],
+    "derivative_tau": 0.01,
+    "series_R_num": 0.002,
+    "shunt_G_num": 0.02,
+    "freq_gain": 0.064,
+    "Q_proportional": 1.5,
+    "Q_lead": [
+      0.75,
+      0.08,
+      0.004
+    ],
+    "qv_export": 0.4,
+    "sweep_Hz": [
+      0.2,
+      200
+    ],
+    "passive_claim_Hz": 32,
+    "load_example": [
+      0.006,
+      0.07,
+      0.003,
+      0.5
+    ]
+  },
+  "study": {
+    "V_operating": 1,
+    "f0_assumed": [
+      50,
+      60
+    ],
+    "R_series_pu": [
+      0,
+      0.015,
+      0.03
+    ],
+    "pll_Hz": [
+      20,
+      100
+    ],
+    "freq_count": 600,
+    "grid_branch": [
+      0.015,
+      0.1
+    ]
+  },
+  "assumptions": {
+    "implementation": "Use Fig. 9 sole VSC behind transformer, q-axis nominal voltage, active dq current injection. Source only specifies transformer leakage reactance, so sweep copper resistance and f0. Synchronizing estimator is treated as exact nominal and as a first-order phase tracker at unreported 20/100 Hz to show dependence.",
+    "controller": "Fig.9 routes current PI outputs to ±x_l and labels them without explicit current signals. Run literal cross multiplication at PI output and the conventional measured-current decoupling alternative. Preserve all numeric source loop coefficients and select no fit.",
+    "scope": "Target device port positivity and low-frequency export, no vector fitting, raw scans or transmission system extrapolation. The included Annex A induction load, Eq. (13), has its own parameters."
+  },
+  "figures": [
+    {
+      "name": "port_passivity_across_coordinates.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Frequency (Hz)",
+            "ylabel": "Min eig of Y+Yᴴ (pu)",
+            "xscale": "log"
+          },
+          "horizontal": [
+            0
+          ],
+          "vertical": [
+            32
+          ],
+          "series": [
+            {
+              "trace": "points",
+              "x": 0,
+              "y": 1,
+              "label": "0.7 pu P, with emulation"
+            },
+            {
+              "trace": "points",
+              "x": 0,
+              "y": 4,
+              "label": "STATCOM, with emulation"
+            },
+            {
+              "trace": "baseline",
+              "x": 0,
+              "y": 1,
+              "label": "0.7 pu P, no emulation"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Frequency (Hz)",
+            "ylabel": "Re J(2,2) (pu)",
+            "xscale": "log"
+          },
+          "horizontal": [
+            0.4
+          ],
+          "series": [
+            {
+              "trace": "points",
+              "x": 0,
+              "y": 2,
+              "label": "0.7 pu P; Q=0.25"
+            },
+            {
+              "trace": "points",
+              "x": 0,
+              "y": 5,
+              "label": "STATCOM 0.7 pu Q"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Frequency (Hz)",
+            "ylabel": "Min eig of N+Nᴴ (pu)",
+            "xscale": "log",
+            "yscale": "symlog"
+          },
+          "horizontal": [
+            0
+          ],
+          "series": [
+            {
+              "trace": "points",
+              "x": 0,
+              "y": 3,
+              "label": "0.7 pu P, after export"
+            },
+            {
+              "trace": "points",
+              "x": 0,
+              "y": 6,
+              "label": "STATCOM, after export"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Frequency (Hz)",
+            "ylabel": "Annex load min eig of N+Nᴴ",
+            "xscale": "log",
+            "yscale": "symlog"
+          },
+          "horizontal": [
+            0
+          ],
+          "series": [
+            {
+              "trace": "load",
+              "x": 0,
+              "y": 1,
+              "label": "Published induction motor parameters"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

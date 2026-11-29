@@ -1,0 +1,57 @@
+{
+  "title": "PLL tracking gain and frequency estimation",
+  "doi": "10.1109/tii.2022.3180074",
+  "panels": [
+    {
+      "axes": {
+        "xlabel": "Frequency (Hz)",
+        "ylabel": "Closed angle tracking gain (dB)",
+        "xscale": "log"
+      },
+      "series": [
+        {
+          "trace": "frequency",
+          "x": 0,
+          "y": 1,
+          "label": "Basic without LPF"
+        },
+        {
+          "trace": "frequency",
+          "x": 0,
+          "y": 2,
+          "label": "Basic with LPF"
+        },
+        {
+          "trace": "frequency",
+          "x": 0,
+          "y": 3,
+          "label": "Published μ compensation"
+        }
+      ]
+    },
+    {
+      "axes": {
+        "xlabel": "Time (s)",
+        "ylabel": "Estimated Δf (Hz)",
+        "xlim": [
+          0.08,
+          0.45
+        ]
+      },
+      "series": [
+        {
+          "trace": "base_5ms",
+          "x": 0,
+          "y": 2,
+          "label": "Base LPF, 5 ms"
+        },
+        {
+          "trace": "robust_5ms",
+          "x": 0,
+          "y": 2,
+          "label": "μ, 5 ms"
+        }
+      ]
+    }
+  ]
+}

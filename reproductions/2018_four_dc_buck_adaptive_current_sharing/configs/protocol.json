@@ -1,0 +1,159 @@
+{
+  "doi": "10.1109/TPEL.2017.2714342",
+  "published": {
+    "V_in": 230,
+    "V_base": 100,
+    "L_H": 0.0018,
+    "C_single_F": 0.0022,
+    "C_four_F": 0.0088,
+    "r_sources_ohm": [
+      1,
+      0.5,
+      0.3333333333333333,
+      0.25
+    ],
+    "kp_i": 0.001,
+    "ki_i": 0.01,
+    "kp_v": 0.1,
+    "ki_v": 1,
+    "sample_Hz": 10000,
+    "kp_step": 0.007,
+    "load_single_W": 100,
+    "load_four_W": 350
+  },
+  "study": {
+    "default_threshold_A": [
+      0.05,
+      0.1
+    ],
+    "threshold_sweep_A": [
+      [
+        0.025,
+        0.05
+      ],
+      [
+        0.05,
+        0.1
+      ],
+      [
+        0.08,
+        0.16
+      ]
+    ],
+    "start_delay_s": 0.02,
+    "duration_s": 3
+  },
+  "assumptions": {
+    "step": "For Table I benchmark use a 1 A load step (100 W at rated bus) to match Eq.(15)/(20) incremental current input. Four-module primary test uses the nominal resistor corresponding to 350 W at 100 V, and repeats with constant current and constant power.",
+    "controller": "Use published 10 kHz as the update clock. Hysteresis magnitudes are unavailable; declare 0.05/0.10 A per unit converter as a setting and sweep the listed pairs. Enable increased gain above the high threshold and return below the low threshold, adding Eq.(30) in duty units. Exclude converter drops and PWM dead time."
+  },
+  "figures": [
+    {
+      "name": "original_dc_buck_droop_current_sharing.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Single converter current (A)"
+          },
+          "series": [
+            {
+              "trace": "single",
+              "x": 0,
+              "y": 1,
+              "label": "V-I droop"
+            },
+            {
+              "trace": "single",
+              "x": 0,
+              "y": 2,
+              "label": "I-V droop"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Four-unit bus voltage (V)"
+          },
+          "series": [
+            {
+              "trace": "four",
+              "x": 0,
+              "y": 1,
+              "label": "Fixed gain"
+            },
+            {
+              "trace": "four",
+              "x": 0,
+              "y": 2,
+              "label": "Gain scheduling only"
+            },
+            {
+              "trace": "four",
+              "x": 0,
+              "y": 3,
+              "label": "Bumpless gain scheduling"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Compensated module current (A)"
+          },
+          "series": [
+            {
+              "trace": "four",
+              "x": 0,
+              "y": 4,
+              "label": "Unit 1"
+            },
+            {
+              "trace": "four",
+              "x": 0,
+              "y": 5,
+              "label": "Unit 2"
+            },
+            {
+              "trace": "four",
+              "x": 0,
+              "y": 6,
+              "label": "Unit 3"
+            },
+            {
+              "trace": "four",
+              "x": 0,
+              "y": 7,
+              "label": "Unit 4"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "V-I voltage loop gain",
+            "ylabel": "Rightmost pole real part (1/s)"
+          },
+          "series": [
+            {
+              "trace": "roots",
+              "x": 0,
+              "y": 1,
+              "label": "V-I proportional gain sweep"
+            },
+            {
+              "trace": "roots",
+              "x": 0,
+              "y": 2,
+              "label": "I-V fixed gains"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

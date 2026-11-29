@@ -1,0 +1,109 @@
+{
+  "doi": "10.1109/TPEL.2024.3500885",
+  "published_table_iii": {
+    "base_va": 200000000,
+    "voltage_bases_v_ll_rms": [
+      690,
+      35000,
+      110000
+    ],
+    "frequency_hz": 50,
+    "grid1_r_x_pu": [
+      0.01,
+      0.1
+    ],
+    "grid2_r_x_pu": [
+      0.003,
+      0.03
+    ],
+    "line_r_x_pu": [
+      0.01,
+      0.05
+    ],
+    "transformer1_r_x_pu": [
+      0.005333333333333333,
+      0.16
+    ],
+    "transformer2_r_x_pu": [
+      0.002,
+      0.06
+    ],
+    "ground_resistance_per_phase_ohm": 1.0,
+    "filter_x_l_pu": 0.05,
+    "filter_r_pu": 0.005,
+    "filter_capacitor_susceptance_pu": 0.05,
+    "nominal_infinite_bus_voltage_pu": 1.0,
+    "inertia_time_constant_s": 5.0,
+    "frequency_damping_pu": 25.0,
+    "reactive_droop_pu": 0.2,
+    "voltage_reference_pu": 1.0,
+    "reactive_reference_pu": 0.0,
+    "virtual_impedance_r_x_pu": [
+      0.0,
+      0.2
+    ],
+    "current_limit_pu": 1.1,
+    "lpf_voltage_s": 0.01,
+    "lpf_degree_s": 0.01,
+    "implicit_gain": 1.0,
+    "explicit_integral_gain": 50.0,
+    "adaptive_gain": 0.91,
+    "adaptive_x_r": 10.0
+  },
+  "case_i": {
+    "p_reference_pu": 0.2,
+    "apply_fault_s": 3.0,
+    "remove_fault_s": 3.3,
+    "end_s": 4.8
+  },
+  "case_ii": {
+    "p_reference_pu": 1.0,
+    "apply_fault_s": 3.0,
+    "fault_reference_pu": [
+      0.35,
+      0.1
+    ],
+    "end_s": 8.2
+  },
+  "modeling_conventions": [
+    "Use the single inverter from Fig. 12(a), its two transformers, filter/capacitor, line, split grid impedances and the actual 1 ohm fault converted at the 110 kV fault bus. Use coherent per-unit bases across ideal transformers.",
+    "Resolve the balanced external branch phasors quasistatically at 50 Hz. Retain its shunt capacitance and all Table III R/X. The inner current loop in Eq. (28) has no published gains. Use ideal tracking in the reference simulation and separately sweep poles with known closed-loop time constants.",
+    "Use the filter inductor current as the controlled current in Fig. 6 and for Eq. (13) by default. Measure network current separately and sweep its use in p/q feedback. For finite current tracking, use the exact first-order model obtained by PCC voltage, resistive and cross-term feedforward and proportional current feedback on the published filter inductance.",
+    "Use the original VSM virtual inertia and damping on per-unit frequency, d theta/dt = omega_base * delta_omega_pu. Use actual terminal p/q in normal operation, and virtual p and fixed voltage reference for cross-forming during the fault per Sect. III-C. Use q droop with filtered terminal voltage elsewhere, or the explicitly separated baseline voltage-amplitude assumption.",
+    "Mode selection is synchronized to the specified fault interval in the reference model. No hysteresis, PWM, sampled control or sequence extraction data are supplied. Hard limiter remains available in non-fault operation except the unlimited and adaptive-impedance models.",
+    "Adaptive impedance is inserted in series with the common static virtual admittance. Its dynamics and the reference angle details of the original current-forming implementation were unavailable. Report a physical-power upper bound for any current orientation and direct simulations of the reproducible controls."
+  ],
+  "sensitivity": {
+    "case_i_current_loop_lag_s": [
+      0.001,
+      0.003
+    ],
+    "adaptive_threshold_pu": [
+      1.0,
+      1.05,
+      1.1
+    ],
+    "measurement_filter_s": [
+      0.005,
+      0.02
+    ],
+    "fault_ground_resistance_ohm": [
+      0.25,
+      0.5,
+      1.0,
+      1.5,
+      2.0,
+      3.0,
+      5.0
+    ],
+    "virtual_reactance_pu": [
+      0.03,
+      0.07,
+      0.1,
+      0.2,
+      0.3,
+      0.4
+    ],
+    "result_grid_s": 0.001
+  }
+}

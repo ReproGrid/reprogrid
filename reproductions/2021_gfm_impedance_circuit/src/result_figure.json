@@ -1,0 +1,98 @@
+{
+  "title": "Current- and voltage-loop output impedances",
+  "doi": "10.1109/tpel.2020.3015158",
+  "panels": [
+    {
+      "axes": {
+        "xlabel": "Positive dq frequency (Hz)",
+        "ylabel": "Impedance (dB re 1 pu)",
+        "xscale": "log",
+        "xlim": [
+          0.1,
+          1000
+        ],
+        "title": "Current-loop Norton impedance"
+      },
+      "series": [
+        {
+          "trace": "fig9_current_z_open",
+          "label": "Open loop",
+          "x": 0,
+          "y": 1,
+          "imag_col": 2,
+          "values": "db"
+        },
+        {
+          "trace": "fig9_current_z_p",
+          "label": "Proportional",
+          "x": 0,
+          "y": 1,
+          "imag_col": 2,
+          "values": "db"
+        },
+        {
+          "trace": "fig9_current_z_pi",
+          "label": "PI",
+          "x": 0,
+          "y": 1,
+          "imag_col": 2,
+          "values": "db"
+        },
+        {
+          "trace": "fig9_current_z_virtual_r",
+          "label": "Virtual resistance",
+          "x": 0,
+          "y": 1,
+          "imag_col": 2,
+          "values": "db"
+        }
+      ]
+    },
+    {
+      "axes": {
+        "xlabel": "Positive dq frequency (Hz)",
+        "ylabel": "Impedance (dB re 1 pu)",
+        "xscale": "log",
+        "xlim": [
+          0.1,
+          1000
+        ],
+        "title": "Voltage-loop Thévenin impedance"
+      },
+      "series": [
+        {
+          "trace": "fig11_voltage_z_open",
+          "label": "Open loop",
+          "x": 0,
+          "y": 1,
+          "imag_col": 2,
+          "values": "db"
+        },
+        {
+          "trace": "fig11_voltage_z_p",
+          "label": "Proportional",
+          "x": 0,
+          "y": 1,
+          "imag_col": 2,
+          "values": "db"
+        },
+        {
+          "trace": "fig11_voltage_z_pi",
+          "label": "PI",
+          "x": 0,
+          "y": 1,
+          "imag_col": 2,
+          "values": "db"
+        },
+        {
+          "trace": "fig11_voltage_z_literal_r",
+          "label": "Parallel resistance",
+          "x": 0,
+          "y": 1,
+          "imag_col": 2,
+          "values": "db"
+        }
+      ]
+    }
+  ]
+}

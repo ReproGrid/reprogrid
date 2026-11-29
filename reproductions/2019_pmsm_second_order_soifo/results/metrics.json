@@ -1,0 +1,611 @@
+{
+  "fig5": {
+    "integrator": {
+      "expected_offset_if_plotting_normalized_q_db": 0.0,
+      "matched_frequency_gain_relative_to_ideal_integrator": 1.0,
+      "phase_relative_to_ideal_integrator_rad": 0.0,
+      "dc_gain_wb_per_v": null,
+      "harmonic_response_wb_per_1v": {
+        "5": 0.0006366197723675813,
+        "7": 0.00045472840883398663
+      }
+    },
+    "lpf": {
+      "expected_offset_if_plotting_normalized_q_db": 0.0,
+      "matched_frequency_gain_relative_to_ideal_integrator": 0.9528905139886874,
+      "phase_relative_to_ideal_integrator_rad": 0.30816907111598496,
+      "dc_gain_wb_per_v": 0.01,
+      "harmonic_response_wb_per_1v": {
+        "5": 0.0006353336191096726,
+        "7": 0.0004542589977017199
+      }
+    },
+    "soifo": {
+      "expected_offset_if_plotting_normalized_q_db": 49.942997453882676,
+      "matched_frequency_gain_relative_to_ideal_integrator": 1.0,
+      "phase_relative_to_ideal_integrator_rad": 0.0,
+      "dc_gain_wb_per_v": 0.0045009017906388,
+      "harmonic_response_wb_per_1v": {
+        "5": 0.00017989438503856713,
+        "7": 9.183658181989331e-05
+      }
+    },
+    "second_order": {
+      "expected_offset_if_plotting_normalized_q_db": 49.942997453882676,
+      "matched_frequency_gain_relative_to_ideal_integrator": 1.0,
+      "phase_relative_to_ideal_integrator_rad": -0.0,
+      "dc_gain_wb_per_v": 0.0,
+      "harmonic_response_wb_per_1v": {
+        "5": 0.00013126300089394738,
+        "7": 4.668670788675011e-05
+      }
+    }
+  },
+  "settling": {
+    "soifo": {
+      "poles_rad_s": [
+        [
+          -222.11060060879836,
+          222.17768814192942
+        ],
+        [
+          -222.11060060879836,
+          -222.17768814192942
+        ]
+      ],
+      "four_over_slowest_decay_s": 0.018009045894415314,
+      "enter_and_stay_band_s": 0.020349999999999997,
+      "continuous_independent_max_error": 2.3647750424515834e-13
+    },
+    "second_order": {
+      "poles_rad_s": [
+        [
+          -412.0571175382124,
+          601.744511047351
+        ],
+        [
+          -412.0571175382124,
+          -601.744511047351
+        ],
+        [
+          -76.46054009500061,
+          111.65857439561356
+        ],
+        [
+          -76.46054009500061,
+          -111.65857439561356
+        ]
+      ],
+      "four_over_slowest_decay_s": 0.05231456637672301,
+      "enter_and_stay_band_s": 0.05445,
+      "continuous_independent_max_error": 1.0971668018555647e-11
+    }
+  },
+  "tustin": {
+    "flux": {
+      "max_num_error": 3.970466940254533e-23,
+      "max_den_error": 8.881784197001252e-16
+    },
+    "d": {
+      "max_num_error": 4.336808689942018e-19,
+      "max_den_error": 8.881784197001252e-16
+    }
+  },
+  "fixed_speed": {
+    "400": {
+      "clean": {
+        "omega_e_rad_s": 125.66370614359172,
+        "torque_nm": 0.0,
+        "observers": {
+          "integrator": {
+            "dc_vector_wb": [
+              -0.34999539417249154,
+              0.00219911485751165
+            ],
+            "dc_magnitude_wb": 0.35000230291830114,
+            "fundamental_amplitude_wb": 0.34999539417249087,
+            "fundamental_phase_error_rad": -1.8271339361366745e-16,
+            "angle_rms_rad": 0.9069668925500892,
+            "harmonic_amplitude_wb": {
+              "5": 8.0723860673114e-17,
+              "7": 4.09186752970453e-16
+            }
+          },
+          "lpf": {
+            "dc_vector_wb": [
+              -3.552713678800501e-18,
+              3.789561257387201e-17
+            ],
+            "dc_magnitude_wb": 3.8061781708592444e-17,
+            "fundamental_amplitude_wb": 0.27386543841186883,
+            "fundamental_phase_error_rad": 0.6721528219772955,
+            "angle_rms_rad": 0.6721528219772955,
+            "harmonic_amplitude_wb": {
+              "5": 5.275510661177484e-17,
+              "7": 4.462314608716579e-16
+            }
+          },
+          "soifo": {
+            "dc_vector_wb": [
+              -2.6053233644537006e-17,
+              1.4210854715202004e-17
+            ],
+            "dc_magnitude_wb": 2.967691653580968e-17,
+            "fundamental_amplitude_wb": 0.34999539411186026,
+            "fundamental_phase_error_rad": -1.8613286782074684e-05,
+            "angle_rms_rad": 1.8613286782075287e-05,
+            "harmonic_amplitude_wb": {
+              "5": 7.76291424492548e-17,
+              "7": 5.757538727341969e-16
+            }
+          },
+          "second_order": {
+            "dc_vector_wb": [
+              -1.857708061455317e-12,
+              -5.4305052306820774e-12
+            ],
+            "dc_magnitude_wb": 5.739465680885415e-12,
+            "fundamental_amplitude_wb": 0.34999539416737585,
+            "fundamental_phase_error_rad": -1.6871260404711285e-05,
+            "angle_rms_rad": 1.6871260404812542e-05,
+            "harmonic_amplitude_wb": {
+              "5": 1.2180640244641922e-12,
+              "7": 8.630159703201226e-13
+            }
+          }
+        },
+        "direct_vs_state_abs_max_wb": 1.267975803551252e-09
+      },
+      "offset_harmonic_and_resistance": {
+        "omega_e_rad_s": 125.66370614359172,
+        "torque_nm": 14,
+        "observers": {
+          "integrator": {
+            "dc_vector_wb": [
+              0.506324260610048,
+              -0.42269606706499635
+            ],
+            "dc_magnitude_wb": 0.659572757165218,
+            "fundamental_amplitude_wb": 0.3426996635634381,
+            "fundamental_phase_error_rad": 0.023295513050410034,
+            "angle_rms_rad": 1.4844400049111002,
+            "harmonic_amplitude_wb": {
+              "5": 0.0045416013487963635,
+              "7": 0.0023273854625550303
+            }
+          },
+          "lpf": {
+            "dc_vector_wb": [
+              0.009999999999999985,
+              -0.0050000000000000105
+            ],
+            "dc_magnitude_wb": 0.011180339887498938,
+            "fundamental_amplitude_wb": 0.2650096592087648,
+            "fundamental_phase_error_rad": 0.672152821977296,
+            "angle_rms_rad": 0.6728898301987297,
+            "harmonic_amplitude_wb": {
+              "5": 0.0034553875867340627,
+              "7": 0.0014894513292542787
+            }
+          },
+          "soifo": {
+            "dc_vector_wb": [
+              0.011252254476596935,
+              -0.00562612723829857
+            ],
+            "dc_magnitude_wb": 0.012580402954898578,
+            "fundamental_amplitude_wb": 0.3386778582068852,
+            "fundamental_phase_error_rad": -1.8613286782348607e-05,
+            "angle_rms_rad": 0.026358899132203344,
+            "harmonic_amplitude_wb": {
+              "5": 0.000988371382373437,
+              "7": 0.0003025483443764796
+            }
+          },
+          "second_order": {
+            "dc_vector_wb": [
+              -1.4218789109084657e-12,
+              -5.484504110124059e-12
+            ],
+            "dc_magnitude_wb": 5.665820767660581e-12,
+            "fundamental_amplitude_wb": 0.33867785826046537,
+            "fundamental_phase_error_rad": -1.6871259869734152e-05,
+            "angle_rms_rad": 0.001539102716057077,
+            "harmonic_amplitude_wb": {
+              "5": 0.0007209259587908983,
+              "7": 0.00015370024043906058
+            }
+          }
+        },
+        "direct_vs_state_abs_max_wb": 9.982995387491602e-10
+      },
+      "difference_derivative": {
+        "omega_e_rad_s": 125.66370614359172,
+        "torque_nm": 14,
+        "observers": {
+          "integrator": {
+            "dc_vector_wb": [
+              -0.3497161561913279,
+              0.0021961905779977163
+            ],
+            "dc_magnitude_wb": 0.3497230520773432,
+            "fundamental_amplitude_wb": 0.34971614884370567,
+            "fundamental_phase_error_rad": 3.3447304823494762e-06,
+            "angle_rms_rad": 0.9069668925562547,
+            "harmonic_amplitude_wb": {
+              "5": 7.631503626955403e-17,
+              "7": 4.138159107942421e-16
+            }
+          },
+          "lpf": {
+            "dc_vector_wb": [
+              2.960594732333751e-17,
+              -2.1316282072803006e-17
+            ],
+            "dc_magnitude_wb": 3.6481447316677805e-17,
+            "fundamental_amplitude_wb": 0.27364693369533405,
+            "fundamental_phase_error_rad": 0.6721561667077781,
+            "angle_rms_rad": 0.672156166707778,
+            "harmonic_amplitude_wb": {
+              "5": 2.949917337266363e-17,
+              "7": 4.465230573782018e-16
+            }
+          },
+          "soifo": {
+            "dc_vector_wb": [
+              7.105427357601002e-18,
+              7.105427357601002e-18
+            ],
+            "dc_magnitude_wb": 1.004859173557616e-17,
+            "fundamental_amplitude_wb": 0.34971614878312346,
+            "fundamental_phase_error_rad": -1.5268556299099976e-05,
+            "angle_rms_rad": 1.5268556299099708e-05,
+            "harmonic_amplitude_wb": {
+              "5": 1.1158418312270643e-16,
+              "7": 5.740825265058088e-16
+            }
+          },
+          "second_order": {
+            "dc_vector_wb": [
+              -1.8562064478070773e-12,
+              -5.4260477592530756e-12
+            ],
+            "dc_magnitude_wb": 5.734762127811047e-12,
+            "fundamental_amplitude_wb": 0.34971614883859525,
+            "fundamental_phase_error_rad": -1.3526529922747894e-05,
+            "angle_rms_rad": 1.3526529922874886e-05,
+            "harmonic_amplitude_wb": {
+              "5": 1.2170751752303817e-12,
+              "7": 8.623270750609245e-13
+            }
+          }
+        },
+        "direct_vs_state_abs_max_wb": 9.664630167011245e-10
+      }
+    },
+    "2000": {
+      "clean": {
+        "omega_e_rad_s": 628.3185307179587,
+        "torque_nm": 0.0,
+        "observers": {
+          "integrator": {
+            "dc_vector_wb": [
+              -0.34988484703834055,
+              0.010995574287563797
+            ],
+            "dc_magnitude_wb": 0.3500575793222542,
+            "fundamental_amplitude_wb": 0.34988484703834566,
+            "fundamental_phase_error_rad": 1.184627645453019e-16,
+            "angle_rms_rad": 0.9081440776611657,
+            "harmonic_amplitude_wb": {
+              "5": 2.2023673479703954e-15,
+              "7": 1.9511657692963902e-14
+            }
+          },
+          "lpf": {
+            "dc_vector_wb": [
+              -1.3470706032118566e-16,
+              2.1020222599569633e-16
+            ],
+            "dc_magnitude_wb": 2.4966170694345847e-16,
+            "fundamental_amplitude_wb": 0.3455387586734043,
+            "fundamental_phase_error_rad": 0.1577801201609987,
+            "angle_rms_rad": 0.15778012016099868,
+            "harmonic_amplitude_wb": {
+              "5": 1.2281627376745384e-15,
+              "7": 6.724350075801771e-16
+            }
+          },
+          "soifo": {
+            "dc_vector_wb": [
+              -4.884981308350689e-17,
+              9.473903143468003e-17
+            ],
+            "dc_magnitude_wb": 1.0659168971113485e-16,
+            "fundamental_amplitude_wb": 0.34988480914060693,
+            "fundamental_phase_error_rad": -0.00046543504837943803,
+            "angle_rms_rad": 0.0004654350483794389,
+            "harmonic_amplitude_wb": {
+              "5": 1.2172476584191752e-15,
+              "7": 7.275839436692731e-16
+            }
+          },
+          "second_order": {
+            "dc_vector_wb": [
+              -5.329070518200752e-17,
+              9.473903143468003e-17
+            ],
+            "dc_magnitude_wb": 1.0869858939276505e-16,
+            "fundamental_amplitude_wb": 0.34988484713846024,
+            "fundamental_phase_error_rad": -0.0004218751446439342,
+            "angle_rms_rad": 0.0004218751446439324,
+            "harmonic_amplitude_wb": {
+              "5": 1.228129004798016e-15,
+              "7": 7.395679010953073e-16
+            }
+          }
+        },
+        "direct_vs_state_abs_max_wb": 3.4274106141441767e-12
+      },
+      "offset_harmonic_and_resistance": {
+        "omega_e_rad_s": 628.3185307179587,
+        "torque_nm": 14,
+        "observers": {
+          "integrator": {
+            "dc_vector_wb": [
+              0.6174310378679573,
+              -0.4731958908805374
+            ],
+            "dc_magnitude_wb": 0.777904517064227,
+            "fundamental_amplitude_wb": 0.3483713159241619,
+            "fundamental_phase_error_rad": 0.004638819327580947,
+            "angle_rms_rad": 1.541561847109703,
+            "harmonic_amplitude_wb": {
+              "5": 0.0035951885139065233,
+              "7": 0.0015575660703712863
+            }
+          },
+          "lpf": {
+            "dc_vector_wb": [
+              0.010000000000000252,
+              -0.004999999999999636
+            ],
+            "dc_magnitude_wb": 0.011180339887499011,
+            "fundamental_amplitude_wb": 0.34330407366117976,
+            "fundamental_phase_error_rad": 0.15778012016099865,
+            "angle_rms_rad": 0.15964136780544572,
+            "harmonic_amplitude_wb": {
+              "5": 0.0034694378237796553,
+              "7": 0.0014753720866956424
+            }
+          },
+          "soifo": {
+            "dc_vector_wb": [
+              0.0022504508953194173,
+              -0.0011252254476595673
+            ],
+            "dc_magnitude_wb": 0.002516080590979677,
+            "fundamental_amplitude_wb": 0.34762201714009927,
+            "fundamental_phase_error_rad": -0.0004654350483794617,
+            "angle_rms_rad": 0.005539220011587487,
+            "harmonic_amplitude_wb": {
+              "5": 0.000972817691127405,
+              "7": 0.0002932232214095771
+            }
+          },
+          "second_order": {
+            "dc_vector_wb": [
+              -9.02981393361794e-17,
+              5.921189464667502e-18
+            ],
+            "dc_magnitude_wb": 9.04920684494092e-17,
+            "fundamental_amplitude_wb": 0.347622054892211,
+            "fundamental_phase_error_rad": -0.000421875144643818,
+            "angle_rms_rad": 0.0015214175569362202,
+            "harmonic_amplitude_wb": {
+              "5": 0.0007035238017493097,
+              "7": 0.0001465056502661431
+            }
+          }
+        },
+        "direct_vs_state_abs_max_wb": 3.4662737562995095e-12
+      },
+      "difference_derivative": {
+        "omega_e_rad_s": 628.3185307179587,
+        "torque_nm": 14,
+        "observers": {
+          "integrator": {
+            "dc_vector_wb": [
+              -0.348490420683078,
+              0.010922495927125263
+            ],
+            "dc_magnitude_wb": 0.3486615468117279,
+            "fundamental_amplitude_wb": 0.3484895033855904,
+            "fundamental_phase_error_rad": 8.387019068518975e-05,
+            "angle_rms_rad": 0.9081440815340162,
+            "harmonic_amplitude_wb": {
+              "5": 2.194680414473327e-15,
+              "7": 1.9436307377238166e-14
+            }
+          },
+          "lpf": {
+            "dc_vector_wb": [
+              -1.2286468139185066e-16,
+              1.509903313490213e-16
+            ],
+            "dc_magnitude_wb": 1.9466332498549444e-16,
+            "fundamental_amplitude_wb": 0.3441607472568567,
+            "fundamental_phase_error_rad": 0.15786399035168378,
+            "angle_rms_rad": 0.1578639903516838,
+            "harmonic_amplitude_wb": {
+              "5": 1.2174509928860578e-15,
+              "7": 6.706901409345143e-16
+            }
+          },
+          "soifo": {
+            "dc_vector_wb": [
+              -2.664535259100376e-17,
+              8.289665250534503e-17
+            ],
+            "dc_magnitude_wb": 8.70737033282198e-17,
+            "fundamental_amplitude_wb": 0.34848946563898836,
+            "fundamental_phase_error_rad": -0.00038156485769456433,
+            "angle_rms_rad": 0.00038156485769456406,
+            "harmonic_amplitude_wb": {
+              "5": 1.2107063530161104e-15,
+              "7": 7.193716196543368e-16
+            }
+          },
+          "second_order": {
+            "dc_vector_wb": [
+              3.404683942183814e-17,
+              -8.881784197001253e-17
+            ],
+            "dc_magnitude_wb": 9.511990499798952e-17,
+            "fundamental_amplitude_wb": 0.34848950348530566,
+            "fundamental_phase_error_rad": -0.0003380049539586263,
+            "angle_rms_rad": 0.0003380049539586255,
+            "harmonic_amplitude_wb": {
+              "5": 1.214579436295332e-15,
+              "7": 7.356007911377185e-16
+            }
+          }
+        },
+        "direct_vs_state_abs_max_wb": 2.983030408142266e-12
+      }
+    }
+  },
+  "frequency_mismatch": {
+    "400_0.95": {
+      "soifo": {
+        "relative_gain": 0.9973617892502743,
+        "phase_error_rad": -0.07247392778953146
+      },
+      "second_order": {
+        "relative_gain": 0.999991443418307,
+        "phase_error_rad": -0.06585425902504183
+      }
+    },
+    "400_1": {
+      "soifo": {
+        "relative_gain": 0.9999868403196057,
+        "phase_error_rad": -1.861328678240075e-05
+      },
+      "second_order": {
+        "relative_gain": 0.9999868404932882,
+        "phase_error_rad": -1.6871274047932982e-05
+      }
+    },
+    "400_1.05": {
+      "soifo": {
+        "relative_gain": 0.997613544626184,
+        "phase_error_rad": 0.06890959981468672
+      },
+      "second_order": {
+        "relative_gain": 0.9999912056109375,
+        "phase_error_rad": 0.06260057314735963
+      }
+    },
+    "2000_0.95": {
+      "soifo": {
+        "relative_gain": 0.9970144547531393,
+        "phase_error_rad": -0.07291898110620836
+      },
+      "second_order": {
+        "relative_gain": 0.9996756203802343,
+        "phase_error_rad": -0.06626068944680737
+      }
+    },
+    "2000_1": {
+      "soifo": {
+        "relative_gain": 0.9996708832588773,
+        "phase_error_rad": -0.00046543504837962
+      },
+      "second_order": {
+        "relative_gain": 0.9996709918241717,
+        "phase_error_rad": -0.0004218751446424845
+      }
+    },
+    "2000_1.05": {
+      "soifo": {
+        "relative_gain": 0.9973289935676145,
+        "phase_error_rad": 0.06846435706397128
+      },
+      "second_order": {
+        "relative_gain": 0.999675323461571,
+        "phase_error_rad": 0.06219429612255337
+      }
+    }
+  },
+  "precision": {
+    "50": {
+      "direct_float64_radius": 0.9996177826375795,
+      "coefficient_float32_radius": 1.0209128952655182,
+      "scaled_state_analytic_radius": 0.9996177703930148
+    },
+    "100": {
+      "direct_float64_radius": 0.999235685118812,
+      "coefficient_float32_radius": 1.0000034218681007,
+      "scaled_state_analytic_radius": 0.9992356870361896
+    },
+    "200": {
+      "direct_float64_radius": 0.9984719597575169,
+      "coefficient_float32_radius": 1.0098011163468248,
+      "scaled_state_analytic_radius": 0.998471959451263
+    },
+    "400": {
+      "direct_float64_radius": 0.9969462634240221,
+      "coefficient_float32_radius": 1.0048744640928287,
+      "scaled_state_analytic_radius": 0.9969462634323328,
+      "direct_float32_max_flux_on_first_150ms_wb": 23.570348739624023,
+      "scaled_float32_vs_float64_max_flux_error_wb": 1.7457571256681136e-06
+    },
+    "1000": {
+      "direct_float64_radius": 0.9923833022383138,
+      "coefficient_float32_radius": 0.992235778913957,
+      "scaled_state_analytic_radius": 0.9923833022407516
+    },
+    "2000": {
+      "direct_float64_radius": 0.9848258066568489,
+      "coefficient_float32_radius": 0.9848193388238332,
+      "scaled_state_analytic_radius": 0.9848258066568271
+    }
+  },
+  "waveform_columns": [
+    "t_s",
+    "truth_alpha_wb",
+    "truth_beta_wb",
+    "emf_alpha_v",
+    "emf_beta_v",
+    "integrator_alpha_wb",
+    "integrator_beta_wb",
+    "lpf_alpha_wb",
+    "lpf_beta_wb",
+    "soifo_alpha_wb",
+    "soifo_beta_wb",
+    "second_order_alpha_wb",
+    "second_order_beta_wb"
+  ],
+  "checks": {
+    "integrator_physical_state_agrees_with_closed_form": true,
+    "lpf_physical_state_agrees_with_closed_form": true,
+    "soifo_physical_state_agrees_with_closed_form": true,
+    "second_order_physical_state_agrees_with_closed_form": true,
+    "soifo_settling_independent_ode": true,
+    "second_order_settling_independent_ode": true,
+    "printed_flux_coefficients_match_symbolic_tustin": true,
+    "printed_d_coefficients_match_symbolic_tustin": true,
+    "400_clean_table_recursion_matches_scaled_states": true,
+    "400_offset_harmonic_and_resistance_table_recursion_matches_scaled_states": true,
+    "400_difference_derivative_table_recursion_matches_scaled_states": true,
+    "2000_clean_table_recursion_matches_scaled_states": true,
+    "2000_offset_harmonic_and_resistance_table_recursion_matches_scaled_states": true,
+    "2000_difference_derivative_table_recursion_matches_scaled_states": true,
+    "50_direct_float64_poles_agree_with_tustin_map": true,
+    "100_direct_float64_poles_agree_with_tustin_map": true,
+    "200_direct_float64_poles_agree_with_tustin_map": true,
+    "400_direct_float64_poles_agree_with_tustin_map": true,
+    "1000_direct_float64_poles_agree_with_tustin_map": true,
+    "2000_direct_float64_poles_agree_with_tustin_map": true
+  }
+}

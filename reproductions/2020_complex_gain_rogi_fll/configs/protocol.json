@@ -1,0 +1,118 @@
+{
+  "doi": "10.1109/TIE.2019.2903748",
+  "pub": {
+    "base_Hz": 50,
+    "k": 160,
+    "kprime": -64,
+    "lambda": 12791
+  },
+  "study": {
+    "jump_s": 0.02,
+    "sag_final_pu": 0.5,
+    "freq_jump_Hz": 2,
+    "comparison_sample_s": 5e-05,
+    "kprime_sensitivity": [
+      -32,
+      -96,
+      64
+    ]
+  },
+  "assumptions": {
+    "signals": "Start from exact balanced lock at 50 Hz and 1 pu. Frequency step has continuous angle. Continuous dynamics use the paper Eq. (4)–(8), with an independent exact polar coordinate implementation. Figures plot the same physical estimators.",
+    "sensitivity": "Use no input quantization or switching noise for the analytical runs. Independently sweep the imaginary control gain at unchanged real k and λ. Eq. (21) adjacent-frequency amplification holds with fixed estimated frequency, as stated in the paper."
+  },
+  "figures": [
+    {
+      "name": "complex_gain_fll_balanced_voltage_and_frequency_steps.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Frequency estimate under sag (Hz)"
+          },
+          "series": [
+            {
+              "trace": "sag",
+              "x": 0,
+              "y": 3,
+              "label": "Real gain"
+            },
+            {
+              "trace": "sag",
+              "x": 0,
+              "y": 6,
+              "label": "Complex gain"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Phase error under sag (deg)"
+          },
+          "series": [
+            {
+              "trace": "sag",
+              "x": 0,
+              "y": 2,
+              "label": "Real gain"
+            },
+            {
+              "trace": "sag",
+              "x": 0,
+              "y": 5,
+              "label": "Complex gain"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Amplitude estimate under frequency step (pu)"
+          },
+          "series": [
+            {
+              "trace": "frequency",
+              "x": 0,
+              "y": 1,
+              "label": "Real gain"
+            },
+            {
+              "trace": "frequency",
+              "x": 0,
+              "y": 4,
+              "label": "Complex gain"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Stationary-frame frequency (Hz)",
+            "ylabel": "Locked-frequency filter magnitude"
+          },
+          "horizontal": [
+            1
+          ],
+          "series": [
+            {
+              "trace": "bode",
+              "x": 0,
+              "y": 1,
+              "label": "Real gain"
+            },
+            {
+              "trace": "bode",
+              "x": 0,
+              "y": 2,
+              "label": "Complex gain"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "doi": "10.1109/TPEL.2025.3556325",
+  "pub": {
+    "E_peak_V": 57.15,
+    "I_peak_A": 11.66,
+    "rated_VA": 1000,
+    "Vdc_V": 200,
+    "grid_Hz": 50,
+    "Lg_H": 0.005,
+    "Lf_H": 0.003,
+    "eta_pu": [
+      0.1,
+      0.2,
+      0.3
+    ],
+    "nominal_eta_pu": 0.2,
+    "mu_pu": 0.05,
+    "delays_us": [
+      0,
+      50,
+      100,
+      200
+    ]
+  },
+  "study": {
+    "series_R_pu": 0.02,
+    "virtual_R_pu": [
+      0.08,
+      0.15,
+      0.3
+    ],
+    "nominal_virtual_R_pu": 0.15,
+    "HPF_Hz": 10,
+    "PAFF_tau_s": [
+      0.002,
+      0.01,
+      0.03
+    ],
+    "nominal_PAFF_tau_s": 0.01,
+    "duration_s": 0.65,
+    "Q_dynamic_pu": 0,
+    "declared_domain": {
+      "max_current_pu": 3.0,
+      "minimum_voltage_pu": 0.25
+    }
+  },
+  "assumptions": {
+    "unit_system": "Use reported phase peak E and I as voltage/current bases with omega base 2 pi 50. This gives eta_SI=eta_pu*Zbase*omega_base. The steady-state delay remains exact for a sinusoidal loop. Table II does not explicitly identify setpoints and eta; steady P_r=Q_r=0 and all three Table III eta values are computed. The primary result uses 0.2 pu, as used for most tests by the authors. The explicit Fig. 13 series uses eta=0.3 as published.",
+    "circuit": "Original 3 mH internal filter and 5 mH grid inductor and primary steady pure inductive power path. Test use of Lg alone separately for Fig. 7. Dynamic R, virtual-R gain and HPF/PAFF time constant are missing, so choose R=0.02 pu, HPF=10 Hz and sweep the stated new constants without matching waveforms. Operation is on the nominal averaged AC converter before hardware saturation. Mark a calculation-domain exit below 0.25 pu voltage or above 3 pu current in the dynamics sweep."
+  },
+  "figures": [
+    {
+      "name": "dq_dvoc_delay_and_paff_original_single_grid.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Digital delay (μs)",
+            "ylabel": "Steady reactive power excess (pu)"
+          },
+          "series": [
+            {
+              "trace": "Q_vs_delay",
+              "x": 0,
+              "y": 1,
+              "label": "Exact rotating equation"
+            },
+            {
+              "trace": "Q_vs_delay",
+              "x": 0,
+              "y": 2,
+              "label": "Table II theoretical"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time after reference step (s)",
+            "ylabel": "Terminal active power (pu)"
+          },
+          "horizontal": [
+            0.8
+          ],
+          "series": [
+            {
+              "trace": "P_plain",
+              "x": 0,
+              "y": 1,
+              "label": "Without PAFF"
+            },
+            {
+              "trace": "P_paff",
+              "x": 0,
+              "y": 1,
+              "label": "With PAFF"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Frequency (Hz)",
+            "ylabel": "Control plant magnitude (pu)",
+            "xscale": "log"
+          },
+          "series": [
+            {
+              "trace": "FR",
+              "x": 0,
+              "y": 1,
+              "label": "δ to id"
+            },
+            {
+              "trace": "FR",
+              "x": 0,
+              "y": 3,
+              "label": "δ to iq"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time after 2% frequency drop (s)",
+            "ylabel": "Terminal active power (pu)"
+          },
+          "series": [
+            {
+              "trace": "dip_plain",
+              "x": 0,
+              "y": 1,
+              "label": "Without PAFF"
+            },
+            {
+              "trace": "dip_paff",
+              "x": 0,
+              "y": 1,
+              "label": "With PAFF"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "doi": "10.1109/TIE.2021.3057018",
+  "published": {
+    "V_rms_phase": 120,
+    "dc_V": 400,
+    "fundamental_Hz": 50,
+    "switching_Hz": 10000,
+    "cutoff_rad_s": 12.566370614359172,
+    "feed_R_ohm": 0.2,
+    "feed_L_H": [
+      0.0017,
+      0.0023,
+      0.003
+    ],
+    "filter_L_H": 0.0018,
+    "filter_C_F": 2.5e-05,
+    "Rv_ohm": 0.5,
+    "Lv_H": 0.0015,
+    "m_rad_s_per_W": 0.0002,
+    "n_V_per_var": 0.0005,
+    "P_Q": [
+      5000,
+      4000
+    ],
+    "rectifier_R_ohm": 72,
+    "rectifier_C_F": 0.0047,
+    "source_extra_load_ohm": 50,
+    "reactive_pi": [
+      0.001,
+      0.03
+    ],
+    "unbalance_pi": [
+      0.001,
+      0.02
+    ],
+    "harmonic_pi": [
+      0.002,
+      0.05
+    ],
+    "ring_edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "source_removed_edge": [
+      0,
+      1
+    ],
+    "baseline_update_Hz": 1000,
+    "comparison_window_s": 2
+  },
+  "assumptions": {
+    "load": "Only aggregate P/Q and extra 50 ohm per scenario are public. The positive sequence is computed from an equivalent Table I shunt. The added 50 ohm branch is evaluated separately as phase-neutral or line-line. The negative and harmonic frequency equivalents use prescribed current inputs since the raw injected spectra and original phase allocation were not disclosed.",
+    "timing": "Each exact piecewise-linear hybrid trace uses source normalized abstract consensus dynamics. k, alpha and sigma in the triggering rule are distinguished from the published PI gains. Sample hold is ideal without dropout or latency. Nonuniform per-node threshold and a single link removal are sensitivity studies. No fit to oscilloscope plots.",
+    "plant": "Solve steady positive sequence with inductive feeders and the reported static virtual resistance and inductance. Exclude LC and PR transient states in the fixed-frequency circuit. The harmonic equivalent uses the same virtual inductance coefficient at orders 5 and 7 in Eq.(35); equal total H does not constrain individual orders."
+  },
+  "study": {
+    "alpha": 0.15,
+    "sigma": 0.5,
+    "k_per_s": 3,
+    "alpha_scales": [
+      0.4,
+      1,
+      1.5
+    ],
+    "heterogeneous_sigma": [
+      0.25,
+      0.65,
+      0.85
+    ],
+    "source_harmonic_pairs_A_rms": [
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        0.7
+      ],
+      [
+        0.4,
+        1
+      ]
+    ],
+    "numerical_stop": 1e-09
+  },
+  "figures": [
+    {
+      "name": "three_dg_sequence_sharing_and_exact_trigger.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Normalized Q spread × 1000"
+          },
+          "series": [
+            {
+              "trace": "events",
+              "x": 0,
+              "y": 1,
+              "label": "All communication links"
+            },
+            {
+              "trace": "events",
+              "x": 0,
+              "y": 2,
+              "label": "DG1–DG2 link absent"
+            },
+            {
+              "trace": "events",
+              "x": 0,
+              "y": 3,
+              "label": "1 kHz periodic"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Total node broadcasts"
+          },
+          "series": [
+            {
+              "trace": "events",
+              "x": 0,
+              "y": 4,
+              "label": "Uniform thresholds"
+            },
+            {
+              "trace": "events",
+              "x": 0,
+              "y": 5,
+              "label": "Heterogeneous thresholds"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Generator index",
+            "ylabel": "Fundamental Q (var)"
+          },
+          "series": [
+            {
+              "trace": "qsharing",
+              "x": 0,
+              "y": 1,
+              "label": "Static virtual L"
+            },
+            {
+              "trace": "qsharing",
+              "x": 0,
+              "y": 2,
+              "label": "Sharing equilibrium"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Generator index",
+            "ylabel": "5th / 7th current (A rms)"
+          },
+          "series": [
+            {
+              "trace": "hsharing",
+              "x": 0,
+              "y": 1,
+              "label": "Base 5th"
+            },
+            {
+              "trace": "hsharing",
+              "x": 0,
+              "y": 2,
+              "label": "Adapted 5th"
+            },
+            {
+              "trace": "hsharing",
+              "x": 0,
+              "y": 3,
+              "label": "Base 7th"
+            },
+            {
+              "trace": "hsharing",
+              "x": 0,
+              "y": 4,
+              "label": "Adapted 7th"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "doi": "10.1109/TPEL.2023.3296786",
+  "pub": {
+    "P_ref_W": 2100,
+    "v_pos_d_V": 191,
+    "v_neg_d_V": 1.8,
+    "v_neg_q_V": 1.1,
+    "i_pos_d_A": 7.4,
+    "i_dc_A": 5.7,
+    "neg_d_to_d_num": [
+      -18.03,
+      -583.7
+    ],
+    "neg_d_to_d_den": [
+      1,
+      122.2,
+      10520
+    ],
+    "neg_d_to_q_num": [
+      -1.6,
+      -2115
+    ],
+    "neg_d_to_q_den": [
+      1,
+      133.8,
+      12640
+    ],
+    "test3_on_s": 0.15,
+    "test3_off_s": 0.35,
+    "sag_on_s": 0.15,
+    "sag_off_s": 0.33,
+    "asymmetric_sag_depth": [
+      0.2,
+      0.7
+    ]
+  },
+  "study": {
+    "assumed_grid_f_Hz": 50,
+    "test3_plateau_readback_V": 13.6,
+    "test3_readback_range_V": [
+      13,
+      13.6,
+      14
+    ],
+    "SOGI_k": 1.4142135623730951,
+    "SOGI_gain_sweep": [
+      0.5,
+      1,
+      1.4142135623730951,
+      2
+    ],
+    "direct_grid_frequency_cases_Hz": [
+      47,
+      50,
+      53
+    ],
+    "dt_s": 2.5e-05,
+    "run_end_s": 0.45
+  },
+  "assumptions": {
+    "numbers": "The original small-signal transfer functions come from exact Fig. 10 inscriptions, with Table I published nominal positive and negative voltages and currents. Fig. 9's plateau is read at 13.6 V and the graphical range is separately tested. 50 Hz is inferred from the Fig. 9 time axis and tested systematically.",
+    "inputs": "Recreate Eq. (25)'s isolated negative d sequence only, with unchanged active reference, positive sequences and the original negative q bias. The ideal rotating-frame input and a published SOGI-QSG reconstruction of the input are both tested. The manufactured SOGI k and exact sampling are absent. The other 18 identified transfer functions are unavailable and not estimated from Fig. 12 or Fig. 14.",
+    "power": "Keep the original three-wire topology. The product V_dc times efficiency is identified algebraically from Table I nominal I_dc=5.7 A and AC P=3/2 v_d i_d. Instantaneous phase power is independently compared with Eqs. (22)–(24). The asymmetric sag runs report only observed input components and the published negative d channel contribution.",
+    "timing": "Apply source verification, state-space and independent analytical step response, plus causal SOGI, frame synchronization and discrete update checks. No measurement samples or unpublished channels are used to fit any parameters."
+  },
+  "figures": [
+    {
+      "name": "vsc_asymmetric_voltage_sequence_blackbox_dq_and_dc_ripple.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Negative voltage d component (V)",
+            "xlim": [
+              0.1,
+              0.42
+            ]
+          },
+          "series": [
+            {
+              "trace": "test3",
+              "x": 0,
+              "y": 1,
+              "label": "Original applied voltage"
+            },
+            {
+              "trace": "test3",
+              "x": 0,
+              "y": 2,
+              "label": "Causal SOGI sequence component"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Negative-frame current (A)",
+            "xlim": [
+              0.1,
+              0.42
+            ]
+          },
+          "series": [
+            {
+              "trace": "test3",
+              "x": 0,
+              "y": 3,
+              "label": "Yd−d−"
+            },
+            {
+              "trace": "test3",
+              "x": 0,
+              "y": 4,
+              "label": "Yd−q−"
+            },
+            {
+              "trace": "test3",
+              "x": 0,
+              "y": 5,
+              "label": "SOGI and Yd−d−",
+              "style": "--"
+            },
+            {
+              "trace": "test3",
+              "x": 0,
+              "y": 6,
+              "label": "SOGI and Yd−q−",
+              "style": "--"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Instantaneous mean-model DC current (A)",
+            "xlim": [
+              0.12,
+              0.4
+            ]
+          },
+          "series": [
+            {
+              "trace": "test3",
+              "x": 0,
+              "y": 7,
+              "label": "Direct phase power"
+            },
+            {
+              "trace": "test3",
+              "x": 0,
+              "y": 8,
+              "label": "Sequence DC and 2ω",
+              "style": "--"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Sag negative d component (V)",
+            "xlim": [
+              0.1,
+              0.42
+            ]
+          },
+          "series": [
+            {
+              "trace": "sag_0.2",
+              "x": 0,
+              "y": 1,
+              "label": "20% phase-a dip, input"
+            },
+            {
+              "trace": "sag_0.2",
+              "x": 0,
+              "y": 2,
+              "label": "20% dip, measured by SOGI"
+            },
+            {
+              "trace": "sag_0.7",
+              "x": 0,
+              "y": 1,
+              "label": "70% phase-a dip, input"
+            },
+            {
+              "trace": "sag_0.7",
+              "x": 0,
+              "y": 2,
+              "label": "70% dip, measured by SOGI"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

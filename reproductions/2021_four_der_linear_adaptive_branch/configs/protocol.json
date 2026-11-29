@@ -1,0 +1,227 @@
+{
+  "doi": "10.1109/TSG.2020.3023307",
+  "pub": {
+    "v": 300,
+    "primary_s": 0.0001,
+    "secondary_s": 0.01,
+    "on": 2.5,
+    "load_at": 5,
+    "lc_at": 7.5,
+    "end": 10,
+    "load": [
+      [
+        20,
+        9
+      ],
+      [
+        16,
+        9
+      ],
+      [
+        12,
+        6
+      ]
+    ],
+    "inner_Lc": [
+      0.00035,
+      0.00035,
+      0.00045,
+      0.00045
+    ],
+    "inner_Rc": [
+      0.08,
+      0.08,
+      0.09,
+      0.09
+    ],
+    "outer_line": [
+      [
+        0.15,
+        0.00042
+      ],
+      [
+        0.35,
+        0.00033
+      ],
+      [
+        0.23,
+        0.00055
+      ]
+    ],
+    "dq": [
+      0.001,
+      0.001,
+      0.0015,
+      0.0015
+    ],
+    "lc_factor": 0.75,
+    "mu": 1.5
+  },
+  "study": {
+    "hz": [
+      60,
+      50
+    ],
+    "time_constant_s": [
+      0.012,
+      0.025,
+      0.05
+    ],
+    "physical_primary_time_s": 0.025,
+    "filter_a": [
+      0.65,
+      0.8
+    ],
+    "theta_prior_time_s": 0.02,
+    "rho_pu": [
+      0.00025,
+      0.001
+    ],
+    "minimum_singular_B": 0.06,
+    "base_current_hz_droop": [
+      3.2e-05,
+      3.2e-05,
+      4.25e-05,
+      4.25e-05
+    ],
+    "command_limit_pu": [
+      0.8,
+      1.15
+    ],
+    "delay_samples": [
+      1,
+      5,
+      20
+    ]
+  },
+  "assumptions": {
+    "source_conditions": "Use the published 2021 paper, not the earlier preprint values: 1e-4 s primary step, 10 ms secondary step, events at 2.5, 5, 7.5 s. Two base Z loads and additional CPL from final Table II. 300 V means phase peak in this implementation. Original F, ARMAX order, rho and theta initial matrices not specified. Use first-order two-block model and declare pole, error-bound, delay and primary time-constant sweeps.",
+    "electrical": "Preserve all four DER coupling branches and the original 1–2–3–4 LV feeder. Power is computed from average dq; primary voltage inner-loop reduction to one fast state per DER, with P/f slopes separately declared. No fit to Fig. 7; initial voltage and phase found from network and droop balance.",
+    "algorithm": "Run the LAC-only mode of published Section IV-C. Matrix projection clamps minimum singular value to disclosed hmin; output voltage commands have an explicit .8–1.15 pu engineering envelope. ANN training data and weights not supplied. Evaluate published switching performance index independently, using documented exogenous residuals."
+  },
+  "figures": [
+    {
+      "name": "four_der_lac_voltage_and_switching.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "DER1 output voltage (V phase peak)"
+          },
+          "horizontal": [
+            300
+          ],
+          "vertical": [
+            2.5,
+            5,
+            7.5
+          ],
+          "series": [
+            {
+              "trace": "nominal",
+              "x": 0,
+              "y": 1,
+              "label": "LAC only"
+            },
+            {
+              "trace": "droop",
+              "x": 0,
+              "y": 1,
+              "label": "Without secondary"
+            },
+            {
+              "trace": "delay",
+              "x": 0,
+              "y": 1,
+              "label": "190 ms delay, LAC only"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "LAC terminal voltages (V)"
+          },
+          "horizontal": [
+            300
+          ],
+          "vertical": [
+            2.5,
+            5,
+            7.5
+          ],
+          "series": [
+            {
+              "trace": "nominal",
+              "x": 0,
+              "y": 1,
+              "label": "DER1"
+            },
+            {
+              "trace": "nominal",
+              "x": 0,
+              "y": 2,
+              "label": "DER2"
+            },
+            {
+              "trace": "nominal",
+              "x": 0,
+              "y": 3,
+              "label": "DER3"
+            },
+            {
+              "trace": "nominal",
+              "x": 0,
+              "y": 4,
+              "label": "DER4"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Identification error (pu)"
+          },
+          "series": [
+            {
+              "trace": "nominal",
+              "x": 0,
+              "y": 5,
+              "label": "Nominal"
+            },
+            {
+              "trace": "delay",
+              "x": 0,
+              "y": 5,
+              "label": "190 ms delay"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Switching metric"
+          },
+          "series": [
+            {
+              "trace": "switch",
+              "x": 0,
+              "y": 1,
+              "label": "Linear model metric"
+            },
+            {
+              "trace": "switch",
+              "x": 0,
+              "y": 2,
+              "label": "Nonlinear model metric with declared degradation"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

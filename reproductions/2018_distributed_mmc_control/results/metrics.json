@@ -1,0 +1,179 @@
+{
+  "doi": "10.1109/TPEL.2017.2751254",
+  "checks": {
+    "source_delay_samples": true,
+    "current_and_voltage_programs_complete": true,
+    "physical_switch_energy_conservation": true,
+    "load_reference_has_positive_closed_loop_action": true,
+    "phase_shift_gives_seven_output_states": true,
+    "finite_digital_margin_computed": true,
+    "switched_integrator_refinement_predicts_similar_steady_average": true
+  },
+  "source_sampling_delays_us": [
+    125.0,
+    208.33333333333334
+  ],
+  "loop_margins": [
+    {
+      "cutoff_rad_s": 5.0,
+      "printed_io": [
+        [
+          2911.80817501858,
+          -12.506314558556852
+        ]
+      ],
+      "physical_io": [
+        [
+          550.0906772294801,
+          102.57028536811818
+        ]
+      ],
+      "differential": [
+        [
+          794.2884765885,
+          51.99352580885295
+        ]
+      ]
+    },
+    {
+      "cutoff_rad_s": 10.0,
+      "printed_io": [
+        [
+          2835.316878533951,
+          -8.821799374742625
+        ]
+      ],
+      "physical_io": [
+        [
+          547.1697166625297,
+          98.28864286443512
+        ]
+      ],
+      "differential": [
+        [
+          790.070834997875,
+          49.80224622756813
+        ]
+      ]
+    },
+    {
+      "cutoff_rad_s": 20.0,
+      "printed_io": [
+        [
+          2688.309629566402,
+          -1.9640188039197142
+        ]
+      ],
+      "physical_io": [
+        [
+          561.9312839996828,
+          88.33503747666792
+        ]
+      ],
+      "differential": [
+        [
+          785.8755889236288,
+          45.13247546924677
+        ]
+      ]
+    }
+  ],
+  "switched_cases": {
+    "current": {
+      "energy_eps_W": 3.694822225952521e-13,
+      "seven_level_state_indices": [
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3
+      ],
+      "max_terminal_step_V": 94.12114572675611,
+      "simulated_until_s": 0.4999166666666667,
+      "average_per_cell_V": [
+        80.50445001753748,
+        80.69882485478738,
+        80.67646754410904,
+        80.56511640840054,
+        80.72506226550718,
+        80.6688930146341
+      ],
+      "spread_in_average_voltage_V": 0.22061224796969725,
+      "current_error_rmse_A": 0.16458853913351526
+    },
+    "voltage": {
+      "energy_eps_W": 4.547473508864641e-13,
+      "seven_level_state_indices": [
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3
+      ],
+      "max_terminal_step_V": 108.84668119334353,
+      "simulated_until_s": 0.4999166666666667,
+      "average_per_cell_V": [
+        90.57528842273119,
+        90.57525503677623,
+        90.48214909179637,
+        90.56849470351925,
+        90.48658638540475,
+        90.53380617099721
+      ],
+      "spread_in_average_voltage_V": 0.09313933093481808,
+      "current_error_rmse_A": 0.16384258302030344
+    },
+    "no_balancer": {
+      "energy_eps_W": 3.979039320256561e-13,
+      "seven_level_state_indices": [
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3
+      ],
+      "max_terminal_step_V": 123.58817479855529,
+      "simulated_until_s": 0.4999166666666667,
+      "average_per_cell_V": [
+        98.57508041926548,
+        71.02170461840048,
+        66.9314892599976,
+        50.61204188812714,
+        87.59578625756305,
+        95.43788107672452
+      ],
+      "spread_in_average_voltage_V": 47.96303853113834,
+      "current_error_rmse_A": 0.4391864203926235
+    },
+    "steps16": {
+      "energy_eps_W": 4.547473508864641e-13,
+      "seven_level_state_indices": [
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3
+      ],
+      "max_terminal_step_V": 93.81274957698355,
+      "simulated_until_s": 0.4999166666666667,
+      "average_per_cell_V": [
+        80.59701524780304,
+        80.5429668099517,
+        80.55294992458838,
+        80.58077474683668,
+        80.57905120459522,
+        80.53713766525945
+      ],
+      "spread_in_average_voltage_V": 0.05987758254359221,
+      "current_error_rmse_A": 0.15176597329644556
+    }
+  }
+}

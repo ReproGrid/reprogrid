@@ -1,0 +1,180 @@
+{
+  "doi": "10.1109/TPEL.2026.3665555",
+  "table_I": {
+    "nominal_peak_v": 563,
+    "nominal_va": 200000,
+    "listed_peak_a": 236,
+    "f_hz": 50,
+    "vdc": 1300,
+    "lf_h": 0.0001,
+    "j": 2546,
+    "dp": 31831,
+    "kv_var_per_v": 4437,
+    "kq_v_per_var_s": 0.01,
+    "listed_kq_pu": 4,
+    "virtual_r_to_x": 0.1,
+    "current_limit_pu": 1.5
+  },
+  "figs2_13": {
+    "reference_s": 1.0,
+    "stable_discharge": 1.02,
+    "stable_charge": -0.84,
+    "tested_discharge": [
+      1.02,
+      1.03,
+      1.1
+    ],
+    "tested_charge": [
+      -0.84,
+      -0.85,
+      -0.9
+    ],
+    "compensated_voltage_threshold": 0.97,
+    "kg_candidates": [
+      -0.08,
+      -0.1,
+      -0.12
+    ],
+    "operating_cases": [
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        0.1
+      ],
+      [
+        2,
+        0.1
+      ]
+    ]
+  },
+  "assumptions": {
+    "original": "Static results use exact circuit geometry and a current circle. Dynamic model is published three-state Eq. (22)/(23), starting at E=V=1, delta=Deltaomega=0. Apply control steps at t=1 s. SI values determine dynamics, with alternate Table I per-unit kQ interpretation and virtual impedance 0–0.4 pu. Eq. (23) control latches at documented V≤0.97, using continuous crossing detection. The manuscript specifies a 100 µs latch evaluation and does not provide the hardware scheduling trace.",
+    "outside_domain": "Flag first |I|=1.5 pu, E outside .25–2 pu, or |delta|=pi. Eq. (22) has no mechanism to predict dynamics once inner-loop saturation acts; integrate until the first boundary.",
+    "estimation": "Use 200 kVA base and derive current base 2S/(3V), which differs slightly from rounded 236 A. Critical zero-speed equilibrium limits include active current constraints. Time traces are scoped to unsaturated averaged model."
+  },
+  "figures": [
+    {
+      "name": "esc_bidirectional_limits.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "PCC voltage (pu)",
+            "ylabel": "Static output P (pu)"
+          },
+          "series": [
+            {
+              "trace": "static",
+              "x": 0,
+              "y": 1,
+              "label": "P max, R/X = 0"
+            },
+            {
+              "trace": "static",
+              "x": 0,
+              "y": 2,
+              "label": "P min, R/X = 0"
+            },
+            {
+              "trace": "static",
+              "x": 0,
+              "y": 3,
+              "label": "P max, R/X = 1"
+            },
+            {
+              "trace": "static",
+              "x": 0,
+              "y": 4,
+              "label": "P min, R/X = 1"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Virtual phase angle (rad)",
+            "ylabel": "Speed deviation (rad/s)"
+          },
+          "series": [
+            {
+              "trace": "positive",
+              "x": 1,
+              "y": 2,
+              "label": "P*=+1.02 pu"
+            },
+            {
+              "trace": "negative",
+              "x": 1,
+              "y": 2,
+              "label": "P*=-0.84 pu"
+            },
+            {
+              "trace": "positive_beyond",
+              "x": 1,
+              "y": 2,
+              "label": "P*=+1.03 pu"
+            },
+            {
+              "trace": "negative_beyond",
+              "x": 1,
+              "y": 2,
+              "label": "P*=-0.85 pu"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Measured P (pu)",
+            "xlim": [
+              0.9,
+              4
+            ]
+          },
+          "vertical": [
+            1
+          ],
+          "series": [
+            {
+              "trace": "charge_bare",
+              "x": 0,
+              "y": 5,
+              "label": "SCR 1, ordinary VSG"
+            },
+            {
+              "trace": "charge_comp",
+              "x": 0,
+              "y": 5,
+              "label": "SCR 1, latched compensation"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Voltage regulation coefficient (pu)",
+            "ylabel": "Equilibrium output limits (pu)"
+          },
+          "series": [
+            {
+              "trace": "eq_limit",
+              "x": 0,
+              "y": 1,
+              "label": "Discharge"
+            },
+            {
+              "trace": "eq_limit",
+              "x": 0,
+              "y": 2,
+              "label": "Charge"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

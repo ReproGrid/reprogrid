@@ -1,0 +1,670 @@
+{
+  "checks": {
+    "Kron_reflection_conserves_original_load": true,
+    "source_proposition_matches_independent_rotating_steady_state": true,
+    "step_replay_expm_matches_independent_radau": true,
+    "original_PI_realization_matches_P_D_held_sample": true,
+    "at_MPP_incremental_power_changes_do_not_support_static_deficit": true
+  },
+  "original_scenarios": [
+    {
+      "case": "A",
+      "frequency_expected_Hz": -0.053548456260720426,
+      "steady_numeric": [
+        -0.05354845626072052,
+        0.021419382504288525,
+        0.021419382504288167,
+        0.03216123499142366,
+        -0.00892474271012007,
+        -0.010709691252144079,
+        -0.0535484562607204
+      ],
+      "time_end": [
+        -0.05354956234869899,
+        0.021418368786873237,
+        0.021419829483461682,
+        0.0321619067704397,
+        -0.008924928951442368,
+        -0.010709914906665396,
+        -0.0535495713206577
+      ],
+      "claim_partition_pu": [
+        0.021419382504288167,
+        0.021419382504288167,
+        0.032161234991423676
+      ],
+      "KCL_injected_unit_conservation_residual": -1.1102230246251565e-16,
+      "nadir_Hz": -0.07040511753150477
+    },
+    {
+      "case": "B",
+      "frequency_expected_Hz": -0.07495498199279711,
+      "steady_numeric": [
+        -0.07495498199279751,
+        0.02998199279711885,
+        -0.0,
+        0.045018007202881155,
+        -0.007495498199279711,
+        -0.01499099639855942,
+        -0.07495498199279711
+      ],
+      "time_end": [
+        -0.07495521058112886,
+        0.02998188121757246,
+        -0.0,
+        0.04501814600728144,
+        -0.007495521190193699,
+        -0.014991042611157468,
+        -0.07495521221496391
+      ],
+      "claim_partition_pu": [
+        0.02998199279711885,
+        0.0,
+        0.04501800720288115
+      ],
+      "KCL_injected_unit_conservation_residual": -1.1102230246251565e-16,
+      "nadir_Hz": -0.10897881133850812
+    },
+    {
+      "case": "C",
+      "frequency_expected_Hz": -0.09375,
+      "steady_numeric": [
+        -0.09375000000000087,
+        0.03750000000001862,
+        0.0375,
+        -0.0,
+        -0.015625,
+        -0.01874999999999998,
+        -0.09374999999999992
+      ],
+      "time_end": [
+        -0.09345828387140598,
+        0.037464046667572526,
+        0.037382654923462155,
+        -0.0,
+        -0.015576106218109231,
+        -0.018691334858743858,
+        -0.09345721373500536
+      ],
+      "claim_partition_pu": [
+        0.0375,
+        0.0375,
+        0.0
+      ],
+      "KCL_injected_unit_conservation_residual": -1.1102230246251565e-16,
+      "nadir_Hz": -0.10729186460718965
+    }
+  ],
+  "gain_and_system_sensitivity": [
+    {
+      "case": "A",
+      "X": 0.05,
+      "kp": 0.0005,
+      "load_bus": 6,
+      "rightmost_non_gauge_pole": -0.28747424535159355
+    },
+    {
+      "case": "B",
+      "X": 0.05,
+      "kp": 0.0005,
+      "load_bus": 6,
+      "rightmost_non_gauge_pole": -0.364122012291081
+    },
+    {
+      "case": "C",
+      "X": 0.05,
+      "kp": 0.0005,
+      "load_bus": 6,
+      "rightmost_non_gauge_pole": -0.17003065558516628
+    },
+    {
+      "case": "A",
+      "X": 0.05,
+      "kp": 0.0005,
+      "load_bus": 8,
+      "rightmost_non_gauge_pole": -0.28747424535159355
+    },
+    {
+      "case": "B",
+      "X": 0.05,
+      "kp": 0.0005,
+      "load_bus": 8,
+      "rightmost_non_gauge_pole": -0.364122012291081
+    },
+    {
+      "case": "C",
+      "X": 0.05,
+      "kp": 0.0005,
+      "load_bus": 8,
+      "rightmost_non_gauge_pole": -0.17003065558516628
+    },
+    {
+      "case": "A",
+      "X": 0.05,
+      "kp": 0.0005,
+      "load_bus": 9,
+      "rightmost_non_gauge_pole": -0.28747424535159355
+    },
+    {
+      "case": "B",
+      "X": 0.05,
+      "kp": 0.0005,
+      "load_bus": 9,
+      "rightmost_non_gauge_pole": -0.364122012291081
+    },
+    {
+      "case": "C",
+      "X": 0.05,
+      "kp": 0.0005,
+      "load_bus": 9,
+      "rightmost_non_gauge_pole": -0.17003065558516628
+    },
+    {
+      "case": "A",
+      "X": 0.05,
+      "kp": 0.001,
+      "load_bus": 6,
+      "rightmost_non_gauge_pole": -0.28742824870933953
+    },
+    {
+      "case": "B",
+      "X": 0.05,
+      "kp": 0.001,
+      "load_bus": 6,
+      "rightmost_non_gauge_pole": -0.36413277011854
+    },
+    {
+      "case": "C",
+      "X": 0.05,
+      "kp": 0.001,
+      "load_bus": 6,
+      "rightmost_non_gauge_pole": -0.17009053639633312
+    },
+    {
+      "case": "A",
+      "X": 0.05,
+      "kp": 0.001,
+      "load_bus": 8,
+      "rightmost_non_gauge_pole": -0.28742824870933953
+    },
+    {
+      "case": "B",
+      "X": 0.05,
+      "kp": 0.001,
+      "load_bus": 8,
+      "rightmost_non_gauge_pole": -0.36413277011854
+    },
+    {
+      "case": "C",
+      "X": 0.05,
+      "kp": 0.001,
+      "load_bus": 8,
+      "rightmost_non_gauge_pole": -0.17009053639633312
+    },
+    {
+      "case": "A",
+      "X": 0.05,
+      "kp": 0.001,
+      "load_bus": 9,
+      "rightmost_non_gauge_pole": -0.28742824870933953
+    },
+    {
+      "case": "B",
+      "X": 0.05,
+      "kp": 0.001,
+      "load_bus": 9,
+      "rightmost_non_gauge_pole": -0.36413277011854
+    },
+    {
+      "case": "C",
+      "X": 0.05,
+      "kp": 0.001,
+      "load_bus": 9,
+      "rightmost_non_gauge_pole": -0.17009053639633312
+    },
+    {
+      "case": "A",
+      "X": 0.05,
+      "kp": 0.002,
+      "load_bus": 6,
+      "rightmost_non_gauge_pole": -0.28733611782283225
+    },
+    {
+      "case": "B",
+      "X": 0.05,
+      "kp": 0.002,
+      "load_bus": 6,
+      "rightmost_non_gauge_pole": -0.3641544094861831
+    },
+    {
+      "case": "C",
+      "X": 0.05,
+      "kp": 0.002,
+      "load_bus": 6,
+      "rightmost_non_gauge_pole": -0.17021035791702854
+    },
+    {
+      "case": "A",
+      "X": 0.05,
+      "kp": 0.002,
+      "load_bus": 8,
+      "rightmost_non_gauge_pole": -0.28733611782283225
+    },
+    {
+      "case": "B",
+      "X": 0.05,
+      "kp": 0.002,
+      "load_bus": 8,
+      "rightmost_non_gauge_pole": -0.3641544094861831
+    },
+    {
+      "case": "C",
+      "X": 0.05,
+      "kp": 0.002,
+      "load_bus": 8,
+      "rightmost_non_gauge_pole": -0.17021035791702854
+    },
+    {
+      "case": "A",
+      "X": 0.05,
+      "kp": 0.002,
+      "load_bus": 9,
+      "rightmost_non_gauge_pole": -0.28733611782283225
+    },
+    {
+      "case": "B",
+      "X": 0.05,
+      "kp": 0.002,
+      "load_bus": 9,
+      "rightmost_non_gauge_pole": -0.3641544094861831
+    },
+    {
+      "case": "C",
+      "X": 0.05,
+      "kp": 0.002,
+      "load_bus": 9,
+      "rightmost_non_gauge_pole": -0.17021035791702854
+    },
+    {
+      "case": "A",
+      "X": 0.1,
+      "kp": 0.0005,
+      "load_bus": 6,
+      "rightmost_non_gauge_pole": -0.2873355978198465
+    },
+    {
+      "case": "B",
+      "X": 0.1,
+      "kp": 0.0005,
+      "load_bus": 6,
+      "rightmost_non_gauge_pole": -0.3638819720594289
+    },
+    {
+      "case": "C",
+      "X": 0.1,
+      "kp": 0.0005,
+      "load_bus": 6,
+      "rightmost_non_gauge_pole": -0.16999287164998264
+    },
+    {
+      "case": "A",
+      "X": 0.1,
+      "kp": 0.0005,
+      "load_bus": 8,
+      "rightmost_non_gauge_pole": -0.2873355978198465
+    },
+    {
+      "case": "B",
+      "X": 0.1,
+      "kp": 0.0005,
+      "load_bus": 8,
+      "rightmost_non_gauge_pole": -0.3638819720594289
+    },
+    {
+      "case": "C",
+      "X": 0.1,
+      "kp": 0.0005,
+      "load_bus": 8,
+      "rightmost_non_gauge_pole": -0.16999287164998264
+    },
+    {
+      "case": "A",
+      "X": 0.1,
+      "kp": 0.0005,
+      "load_bus": 9,
+      "rightmost_non_gauge_pole": -0.2873355978198465
+    },
+    {
+      "case": "B",
+      "X": 0.1,
+      "kp": 0.0005,
+      "load_bus": 9,
+      "rightmost_non_gauge_pole": -0.3638819720594289
+    },
+    {
+      "case": "C",
+      "X": 0.1,
+      "kp": 0.0005,
+      "load_bus": 9,
+      "rightmost_non_gauge_pole": -0.16999287164998264
+    },
+    {
+      "case": "A",
+      "X": 0.1,
+      "kp": 0.001,
+      "load_bus": 6,
+      "rightmost_non_gauge_pole": -0.2872896498819897
+    },
+    {
+      "case": "B",
+      "X": 0.1,
+      "kp": 0.001,
+      "load_bus": 6,
+      "rightmost_non_gauge_pole": -0.3638926997424559
+    },
+    {
+      "case": "C",
+      "X": 0.1,
+      "kp": 0.001,
+      "load_bus": 6,
+      "rightmost_non_gauge_pole": -0.17005273309009877
+    },
+    {
+      "case": "A",
+      "X": 0.1,
+      "kp": 0.001,
+      "load_bus": 8,
+      "rightmost_non_gauge_pole": -0.2872896498819897
+    },
+    {
+      "case": "B",
+      "X": 0.1,
+      "kp": 0.001,
+      "load_bus": 8,
+      "rightmost_non_gauge_pole": -0.3638926997424559
+    },
+    {
+      "case": "C",
+      "X": 0.1,
+      "kp": 0.001,
+      "load_bus": 8,
+      "rightmost_non_gauge_pole": -0.17005273309009877
+    },
+    {
+      "case": "A",
+      "X": 0.1,
+      "kp": 0.001,
+      "load_bus": 9,
+      "rightmost_non_gauge_pole": -0.2872896498819897
+    },
+    {
+      "case": "B",
+      "X": 0.1,
+      "kp": 0.001,
+      "load_bus": 9,
+      "rightmost_non_gauge_pole": -0.3638926997424559
+    },
+    {
+      "case": "C",
+      "X": 0.1,
+      "kp": 0.001,
+      "load_bus": 9,
+      "rightmost_non_gauge_pole": -0.17005273309009877
+    },
+    {
+      "case": "A",
+      "X": 0.1,
+      "kp": 0.002,
+      "load_bus": 6,
+      "rightmost_non_gauge_pole": -0.28719761651323
+    },
+    {
+      "case": "B",
+      "X": 0.1,
+      "kp": 0.002,
+      "load_bus": 6,
+      "rightmost_non_gauge_pole": -0.3639142783821624
+    },
+    {
+      "case": "C",
+      "X": 0.1,
+      "kp": 0.002,
+      "load_bus": 6,
+      "rightmost_non_gauge_pole": -0.1701725159173773
+    },
+    {
+      "case": "A",
+      "X": 0.1,
+      "kp": 0.002,
+      "load_bus": 8,
+      "rightmost_non_gauge_pole": -0.28719761651323
+    },
+    {
+      "case": "B",
+      "X": 0.1,
+      "kp": 0.002,
+      "load_bus": 8,
+      "rightmost_non_gauge_pole": -0.3639142783821624
+    },
+    {
+      "case": "C",
+      "X": 0.1,
+      "kp": 0.002,
+      "load_bus": 8,
+      "rightmost_non_gauge_pole": -0.1701725159173773
+    },
+    {
+      "case": "A",
+      "X": 0.1,
+      "kp": 0.002,
+      "load_bus": 9,
+      "rightmost_non_gauge_pole": -0.28719761651323
+    },
+    {
+      "case": "B",
+      "X": 0.1,
+      "kp": 0.002,
+      "load_bus": 9,
+      "rightmost_non_gauge_pole": -0.3639142783821624
+    },
+    {
+      "case": "C",
+      "X": 0.1,
+      "kp": 0.002,
+      "load_bus": 9,
+      "rightmost_non_gauge_pole": -0.1701725159173773
+    },
+    {
+      "case": "A",
+      "X": 0.2,
+      "kp": 0.0005,
+      "load_bus": 6,
+      "rightmost_non_gauge_pole": -0.2870587991420405
+    },
+    {
+      "case": "B",
+      "X": 0.2,
+      "kp": 0.0005,
+      "load_bus": 6,
+      "rightmost_non_gauge_pole": -0.363403287519757
+    },
+    {
+      "case": "C",
+      "X": 0.2,
+      "kp": 0.0005,
+      "load_bus": 6,
+      "rightmost_non_gauge_pole": -0.16991734990424878
+    },
+    {
+      "case": "A",
+      "X": 0.2,
+      "kp": 0.0005,
+      "load_bus": 8,
+      "rightmost_non_gauge_pole": -0.2870587991420405
+    },
+    {
+      "case": "B",
+      "X": 0.2,
+      "kp": 0.0005,
+      "load_bus": 8,
+      "rightmost_non_gauge_pole": -0.363403287519757
+    },
+    {
+      "case": "C",
+      "X": 0.2,
+      "kp": 0.0005,
+      "load_bus": 8,
+      "rightmost_non_gauge_pole": -0.16991734990424878
+    },
+    {
+      "case": "A",
+      "X": 0.2,
+      "kp": 0.0005,
+      "load_bus": 9,
+      "rightmost_non_gauge_pole": -0.2870587991420405
+    },
+    {
+      "case": "B",
+      "X": 0.2,
+      "kp": 0.0005,
+      "load_bus": 9,
+      "rightmost_non_gauge_pole": -0.363403287519757
+    },
+    {
+      "case": "C",
+      "X": 0.2,
+      "kp": 0.0005,
+      "load_bus": 9,
+      "rightmost_non_gauge_pole": -0.16991734990424878
+    },
+    {
+      "case": "A",
+      "X": 0.2,
+      "kp": 0.001,
+      "load_bus": 6,
+      "rightmost_non_gauge_pole": -0.28701294828860613
+    },
+    {
+      "case": "B",
+      "X": 0.2,
+      "kp": 0.001,
+      "load_bus": 6,
+      "rightmost_non_gauge_pole": -0.3634139553321797
+    },
+    {
+      "case": "C",
+      "X": 0.2,
+      "kp": 0.001,
+      "load_bus": 6,
+      "rightmost_non_gauge_pole": -0.16997717252003725
+    },
+    {
+      "case": "A",
+      "X": 0.2,
+      "kp": 0.001,
+      "load_bus": 8,
+      "rightmost_non_gauge_pole": -0.28701294828860613
+    },
+    {
+      "case": "B",
+      "X": 0.2,
+      "kp": 0.001,
+      "load_bus": 8,
+      "rightmost_non_gauge_pole": -0.3634139553321797
+    },
+    {
+      "case": "C",
+      "X": 0.2,
+      "kp": 0.001,
+      "load_bus": 8,
+      "rightmost_non_gauge_pole": -0.16997717252003725
+    },
+    {
+      "case": "A",
+      "X": 0.2,
+      "kp": 0.001,
+      "load_bus": 9,
+      "rightmost_non_gauge_pole": -0.28701294828860613
+    },
+    {
+      "case": "B",
+      "X": 0.2,
+      "kp": 0.001,
+      "load_bus": 9,
+      "rightmost_non_gauge_pole": -0.3634139553321797
+    },
+    {
+      "case": "C",
+      "X": 0.2,
+      "kp": 0.001,
+      "load_bus": 9,
+      "rightmost_non_gauge_pole": -0.16997717252003725
+    },
+    {
+      "case": "A",
+      "X": 0.2,
+      "kp": 0.002,
+      "load_bus": 6,
+      "rightmost_non_gauge_pole": -0.2869211093064126
+    },
+    {
+      "case": "B",
+      "X": 0.2,
+      "kp": 0.002,
+      "load_bus": 6,
+      "rightmost_non_gauge_pole": -0.3634354133598677
+    },
+    {
+      "case": "C",
+      "X": 0.2,
+      "kp": 0.002,
+      "load_bus": 6,
+      "rightmost_non_gauge_pole": -0.17009687779639066
+    },
+    {
+      "case": "A",
+      "X": 0.2,
+      "kp": 0.002,
+      "load_bus": 8,
+      "rightmost_non_gauge_pole": -0.2869211093064126
+    },
+    {
+      "case": "B",
+      "X": 0.2,
+      "kp": 0.002,
+      "load_bus": 8,
+      "rightmost_non_gauge_pole": -0.3634354133598677
+    },
+    {
+      "case": "C",
+      "X": 0.2,
+      "kp": 0.002,
+      "load_bus": 8,
+      "rightmost_non_gauge_pole": -0.17009687779639066
+    },
+    {
+      "case": "A",
+      "X": 0.2,
+      "kp": 0.002,
+      "load_bus": 9,
+      "rightmost_non_gauge_pole": -0.2869211093064126
+    },
+    {
+      "case": "B",
+      "X": 0.2,
+      "kp": 0.002,
+      "load_bus": 9,
+      "rightmost_non_gauge_pole": -0.3634354133598677
+    },
+    {
+      "case": "C",
+      "X": 0.2,
+      "kp": 0.002,
+      "load_bus": 9,
+      "rightmost_non_gauge_pole": -0.17009687779639066
+    }
+  ],
+  "steady_partition_residual_pu": 1.8623991238087e-14,
+  "time_response_crosscheck": 3.181944735475284e-09,
+  "sample_discrete_pi_pd_residual": 1.7208456881689926e-15
+}

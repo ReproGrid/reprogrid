@@ -1,0 +1,58 @@
+{
+  "title": "DC-bus and energy-buffer voltages",
+  "doi": "10.1109/tpel.2019.2921416",
+  "panels": [
+    {
+      "axes": {
+        "xlabel": "Time (ms)",
+        "ylabel": "DC bus voltage (V)"
+      },
+      "series": [
+        {
+          "trace": "sim_2kW_LP_continuous",
+          "x": 0,
+          "y": 2,
+          "label": "LP continuous"
+        },
+        {
+          "trace": "sim_2kW_LP_sampled",
+          "x": 0,
+          "y": 2,
+          "label": "LP with 25 kHz hold"
+        },
+        {
+          "trace": "sim_2kW_FBL",
+          "x": 0,
+          "y": 2,
+          "label": "Limited FBL with ε=0.02 A"
+        }
+      ]
+    },
+    {
+      "axes": {
+        "xlabel": "Time (ms)",
+        "ylabel": "Buffer voltage (V)"
+      },
+      "series": [
+        {
+          "trace": "sim_2kW_LP_continuous",
+          "x": 0,
+          "y": 4,
+          "label": "2 kW LP averaged"
+        },
+        {
+          "trace": "sim_2kW_LP_continuous",
+          "x": 0,
+          "y": 9,
+          "label": "Original energy estimate Eq. 9"
+        },
+        {
+          "trace": "lab_300W_LP_continuous",
+          "x": 0,
+          "y": 4,
+          "label": "300 W LP averaged"
+        }
+      ]
+    }
+  ]
+}

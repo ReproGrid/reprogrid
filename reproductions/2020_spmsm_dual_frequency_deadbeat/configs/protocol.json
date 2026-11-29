@@ -1,0 +1,174 @@
+{
+  "doi": "10.1109/TIE.2019.2960755",
+  "pub": {
+    "Ts": 0.0001,
+    "Q": 0.4,
+    "motors": [
+      {
+        "R": 2.2,
+        "L": 0.0055,
+        "Vdc": 300,
+        "pole_pairs": 4,
+        "f_Hz": 133.3,
+        "id_pulse": -2,
+        "gain_L": 0.005,
+        "gain_R": 4
+      },
+      {
+        "R": 0.045,
+        "L": 2.4e-05,
+        "Vdc": 48,
+        "pole_pairs": 1,
+        "f_Hz": 1330,
+        "id_pulse": -5,
+        "gain_L": 2e-05,
+        "gain_R": 0.04
+      }
+    ],
+    "gain_deadband": [
+      0.1,
+      0.03
+    ],
+    "initial_error": 1.5,
+    "figures_probe_times": [
+      0.24,
+      0.52,
+      0.65,
+      0.95
+    ]
+  },
+  "study": {
+    "PM_flux_Wb": [
+      [
+        0.02,
+        0.04,
+        0.08
+      ],
+      [
+        0.0005,
+        0.001,
+        0.002
+      ]
+    ],
+    "iq_A": [
+      4,
+      3
+    ],
+    "noise_or_bridge_voltage_offset_V": [
+      0,
+      0.08,
+      0.2
+    ],
+    "duration": 1.03,
+    "probe_capture_pre_s": 0.012,
+    "probe_wait_s": 0.02
+  },
+  "assumptions": {
+    "pm_flux": "Tables I–III omit permanent-magnet flux and actual transistor/diode on-state voltage. Use a predeclared flux grid smaller than voltage-ceiling derived from bus and electrical speed, then a fixed voltage-offset sensitivity.",
+    "timing": "Use source Table III dt and Q with exact one PWM-period delay. Rated speed held as in the settled numerical comparison. d-axis L then R injections use graph-read windows; 12 ms for prior freeze and 20 ms for fresh settled estimator update.",
+    "estimator": "Use Eq.(17),(18) with C=I, and reconstruct M using F−1. L and R loops use negative error with the source gains, fixed d-probe windows and numerical drift stop at thresholds. Bounds [.2,4]× initial plant values only disable nonphysical parameter extrapolation and are reported."
+  },
+  "figures": [
+    {
+      "name": "dual_frequency_deadbeat_identification.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Low-speed bench estimated L/R (per actual)"
+          },
+          "horizontal": [
+            1
+          ],
+          "series": [
+            {
+              "trace": "motor0",
+              "x": 0,
+              "y": 1,
+              "label": "L ratio"
+            },
+            {
+              "trace": "motor0",
+              "x": 0,
+              "y": 2,
+              "label": "R ratio"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "High-speed bench estimated L/R (per actual)"
+          },
+          "horizontal": [
+            1
+          ],
+          "series": [
+            {
+              "trace": "motor1",
+              "x": 0,
+              "y": 1,
+              "label": "L ratio"
+            },
+            {
+              "trace": "motor1",
+              "x": 0,
+              "y": 2,
+              "label": "R ratio"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "q current in 133 Hz machine (A)"
+          },
+          "series": [
+            {
+              "trace": "motor0",
+              "x": 0,
+              "y": 3,
+              "label": "Adaptive"
+            },
+            {
+              "trace": "motor0",
+              "x": 0,
+              "y": 4,
+              "label": "Fixed 1.5× model"
+            },
+            {
+              "trace": "motor0",
+              "x": 0,
+              "y": 6,
+              "label": "Reference"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "d current in 1330 Hz machine (A)"
+          },
+          "series": [
+            {
+              "trace": "motor1",
+              "x": 0,
+              "y": 5,
+              "label": "Adaptive"
+            },
+            {
+              "trace": "motor1",
+              "x": 0,
+              "y": 7,
+              "label": "Reference"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

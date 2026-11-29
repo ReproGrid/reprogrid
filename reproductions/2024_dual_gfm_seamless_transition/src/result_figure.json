@@ -1,0 +1,66 @@
+{
+  "title": "Power and voltage during mode transfer",
+  "doi": "10.1109/tie.2023.3253946",
+  "panels": [
+    {
+      "axes": {
+        "xlabel": "Time (s)",
+        "ylabel": "Active power (kW)"
+      },
+      "vertical": [
+        0,
+        0.4
+      ],
+      "series": [
+        {
+          "trace": "base",
+          "x": 0,
+          "y": 1,
+          "label": "One GFM"
+        },
+        {
+          "trace": "base",
+          "x": 0,
+          "y": 3,
+          "label": "Grid"
+        },
+        {
+          "trace": "base",
+          "x": 0,
+          "y": 4,
+          "label": "Load"
+        }
+      ]
+    },
+    {
+      "axes": {
+        "xlabel": "Time (s)",
+        "ylabel": "PCC voltage (V line-line RMS)"
+      },
+      "vertical": [
+        0,
+        0.4
+      ],
+      "series": [
+        {
+          "trace": "base",
+          "x": 0,
+          "y": 5,
+          "label": "Nominal"
+        },
+        {
+          "trace": "late",
+          "x": 0,
+          "y": 5,
+          "label": "Status 100 ms delayed"
+        },
+        {
+          "trace": "mismatch",
+          "x": 0,
+          "y": 5,
+          "label": "10° reclosing mismatch"
+        }
+      ]
+    }
+  ]
+}

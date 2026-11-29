@@ -1,0 +1,64 @@
+{
+  "doi": "10.1109/TIE.2022.3148749",
+  "table_I": {
+    "p_w": 5000,
+    "q_var": 0,
+    "grid_rms_v": 380,
+    "dc_v": 700,
+    "rf_ohm": 0.1,
+    "lf_h": 0.0044,
+    "fs_hz": 10000,
+    "omega_rad_s": 314,
+    "jp": 0.01,
+    "dp": 172.7,
+    "jq": 5
+  },
+  "figures": {
+    "fig3_rg_ohm": [
+      0.8,
+      1.2,
+      1.6
+    ],
+    "fig6_rg_range_ohm": [
+      0.3,
+      1.6
+    ],
+    "fig6_lg_range_h": [
+      0.0066,
+      0.0132
+    ],
+    "fig6a_lg_h": 0.0088,
+    "fig6b_rg_ohm": 1.2,
+    "fig8_lv_range_h": [
+      0,
+      0.0176
+    ],
+    "fig9_lv_h": [
+      0,
+      0.0044,
+      0.0088,
+      0.0132,
+      0.0176
+    ],
+    "case_II": [
+      1.1,
+      0.0088,
+      0.0088
+    ]
+  },
+  "assumptions": {
+    "grid_v_convention": "380 V line-to-line RMS; DQ uses phase-peak values",
+    "nominal_filter_rad_s": 314,
+    "filter_sweep_rad_s": [
+      20,
+      40,
+      80,
+      157,
+      314,
+      628,
+      1256
+    ],
+    "nominal_fig8_rg_ohm": 1.2,
+    "note": "The paper gives the LPF symbol but no numerical cutoff. Default uses its reported nominal grid angular frequency. Fig. 8 does not uniquely identify RG; the Fig. 6(b) value is assumed and table cases are tracked separately."
+  }
+}

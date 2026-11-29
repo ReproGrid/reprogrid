@@ -1,0 +1,65 @@
+{
+  "title": "Network coupling and inverter stability",
+  "doi": "10.1109/tpwrs.2021.3121629",
+  "panels": [
+    {
+      "axes": {
+        "xlabel": "Real part (s⁻¹)",
+        "ylabel": "Imaginary part (s⁻¹)",
+        "xlim": [
+          -40,
+          4
+        ],
+        "ylim": [
+          0,
+          85
+        ]
+      },
+      "vertical": [
+        0
+      ],
+      "series": [
+        {
+          "trace": "actual",
+          "x": 0,
+          "y": 1,
+          "label": "Full-network modes",
+          "scatter": true
+        },
+        {
+          "trace": "prediction",
+          "x": 0,
+          "y": 1,
+          "label": "Reduced-polynomial prediction",
+          "scatter": true
+        }
+      ]
+    },
+    {
+      "axes": {
+        "xlabel": "Uniform R/X",
+        "ylabel": "Critical eigenvalue µ"
+      },
+      "series": [
+        {
+          "trace": "threshold",
+          "x": 0,
+          "y": 1,
+          "label": "k=0.3"
+        },
+        {
+          "trace": "threshold",
+          "x": 0,
+          "y": 2,
+          "label": "k=1"
+        },
+        {
+          "trace": "threshold",
+          "x": 0,
+          "y": 3,
+          "label": "k=5"
+        }
+      ]
+    }
+  ]
+}

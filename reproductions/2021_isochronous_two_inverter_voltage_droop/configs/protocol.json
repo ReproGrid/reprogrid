@@ -1,0 +1,124 @@
+{
+  "doi": "10.1109/TSG.2020.3037159",
+  "pub": {
+    "V": 120.0,
+    "f": 60.0,
+    "R": 0.2,
+    "virtual_R": 0.2,
+    "cutoff_Hz": 1.0,
+    "Punit_VA": 600.0,
+    "filter_L": 6.3e-05,
+    "filter_C": 1e-06,
+    "DC": 250.0,
+    "cases": [
+      [
+        "simulated",
+        580.0,
+        580.0,
+        0.9,
+        0.01,
+        [
+          250.0,
+          250.0
+        ]
+      ],
+      [
+        "resistive",
+        870.0,
+        610.0,
+        1.0,
+        0.0002,
+        [
+          560.0,
+          310.0
+        ]
+      ],
+      [
+        "reactive",
+        600.0,
+        840.0,
+        0.8,
+        0.0002,
+        [
+          300.0,
+          180.0
+        ]
+      ]
+    ]
+  },
+  "study": {
+    "clock_us": [
+      0,
+      1,
+      10,
+      30,
+      100,
+      200
+    ],
+    "leg2_R": [
+      0.12,
+      0.16,
+      0.2,
+      0.24
+    ],
+    "Rv_multiplier": [
+      1,
+      2
+    ]
+  },
+  "assumptions": {
+    "core": "Use the original two 0.6 kVA units and array R branches. Their fundamental Thevenin impedance includes the intended single Rv=.2 ohm from the source sensitivity section. Interpret voltages and measured active power consistently as RMS. Use droop gain 2.5/250 for the source simulated case and .0002 V/W for both hardware cases.",
+    "gaps": "Original PR implementation and individual experimental branch calibration are missing. The 1 Hz average-power loop drives quasi-steady phasors rather than simulating the original inner loops or claiming their observed sub-cycle settling. Clock skew and R variation are declarative sensitivities.",
+    "formulas": "Compare the illustrated target virtual impedance with doubling Rv as the literal Eq. (3) and Theorem 1 combination suggests. Compare the printed voltage magnitude in Theorem 2 with its own Appendix derivation."
+  },
+  "figures": [
+    {
+      "name": "sharing_and_clock_sensitivity.png",
+      "layout": [
+        1,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "title": "0.60 to 0.84 kVA original load step",
+            "xlabel": "Time (s)",
+            "ylabel": "AC power (W)"
+          },
+          "series": [
+            {
+              "trace": "reactive",
+              "x": 0,
+              "y": 2,
+              "label": "Inverter 1",
+              "style": "-"
+            },
+            {
+              "trace": "reactive",
+              "x": 0,
+              "y": 3,
+              "label": "Inverter 2",
+              "style": "--"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "title": "Common-clock error sensitivity",
+            "xlabel": "Relative time skew (us)",
+            "ylabel": "RMS current (A)"
+          },
+          "series": [
+            {
+              "trace": "clock",
+              "x": 0,
+              "y": 3,
+              "label": "Circulating component",
+              "style": "-"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

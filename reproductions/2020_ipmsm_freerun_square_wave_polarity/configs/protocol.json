@@ -1,0 +1,166 @@
+{
+  "doi": "10.1109/TPEL.2019.2958101",
+  "published": {
+    "power_W": 1500,
+    "V_rated": 380,
+    "I_rated_A_rms": 2.7,
+    "rated_rpm": 3000,
+    "Ld_H": 0.01781,
+    "Lq_H": 0.02672,
+    "pole_pairs": 2,
+    "sampling_Hz": 5000,
+    "switch_Hz": 5000,
+    "square_Hz": 2500,
+    "HF_V": 85,
+    "LF_Hz": 20,
+    "LF_peak_A": 3,
+    "LF_per_unit": 0.8,
+    "detection_window_s": [
+      0.025,
+      0.05
+    ],
+    "sum_count": 20,
+    "pll_kp": 75.4,
+    "pll_ki": 56.85,
+    "test_speed_rpm": 90
+  },
+  "study": {
+    "Rs_ohm": [
+      0,
+      0.5,
+      2,
+      5
+    ],
+    "signed_rpm": [
+      -150,
+      -90,
+      0,
+      90,
+      150
+    ],
+    "saturation_strength": [
+      0.6,
+      0.8,
+      1
+    ],
+    "test_LF_freq_Hz": [
+      20,
+      50,
+      100,
+      200
+    ],
+    "current_loop_Hz": [
+      80,
+      150,
+      200
+    ]
+  },
+  "assumptions": {
+    "saturation": "Read Fig. 8(a) markers at the printed 0.1 p.u. spacing and use monotone cubic interpolation as the incremental inductance map. Independently predict Fig. 8(b) marker currents using Eq.(4). Treat the assumed LF controller as tracking a sinusoid with a specified sensor/control bandwidth.",
+    "timing": "Select either every 5 kHz half-carrier increment or 20 uniformly spaced samples from each 25 ms low-frequency half-cycle. The implementation of the paper's twenty accumulations is unavailable. Assume one voltage vector held per sample and compute the exact average small-signal carrier response at the named speed.",
+    "scope": "Open-loop high-frequency incremental currents are differences from the no-injection trajectory at the same measured sample. Rs and detailed cross-saturation maps are unavailable. Retain published Ld and Lq, and show a resistance/speed sweep without unreported rotor flux or mechanical inertia."
+  },
+  "figures": [
+    {
+      "name": "ipmsm_carrier_and_polarity_reconstruction.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Estimated-minus-actual angle (deg)",
+            "ylabel": "Half-carrier current change (A)"
+          },
+          "series": [
+            {
+              "trace": "angle",
+              "x": 0,
+              "y": 1,
+              "label": "Projected d (Eq. 3)"
+            },
+            {
+              "trace": "angle",
+              "x": 0,
+              "y": 2,
+              "label": "Projected q, rotation basis"
+            },
+            {
+              "trace": "angle",
+              "x": 0,
+              "y": 3,
+              "label": "Printed q"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "DC bias (pu)",
+            "ylabel": "Carrier d response (A)"
+          },
+          "series": [
+            {
+              "trace": "fig8",
+              "x": 0,
+              "y": 1,
+              "label": "Predicted from Ld (Fig. 8a)"
+            },
+            {
+              "trace": "fig8",
+              "x": 0,
+              "y": 2,
+              "label": "Independent Fig. 8b markers"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time across original 20 Hz test (ms)",
+            "ylabel": "|HF d current| (A)"
+          },
+          "series": [
+            {
+              "trace": "cycle",
+              "x": 0,
+              "y": 1,
+              "label": "N-pole solution"
+            },
+            {
+              "trace": "cycle",
+              "x": 0,
+              "y": 2,
+              "label": "S-pole solution"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "LF injection frequency (Hz)",
+            "ylabel": "Integrated difference-to-minimum ratio"
+          },
+          "series": [
+            {
+              "trace": "dur",
+              "x": 0,
+              "y": 1,
+              "label": "80 Hz current loop"
+            },
+            {
+              "trace": "dur",
+              "x": 0,
+              "y": 2,
+              "label": "150 Hz current loop"
+            },
+            {
+              "trace": "dur",
+              "x": 0,
+              "y": 3,
+              "label": "200 Hz current loop"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

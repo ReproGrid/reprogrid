@@ -1,0 +1,190 @@
+{
+  "doi": "10.1109/TPEL.2017.2751254",
+  "pub": {
+    "Udc": 240.0,
+    "Cdc": 0.0044,
+    "Rload": 10.0,
+    "Lout": 0.0007,
+    "N": 3,
+    "Csm": 0.00094,
+    "Larm": 0.005,
+    "Rarm": 0.025,
+    "fc": 2000.0,
+    "f": 50.0,
+    "PR_out": [
+      15.0,
+      400.0
+    ],
+    "PR_diff": [
+      25.0,
+      500.0
+    ],
+    "Kavg": 0.07,
+    "Kbal": 4.0,
+    "paper_margin": [
+      45.8,
+      52.8,
+      49.4
+    ]
+  },
+  "study": {
+    "cutoff_w": [
+      5.0,
+      10.0,
+      20.0
+    ],
+    "nominal_cutoff_w": 10.0,
+    "duration_s": 0.5,
+    "step_time_s": 0.25,
+    "initial_offsets_V": [
+      1.0,
+      -0.7,
+      2.0,
+      -0.5,
+      1.4,
+      -2.0
+    ],
+    "capacitor_scale": [
+      0.98,
+      1.0,
+      1.02,
+      1.01,
+      0.99,
+      1.005
+    ]
+  },
+  "assumptions": {
+    "loop": "Use Eq. (7)/(8) directly in z-domain, Table I and the source gains. Resonant cutoff is unstated and independently swept. Source Eq. (15) excludes arm terms of the output loop; list that and full physical single-phase arm dynamics together.",
+    "digital": "Output and differential PR observe samples at 12 kHz. Each paired local duty is latched once on the matching carrier extremum per 3Ts with one-sample computation delay. Capacitor averaging uses the 20 ms MAF. Use identical 2 kHz carriers in upper/lower arm with 120-degree offsets per source.",
+    "plant": "Switch explicit half-bridge insertion or bypass for each of six cells. A stiff 240 V source supplies the link; perturb capacitance and initial balance. Unit-normalize local balance voltages by Vdc. ADC timing and detailed device characteristics unavailable."
+  },
+  "figures": [
+    {
+      "name": "switched_steps.png",
+      "layout": [
+        1,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "title": "3 to 9 A command, phase current",
+            "xlabel": "Time (s)",
+            "ylabel": "Current (A)",
+            "xlim": [
+              0.2,
+              0.4
+            ]
+          },
+          "series": [
+            {
+              "trace": "current",
+              "x": 0,
+              "y": 1,
+              "label": "Switched current",
+              "style": "-"
+            },
+            {
+              "trace": "current",
+              "x": 0,
+              "y": 2,
+              "label": "Reference",
+              "style": "--"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "title": "70 to 90 V command",
+            "xlabel": "Time (s)",
+            "ylabel": "SM voltage (V)"
+          },
+          "series": [
+            {
+              "trace": "voltage",
+              "x": 0,
+              "y": 4,
+              "label": "Cell 1",
+              "style": "-"
+            },
+            {
+              "trace": "voltage",
+              "x": 0,
+              "y": 5,
+              "label": "Cell 2",
+              "style": "-"
+            },
+            {
+              "trace": "voltage",
+              "x": 0,
+              "y": 6,
+              "label": "Cell 3",
+              "style": "-"
+            },
+            {
+              "trace": "voltage",
+              "x": 0,
+              "y": 7,
+              "label": "Cell 4",
+              "style": "-"
+            },
+            {
+              "trace": "voltage",
+              "x": 0,
+              "y": 8,
+              "label": "Cell 5",
+              "style": "-"
+            },
+            {
+              "trace": "voltage",
+              "x": 0,
+              "y": 9,
+              "label": "Cell 6",
+              "style": "-"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "current_loop_frf.png",
+      "layout": [
+        1,
+        1
+      ],
+      "panels": [
+        {
+          "axes": {
+            "title": "Original sampled PR open loops",
+            "xlabel": "Frequency (Hz)",
+            "ylabel": "Gain (dB)",
+            "xscale": "log"
+          },
+          "series": [
+            {
+              "trace": "freq",
+              "x": 0,
+              "y": 1,
+              "label": "Paper output impedance",
+              "style": "-"
+            },
+            {
+              "trace": "freq",
+              "x": 0,
+              "y": 2,
+              "label": "Physical output impedance",
+              "style": "--"
+            },
+            {
+              "trace": "freq",
+              "x": 0,
+              "y": 3,
+              "label": "Differential",
+              "style": ":"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

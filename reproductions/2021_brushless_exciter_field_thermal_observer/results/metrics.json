@@ -1,0 +1,187 @@
+{
+  "checks": {
+    "field_and_input_current_follow_original_switching_topology_with_positive_power": true,
+    "time_step_refinement_agrees_for_nominal_duty_and_temperature_points": true,
+    "lossless_formulas_recover_Cu_power_balance": true,
+    "finite_capacitor_model_preserves_overall_power_at_nominal_duty": true,
+    "temperature_to_input_current_slope_is_much_smaller_at_low_duty": true
+  },
+  "original_40C_0p99_physical": [
+    16.640793594320154,
+    28.326337687961885,
+    91.18807297578005,
+    170.04600612834517,
+    1700.001146624698,
+    16.64387095864481,
+    276.91601152964796,
+    -0.5530752215026595
+  ],
+  "step_refinement": {
+    "40C_0.25": {
+      "field_A": 0.00018008543499448137,
+      "dc_A": 0.00030902389281095566,
+      "fine_relative_energy_closure": 0.0004984347564576137
+    },
+    "40C_0.5": {
+      "field_A": 2.911909071201535e-06,
+      "dc_A": 0.0014167535544729049,
+      "fine_relative_energy_closure": 4.173793947241697e-06
+    },
+    "40C_0.99": {
+      "field_A": 0.004114355509241108,
+      "dc_A": 0.017522180411212673,
+      "fine_relative_energy_closure": 0.00017278520342602947
+    },
+    "100C_0.25": {
+      "field_A": 7.522084173317012e-07,
+      "dc_A": 0.0007105453677862528,
+      "fine_relative_energy_closure": 4.342294391518183e-05
+    },
+    "100C_0.5": {
+      "field_A": 1.7326126098282657e-06,
+      "dc_A": 0.0010083650837557911,
+      "fine_relative_energy_closure": 4.401776013355988e-05
+    },
+    "100C_0.99": {
+      "field_A": 0.0006395051237184646,
+      "dc_A": 0.008915611731350026,
+      "fine_relative_energy_closure": 5.662576584614163e-05
+    }
+  },
+  "steady_observer_sensitivity": {
+    "0.25": {
+      "I_dc_A": [
+        6.594984261387533,
+        6.539742956821398,
+        6.439550027300381,
+        6.3369510533522
+      ],
+      "A_per_C_final_difference": -0.004300553467255552
+    },
+    "0.5": {
+      "I_dc_A": [
+        20.31366329827801,
+        19.78218637261545,
+        19.269979232762555,
+        18.778452760552536
+      ],
+      "A_per_C_final_difference": -0.025586842295424538
+    },
+    "0.99": {
+      "I_dc_A": [
+        28.326337687961885,
+        27.60007330662063,
+        26.93188190432022,
+        26.236413179621483
+      ],
+      "A_per_C_final_difference": -0.034832075139006706
+    }
+  },
+  "assumed_capacitor_sensitivity": [
+    [
+      9.4e-08,
+      0.5,
+      15.421420408470494,
+      23.4219353296446,
+      84.4832688309574,
+      220.1232027703585
+    ],
+    [
+      9.4e-08,
+      0.99,
+      21.20113051707524,
+      44.33952006966106,
+      116.17756699112981,
+      264.6974831894879
+    ],
+    [
+      1.88e-07,
+      0.5,
+      14.203963757442454,
+      20.31366329827801,
+      77.83479220613499,
+      142.80403963966765
+    ],
+    [
+      1.88e-07,
+      0.99,
+      16.640793594320154,
+      28.326337687961885,
+      91.18807297578005,
+      170.04600612834517
+    ],
+    [
+      3.29e-07,
+      0.5,
+      12.93304853483654,
+      16.92489407291097,
+      70.86784335395032,
+      100.12897581956435
+    ],
+    [
+      3.29e-07,
+      0.99,
+      15.70533064082468,
+      25.284081757344556,
+      86.05567164472365,
+      124.63579289405146
+    ]
+  ],
+  "estimated_dynamic_errors": {
+    "T30_-20": {
+      "initial_abs_T_error_C": 10.0,
+      "final_abs_T_error_C": 4.988642496754807,
+      "abs_T_error_last_1s_mean_C": 4.739936459448005,
+      "field_RMS_last_1s_error_A": 0.15384782147754972
+    },
+    "T30_-80": {
+      "initial_abs_T_error_C": 10.0,
+      "final_abs_T_error_C": 1.2421884332104298,
+      "abs_T_error_last_1s_mean_C": 0.7153071092827553,
+      "field_RMS_last_1s_error_A": 0.026029334013413695
+    },
+    "T30_-160": {
+      "initial_abs_T_error_C": 10.0,
+      "final_abs_T_error_C": 0.7794013310606687,
+      "abs_T_error_last_1s_mean_C": 0.5640155493504647,
+      "field_RMS_last_1s_error_A": 0.02000924844178475
+    },
+    "T30_80": {
+      "initial_abs_T_error_C": 10.0,
+      "final_abs_T_error_C": 142.28120498266787,
+      "abs_T_error_last_1s_mean_C": 143.78848769995318,
+      "field_RMS_last_1s_error_A": 3.3700215157412687
+    },
+    "T100_-20": {
+      "initial_abs_T_error_C": 60.0,
+      "final_abs_T_error_C": 5.954199132610427,
+      "abs_T_error_last_1s_mean_C": 5.853994011565516,
+      "field_RMS_last_1s_error_A": 0.13293816667120903
+    },
+    "T100_-80": {
+      "initial_abs_T_error_C": 60.0,
+      "final_abs_T_error_C": 1.1215138989313402,
+      "abs_T_error_last_1s_mean_C": 0.6774481579371912,
+      "field_RMS_last_1s_error_A": 0.01751821013798521
+    },
+    "T100_-160": {
+      "initial_abs_T_error_C": 60.0,
+      "final_abs_T_error_C": 0.790335998295248,
+      "abs_T_error_last_1s_mean_C": 0.5895894195363306,
+      "field_RMS_last_1s_error_A": 0.015793456640930514
+    },
+    "T100_80": {
+      "initial_abs_T_error_C": 60.0,
+      "final_abs_T_error_C": 105.6582274023392,
+      "abs_T_error_last_1s_mean_C": 104.26455525242571,
+      "field_RMS_last_1s_error_A": 3.08100249463235
+    }
+  },
+  "source": {
+    "source_duty_peak": 0.99,
+    "source_T_field_resistance_20C_ohm": 5.08,
+    "source_estimator_activation_s": 0.5,
+    "source_thermal_C_J_K": 360,
+    "secondary_rotor_C_nF": 188
+  }
+}

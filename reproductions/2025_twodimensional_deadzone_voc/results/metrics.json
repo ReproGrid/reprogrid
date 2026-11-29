@@ -1,0 +1,345 @@
+{
+  "checks": {
+    "original_two_transfer_channels_equal_independent_three_physical_states": true,
+    "original_linear_subsystem_has_three_stable_states": true,
+    "TDDZ_nominal_circle_has_zero_damping_and_sub_0p01_percent_third_harmonic": true,
+    "scalar_classic_oscillator_generates_a_nonzero_third_harmonic": true,
+    "original_sample_rate_RK4_agrees_with_independent_continuous_solver": true
+  },
+  "linear_gain_frequency_Hz_and_magnitude": {
+    "x": [
+      83.80920567700329,
+      0.3341564557908255
+    ],
+    "y": [
+      80.03694010106632,
+      0.2038333964618821
+    ],
+    "joint_Euclidean": [
+      82.85325289214973,
+      0.3896892900222593
+    ]
+  },
+  "maximum_coordinate_gain": 0.3341564557908255,
+  "coordinate_gain_minus_reported": 0.0011564557908254613,
+  "linear_formula_validation_error": 2.0206364052201328e-16,
+  "oscillator": [
+    {
+      "model": "TDDZ",
+      "eps_sigma": 0.05,
+      "start_radius_over_Vref": 0.2,
+      "frequency_Hz": 49.99999999999348,
+      "amplitude_V": 70.00000000001472,
+      "third_over_fundamental": 2.333861891904153e-13
+    },
+    {
+      "model": "TDDZ",
+      "eps_sigma": 1.0,
+      "start_radius_over_Vref": 0.2,
+      "frequency_Hz": 50.00000000001513,
+      "amplitude_V": 70.00000000001236,
+      "third_over_fundamental": 2.6236458591309345e-13
+    },
+    {
+      "model": "TDDZ",
+      "eps_sigma": 1.0,
+      "start_radius_over_Vref": 1.3,
+      "frequency_Hz": 50.00000000001143,
+      "amplitude_V": 70.00000000001131,
+      "third_over_fundamental": 2.410683431708515e-13
+    },
+    {
+      "model": "classic",
+      "eps_sigma": 1.0,
+      "start_radius_over_Vref": 0.2,
+      "frequency_Hz": 47.84769911707727,
+      "amplitude_V": 69.93301235163351,
+      "third_over_fundamental": 0.09977926019773345
+    }
+  ],
+  "declared_classic_threshold_V": 28.278092730966204,
+  "sag_cases": [
+    {
+      "case": 1,
+      "nonlinear_gain_upper_bound": 2.3540495867768594,
+      "article_linear_convention_gain": 0.7866208666732126,
+      "euclidean_linear_convention_gain": 0.9173479121482673,
+      "stages": [
+        {
+          "grid_pu": 1,
+          "Pref_W": 350,
+          "mean_P_final_5_cycles_W": 337.45088044831107,
+          "peak_i_A": 10.111114320300386,
+          "peak_requested_v_V": 84.27284575207666,
+          "minimum_oscillator_radius_V": 70.0,
+          "tail_one_cycle_voltage_delta_V": 5.353079757242085e-09,
+          "oscillator_phase_change_last_5_cycles_rad": -2.014388655879884e-11,
+          "positive_crossings": 15
+        },
+        {
+          "grid_pu": 0.7,
+          "Pref_W": 350,
+          "mean_P_final_5_cycles_W": 356.79803810227537,
+          "peak_i_A": 16.75143924790259,
+          "peak_requested_v_V": 77.63599025568529,
+          "minimum_oscillator_radius_V": 56.49208350920275,
+          "tail_one_cycle_voltage_delta_V": 1.8018546654730017e-08,
+          "oscillator_phase_change_last_5_cycles_rad": 2.511768570911954e-11,
+          "positive_crossings": 15
+        },
+        {
+          "grid_pu": 0.5,
+          "Pref_W": 350,
+          "mean_P_final_5_cycles_W": 227.35192292490228,
+          "peak_i_A": 17.931487500443634,
+          "peak_requested_v_V": 58.05232965563054,
+          "minimum_oscillator_radius_V": 34.38245402424127,
+          "tail_one_cycle_voltage_delta_V": 0.09951800466416216,
+          "oscillator_phase_change_last_5_cycles_rad": 0.0007313623783531398,
+          "positive_crossings": 15
+        },
+        {
+          "grid_pu": 0.2,
+          "Pref_W": 350,
+          "mean_P_final_5_cycles_W": 36.40828301845729,
+          "peak_i_A": 18.131166294503952,
+          "peak_requested_v_V": 42.22449122949076,
+          "minimum_oscillator_radius_V": 1.9064798143608266,
+          "tail_one_cycle_voltage_delta_V": 0.17811454210786337,
+          "oscillator_phase_change_last_5_cycles_rad": 0.0026529254577525307,
+          "positive_crossings": 16
+        }
+      ]
+    },
+    {
+      "case": 2,
+      "nonlinear_gain_upper_bound": 4.204187983343248,
+      "article_linear_convention_gain": 1.4048565559923578,
+      "euclidean_linear_convention_gain": 1.6383270303491444,
+      "stages": [
+        {
+          "grid_pu": 1,
+          "Pref_W": 350,
+          "mean_P_final_5_cycles_W": 337.45088044831107,
+          "peak_i_A": 10.111114320300386,
+          "peak_requested_v_V": 84.27284575207666,
+          "minimum_oscillator_radius_V": 70.0,
+          "tail_one_cycle_voltage_delta_V": 5.353079757242085e-09,
+          "oscillator_phase_change_last_5_cycles_rad": -2.014388655879884e-11,
+          "positive_crossings": 15
+        },
+        {
+          "grid_pu": 0.7,
+          "Pref_W": 350,
+          "mean_P_final_5_cycles_W": 356.79803810227537,
+          "peak_i_A": 16.75143924790259,
+          "peak_requested_v_V": 77.63599025568529,
+          "minimum_oscillator_radius_V": 56.49208350920275,
+          "tail_one_cycle_voltage_delta_V": 1.8018546654730017e-08,
+          "oscillator_phase_change_last_5_cycles_rad": 2.511768570911954e-11,
+          "positive_crossings": 15
+        },
+        {
+          "grid_pu": 0.5,
+          "Pref_W": 350,
+          "mean_P_final_5_cycles_W": 354.19038208815203,
+          "peak_i_A": 18.157078694122045,
+          "peak_requested_v_V": 58.05232965563054,
+          "minimum_oscillator_radius_V": 45.34649008098742,
+          "tail_one_cycle_voltage_delta_V": 7.46481987334846e-08,
+          "oscillator_phase_change_last_5_cycles_rad": -1.3838956647305167e-09,
+          "positive_crossings": 15
+        },
+        {
+          "grid_pu": 0.35,
+          "Pref_W": 350,
+          "mean_P_final_5_cycles_W": 235.85944147610098,
+          "peak_i_A": 20.772557767234122,
+          "peak_requested_v_V": 50.87841810646752,
+          "minimum_oscillator_radius_V": 15.812021431412356,
+          "tail_one_cycle_voltage_delta_V": 37.83231975169217,
+          "oscillator_phase_change_last_5_cycles_rad": -0.5952568612207685,
+          "positive_crossings": 15
+        }
+      ],
+      "declared_bipolar_modulation_limit_sensitivity": [
+        {
+          "grid_pu": 1,
+          "Pref_W": 350,
+          "mean_P_final_5_cycles_W": 337.45088044831107,
+          "peak_i_A": 10.111114320300386,
+          "peak_requested_v_V": 84.27284575207666,
+          "minimum_oscillator_radius_V": 70.0,
+          "tail_one_cycle_voltage_delta_V": 5.353079757242085e-09,
+          "oscillator_phase_change_last_5_cycles_rad": -2.014388655879884e-11,
+          "positive_crossings": 15
+        },
+        {
+          "grid_pu": 0.7,
+          "Pref_W": 350,
+          "mean_P_final_5_cycles_W": 356.79803810227537,
+          "peak_i_A": 16.75143924790259,
+          "peak_requested_v_V": 77.63599025568529,
+          "minimum_oscillator_radius_V": 56.49208350920275,
+          "tail_one_cycle_voltage_delta_V": 1.8018546654730017e-08,
+          "oscillator_phase_change_last_5_cycles_rad": 2.511768570911954e-11,
+          "positive_crossings": 15
+        },
+        {
+          "grid_pu": 0.5,
+          "Pref_W": 350,
+          "mean_P_final_5_cycles_W": 354.19038208815203,
+          "peak_i_A": 18.157078694122045,
+          "peak_requested_v_V": 58.05232965563054,
+          "minimum_oscillator_radius_V": 45.34649008098742,
+          "tail_one_cycle_voltage_delta_V": 7.46481987334846e-08,
+          "oscillator_phase_change_last_5_cycles_rad": -1.3838956647305167e-09,
+          "positive_crossings": 15
+        },
+        {
+          "grid_pu": 0.35,
+          "Pref_W": 350,
+          "mean_P_final_5_cycles_W": 235.85944147610098,
+          "peak_i_A": 20.772557767234122,
+          "peak_requested_v_V": 50.87841810646752,
+          "minimum_oscillator_radius_V": 15.812021431412356,
+          "tail_one_cycle_voltage_delta_V": 37.83231975169217,
+          "oscillator_phase_change_last_5_cycles_rad": -0.5952568612207685,
+          "positive_crossings": 15
+        }
+      ]
+    },
+    {
+      "case": 3,
+      "nonlinear_gain_upper_bound": 2.419535990481856,
+      "article_linear_convention_gain": 0.8085035712377614,
+      "euclidean_linear_convention_gain": 0.9428672623141784,
+      "stages": [
+        {
+          "grid_pu": 1,
+          "Pref_W": 200,
+          "mean_P_final_5_cycles_W": 188.5984988497291,
+          "peak_i_A": 5.927327281300543,
+          "peak_requested_v_V": 78.26567762902101,
+          "minimum_oscillator_radius_V": 70.0,
+          "tail_one_cycle_voltage_delta_V": 2.6209221459794207e-09,
+          "oscillator_phase_change_last_5_cycles_rad": -2.4009239041333785e-11,
+          "positive_crossings": 15
+        },
+        {
+          "grid_pu": 0.7,
+          "Pref_W": 200,
+          "mean_P_final_5_cycles_W": 206.04809055569643,
+          "peak_i_A": 12.579818937308197,
+          "peak_requested_v_V": 74.70803910531163,
+          "minimum_oscillator_radius_V": 52.50841724423466,
+          "tail_one_cycle_voltage_delta_V": 1.478235134300121e-08,
+          "oscillator_phase_change_last_5_cycles_rad": -2.1925927740085172e-10,
+          "positive_crossings": 15
+        },
+        {
+          "grid_pu": 0.5,
+          "Pref_W": 200,
+          "mean_P_final_5_cycles_W": 203.5673537398041,
+          "peak_i_A": 12.793036291768951,
+          "peak_requested_v_V": 55.31873488938731,
+          "minimum_oscillator_radius_V": 41.030805053551965,
+          "tail_one_cycle_voltage_delta_V": 2.090249751063311e-08,
+          "oscillator_phase_change_last_5_cycles_rad": 2.33946195749013e-10,
+          "positive_crossings": 15
+        },
+        {
+          "grid_pu": 0.2,
+          "Pref_W": 200,
+          "mean_P_final_5_cycles_W": 37.8740197154107,
+          "peak_i_A": 17.851762440232772,
+          "peak_requested_v_V": 41.858495308497154,
+          "minimum_oscillator_radius_V": 1.144327278036218,
+          "tail_one_cycle_voltage_delta_V": 0.27235272211251527,
+          "oscillator_phase_change_last_5_cycles_rad": 0.0048174741023743195,
+          "positive_crossings": 15
+        }
+      ]
+    },
+    {
+      "case": 4,
+      "nonlinear_gain_upper_bound": 2.705209172991256,
+      "article_linear_convention_gain": 0.9039631094195881,
+      "euclidean_linear_convention_gain": 1.0541910419846658,
+      "stages": [
+        {
+          "grid_pu": 1,
+          "Pref_W": 350,
+          "mean_P_final_5_cycles_W": 335.98822885576004,
+          "peak_i_A": 11.601491703405692,
+          "peak_requested_v_V": 87.547770476914,
+          "minimum_oscillator_radius_V": 70.0,
+          "tail_one_cycle_voltage_delta_V": 6.654630624325364e-09,
+          "oscillator_phase_change_last_5_cycles_rad": -1.9326762412674725e-12,
+          "positive_crossings": 15
+        },
+        {
+          "grid_pu": 0.7,
+          "Pref_W": 350,
+          "mean_P_final_5_cycles_W": 358.19747159196754,
+          "peak_i_A": 17.625602625940402,
+          "peak_requested_v_V": 82.57623081676479,
+          "minimum_oscillator_radius_V": 62.62257556096444,
+          "tail_one_cycle_voltage_delta_V": 1.8128666567918117e-08,
+          "oscillator_phase_change_last_5_cycles_rad": -2.1177015696594026e-10,
+          "positive_crossings": 15
+        },
+        {
+          "grid_pu": 0.5,
+          "Pref_W": 350,
+          "mean_P_final_5_cycles_W": 344.89159043831296,
+          "peak_i_A": 17.75149022019023,
+          "peak_requested_v_V": 65.27626867016025,
+          "minimum_oscillator_radius_V": 49.892015535061084,
+          "tail_one_cycle_voltage_delta_V": 0.003131387048625811,
+          "oscillator_phase_change_last_5_cycles_rad": -5.115579106984569e-06,
+          "positive_crossings": 15
+        },
+        {
+          "grid_pu": 0.2,
+          "Pref_W": 350,
+          "mean_P_final_5_cycles_W": 55.18797740887134,
+          "peak_i_A": 22.206684778428762,
+          "peak_requested_v_V": 53.63786445490099,
+          "minimum_oscillator_radius_V": 6.543030770962298,
+          "tail_one_cycle_voltage_delta_V": 0.02068164702492581,
+          "oscillator_phase_change_last_5_cycles_rad": 4.4290426608029065e-05,
+          "positive_crossings": 15
+        }
+      ]
+    }
+  ],
+  "sampled_run_max_voltage_current_delta": [
+    3.616739735257113e-05,
+    2.1134796864608063e-05
+  ],
+  "nominal_grid_P_step": [
+    {
+      "grid_pu": 1,
+      "Pref_W": 0,
+      "mean_P_final_5_cycles_W": 3.9058647709563045e-11,
+      "peak_i_A": 4.104478713766465e-11,
+      "peak_requested_v_V": 70.00000000001799,
+      "minimum_oscillator_radius_V": 69.99999999997036,
+      "tail_one_cycle_voltage_delta_V": 6.655653805864858e-11,
+      "oscillator_phase_change_last_5_cycles_rad": -3.055333763768431e-13,
+      "positive_crossings": 15
+    },
+    {
+      "grid_pu": 1,
+      "Pref_W": 600,
+      "mean_P_final_5_cycles_W": 585.7217079870816,
+      "peak_i_A": 16.3912789612201,
+      "peak_requested_v_V": 93.49305633659446,
+      "minimum_oscillator_radius_V": 70.0000000000038,
+      "tail_one_cycle_voltage_delta_V": 1.2803980098397005e-11,
+      "oscillator_phase_change_last_5_cycles_rad": 2.842170943040401e-14,
+      "positive_crossings": 20
+    }
+  ]
+}

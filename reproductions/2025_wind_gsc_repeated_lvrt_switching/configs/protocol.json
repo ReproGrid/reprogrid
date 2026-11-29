@@ -1,0 +1,107 @@
+{
+  "doi": "10.1109/TPWRS.2024.3504267",
+  "pub": {
+    "f": 50,
+    "kp": 0.1,
+    "ki": 5.0,
+    "K1": 2.0,
+    "Lg": 0.000325,
+    "R": 0.000758,
+    "L": 0.001,
+    "v_threshold": 0.8,
+    "vg": 0.79,
+    "id": 1.0
+  },
+  "study": {
+    "duration": 2.0,
+    "band": [
+      0,
+      0.002,
+      0.01,
+      0.03,
+      0.045,
+      0.06
+    ],
+    "v_g": [
+      0.78,
+      0.79,
+      0.8,
+      0.81
+    ],
+    "L_multiplier": [
+      0.75,
+      1,
+      1.25
+    ]
+  },
+  "assumptions": {
+    "topology": "Fig. 2–4 原单机 WT-GSC 接一个 R–L 弱网。Table I 的 L 数值按原式 ωL 一致使用，50 Hz 基波假设，vG=0.79 和 Id=1 来自原文图 2–3 的给定初始点。两模式均采用原公式常值的 Id。",
+    "sign": "原文式 (10) 正号原样复跑。另一组由原式 (4) 的正无功注入定义与式 (11) 给出 iq<0。其结果不得作为改写原式后的原图验收。",
+    "transitions": "采用同一个 0.80 pu 入阈值。退阈值滞回 0–0.06 pu 是缺参敏感性，不靠图对齐，精确阈值事件。未给限流和退出计时，按式 (13) 的常值 Id，不在仿真内隐性限流，结果另报所需最大电流。"
+  },
+  "figures": [
+    {
+      "name": "lvrt_pcc_and_switching.png",
+      "layout": [
+        1,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "title": "PCC voltage",
+            "xlabel": "Time (s)",
+            "ylabel": "Voltage (pu)"
+          },
+          "series": [
+            {
+              "trace": "literal",
+              "x": 0,
+              "y": 3,
+              "label": "Eq. 10 literal"
+            },
+            {
+              "trace": "signed",
+              "x": 0,
+              "y": 3,
+              "label": "Reactive support"
+            },
+            {
+              "trace": "hysteretic",
+              "x": 0,
+              "y": 3,
+              "label": "Reactive support, 0.01 hysteresis"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "title": "Repeated mode operation",
+            "xlabel": "Time (s)",
+            "ylabel": "Reactive power (pu)"
+          },
+          "series": [
+            {
+              "trace": "hysteretic",
+              "x": 0,
+              "y": 5,
+              "label": "Kp 0.10"
+            },
+            {
+              "trace": "higher_kp",
+              "x": 0,
+              "y": 5,
+              "label": "Kp 0.15"
+            },
+            {
+              "trace": "forced_LVRT",
+              "x": 0,
+              "y": 5,
+              "label": "LVRT held"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

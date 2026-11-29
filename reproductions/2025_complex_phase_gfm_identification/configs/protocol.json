@@ -1,0 +1,167 @@
+{
+  "doi": "10.1109/TSG.2025.3591891",
+  "cases": [
+    {
+      "name": "emt_test",
+      "dataset": "EMT",
+      "order": 4,
+      "file": "dvoc_test_slack_voltage_omega",
+      "source_initialization": "full"
+    },
+    {
+      "name": "emt_ood",
+      "dataset": "EMT",
+      "order": 4,
+      "file": "dvoc_OOD",
+      "source_initialization": "100"
+    },
+    {
+      "name": "phil_voltage",
+      "dataset": "lab",
+      "order": 1,
+      "file": "droop_test_slack_voltage",
+      "source_initialization": "full"
+    },
+    {
+      "name": "phil_combined",
+      "dataset": "lab",
+      "order": 1,
+      "file": "droop_test_slack_voltage_omega",
+      "source_initialization": "full"
+    },
+    {
+      "name": "phil_ood",
+      "dataset": "lab",
+      "order": 1,
+      "file": "droop_out_of_distribution",
+      "source_initialization": "full"
+    }
+  ],
+  "study": {
+    "causal_state_windows_s": [
+      0.025,
+      0.1,
+      0.25
+    ]
+  },
+  "assumptions": {
+    "original_data": "Use the original author-deposited EMT and PHIL CSVs, stored discrete A/B/C/D vectors and validation-based model selection. This audit independently implements their open-loop equation in Python. Inputs P, Q and voltage deviations are measured along the evaluated trajectory per the released workflow. No new model fitting.",
+    "initial_conditions": "The published full-window state initialization is retained where used by the author script. A separate causal initialization computes the latent state using only the first 25, 100, or 250 ms, reports hold-out error, and compares the zero-state version. Initial measured voltage is identical across these variants.",
+    "scope": "Open-loop replay of Figs. 8, 9, 14 and 15. No closed-loop simulation or fresh PHIL experiments. Published trained coefficient order 3/4 is also compared on the same data, without selecting the order using test indices."
+  },
+  "figures": [
+    {
+      "name": "complex_phase_original_test_and_ood.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "dVOC EMT test q voltage (pu)"
+          },
+          "series": [
+            {
+              "trace": "emt_test",
+              "x": 0,
+              "y": 2,
+              "label": "Original measurement"
+            },
+            {
+              "trace": "emt_test",
+              "x": 0,
+              "y": 4,
+              "label": "Open-loop, published initialization"
+            },
+            {
+              "trace": "emt_test",
+              "x": 0,
+              "y": 6,
+              "label": "100 ms initialization"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "dVOC OOD d voltage (pu)"
+          },
+          "series": [
+            {
+              "trace": "emt_ood",
+              "x": 0,
+              "y": 1,
+              "label": "Original measurement"
+            },
+            {
+              "trace": "emt_ood",
+              "x": 0,
+              "y": 3,
+              "label": "Open-loop, published initialization"
+            },
+            {
+              "trace": "emt_ood",
+              "x": 0,
+              "y": 7,
+              "label": "Zero state"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Droop PHIL test d voltage (pu)"
+          },
+          "series": [
+            {
+              "trace": "phil_combined",
+              "x": 0,
+              "y": 1,
+              "label": "Original measurement"
+            },
+            {
+              "trace": "phil_combined",
+              "x": 0,
+              "y": 3,
+              "label": "Open-loop, published initialization"
+            },
+            {
+              "trace": "phil_combined",
+              "x": 0,
+              "y": 5,
+              "label": "100 ms initialization"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Droop PHIL OOD q voltage (pu)"
+          },
+          "series": [
+            {
+              "trace": "phil_ood",
+              "x": 0,
+              "y": 2,
+              "label": "Original measurement"
+            },
+            {
+              "trace": "phil_ood",
+              "x": 0,
+              "y": 4,
+              "label": "Open-loop, published initialization"
+            },
+            {
+              "trace": "phil_ood",
+              "x": 0,
+              "y": 6,
+              "label": "100 ms initialization"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

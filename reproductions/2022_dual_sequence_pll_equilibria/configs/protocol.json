@@ -1,0 +1,93 @@
+{
+  "doi": "10.1109/TPWRS.2021.3098393",
+  "table_iii": {
+    "base_voltage_kv": 110,
+    "voltage_kv": 120,
+    "base_mva": 9,
+    "frequency_hz": 50,
+    "zf_ohm": 0.01,
+    "grid_z_pu": [
+      0.04,
+      0.2
+    ],
+    "l1_z_pu": [
+      0.02,
+      0.05
+    ],
+    "l2_z_pu": [
+      0.06,
+      0.3
+    ],
+    "t1": [
+      0.002,
+      0.06
+    ],
+    "t2": [
+      0.005333333333333333,
+      0.16
+    ],
+    "choke": [
+      0.003,
+      0.15
+    ],
+    "k_pll": [
+      100,
+      2000
+    ],
+    "sampling_s": 0.0001
+  },
+  "table_iv": {
+    "faults": [
+      "SLG",
+      "DLG",
+      "LL"
+    ],
+    "ip_angle_types_deg": [
+      -30,
+      90
+    ],
+    "held_negative_a": [
+      0.2,
+      0.5,
+      0.5
+    ],
+    "held_positive_a": 0.5,
+    "held_positive_angle_deg": -90,
+    "held_negative_angle_deg": 90,
+    "limit_max_pu": 2.5,
+    "initial_scan_step_pu": 0.02,
+    "theoretical_current_limits_pu": [
+      [
+        1.42,
+        1.1,
+        0.54,
+        0.41
+      ],
+      [
+        0.76,
+        0.59,
+        0.92,
+        0.71
+      ],
+      [
+        0.94,
+        0.72,
+        1.13,
+        0.87
+      ]
+    ]
+  },
+  "assumptions": {
+    "grid_z_scale": [
+      0.8,
+      1,
+      1.2
+    ],
+    "fault_z_scale": [
+      0,
+      1,
+      10
+    ],
+    "note": "Express the on-fault equation in a common fault-bus angle basis, with transformer phase shifts absorbed in the local PLL deviations. Negative-sequence current angles follow Eq. (17), which uses positive-frequency symmetrical components."
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "doi": "10.1109/TIE.2021.3050389",
+  "pub": {
+    "Vin_V": 50,
+    "Rload_ohm": 5,
+    "L_H": 0.0005,
+    "RL_ohm": 0.3,
+    "C_F": 2e-05,
+    "ESR_ohm": 0.003,
+    "carrier_V": 50,
+    "fs_Hz": 5000,
+    "ADC_cutoff_rad_s": 148911.4917801562,
+    "design_PI": [
+      0.3835,
+      2531
+    ],
+    "duty_cases": [
+      0.2,
+      0.5,
+      0.8
+    ],
+    "instability_PI": [
+      0.9273,
+      400.9
+    ],
+    "instability_Vref": 30
+  },
+  "study": {
+    "sample_phase_Tsw": [
+      0,
+      -0.03,
+      0.03
+    ]
+  },
+  "assumptions": {
+    "sampling": "Exact leading-ramp/trailing-edge PWM at D Ts with one-cycle PI delay, plus stated ADC analog pole. For equilibrium at 30 V the nominal duty derives from original RL and Rload; D=0.6 and ADC aperture shifts ±0.03 Ts are tested separately. Measurement injection is at either the analog sampling path or the digital modulation path.",
+    "transient": "Bare CCM switched plant while iL remains positive at sampling; retain the original duty and update gains after 100 cycles with a 1 mV initial perturbation as declared. PWM commands clipped to the physical [0,1] range. Unknown acquisition/PWM latency beyond the source 1-cycle delay is excluded."
+  },
+  "figures": [
+    {
+      "name": "buck_sampled_pwm_and_injection_point_loops.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Frequency (Hz)",
+            "ylabel": "Loop magnitude, D=0.5 (dB)",
+            "xscale": "log"
+          },
+          "horizontal": [
+            0
+          ],
+          "series": [
+            {
+              "trace": "d0.5",
+              "x": 0,
+              "y": 1,
+              "label": "Exact modulation"
+            },
+            {
+              "trace": "d0.5",
+              "x": 0,
+              "y": 2,
+              "label": "Analog sampling injection"
+            },
+            {
+              "trace": "d0.5",
+              "x": 0,
+              "y": 3,
+              "label": "Average baseband"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Frequency (Hz)",
+            "ylabel": "Loop magnitude, D=0.8 (dB)",
+            "xscale": "log"
+          },
+          "horizontal": [
+            0
+          ],
+          "series": [
+            {
+              "trace": "d0.8",
+              "x": 0,
+              "y": 1,
+              "label": "Exact modulation"
+            },
+            {
+              "trace": "d0.8",
+              "x": 0,
+              "y": 2,
+              "label": "Analog sampling injection"
+            },
+            {
+              "trace": "d0.8",
+              "x": 0,
+              "y": 3,
+              "label": "Average baseband"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Loop real",
+            "ylabel": "Loop imaginary",
+            "xlim": [
+              -2,
+              1
+            ],
+            "ylim": [
+              -2,
+              2
+            ]
+          },
+          "series": [
+            {
+              "trace": "nyquist",
+              "x": 1,
+              "y": 2,
+              "label": "Exact 30 V"
+            },
+            {
+              "trace": "nyquist",
+              "x": 3,
+              "y": 4,
+              "label": "Average 30 V"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "ADC voltage (V)"
+          },
+          "series": [
+            {
+              "trace": "transient",
+              "x": 0,
+              "y": 1,
+              "label": "Original changed PI"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "doi": "10.1109/TPWRS.2017.2707400",
+  "table_I": {
+    "base_peak_phase_v": 381.58,
+    "base_three_phase_va": 10000,
+    "nominal_hz": 50,
+    "coupling_h": 0.00035,
+    "coupling_ohm": 0.03,
+    "filter_rad_s": 31.4,
+    "line_h_per_km": 0.00026,
+    "line_ohm_per_km": 0.165,
+    "default_mp": 9.3e-05,
+    "default_nq": 0.0013
+  },
+  "cases": {
+    "distances_km": [
+      0,
+      0.2,
+      0.4
+    ],
+    "ratings_kva": [
+      5,
+      10,
+      20
+    ],
+    "sweep_kq_max": 0.15,
+    "sweep_kp_max": 0.08,
+    "check_kq": [
+      0.01,
+      0.03,
+      0.06
+    ],
+    "paper_illustrative_filter_time_s": 0.0318
+  },
+  "assumptions": {
+    "three_model_comparison_km": 0.4,
+    "comparison_rating_case_line_km": 0.2,
+    "impedance_base_coefficients": [
+      1,
+      1.5
+    ],
+    "note": "Use the publication explicitly labelled Fig. 4 distances. Fig. 3 does not specify the connecting line distance, so the three-model comparison is made at a separately labelled 0.4 km. Fig. 5 rating effects are checked separately on a 0.2 km line. Preferred base is a 3-phase kVA base with peak phase voltage, Zb=1.5 Ub²/Sb."
+  },
+  "figures": [
+    {
+      "name": "gfm_network_dynamic_stability_boundaries.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Frequency droop kp (p.u.)",
+            "ylabel": "Voltage droop kq (p.u.)",
+            "xlim": [
+              0,
+              0.06
+            ]
+          },
+          "series": [
+            {
+              "trace": "three",
+              "x": 1,
+              "y": 0,
+              "label": "Fifth order"
+            },
+            {
+              "trace": "three",
+              "x": 2,
+              "y": 0,
+              "label": "High fidelity"
+            },
+            {
+              "trace": "three",
+              "x": 3,
+              "y": 0,
+              "label": "Quasistationary"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Frequency droop kp (p.u.)",
+            "ylabel": "Voltage droop kq (p.u.)",
+            "xlim": [
+              0,
+              0.035
+            ]
+          },
+          "series": [
+            {
+              "trace": "distance",
+              "x": 1,
+              "y": 0,
+              "label": "0 km"
+            },
+            {
+              "trace": "distance",
+              "x": 2,
+              "y": 0,
+              "label": "0.2 km"
+            },
+            {
+              "trace": "distance",
+              "x": 3,
+              "y": 0,
+              "label": "0.4 km"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Frequency droop kp (p.u.)",
+            "ylabel": "Voltage droop kq (p.u.)",
+            "xlim": [
+              0,
+              0.05
+            ]
+          },
+          "series": [
+            {
+              "trace": "ratings",
+              "x": 1,
+              "y": 0,
+              "label": "5 kVA"
+            },
+            {
+              "trace": "ratings",
+              "x": 2,
+              "y": 0,
+              "label": "10 kVA"
+            },
+            {
+              "trace": "ratings",
+              "x": 3,
+              "y": 0,
+              "label": "20 kVA"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Time (s)",
+            "ylabel": "Angular velocity deviation (rad/s)"
+          },
+          "series": [
+            {
+              "trace": "time",
+              "x": 0,
+              "y": 1,
+              "label": "Fifth order"
+            },
+            {
+              "trace": "time",
+              "x": 0,
+              "y": 2,
+              "label": "High fidelity"
+            },
+            {
+              "trace": "time",
+              "x": 0,
+              "y": 3,
+              "label": "Quasistationary"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "title": "Grid impedance and power transient",
+  "doi": "10.1109/tsg.2023.3260721",
+  "panels": [
+    {
+      "axes": {
+        "xlabel": "Frequency (Hz)",
+        "ylabel": "Grid impedance magnitude (ohm)",
+        "xscale": "log"
+      },
+      "series": [
+        {
+          "trace": "wsid",
+          "x": 0,
+          "y": 1,
+          "label": "Hann FFT ratio"
+        },
+        {
+          "trace": "wsid",
+          "x": 0,
+          "y": 2,
+          "label": "Complex real-constrained fit"
+        },
+        {
+          "trace": "wsid",
+          "x": 0,
+          "y": 3,
+          "label": "Thevenin truth"
+        }
+      ]
+    },
+    {
+      "axes": {
+        "xlabel": "Time (s)",
+        "ylabel": "Active power (kW)"
+      },
+      "vertical": [
+        3.5,
+        10,
+        12.5
+      ],
+      "series": [
+        {
+          "trace": "aho",
+          "x": 0,
+          "y": 1,
+          "label": "Adapted V, corrected integration sign"
+        },
+        {
+          "trace": "aho",
+          "x": 0,
+          "y": 3,
+          "label": "Recompute only on estimator update"
+        }
+      ]
+    }
+  ]
+}

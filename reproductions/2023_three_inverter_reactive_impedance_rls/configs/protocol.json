@@ -1,0 +1,189 @@
+{
+  "doi": "10.1109/TIE.2022.3167141",
+  "pub": {
+    "Vrms": 230,
+    "f_Hz": 50,
+    "R": [
+      1,
+      0.5,
+      0.75
+    ],
+    "L": [
+      0.0016,
+      0.0008,
+      0.0012
+    ],
+    "rated_W": 5000,
+    "mP": 0.0013,
+    "nQ": 0.0052,
+    "Kp_omega": 1,
+    "Ki_omega": 10,
+    "Kp_E": 1,
+    "Ki_E": 100,
+    "sogi_K": 0.35,
+    "forgetting": 0.995,
+    "test_times": [
+      3,
+      4,
+      5
+    ],
+    "load_levels": [
+      [
+        3000,
+        3000
+      ],
+      [
+        6000,
+        6000
+      ]
+    ]
+  },
+  "study": {
+    "Ts": [
+      5e-05,
+      0.0002,
+      0.001
+    ],
+    "latency_samples": [
+      0,
+      1,
+      3
+    ],
+    "measurement_noise": [
+      0,
+      0.01,
+      0.03
+    ],
+    "seed": 200,
+    "f_Hz_sweep": [
+      48,
+      50,
+      52
+    ],
+    "peak_Ts": 0.0002,
+    "load_ratios": [
+      1,
+      1.1,
+      1.5
+    ]
+  },
+  "assumptions": {
+    "powerflow": "Three inverter phases use identical active-frequency and voltage-droop gains, original feeders, real Vpcc as angle anchor. Load represented as fixed passive three-phase-equivalent admittance at the listed kW/kvar levels. Steady voltage restoration enforces Vpcc target, so frequency-droop equality yields equal source-side P, subject to feeder losses.",
+    "identification": "Feed exact sinusoidal voltage and feeder current from source steady phasors, 2 s before t=3 s. Source forgetting factor .995 but estimator sample interval and timestamps unlisted, sweep 50/200/1000 µs with independent 0/1/3-sample latency and declared noise. Compare forward Euler recursion and continuous phasor least squares.",
+    "communications": "After original 5 s event, hold original virtual impedance. Evaluate two realistic alternatives: secondary voltage offset reverts to zero (release) or is held. Check true total feeder equality even when terminal and load voltages move."
+  },
+  "figures": [
+    {
+      "name": "three_feeder_rls_sogi_sharing.png",
+      "layout": [
+        2,
+        2
+      ],
+      "panels": [
+        {
+          "axes": {
+            "xlabel": "Source Fig.7 scenario index",
+            "ylabel": "Reactive load injection per feeder (kvar)"
+          },
+          "series": [
+            {
+              "trace": "sharing",
+              "x": 0,
+              "y": 1,
+              "label": "Feeder 1"
+            },
+            {
+              "trace": "sharing",
+              "x": 0,
+              "y": 2,
+              "label": "Feeder 2"
+            },
+            {
+              "trace": "sharing",
+              "x": 0,
+              "y": 3,
+              "label": "Feeder 3"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Estimator sampling time (µs)",
+            "ylabel": "Maximum relative impedance error (%)"
+          },
+          "series": [
+            {
+              "trace": "rls",
+              "x": 0,
+              "y": 1,
+              "label": "Euler RLS, time-aligned"
+            },
+            {
+              "trace": "rls",
+              "x": 0,
+              "y": 2,
+              "label": "One sample sensor delay"
+            },
+            {
+              "trace": "rls",
+              "x": 0,
+              "y": 3,
+              "label": "Synchronous phasor check"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Frequency (Hz)",
+            "ylabel": "Virtual impedance magnitude (Ω)",
+            "xscale": "log",
+            "yscale": "log"
+          },
+          "vertical": [
+            50
+          ],
+          "series": [
+            {
+              "trace": "sogi",
+              "x": 0,
+              "y": 1,
+              "label": "Feeder 2 virtual impedance"
+            },
+            {
+              "trace": "sogi",
+              "x": 0,
+              "y": 2,
+              "label": "Feeder 3 virtual impedance"
+            }
+          ]
+        },
+        {
+          "axes": {
+            "xlabel": "Measured load factor",
+            "ylabel": "Sharing deviation range (var)"
+          },
+          "series": [
+            {
+              "trace": "robust",
+              "x": 0,
+              "y": 1,
+              "label": "No virtual impedance"
+            },
+            {
+              "trace": "robust",
+              "x": 0,
+              "y": 2,
+              "label": "Source method, exact estimates"
+            },
+            {
+              "trace": "robust",
+              "x": 0,
+              "y": 3,
+              "label": "Source method, delayed RLS"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
