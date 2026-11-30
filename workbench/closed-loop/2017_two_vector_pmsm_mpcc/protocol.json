@@ -1,0 +1,30 @@
+{
+  "doi": "10.1109/tia.2017.2690998",
+  "title": "Performance Improvement of Model-Predictive Current Control of Permanent Magnet Synchronous Motor Drives",
+  "source": "https://www.researchgate.net/publication/316025377_Performance_Improvement_of_Model-Predictive_Current_Control_of_Permanent_Magnet_Synchronous_Motor_Drives",
+  "parameters": {
+    "Vdc": 540,
+    "rs": 2.2479,
+    "ls": 0.01765,
+    "flux": 0.4686,
+    "pole_pairs": 4,
+    "rated_torque": 10,
+    "inertia": 0.0254,
+    "Ts": 0.0001
+  },
+  "original_conditions": "Figs. 5 and 6 simulated phase-current spectra at 1500 / 150 rpm and rated torque; 15 kHz integration. Fig. 4 starts at rest and applies the rated mechanical load at 0.2 s. The text reports device switching frequency from a 50 ms interval.",
+  "registered_operating_point_tolerances": {
+    "speed_rpm": 2,
+    "torque_Nm": 0.5
+  },
+  "registered_THD_tolerance": null,
+  "assumptions": [
+    "Both fixed-speed current-reference diagnostics and a shaft model with the Table I inertia and constant 10 Nm load are retained. The torque reference is initialized at rated load. The independent shaft PI speed controller uses a design frequency of 25 rad/s and damping 0.8; its bandwidth is assumed. The speed tolerance for checking a regulated operating point is 2 rpm. Fixed-speed cases keep their measured torque even if the registered operating-point gate fails.",
+    "Estimate alpha-beta back EMF over the preceding interval from applied voltage, current difference, and mean endpoint resistive drop. Hold it for the forward prediction, advance the sinusoidal current reference for the known rotor speed.",
+    "Ideal two-level switching legs, active vector followed by nearest zero vector; duty resolved on a 64-part clock per 100 us control step. Switch dead time, spectral window and original controller source unavailable.",
+    "Last 0.1 s after 0.1 s of warm-up for fixed-speed cases or 0.2 s for the shaft model; Fourier bins up to 15 kHz; all bins excluding DC and fundamental are included. Distortion of integral harmonics is reported separately. Original THD numbers have no supplied source tolerance; show differences without claiming source parity.",
+    "For the isotropic motor, one implementation predicts six current vectors and projects an error in amperes. Another finds the nearest active vector and projects a target voltage. Both retain a single nonzero vector and a zero vector per control period. Floating-point ties in sector choice may change switching sequences."
+  ],
+  "measured_switching": "Count all physical pole command transitions, divide by six and the observation length for the average of three device rise/fall rates. Positive and negative switch commands are complementary ideal gates.",
+  "independent_deadbeat": "The delayed current predictor issues an alpha-beta voltage target. A centered SVM stage inserts common mode with linear-region clipping before the digital gate clock. Carrier, realized per-device switching and original paper values are recorded separately."
+}
