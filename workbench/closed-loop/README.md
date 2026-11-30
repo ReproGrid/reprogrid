@@ -82,6 +82,14 @@ A switched three-phase bridge, shaft-coupled PMSM and predictive sliding-mode to
 
 [Paper](https://doi.org/10.1109/tie.2017.2745469) · [Results and limitations](2018_pmsm_fixed_period_smc/README.md) · [Editable circuit and results](2018_pmsm_fixed_period_smc/native-projects.zip)
 
+## 2018 pmsm hfi initial position
+
+At 45° standstill the Table I terminal-current norm gives 0.7538, against 1.0660 on the right of Eq. (15). Independent exact checks give a factor of √2. With Fig. 8 PI gains, a 1 Hz shaft dither gives -4.78 dB from the current norm and -3.01 dB after correcting its gain. The source curve gives about -2.98 dB. From a 3.1° initial error the 20 ms criterion is met with 2.84° remaining.
+
+表 I 电机在 45° 停转时，由端电流算得检测量幅值 0.7538，式 (15) 右式为 1.0660。两种独立推导给出固定的 √2 倍率差。图 8 的 PI 在 1 Hz 转轴摆动下，原电流归一化给出 -4.78 dB，补偿倍率后为 -3.01 dB，原图约 -2.98 dB。真实初差 3.1° 时，20 ms 检测判据满足时仍差 2.84°。
+
+[Paper](https://doi.org/10.1109/tpel.2017.2773094) · [Results and limitations](2018_pmsm_hfi_initial_position/README.md) · [Editable circuit and results](2018_pmsm_hfi_initial_position/native-projects.zip)
+
 ## 2018 six phase induction virtual mpc
 
 Six physical switch legs and two isolated winding stars couple to one induction rotor. At 100/200 µs the large-vector fraction from gate-command clocks is 0.73202/0.73196, yielding ideal command-vector magnitude reductions of 7.1804%/7.1822%. Both satisfy the Fig. 4 tolerances of 0.73 ± 0.005 and 7.2 ± 0.05 percentage points. Terminal voltage projections including 4 µs dead time fall by 11.34%/9.59%.

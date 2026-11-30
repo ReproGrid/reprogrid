@@ -1,0 +1,29 @@
+{
+  "doi": "10.1109/tpel.2017.2773094",
+  "source": "https://vbn.aau.dk/en/publications/high-frequency-voltage-injection-methods-and-observer-design-for-/",
+  "sha256": "49939aaede132dd5102651bffd6906b51709575a331fba152a2d657345ac45a9",
+  "table_I": {
+    "standstill_resistance_ohm": 0.961,
+    "d_inductance_h": 0.0178,
+    "q_inductance_h": 0.0784,
+    "pole_pairs": 2,
+    "rated_kw": 5.5,
+    "sampling_period_s": 0.0001,
+    "switching_frequency_hz": 5000,
+    "reported_simulink_step_s": 4e-07,
+    "fig8_design_bandwidth_rad_s": 6.283185307179586,
+    "fig8_damping": 5,
+    "fig13_design_bandwidth_rad_s": {
+      "rtvi_pi": 62.8,
+      "puvi_pi": 628,
+      "puvi_eso_c2": 157
+    },
+    "fig9_true_electrical_angle_deg": 90,
+    "convergence_hold_s": 0.02,
+    "convergence_nominal_electrical_deg": 2.5
+  },
+  "pulse": "Figure 4: three actual current samples and 0,+U,-U delivered per group with estimated angle held across a pair. The Clarke vector is referred to the frame behind the estimate by pi/4. The default observer gain follows Fig. 4. The scaled sensitivity multiplies only the detected current signal by sqrt(2).",
+  "inverter": "540 V bus, 24 V peak vector are assumptions. Both averaged and device-resolved 5 kHz space-vector modulation use zero dead time. Control every 100 us. The pulse examples use the 0.4 us source integration step with half-step check. Longer dither uses its stated step and a separate integration refinement.",
+  "rotating": "Figure 2 uses a two-pole bandpass centered on the injected 250, 500 or 1000 Hz with Q=2, followed by synchronous projection, two cascaded first-order lowpasses per demodulator channel and normalized PI angle feedback. These filter choices and absolute injection amplitude are independent assumptions.",
+  "limits": "Source uses a linear prototype in Section IV. Absolute magnetic north/south cannot be inferred from this model at locked rotor. Saturation, dead time and the experimental magnetic-polarity stage require a measured nonlinear flux map. Figure 9 is a single plotted trajectory. Frequency-response scores compare independently measured physical shaft dithers to the accessible Figure 8 curves."
+}
