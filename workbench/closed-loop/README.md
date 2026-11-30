@@ -242,6 +242,14 @@ An averaged three-phase bridge, DC-link capacitor, filter and weak grid close th
 
 [Paper](https://doi.org/10.1109/tpwrs.2020.2996014) · [Results and limitations](2021_converter_admittance_nyquist/README.md) · [Editable circuit and results](2021_converter_admittance_nyquist/native-projects.zip)
 
+## 2021 dc microgrid droop stability
+
+Two exact witnesses test the choices of H in Eqs. (18)–(23). At 65 kW, state-dependent H gives an initial derivative of +8.808×10⁸ while Eq. (19) gives −1.690×10⁸. With H fixed at the 190 V equilibrium, starting at 182 V and 375 A gives +5.079×10⁷. Both initial voltages are inside the specified band. Independent rational calculations and native terminal readings confirm both signs.
+
+对式 (18)–(23) 的两种 H 取法分别构造了精确反例。65 kW 下，若 H 随电压更新，实际初始导数为 +8.808×10⁸，式 (19) 给出 −1.690×10⁸。若将 H 固定在 190 V 平衡点，从 182 V、375 A 出发，导数仍为 +5.079×10⁷。两处工作电压均在原运行带内。两套有理数计算及工作台电压、电流的独立读数一致。
+
+[Paper](https://doi.org/10.1109/tpel.2020.3019311) · [Results and limitations](2021_dc_microgrid_droop_stability/README.md) · [Editable circuit and results](2021_dc_microgrid_droop_stability/native-projects.zip)
+
 ## 2021 dc power voltage derivative droop
 
 Two complete Table II real modes matched on both grids: S7 = −30.0000 and S8 = −645.4222 per second, compared with −30 and −645, each ±0.5. All sixteen real and imaginary components are retained in the receipt. The printed slow-mode pair was not recovered. The four-source Fig. 8 power network operates at its calculated pre-event 400 V PCC with 42 kW of load; this project verifies initialization only.
@@ -401,6 +409,14 @@ With two assumed pole pairs and unsaturated Table I inductances, the standstill 
 在假设两对极、采用表 I 未饱和电感时，静止平均桥在临界权重下得到 8.9932 N·m，满足 9.02 ± 0.08 N·m；独立投影求解复核。三倍权重时采样峰值 18.083 A。六开关桥在临界权重下的 8.8318 N·m、半步长 8.8795 N·m 均超差。
 
 [Paper](https://doi.org/10.1109/tie.2023.3308132) · [Results and limitations](2024_ipmsm_minimum_current_qp/README.md) · [Editable circuit and results](2024_ipmsm_minimum_current_qp/native-projects.zip)
+
+## 2024 phil virtual shifting
+
+At the 90% shift of Table I Set 1, the full R–L characteristic in Eq. (11) has a growing pole pair near 3.785 kHz with real part about +11505/s. Two executable proofs certify a finite pole and a separate high-frequency family. Fig. 4 omits the current derivatives in Eqs. (7)–(8) and can settle on the same workbench. Of 32 Fig. 6 comparisons across the two impedance sets, 22 meet the original tolerances on both grids.
+
+表 I 第一组移阻 90% 时，式 (11) 的完整 R–L 模型在 3.785 kHz 附近有一对增长极点，实部约 +11505/s。两份可执行证明分别核对有限频率根和高频根族。图 4 按式 (7)–(8) 省略电流导数，在同一工作台上可稳定。两组电路对图 6 的 32 项逐项复测，22 项在两种积分步长下均落入原容差。
+
+[Paper](https://doi.org/10.1109/tie.2023.3269467) · [Results and limitations](2024_phil_virtual_shifting/README.md) · [Editable circuit and results](2024_phil_virtual_shifting/native-projects.zip)
 
 ## 2024 pmsm prescribed performance barrier motion
 

@@ -1,0 +1,42 @@
+{
+  "doi": "10.1109/tie.2023.3269467",
+  "source": "https://pure.strath.ac.uk/ws/portalfiles/portal/161745849/Paspatis_etal_IEEETIE_2023_Virtual_shifting_impedance_method_for_extended_range_high_fidelity_PHIL_testing.pdf",
+  "primary_sha256": "07510a872e39bdd83d34f25805d79af5aaa9de60fcb240c04624dcfd2c0e605e",
+  "table_I": {
+    "delays_us": {
+      "amplifier": 130,
+      "forward": 30,
+      "feedback": 40
+    },
+    "software_r_ohm": 0.8,
+    "software_x_ohm": 0.3124,
+    "sets": {
+      "1": {
+        "hardware_r_ohm": 0.16,
+        "hardware_x_ohm": 0.0628,
+        "printed_magnitude_ratio": 5
+      },
+      "2": {
+        "hardware_r_ohm": 0.24,
+        "hardware_x_ohm": 0.221,
+        "printed_magnitude_ratio": 1.2
+      }
+    }
+  },
+  "primaries": "Page 4 Fig. 4 and 5 and Eqs. (5)–(11); page 5 Fig. 6, Table I and Section V-A.",
+  "assumptions": {
+    "reactance_base_hz": 50,
+    "reactance_base_sensitivity_hz": 60,
+    "pa_cutoff_sensitivity_hz": [
+      2000,
+      5000,
+      10000
+    ],
+    "ratio_sensitivity": "Change only R2 to satisfy the published nominal impedance ratio. This is an algebraically constructed input sensitivity, with no claim about the actual component or the plot.",
+    "time_model": "The independent sampled model uses the same delays, a stationary-frame complex voltage, and 1 V RMS amplitude. Eq. (7)-(8) local feedback has no derivative and assumes the ideal PLL. The digital branch uses the residual physical R-L of Fig. 5.",
+    "power_comparison": "Source-side fundamental phasors from Fig. 5 and the monolithic equivalent. Table II simulation source and averaging details are unavailable."
+  },
+  "experiment": "Positive-sequence alpha/beta R-L hardware branches have independent ±120 V amplifier rails, measured current and software residual impedances. The full local shift uses a separate current-driven physical R-L winding. The implemented shift uses synchronous cross-coupling. Extra SRF PLL cases measure the software reference with 25 or 60 Hz tuning (independent assumptions). Free-response cases start from a 10 µA current, and the absolute 120 V rail only bounds the nonlinear late trajectory. Two return probes open the local and outer loops and simultaneously excite 20, 500, 2000 and 5000 Hz at 0.05 A per tone. Each return current is measured across its own R-L HUT; algebraic return reconstruction is Kouter/(1+Kinner). The lock-in window is 50 ms. This works even for an unstable inner feedback connection. Original and refined electrical grids share the same discrete sampled logic clock.",
+  "source_extraction": "Run python3 analyze_release.py --pdf manuscript.pdf --out source-points.json with PyMuPDF; provide your own copy of the identified accepted manuscript.",
+  "numerical_comparison": "Each of 32 fixed source comparisons keeps its individually registered tolerance. The root certificate is an independent analytic claim; numerical agreement counts appear separately."
+}

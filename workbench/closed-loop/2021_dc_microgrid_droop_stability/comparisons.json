@@ -1,0 +1,995 @@
+{
+  "exact_certificate": {
+    "proof_protocol": "dc_large_signal_lyapunov_derivative",
+    "statewise_H": {
+      "P_W": "65000",
+      "u_V": "200",
+      "i_A": "0",
+      "matrix_evaluated_at": "state",
+      "phi": [
+        "0",
+        "-13000"
+      ],
+      "V": "4242525300000/82519",
+      "actual_dV_dt": "5997671420000000000/6809385361",
+      "actual_dV_dt_decimal": 880794829.787575,
+      "negative_norm2": "-169000000",
+      "instantaneous_vdot_V_s": "-13000",
+      "H_positive_definite": true,
+      "eq23_at_start": true
+    },
+    "equilibrium_H": {
+      "P_W": "118750/3",
+      "u_V": "182",
+      "i_A": "375",
+      "matrix_evaluated_at": "190",
+      "phi": [
+        "0",
+        "1720000/273"
+      ],
+      "V": "6702916106560000/583785657",
+      "actual_dV_dt": "245556640254400000000/4834329025617",
+      "actual_dV_dt_decimal": 50794358.21459419,
+      "negative_norm2": "-2958400000000/74529",
+      "instantaneous_vdot_V_s": "1720000/273",
+      "H_positive_definite": true,
+      "eq23_at_start": true
+    },
+    "scope": "Both starting bus voltages and the two high equilibrium voltages are inside the published 180–220 V interval. The constructed V increases for the specified version of H. This does not imply that these two trajectories diverge."
+  },
+  "independent_derivative": {
+    "proof_protocol": "dc_large_signal_lyapunov_derivative",
+    "statewise_H": {
+      "fixed_matrix_contribution": "-169000000",
+      "matrix_motion_contribution": "7148457546009000000/6809385361",
+      "total": "5997671420000000000/6809385361"
+    },
+    "equilibrium_H": {
+      "fixed_matrix_contribution": "245556640254400000000/4834329025617",
+      "matrix_motion_contribution": "0",
+      "total": "245556640254400000000/4834329025617"
+    }
+  },
+  "native_candidate_slopes": {
+    "statewise_H": {
+      "observations": {
+        "target": 880794829.787575,
+        "native": 880802204.6610712,
+        "relative_error": 8.372975461190535e-06,
+        "tolerance": 0.0005
+      },
+      "halfStep": {
+        "target": 880794829.787575,
+        "native": 880821155.7641624,
+        "relative_error": 2.9888886375228907e-05,
+        "tolerance": 0.0005
+      }
+    },
+    "equilibrium_H": {
+      "observations": {
+        "target": 50794358.21459419,
+        "native": 50796271.43777906,
+        "relative_error": 3.7666056863727704e-05,
+        "tolerance": 0.0005
+      },
+      "halfStep": {
+        "target": 50794358.21459419,
+        "native": 50800615.11229723,
+        "relative_error": 0.00012318095794427997,
+        "tolerance": 0.0005
+      }
+    }
+  },
+  "local_boundary_calculation": {
+    "single": {
+      "0.025": {
+        "P_W": 208333.33333333334,
+        "mode": "fold",
+        "omega_rad_s": 0,
+        "rq_ohm": 0.014907119849998597
+      },
+      "0.006": {
+        "P_W": 141401.63966827557,
+        "mode": "oscillatory",
+        "omega_rad_s": 1552.9756383579665,
+        "bus_V": 156.68087239909755,
+        "rq_ohm": 0.030429030972509225
+      }
+    },
+    "four_converter": {
+      "0.0005": {
+        "P_W": 3102.7088677056745,
+        "mode": "oscillatory",
+        "omega_rad_s": 1384.2398987515583,
+        "bus_V": 70.7732381089119
+      },
+      "0.0025": {
+        "P_W": 3750.0,
+        "mode": "fold",
+        "omega_rad_s": 0
+      }
+    },
+    "method": "At a nonzero imaginary root the port admittance requires C=sum(Lj/(Rj²+(ωLj)²)). Then g=P/u²=sum(Rj/(Rj²+(ωLj)²)) and u=U/(1+Req*g). The zero-frequency branch is the high/low equilibrium fold."
+  },
+  "original_comparisons": [
+    {
+      "metric": "25mF 稳定负荷",
+      "source_value": 210.0,
+      "calculated": 208.33333333333334,
+      "error": -1.6666666666666572,
+      "workbench_tolerance": 5.0,
+      "canonical_protocol_tolerance": 5,
+      "within_workbench": true,
+      "within_canonical": true
+    },
+    {
+      "metric": "25mF 交点电阻",
+      "source_value": 0.015,
+      "calculated": 0.014907119849998597,
+      "error": -9.288015000140197e-05,
+      "workbench_tolerance": 0.001,
+      "canonical_protocol_tolerance": 0.0005,
+      "within_workbench": true,
+      "within_canonical": true
+    },
+    {
+      "metric": "6mF 稳定负荷",
+      "source_value": 140.0,
+      "calculated": 141.40163966827558,
+      "error": 1.4016396682755783,
+      "workbench_tolerance": 5.0,
+      "canonical_protocol_tolerance": 5,
+      "within_workbench": true,
+      "within_canonical": true
+    },
+    {
+      "metric": "6mF 交点电阻",
+      "source_value": 0.031,
+      "calculated": 0.030429030972509225,
+      "error": -0.0005709690274907746,
+      "workbench_tolerance": 0.001,
+      "canonical_protocol_tolerance": 0.0005,
+      "within_workbench": true,
+      "within_canonical": false
+    },
+    {
+      "metric": "0.5mF 网稳定极限",
+      "source_value": 3.1,
+      "calculated": 3.1027088677056747,
+      "error": 0.002708867705674578,
+      "workbench_tolerance": 0.02,
+      "canonical_protocol_tolerance": 0.01,
+      "within_workbench": true,
+      "within_canonical": true
+    },
+    {
+      "metric": "2.5mF 网稳定极限",
+      "source_value": 3.75,
+      "calculated": 3.75,
+      "error": 0.0,
+      "workbench_tolerance": 0.02,
+      "canonical_protocol_tolerance": 0.01,
+      "within_workbench": true,
+      "within_canonical": true
+    }
+  ],
+  "distinction": "The table uses the local linearized port boundary. Nearby physical circuit perturbations are separate time-domain tests; finite observation windows do not prove asymptotic stability.",
+  "perturbation_runs": {
+    "four2500~3745~0.02-average-20000-0-500": {
+      "observations": {
+        "conditions": {
+          "tag": "four2500~3745~0.02",
+          "law": "average",
+          "fs": 20000,
+          "ki": 0,
+          "dt": 5e-07,
+          "ticks": 64,
+          "clock": 5e-07,
+          "U": 100,
+          "rail": 150,
+          "R": [
+            2,
+            2,
+            4,
+            4
+          ],
+          "L": [
+            0.0022,
+            0.0023,
+            0.0022,
+            0.002
+          ],
+          "C": [
+            0.0006,
+            0.0006,
+            0.0006,
+            0.0007
+          ],
+          "i0": [
+            24.0871290708247,
+            24.0871290708247,
+            12.04356453541235,
+            12.04356453541235
+          ],
+          "v0": 51.8457418583506,
+          "times": [],
+          "powers": [
+            3745
+          ],
+          "stop": 0.16,
+          "equilibrium_exists": true,
+          "reference_ue": 51.8257418583506,
+          "voltage_perturbation": 0.02
+        },
+        "first_21percent_voltage_crossing_s": null,
+        "limited_region_excluded": true,
+        "min_certified_region_V": 51.82574185893022,
+        "pre_event_endpoints": [],
+        "equilibrium_perturbation": {
+          "baseline_V": 51.8257418583506,
+          "early_envelope_V": 0.0076833290592333015,
+          "late_envelope_V": 7.872447746137823e-06,
+          "last_V": 51.82574185893022
+        }
+      },
+      "halfStep": {
+        "conditions": {
+          "tag": "four2500~3745~0.02",
+          "law": "average",
+          "fs": 20000,
+          "ki": 0,
+          "dt": 5e-07,
+          "ticks": 64,
+          "clock": 5e-07,
+          "U": 100,
+          "rail": 150,
+          "R": [
+            2,
+            2,
+            4,
+            4
+          ],
+          "L": [
+            0.0022,
+            0.0023,
+            0.0022,
+            0.002
+          ],
+          "C": [
+            0.0006,
+            0.0006,
+            0.0006,
+            0.0007
+          ],
+          "i0": [
+            24.0871290708247,
+            24.0871290708247,
+            12.04356453541235,
+            12.04356453541235
+          ],
+          "v0": 51.8457418583506,
+          "times": [],
+          "powers": [
+            3745
+          ],
+          "stop": 0.16,
+          "equilibrium_exists": true,
+          "reference_ue": 51.8257418583506,
+          "voltage_perturbation": 0.02
+        },
+        "first_21percent_voltage_crossing_s": null,
+        "limited_region_excluded": true,
+        "min_certified_region_V": 51.82574185878599,
+        "pre_event_endpoints": [],
+        "equilibrium_perturbation": {
+          "baseline_V": 51.8257418583506,
+          "early_envelope_V": 0.007680553660506462,
+          "late_envelope_V": 7.838815456295833e-06,
+          "last_V": 51.82574185878599
+        }
+      }
+    },
+    "four2500~3755~0.02-average-20000-0-500": {
+      "observations": {
+        "conditions": {
+          "tag": "four2500~3755~0.02",
+          "law": "average",
+          "fs": 20000,
+          "ki": 0,
+          "dt": 5e-07,
+          "ticks": 64,
+          "clock": 5e-07,
+          "U": 100,
+          "rail": 150,
+          "R": [
+            2,
+            2,
+            4,
+            4
+          ],
+          "L": [
+            0.0022,
+            0.0023,
+            0.0022,
+            0.002
+          ],
+          "C": [
+            0.0006,
+            0.0006,
+            0.0006,
+            0.0007
+          ],
+          "i0": [
+            25,
+            25,
+            12.5,
+            12.5
+          ],
+          "v0": 50.02,
+          "times": [],
+          "powers": [
+            3755
+          ],
+          "stop": 0.16,
+          "equilibrium_exists": false,
+          "reference_ue": 50,
+          "voltage_perturbation": 0.02
+        },
+        "first_21percent_voltage_crossing_s": 0.033838828894877354,
+        "limited_region_excluded": true,
+        "min_certified_region_V": 21.11523660800305,
+        "pre_event_endpoints": [],
+        "equilibrium_perturbation": {
+          "baseline_V": 50,
+          "early_envelope_V": 28.88476339199695,
+          "late_envelope_V": null,
+          "last_V": 21.11523660800305
+        }
+      },
+      "halfStep": {
+        "conditions": {
+          "tag": "four2500~3755~0.02",
+          "law": "average",
+          "fs": 20000,
+          "ki": 0,
+          "dt": 5e-07,
+          "ticks": 64,
+          "clock": 5e-07,
+          "U": 100,
+          "rail": 150,
+          "R": [
+            2,
+            2,
+            4,
+            4
+          ],
+          "L": [
+            0.0022,
+            0.0023,
+            0.0022,
+            0.002
+          ],
+          "C": [
+            0.0006,
+            0.0006,
+            0.0006,
+            0.0007
+          ],
+          "i0": [
+            25,
+            25,
+            12.5,
+            12.5
+          ],
+          "v0": 50.02,
+          "times": [],
+          "powers": [
+            3755
+          ],
+          "stop": 0.16,
+          "equilibrium_exists": false,
+          "reference_ue": 50,
+          "voltage_perturbation": 0.02
+        },
+        "first_21percent_voltage_crossing_s": 0.03383113425407132,
+        "limited_region_excluded": true,
+        "min_certified_region_V": 21.034432216950847,
+        "pre_event_endpoints": [],
+        "equilibrium_perturbation": {
+          "baseline_V": 50,
+          "early_envelope_V": 28.965567783049153,
+          "late_envelope_V": null,
+          "last_V": 21.034432216950847
+        }
+      }
+    },
+    "four500~3095~0.05-average-20000-0-500": {
+      "observations": {
+        "conditions": {
+          "tag": "four500~3095~0.05",
+          "law": "average",
+          "fs": 20000,
+          "ki": 0,
+          "dt": 5e-07,
+          "ticks": 64,
+          "clock": 5e-07,
+          "U": 100,
+          "rail": 150,
+          "R": [
+            2,
+            2,
+            4,
+            4
+          ],
+          "L": [
+            0.0022,
+            0.0023,
+            0.0022,
+            0.002
+          ],
+          "C": [
+            0.0001,
+            0.0001,
+            0.0001,
+            0.0002
+          ],
+          "i0": [
+            14.551714654228341,
+            14.551714654228341,
+            7.275857327114171,
+            7.275857327114171
+          ],
+          "v0": 70.94657069154331,
+          "times": [],
+          "powers": [
+            3095
+          ],
+          "stop": 0.16,
+          "equilibrium_exists": true,
+          "reference_ue": 70.89657069154332,
+          "voltage_perturbation": 0.05
+        },
+        "first_21percent_voltage_crossing_s": null,
+        "limited_region_excluded": true,
+        "min_certified_region_V": 70.83040899698602,
+        "pre_event_endpoints": [],
+        "equilibrium_perturbation": {
+          "baseline_V": 70.89657069154332,
+          "early_envelope_V": 0.06025475113290213,
+          "late_envelope_V": 0.04401876338019406,
+          "last_V": 70.90233242252471
+        }
+      },
+      "halfStep": {
+        "conditions": {
+          "tag": "four500~3095~0.05",
+          "law": "average",
+          "fs": 20000,
+          "ki": 0,
+          "dt": 5e-07,
+          "ticks": 64,
+          "clock": 5e-07,
+          "U": 100,
+          "rail": 150,
+          "R": [
+            2,
+            2,
+            4,
+            4
+          ],
+          "L": [
+            0.0022,
+            0.0023,
+            0.0022,
+            0.002
+          ],
+          "C": [
+            0.0001,
+            0.0001,
+            0.0001,
+            0.0002
+          ],
+          "i0": [
+            14.551714654228341,
+            14.551714654228341,
+            7.275857327114171,
+            7.275857327114171
+          ],
+          "v0": 70.94657069154331,
+          "times": [],
+          "powers": [
+            3095
+          ],
+          "stop": 0.16,
+          "equilibrium_exists": true,
+          "reference_ue": 70.89657069154332,
+          "voltage_perturbation": 0.05
+        },
+        "first_21percent_voltage_crossing_s": null,
+        "limited_region_excluded": true,
+        "min_certified_region_V": 70.83033119913023,
+        "pre_event_endpoints": [],
+        "equilibrium_perturbation": {
+          "baseline_V": 70.89657069154332,
+          "early_envelope_V": 0.060799003074393454,
+          "late_envelope_V": 0.04560303184111092,
+          "last_V": 70.90260530894534
+        }
+      }
+    },
+    "four500~3110~0.05-average-20000-0-500": {
+      "observations": {
+        "conditions": {
+          "tag": "four500~3110~0.05",
+          "law": "average",
+          "fs": 20000,
+          "ki": 0,
+          "dt": 5e-07,
+          "ticks": 64,
+          "clock": 5e-07,
+          "U": 100,
+          "rail": 150,
+          "R": [
+            2,
+            2,
+            4,
+            4
+          ],
+          "L": [
+            0.0022,
+            0.0023,
+            0.0022,
+            0.002
+          ],
+          "C": [
+            0.0001,
+            0.0001,
+            0.0001,
+            0.0002
+          ],
+          "i0": [
+            14.67204441011355,
+            14.67204441011355,
+            7.336022205056775,
+            7.336022205056775
+          ],
+          "v0": 70.7059111797729,
+          "times": [],
+          "powers": [
+            3110
+          ],
+          "stop": 0.16,
+          "equilibrium_exists": true,
+          "reference_ue": 70.6559111797729,
+          "voltage_perturbation": 0.05
+        },
+        "first_21percent_voltage_crossing_s": null,
+        "limited_region_excluded": true,
+        "min_certified_region_V": 70.55670565784027,
+        "pre_event_endpoints": [],
+        "equilibrium_perturbation": {
+          "baseline_V": 70.6559111797729,
+          "early_envelope_V": 0.07705724459241026,
+          "late_envelope_V": 0.09485637118343959,
+          "last_V": 70.74744234950407
+        }
+      },
+      "halfStep": {
+        "conditions": {
+          "tag": "four500~3110~0.05",
+          "law": "average",
+          "fs": 20000,
+          "ki": 0,
+          "dt": 5e-07,
+          "ticks": 64,
+          "clock": 5e-07,
+          "U": 100,
+          "rail": 150,
+          "R": [
+            2,
+            2,
+            4,
+            4
+          ],
+          "L": [
+            0.0022,
+            0.0023,
+            0.0022,
+            0.002
+          ],
+          "C": [
+            0.0001,
+            0.0001,
+            0.0001,
+            0.0002
+          ],
+          "i0": [
+            14.67204441011355,
+            14.67204441011355,
+            7.336022205056775,
+            7.336022205056775
+          ],
+          "v0": 70.7059111797729,
+          "times": [],
+          "powers": [
+            3110
+          ],
+          "stop": 0.16,
+          "equilibrium_exists": true,
+          "reference_ue": 70.6559111797729,
+          "voltage_perturbation": 0.05
+        },
+        "first_21percent_voltage_crossing_s": null,
+        "limited_region_excluded": true,
+        "min_certified_region_V": 70.54973666764697,
+        "pre_event_endpoints": [],
+        "equilibrium_perturbation": {
+          "baseline_V": 70.6559111797729,
+          "early_envelope_V": 0.07890765883104223,
+          "late_envelope_V": 0.10072543158010205,
+          "last_V": 70.75380063127889
+        }
+      }
+    },
+    "one25~208000~0.03-average-20000-0-500": {
+      "observations": {
+        "conditions": {
+          "tag": "one25~208000~0.03",
+          "law": "average",
+          "fs": 20000,
+          "ki": 0,
+          "dt": 5e-07,
+          "ticks": 64,
+          "clock": 5e-07,
+          "U": 200,
+          "rail": 300,
+          "R": [
+            0.048
+          ],
+          "L": [
+            5e-05
+          ],
+          "C": [
+            0.025
+          ],
+          "v0": 104.03,
+          "i0": [
+            2000
+          ],
+          "times": [],
+          "powers": [
+            208000
+          ],
+          "stop": 0.055,
+          "equilibrium_exists": true,
+          "reference_ue": 104,
+          "voltage_perturbation": 0.03
+        },
+        "first_21percent_voltage_crossing_s": null,
+        "limited_region_excluded": true,
+        "min_certified_region_V": 103.98018482498605,
+        "pre_event_endpoints": [],
+        "equilibrium_perturbation": {
+          "baseline_V": 104,
+          "early_envelope_V": 0.06066922935023911,
+          "late_envelope_V": 0.005315784614836616,
+          "last_V": 104.00017060695193
+        }
+      },
+      "halfStep": {
+        "conditions": {
+          "tag": "one25~208000~0.03",
+          "law": "average",
+          "fs": 20000,
+          "ki": 0,
+          "dt": 5e-07,
+          "ticks": 64,
+          "clock": 5e-07,
+          "U": 200,
+          "rail": 300,
+          "R": [
+            0.048
+          ],
+          "L": [
+            5e-05
+          ],
+          "C": [
+            0.025
+          ],
+          "v0": 104.03,
+          "i0": [
+            2000
+          ],
+          "times": [],
+          "powers": [
+            208000
+          ],
+          "stop": 0.055,
+          "equilibrium_exists": true,
+          "reference_ue": 104,
+          "voltage_perturbation": 0.03
+        },
+        "first_21percent_voltage_crossing_s": null,
+        "limited_region_excluded": true,
+        "min_certified_region_V": 103.98014655648713,
+        "pre_event_endpoints": [],
+        "equilibrium_perturbation": {
+          "baseline_V": 104,
+          "early_envelope_V": 0.06069480423531104,
+          "late_envelope_V": 0.005334640233527921,
+          "last_V": 104.00017288128112
+        }
+      }
+    },
+    "one25~208650~0.03-average-20000-0-500": {
+      "observations": {
+        "conditions": {
+          "tag": "one25~208650~0.03",
+          "law": "average",
+          "fs": 20000,
+          "ki": 0,
+          "dt": 5e-07,
+          "ticks": 64,
+          "clock": 5e-07,
+          "U": 200,
+          "rail": 300,
+          "R": [
+            0.048
+          ],
+          "L": [
+            5e-05
+          ],
+          "C": [
+            0.025
+          ],
+          "v0": 100.03,
+          "i0": [
+            2083.3333333333335
+          ],
+          "times": [],
+          "powers": [
+            208650
+          ],
+          "stop": 0.055,
+          "equilibrium_exists": false,
+          "reference_ue": 100,
+          "voltage_perturbation": 0.03
+        },
+        "first_21percent_voltage_crossing_s": 0.015295118544226884,
+        "limited_region_excluded": true,
+        "min_certified_region_V": 42.01072705183462,
+        "pre_event_endpoints": [],
+        "equilibrium_perturbation": {
+          "baseline_V": 100,
+          "early_envelope_V": 57.98927294816538,
+          "late_envelope_V": null,
+          "last_V": 42.01072705183462
+        }
+      },
+      "halfStep": {
+        "conditions": {
+          "tag": "one25~208650~0.03",
+          "law": "average",
+          "fs": 20000,
+          "ki": 0,
+          "dt": 5e-07,
+          "ticks": 64,
+          "clock": 5e-07,
+          "U": 200,
+          "rail": 300,
+          "R": [
+            0.048
+          ],
+          "L": [
+            5e-05
+          ],
+          "C": [
+            0.025
+          ],
+          "v0": 100.03,
+          "i0": [
+            2083.3333333333335
+          ],
+          "times": [],
+          "powers": [
+            208650
+          ],
+          "stop": 0.055,
+          "equilibrium_exists": false,
+          "reference_ue": 100,
+          "voltage_perturbation": 0.03
+        },
+        "first_21percent_voltage_crossing_s": 0.015290620981614125,
+        "limited_region_excluded": true,
+        "min_certified_region_V": 42.05606794948435,
+        "pre_event_endpoints": [],
+        "equilibrium_perturbation": {
+          "baseline_V": 100,
+          "early_envelope_V": 57.94393205051565,
+          "late_envelope_V": null,
+          "last_V": 42.05606794948435
+        }
+      }
+    },
+    "one6~140000~0.3-average-20000-0-500": {
+      "observations": {
+        "conditions": {
+          "tag": "one6~140000~0.3",
+          "law": "average",
+          "fs": 20000,
+          "ki": 0,
+          "dt": 5e-07,
+          "ticks": 64,
+          "clock": 5e-07,
+          "U": 200,
+          "rail": 300,
+          "R": [
+            0.048
+          ],
+          "L": [
+            5e-05
+          ],
+          "C": [
+            0.006
+          ],
+          "v0": 157.57128425310543,
+          "i0": [
+            890.1815780603038
+          ],
+          "times": [],
+          "powers": [
+            140000
+          ],
+          "stop": 0.055,
+          "equilibrium_exists": true,
+          "reference_ue": 157.27128425310542,
+          "voltage_perturbation": 0.3
+        },
+        "first_21percent_voltage_crossing_s": null,
+        "limited_region_excluded": true,
+        "min_certified_region_V": 156.92753632406365,
+        "pre_event_endpoints": [],
+        "equilibrium_perturbation": {
+          "baseline_V": 157.27128425310542,
+          "early_envelope_V": 0.3246276449721677,
+          "late_envelope_V": 0.26871255568991614,
+          "last_V": 157.0723456777309
+        }
+      },
+      "halfStep": {
+        "conditions": {
+          "tag": "one6~140000~0.3",
+          "law": "average",
+          "fs": 20000,
+          "ki": 0,
+          "dt": 5e-07,
+          "ticks": 64,
+          "clock": 5e-07,
+          "U": 200,
+          "rail": 300,
+          "R": [
+            0.048
+          ],
+          "L": [
+            5e-05
+          ],
+          "C": [
+            0.006
+          ],
+          "v0": 157.57128425310543,
+          "i0": [
+            890.1815780603038
+          ],
+          "times": [],
+          "powers": [
+            140000
+          ],
+          "stop": 0.055,
+          "equilibrium_exists": true,
+          "reference_ue": 157.27128425310542,
+          "voltage_perturbation": 0.3
+        },
+        "first_21percent_voltage_crossing_s": null,
+        "limited_region_excluded": true,
+        "min_certified_region_V": 156.9271972066082,
+        "pre_event_endpoints": [],
+        "equilibrium_perturbation": {
+          "baseline_V": 157.27128425310542,
+          "early_envelope_V": 0.32576699482652316,
+          "late_envelope_V": 0.27193057338629956,
+          "last_V": 157.06774192215195
+        }
+      }
+    },
+    "one6~142500~0.3-average-20000-0-500": {
+      "observations": {
+        "conditions": {
+          "tag": "one6~142500~0.3",
+          "law": "average",
+          "fs": 20000,
+          "ki": 0,
+          "dt": 5e-07,
+          "ticks": 64,
+          "clock": 5e-07,
+          "U": 200,
+          "rail": 300,
+          "R": [
+            0.048
+          ],
+          "L": [
+            5e-05
+          ],
+          "C": [
+            0.006
+          ],
+          "v0": 156.5138772902208,
+          "i0": [
+            912.2108897870671
+          ],
+          "times": [],
+          "powers": [
+            142500
+          ],
+          "stop": 0.055,
+          "equilibrium_exists": true,
+          "reference_ue": 156.21387729022078,
+          "voltage_perturbation": 0.3
+        },
+        "first_21percent_voltage_crossing_s": null,
+        "limited_region_excluded": true,
+        "min_certified_region_V": 155.74277897491575,
+        "pre_event_endpoints": [],
+        "equilibrium_perturbation": {
+          "baseline_V": 156.21387729022078,
+          "early_envelope_V": 0.392131664514892,
+          "late_envelope_V": 0.45924669508417537,
+          "last_V": 155.74277897491575
+        }
+      },
+      "halfStep": {
+        "conditions": {
+          "tag": "one6~142500~0.3",
+          "law": "average",
+          "fs": 20000,
+          "ki": 0,
+          "dt": 5e-07,
+          "ticks": 64,
+          "clock": 5e-07,
+          "U": 200,
+          "rail": 300,
+          "R": [
+            0.048
+          ],
+          "L": [
+            5e-05
+          ],
+          "C": [
+            0.006
+          ],
+          "v0": 156.5138772902208,
+          "i0": [
+            912.2108897870671
+          ],
+          "times": [],
+          "powers": [
+            142500
+          ],
+          "stop": 0.055,
+          "equilibrium_exists": true,
+          "reference_ue": 156.21387729022078,
+          "voltage_perturbation": 0.3
+        },
+        "first_21percent_voltage_crossing_s": null,
+        "limited_region_excluded": true,
+        "min_certified_region_V": 155.7318609512293,
+        "pre_event_endpoints": [],
+        "equilibrium_perturbation": {
+          "baseline_V": 156.21387729022078,
+          "early_envelope_V": 0.3951875151827835,
+          "late_envelope_V": 0.4683377121454839,
+          "last_V": 155.7318609512293
+        }
+      }
+    }
+  }
+}

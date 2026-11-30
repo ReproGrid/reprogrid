@@ -1,0 +1,1937 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "PHIL · virtual impedance shifting · probe",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 30,
+      "y": 50,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "HIGH",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 120,
+      "y": 50,
+      "rotate": 90,
+      "params": {
+        "v": 120
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LOW",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 270,
+      "y": 50,
+      "rotate": 90,
+      "params": {
+        "v": 120
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CENTER",
+      "kind": "constant",
+      "model": "constant@1.0.0",
+      "x": 340,
+      "y": 100,
+      "rotate": 0,
+      "params": {
+        "v": 0.5
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "EXCITE",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 400,
+      "y": 50,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000001,
+        "nin": 0,
+        "nout": 2
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=.05*cos(125.66370614359172*t+0)+.05*cos(3141.592653589793*t+0.14285714285714285)+.05*cos(12566.370614359172*t+0.2857142857142857)+.05*cos(31415.926535897932*t+0.42857142857142855);\nout[1]=.05*sin(125.66370614359172*t+0)+.05*sin(3141.592653589793*t+0.14285714285714285)+.05*sin(12566.370614359172*t+0.2857142857142857)+.05*sin(31415.926535897932*t+0.42857142857142855);"
+    },
+    {
+      "id": "AFBD0",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 210,
+      "y": 220,
+      "rotate": 0,
+      "params": {
+        "tau": 0.000019999999999999998,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "AFBD1",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 260,
+      "y": 220,
+      "rotate": 0,
+      "params": {
+        "tau": 0.000019999999999999998,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "ASWDACK",
+      "kind": "gain",
+      "model": "gain@1.0.0",
+      "x": 370,
+      "y": 180,
+      "rotate": 0,
+      "params": {
+        "k": 0.004166666666666667
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "ASWDACMOD",
+      "kind": "sum",
+      "model": "sum@1.0.0",
+      "x": 370,
+      "y": 220,
+      "rotate": 0,
+      "params": {
+        "k": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "ASWDAC",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 470,
+      "y": 220,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "ASWAMP",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 590,
+      "y": 220,
+      "rotate": 0,
+      "params": {
+        "gm": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "ASWZ1",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 705,
+      "y": 220,
+      "rotate": 0,
+      "params": {
+        "l": 0.000994400084438162,
+        "r": 0.8,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "ASWV",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 850,
+      "y": 220,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "ARESIDUAL",
+      "kind": "gain",
+      "model": "gain@1.0.0",
+      "x": 880,
+      "y": 220,
+      "rotate": 0,
+      "params": {
+        "k": 0.6799999999999999
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "AFWD0",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 1040,
+      "y": 220,
+      "rotate": 0,
+      "params": {
+        "tau": 0.000014999999999999999,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "AFWD1",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 1090,
+      "y": 220,
+      "rotate": 0,
+      "params": {
+        "tau": 0.000014999999999999999,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "ALOCALDACK",
+      "kind": "gain",
+      "model": "gain@1.0.0",
+      "x": 160,
+      "y": 340,
+      "rotate": 0,
+      "params": {
+        "k": 0.004166666666666667
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "ALOCALDACMOD",
+      "kind": "sum",
+      "model": "sum@1.0.0",
+      "x": 160,
+      "y": 380,
+      "rotate": 0,
+      "params": {
+        "k": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "ALOCALDAC",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 260,
+      "y": 380,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "ALOCALAMP",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 380,
+      "y": 380,
+      "rotate": 0,
+      "params": {
+        "gm": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "ALOCALZ1",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 495,
+      "y": 380,
+      "rotate": 0,
+      "params": {
+        "l": 0.000994400084438162,
+        "r": 0.8,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "ALOCALV",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 640,
+      "y": 380,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "ASCALE",
+      "kind": "gain",
+      "model": "gain@1.0.0",
+      "x": 820,
+      "y": 390,
+      "rotate": 0,
+      "params": {
+        "k": 0.32
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "AAMPD0",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 1350,
+      "y": 220,
+      "rotate": 0,
+      "params": {
+        "tau": 0.00001857142857142857,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "AAMPD1",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 1400,
+      "y": 220,
+      "rotate": 0,
+      "params": {
+        "tau": 0.00001857142857142857,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "AAMPD2",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 1450,
+      "y": 220,
+      "rotate": 0,
+      "params": {
+        "tau": 0.00001857142857142857,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "AAMPD3",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 1500,
+      "y": 220,
+      "rotate": 0,
+      "params": {
+        "tau": 0.00001857142857142857,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "AAMPD4",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 1550,
+      "y": 220,
+      "rotate": 0,
+      "params": {
+        "tau": 0.00001857142857142857,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "AAMPD5",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 1600,
+      "y": 220,
+      "rotate": 0,
+      "params": {
+        "tau": 0.00001857142857142857,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "AAMPD6",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 1650,
+      "y": 220,
+      "rotate": 0,
+      "params": {
+        "tau": 0.00001857142857142857,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "AOUTPAK",
+      "kind": "gain",
+      "model": "gain@1.0.0",
+      "x": 1760,
+      "y": 180,
+      "rotate": 0,
+      "params": {
+        "k": 0.004166666666666667
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "AOUTPAMOD",
+      "kind": "sum",
+      "model": "sum@1.0.0",
+      "x": 1760,
+      "y": 220,
+      "rotate": 0,
+      "params": {
+        "k": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "AOUTPA",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 1860,
+      "y": 220,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "AOUTI",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1975,
+      "y": 220,
+      "rotate": 0,
+      "params": {
+        "l": 0.0007034648484661774,
+        "r": 0.24,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "AINNERD0",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 1120,
+      "y": 500,
+      "rotate": 0,
+      "params": {
+        "tau": 0.00001857142857142857,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "AINNERD1",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 1170,
+      "y": 500,
+      "rotate": 0,
+      "params": {
+        "tau": 0.00001857142857142857,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "AINNERD2",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 1220,
+      "y": 500,
+      "rotate": 0,
+      "params": {
+        "tau": 0.00001857142857142857,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "AINNERD3",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 1270,
+      "y": 500,
+      "rotate": 0,
+      "params": {
+        "tau": 0.00001857142857142857,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "AINNERD4",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 1320,
+      "y": 500,
+      "rotate": 0,
+      "params": {
+        "tau": 0.00001857142857142857,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "AINNERD5",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 1370,
+      "y": 500,
+      "rotate": 0,
+      "params": {
+        "tau": 0.00001857142857142857,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "AINNERD6",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 1420,
+      "y": 500,
+      "rotate": 0,
+      "params": {
+        "tau": 0.00001857142857142857,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "AINPAK",
+      "kind": "gain",
+      "model": "gain@1.0.0",
+      "x": 1600,
+      "y": 460,
+      "rotate": 0,
+      "params": {
+        "k": 0.004166666666666667
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "AINPAMOD",
+      "kind": "sum",
+      "model": "sum@1.0.0",
+      "x": 1600,
+      "y": 500,
+      "rotate": 0,
+      "params": {
+        "k": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "AINPA",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 1700,
+      "y": 500,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "AINI",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1815,
+      "y": 500,
+      "rotate": 0,
+      "params": {
+        "l": 0.0007034648484661774,
+        "r": 0.24,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "ACOMMAND",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1890,
+      "y": 320,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "APROBE",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 2000,
+      "y": 320,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "BFBD0",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 210,
+      "y": 860,
+      "rotate": 0,
+      "params": {
+        "tau": 0.000019999999999999998,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BFBD1",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 260,
+      "y": 860,
+      "rotate": 0,
+      "params": {
+        "tau": 0.000019999999999999998,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BSWDACK",
+      "kind": "gain",
+      "model": "gain@1.0.0",
+      "x": 370,
+      "y": 820,
+      "rotate": 0,
+      "params": {
+        "k": 0.004166666666666667
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BSWDACMOD",
+      "kind": "sum",
+      "model": "sum@1.0.0",
+      "x": 370,
+      "y": 860,
+      "rotate": 0,
+      "params": {
+        "k": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BSWDAC",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 470,
+      "y": 860,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BSWAMP",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 590,
+      "y": 860,
+      "rotate": 0,
+      "params": {
+        "gm": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BSWZ1",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 705,
+      "y": 860,
+      "rotate": 0,
+      "params": {
+        "l": 0.000994400084438162,
+        "r": 0.8,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "BSWV",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 850,
+      "y": 860,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "BRESIDUAL",
+      "kind": "gain",
+      "model": "gain@1.0.0",
+      "x": 880,
+      "y": 860,
+      "rotate": 0,
+      "params": {
+        "k": 0.6799999999999999
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BFWD0",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 1040,
+      "y": 860,
+      "rotate": 0,
+      "params": {
+        "tau": 0.000014999999999999999,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BFWD1",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 1090,
+      "y": 860,
+      "rotate": 0,
+      "params": {
+        "tau": 0.000014999999999999999,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BLOCALDACK",
+      "kind": "gain",
+      "model": "gain@1.0.0",
+      "x": 160,
+      "y": 980,
+      "rotate": 0,
+      "params": {
+        "k": 0.004166666666666667
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BLOCALDACMOD",
+      "kind": "sum",
+      "model": "sum@1.0.0",
+      "x": 160,
+      "y": 1020,
+      "rotate": 0,
+      "params": {
+        "k": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BLOCALDAC",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 260,
+      "y": 1020,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BLOCALAMP",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 380,
+      "y": 1020,
+      "rotate": 0,
+      "params": {
+        "gm": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BLOCALZ1",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 495,
+      "y": 1020,
+      "rotate": 0,
+      "params": {
+        "l": 0.000994400084438162,
+        "r": 0.8,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "BLOCALV",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 640,
+      "y": 1020,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "BSCALE",
+      "kind": "gain",
+      "model": "gain@1.0.0",
+      "x": 820,
+      "y": 1030,
+      "rotate": 0,
+      "params": {
+        "k": 0.32
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BAMPD0",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 1350,
+      "y": 860,
+      "rotate": 0,
+      "params": {
+        "tau": 0.00001857142857142857,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BAMPD1",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 1400,
+      "y": 860,
+      "rotate": 0,
+      "params": {
+        "tau": 0.00001857142857142857,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BAMPD2",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 1450,
+      "y": 860,
+      "rotate": 0,
+      "params": {
+        "tau": 0.00001857142857142857,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BAMPD3",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 1500,
+      "y": 860,
+      "rotate": 0,
+      "params": {
+        "tau": 0.00001857142857142857,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BAMPD4",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 1550,
+      "y": 860,
+      "rotate": 0,
+      "params": {
+        "tau": 0.00001857142857142857,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BAMPD5",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 1600,
+      "y": 860,
+      "rotate": 0,
+      "params": {
+        "tau": 0.00001857142857142857,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BAMPD6",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 1650,
+      "y": 860,
+      "rotate": 0,
+      "params": {
+        "tau": 0.00001857142857142857,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BOUTPAK",
+      "kind": "gain",
+      "model": "gain@1.0.0",
+      "x": 1760,
+      "y": 820,
+      "rotate": 0,
+      "params": {
+        "k": 0.004166666666666667
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BOUTPAMOD",
+      "kind": "sum",
+      "model": "sum@1.0.0",
+      "x": 1760,
+      "y": 860,
+      "rotate": 0,
+      "params": {
+        "k": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BOUTPA",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 1860,
+      "y": 860,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BOUTI",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1975,
+      "y": 860,
+      "rotate": 0,
+      "params": {
+        "l": 0.0007034648484661774,
+        "r": 0.24,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "BINNERD0",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 1120,
+      "y": 1140,
+      "rotate": 0,
+      "params": {
+        "tau": 0.00001857142857142857,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BINNERD1",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 1170,
+      "y": 1140,
+      "rotate": 0,
+      "params": {
+        "tau": 0.00001857142857142857,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BINNERD2",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 1220,
+      "y": 1140,
+      "rotate": 0,
+      "params": {
+        "tau": 0.00001857142857142857,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BINNERD3",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 1270,
+      "y": 1140,
+      "rotate": 0,
+      "params": {
+        "tau": 0.00001857142857142857,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BINNERD4",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 1320,
+      "y": 1140,
+      "rotate": 0,
+      "params": {
+        "tau": 0.00001857142857142857,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BINNERD5",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 1370,
+      "y": 1140,
+      "rotate": 0,
+      "params": {
+        "tau": 0.00001857142857142857,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BINNERD6",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 1420,
+      "y": 1140,
+      "rotate": 0,
+      "params": {
+        "tau": 0.00001857142857142857,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BINPAK",
+      "kind": "gain",
+      "model": "gain@1.0.0",
+      "x": 1600,
+      "y": 1100,
+      "rotate": 0,
+      "params": {
+        "k": 0.004166666666666667
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BINPAMOD",
+      "kind": "sum",
+      "model": "sum@1.0.0",
+      "x": 1600,
+      "y": 1140,
+      "rotate": 0,
+      "params": {
+        "k": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BINPA",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 1700,
+      "y": 1140,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BINI",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1815,
+      "y": 1140,
+      "rotate": 0,
+      "params": {
+        "l": 0.0007034648484661774,
+        "r": 0.24,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "BCOMMAND",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1890,
+      "y": 960,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "BPROBE",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 2000,
+      "y": 960,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    }
+  ],
+  "wires": [
+    {
+      "a": "EXCITE.y0",
+      "b": "AFBD0.u",
+      "via": []
+    },
+    {
+      "a": "AFBD0.y",
+      "b": "AFBD1.u",
+      "via": []
+    },
+    {
+      "a": "AFBD1.y",
+      "b": "ASWDACK.u",
+      "via": []
+    },
+    {
+      "a": "CENTER.y",
+      "b": "ASWDACMOD.a",
+      "via": []
+    },
+    {
+      "a": "ASWDACK.y",
+      "b": "ASWDACMOD.b",
+      "via": []
+    },
+    {
+      "a": "ASWDACMOD.y",
+      "b": "ASWDAC.g",
+      "via": []
+    },
+    {
+      "a": "ASWV.y",
+      "b": "ARESIDUAL.u",
+      "via": []
+    },
+    {
+      "a": "ARESIDUAL.y",
+      "b": "AFWD0.u",
+      "via": []
+    },
+    {
+      "a": "AFWD0.y",
+      "b": "AFWD1.u",
+      "via": []
+    },
+    {
+      "a": "EXCITE.y0",
+      "b": "ALOCALDACK.u",
+      "via": []
+    },
+    {
+      "a": "CENTER.y",
+      "b": "ALOCALDACMOD.a",
+      "via": []
+    },
+    {
+      "a": "ALOCALDACK.y",
+      "b": "ALOCALDACMOD.b",
+      "via": []
+    },
+    {
+      "a": "ALOCALDACMOD.y",
+      "b": "ALOCALDAC.g",
+      "via": []
+    },
+    {
+      "a": "ALOCALV.y",
+      "b": "ASCALE.u",
+      "via": []
+    },
+    {
+      "a": "AFWD1.y",
+      "b": "AAMPD0.u",
+      "via": []
+    },
+    {
+      "a": "AAMPD0.y",
+      "b": "AAMPD1.u",
+      "via": []
+    },
+    {
+      "a": "AAMPD1.y",
+      "b": "AAMPD2.u",
+      "via": []
+    },
+    {
+      "a": "AAMPD2.y",
+      "b": "AAMPD3.u",
+      "via": []
+    },
+    {
+      "a": "AAMPD3.y",
+      "b": "AAMPD4.u",
+      "via": []
+    },
+    {
+      "a": "AAMPD4.y",
+      "b": "AAMPD5.u",
+      "via": []
+    },
+    {
+      "a": "AAMPD5.y",
+      "b": "AAMPD6.u",
+      "via": []
+    },
+    {
+      "a": "AAMPD6.y",
+      "b": "AOUTPAK.u",
+      "via": []
+    },
+    {
+      "a": "CENTER.y",
+      "b": "AOUTPAMOD.a",
+      "via": []
+    },
+    {
+      "a": "AOUTPAK.y",
+      "b": "AOUTPAMOD.b",
+      "via": []
+    },
+    {
+      "a": "AOUTPAMOD.y",
+      "b": "AOUTPA.g",
+      "via": []
+    },
+    {
+      "a": "ASCALE.y",
+      "b": "AINNERD0.u",
+      "via": []
+    },
+    {
+      "a": "AINNERD0.y",
+      "b": "AINNERD1.u",
+      "via": []
+    },
+    {
+      "a": "AINNERD1.y",
+      "b": "AINNERD2.u",
+      "via": []
+    },
+    {
+      "a": "AINNERD2.y",
+      "b": "AINNERD3.u",
+      "via": []
+    },
+    {
+      "a": "AINNERD3.y",
+      "b": "AINNERD4.u",
+      "via": []
+    },
+    {
+      "a": "AINNERD4.y",
+      "b": "AINNERD5.u",
+      "via": []
+    },
+    {
+      "a": "AINNERD5.y",
+      "b": "AINNERD6.u",
+      "via": []
+    },
+    {
+      "a": "AINNERD6.y",
+      "b": "AINPAK.u",
+      "via": []
+    },
+    {
+      "a": "CENTER.y",
+      "b": "AINPAMOD.a",
+      "via": []
+    },
+    {
+      "a": "AINPAK.y",
+      "b": "AINPAMOD.b",
+      "via": []
+    },
+    {
+      "a": "AINPAMOD.y",
+      "b": "AINPA.g",
+      "via": []
+    },
+    {
+      "a": "AAMPD6.y",
+      "b": "ACOMMAND.u",
+      "via": []
+    },
+    {
+      "a": "EXCITE.y0",
+      "b": "APROBE.u",
+      "via": []
+    },
+    {
+      "a": "EXCITE.y1",
+      "b": "BFBD0.u",
+      "via": []
+    },
+    {
+      "a": "BFBD0.y",
+      "b": "BFBD1.u",
+      "via": []
+    },
+    {
+      "a": "BFBD1.y",
+      "b": "BSWDACK.u",
+      "via": []
+    },
+    {
+      "a": "CENTER.y",
+      "b": "BSWDACMOD.a",
+      "via": []
+    },
+    {
+      "a": "BSWDACK.y",
+      "b": "BSWDACMOD.b",
+      "via": []
+    },
+    {
+      "a": "BSWDACMOD.y",
+      "b": "BSWDAC.g",
+      "via": []
+    },
+    {
+      "a": "BSWV.y",
+      "b": "BRESIDUAL.u",
+      "via": []
+    },
+    {
+      "a": "BRESIDUAL.y",
+      "b": "BFWD0.u",
+      "via": []
+    },
+    {
+      "a": "BFWD0.y",
+      "b": "BFWD1.u",
+      "via": []
+    },
+    {
+      "a": "EXCITE.y1",
+      "b": "BLOCALDACK.u",
+      "via": []
+    },
+    {
+      "a": "CENTER.y",
+      "b": "BLOCALDACMOD.a",
+      "via": []
+    },
+    {
+      "a": "BLOCALDACK.y",
+      "b": "BLOCALDACMOD.b",
+      "via": []
+    },
+    {
+      "a": "BLOCALDACMOD.y",
+      "b": "BLOCALDAC.g",
+      "via": []
+    },
+    {
+      "a": "BLOCALV.y",
+      "b": "BSCALE.u",
+      "via": []
+    },
+    {
+      "a": "BFWD1.y",
+      "b": "BAMPD0.u",
+      "via": []
+    },
+    {
+      "a": "BAMPD0.y",
+      "b": "BAMPD1.u",
+      "via": []
+    },
+    {
+      "a": "BAMPD1.y",
+      "b": "BAMPD2.u",
+      "via": []
+    },
+    {
+      "a": "BAMPD2.y",
+      "b": "BAMPD3.u",
+      "via": []
+    },
+    {
+      "a": "BAMPD3.y",
+      "b": "BAMPD4.u",
+      "via": []
+    },
+    {
+      "a": "BAMPD4.y",
+      "b": "BAMPD5.u",
+      "via": []
+    },
+    {
+      "a": "BAMPD5.y",
+      "b": "BAMPD6.u",
+      "via": []
+    },
+    {
+      "a": "BAMPD6.y",
+      "b": "BOUTPAK.u",
+      "via": []
+    },
+    {
+      "a": "CENTER.y",
+      "b": "BOUTPAMOD.a",
+      "via": []
+    },
+    {
+      "a": "BOUTPAK.y",
+      "b": "BOUTPAMOD.b",
+      "via": []
+    },
+    {
+      "a": "BOUTPAMOD.y",
+      "b": "BOUTPA.g",
+      "via": []
+    },
+    {
+      "a": "BSCALE.y",
+      "b": "BINNERD0.u",
+      "via": []
+    },
+    {
+      "a": "BINNERD0.y",
+      "b": "BINNERD1.u",
+      "via": []
+    },
+    {
+      "a": "BINNERD1.y",
+      "b": "BINNERD2.u",
+      "via": []
+    },
+    {
+      "a": "BINNERD2.y",
+      "b": "BINNERD3.u",
+      "via": []
+    },
+    {
+      "a": "BINNERD3.y",
+      "b": "BINNERD4.u",
+      "via": []
+    },
+    {
+      "a": "BINNERD4.y",
+      "b": "BINNERD5.u",
+      "via": []
+    },
+    {
+      "a": "BINNERD5.y",
+      "b": "BINNERD6.u",
+      "via": []
+    },
+    {
+      "a": "BINNERD6.y",
+      "b": "BINPAK.u",
+      "via": []
+    },
+    {
+      "a": "CENTER.y",
+      "b": "BINPAMOD.a",
+      "via": []
+    },
+    {
+      "a": "BINPAK.y",
+      "b": "BINPAMOD.b",
+      "via": []
+    },
+    {
+      "a": "BINPAMOD.y",
+      "b": "BINPA.g",
+      "via": []
+    },
+    {
+      "a": "BAMPD6.y",
+      "b": "BCOMMAND.u",
+      "via": []
+    },
+    {
+      "a": "EXCITE.y1",
+      "b": "BPROBE.u",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "HIGH.n",
+      "via": []
+    },
+    {
+      "a": "HIGH.n",
+      "b": "LOW.p",
+      "via": []
+    },
+    {
+      "a": "LOW.p",
+      "b": "ALOCALAMP.cn",
+      "via": []
+    },
+    {
+      "a": "ALOCALAMP.cn",
+      "b": "ALOCALAMP.p",
+      "via": []
+    },
+    {
+      "a": "ALOCALAMP.p",
+      "b": "ALOCALZ1.n",
+      "via": []
+    },
+    {
+      "a": "ALOCALZ1.n",
+      "b": "ALOCALV.n",
+      "via": []
+    },
+    {
+      "a": "ALOCALZ1.n",
+      "b": "ASWAMP.cn",
+      "via": []
+    },
+    {
+      "a": "ASWAMP.cn",
+      "b": "ASWAMP.p",
+      "via": []
+    },
+    {
+      "a": "ASWAMP.p",
+      "b": "ASWZ1.n",
+      "via": []
+    },
+    {
+      "a": "ASWZ1.n",
+      "b": "ASWV.n",
+      "via": []
+    },
+    {
+      "a": "ALOCALZ1.n",
+      "b": "BSWAMP.cn",
+      "via": []
+    },
+    {
+      "a": "BSWAMP.cn",
+      "b": "BSWAMP.p",
+      "via": []
+    },
+    {
+      "a": "BSWAMP.p",
+      "b": "BSWZ1.n",
+      "via": []
+    },
+    {
+      "a": "BSWZ1.n",
+      "b": "BSWV.n",
+      "via": []
+    },
+    {
+      "a": "BSWAMP.cn",
+      "b": "BLOCALZ1.n",
+      "via": []
+    },
+    {
+      "a": "BLOCALZ1.n",
+      "b": "BLOCALAMP.p",
+      "via": []
+    },
+    {
+      "a": "BLOCALAMP.p",
+      "b": "BLOCALAMP.cn",
+      "via": []
+    },
+    {
+      "a": "BLOCALZ1.n",
+      "b": "BLOCALV.n",
+      "via": []
+    },
+    {
+      "a": "ASWV.n",
+      "b": "AOUTI.n",
+      "via": []
+    },
+    {
+      "a": "AOUTI.n",
+      "b": "AINI.n",
+      "via": []
+    },
+    {
+      "a": "AINI.n",
+      "b": "BOUTI.n",
+      "via": []
+    },
+    {
+      "a": "BOUTI.n",
+      "b": "BINI.n",
+      "via": []
+    },
+    {
+      "a": "HIGH.p",
+      "b": "ALOCALDAC.p",
+      "via": []
+    },
+    {
+      "a": "ALOCALDAC.p",
+      "b": "ASWDAC.p",
+      "via": []
+    },
+    {
+      "a": "ALOCALDAC.p",
+      "b": "BLOCALDAC.p",
+      "via": []
+    },
+    {
+      "a": "BLOCALDAC.p",
+      "b": "BSWDAC.p",
+      "via": []
+    },
+    {
+      "a": "ASWDAC.p",
+      "b": "AOUTPA.p",
+      "via": []
+    },
+    {
+      "a": "AOUTPA.p",
+      "b": "AINPA.p",
+      "via": []
+    },
+    {
+      "a": "AINPA.p",
+      "b": "BOUTPA.p",
+      "via": []
+    },
+    {
+      "a": "BOUTPA.p",
+      "b": "BINPA.p",
+      "via": []
+    },
+    {
+      "a": "LOW.n",
+      "b": "ALOCALDAC.b",
+      "via": []
+    },
+    {
+      "a": "ALOCALDAC.b",
+      "b": "ALOCALDAC.n",
+      "via": []
+    },
+    {
+      "a": "ALOCALDAC.b",
+      "b": "ASWDAC.n",
+      "via": []
+    },
+    {
+      "a": "ASWDAC.n",
+      "b": "ASWDAC.b",
+      "via": []
+    },
+    {
+      "a": "ALOCALDAC.n",
+      "b": "BLOCALDAC.b",
+      "via": []
+    },
+    {
+      "a": "BLOCALDAC.b",
+      "b": "BLOCALDAC.n",
+      "via": []
+    },
+    {
+      "a": "BLOCALDAC.b",
+      "b": "BSWDAC.n",
+      "via": []
+    },
+    {
+      "a": "BSWDAC.n",
+      "b": "BSWDAC.b",
+      "via": []
+    },
+    {
+      "a": "ASWDAC.n",
+      "b": "AOUTPA.n",
+      "via": []
+    },
+    {
+      "a": "AOUTPA.n",
+      "b": "AOUTPA.b",
+      "via": []
+    },
+    {
+      "a": "AOUTPA.n",
+      "b": "AINPA.b",
+      "via": []
+    },
+    {
+      "a": "AINPA.b",
+      "b": "AINPA.n",
+      "via": []
+    },
+    {
+      "a": "AINPA.n",
+      "b": "BOUTPA.b",
+      "via": []
+    },
+    {
+      "a": "BOUTPA.b",
+      "b": "BOUTPA.n",
+      "via": []
+    },
+    {
+      "a": "BOUTPA.n",
+      "b": "BINPA.b",
+      "via": []
+    },
+    {
+      "a": "BINPA.b",
+      "b": "BINPA.n",
+      "via": []
+    },
+    {
+      "a": "ASWDAC.a",
+      "b": "ASWAMP.cp",
+      "via": []
+    },
+    {
+      "a": "ASWAMP.n",
+      "b": "ASWZ1.p",
+      "via": []
+    },
+    {
+      "a": "ASWZ1.p",
+      "b": "ASWV.p",
+      "via": []
+    },
+    {
+      "a": "ALOCALDAC.a",
+      "b": "ALOCALAMP.cp",
+      "via": []
+    },
+    {
+      "a": "ALOCALAMP.n",
+      "b": "ALOCALZ1.p",
+      "via": []
+    },
+    {
+      "a": "ALOCALZ1.p",
+      "b": "ALOCALV.p",
+      "via": []
+    },
+    {
+      "a": "AOUTPA.a",
+      "b": "AOUTI.p",
+      "via": []
+    },
+    {
+      "a": "AINPA.a",
+      "b": "AINI.p",
+      "via": []
+    },
+    {
+      "a": "BSWDAC.a",
+      "b": "BSWAMP.cp",
+      "via": []
+    },
+    {
+      "a": "BSWAMP.n",
+      "b": "BSWZ1.p",
+      "via": []
+    },
+    {
+      "a": "BSWZ1.p",
+      "b": "BSWV.p",
+      "via": []
+    },
+    {
+      "a": "BLOCALDAC.a",
+      "b": "BLOCALAMP.cp",
+      "via": []
+    },
+    {
+      "a": "BLOCALAMP.n",
+      "b": "BLOCALZ1.p",
+      "via": []
+    },
+    {
+      "a": "BLOCALZ1.p",
+      "b": "BLOCALV.p",
+      "via": []
+    },
+    {
+      "a": "BOUTPA.a",
+      "b": "BOUTI.p",
+      "via": []
+    },
+    {
+      "a": "BINPA.a",
+      "b": "BINI.p",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 0.000001,
+    "stop": 0.06999999999999999,
+    "stride": 10,
+    "method": "be",
+    "align": false
+  },
+  "paper": null
+}

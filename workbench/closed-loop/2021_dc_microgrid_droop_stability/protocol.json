@@ -1,0 +1,135 @@
+{
+  "doi": "10.1109/tpel.2020.3019311",
+  "primary": "https://vbn.aau.dk/ws/files/475857902/System_Level_Large_Signal_Stability_Analysis_of_Droop_Controlled_DC_Microgrids.pdf",
+  "primary_sha256": "466c2360a7fbe775cfd13cd6d3a97d5b2c27b488036e5ecb6d1b98ef1e878d9f",
+  "paper": {
+    "voltage_bounds_pu": [
+      0.9,
+      1.1
+    ],
+    "equivalent_simulation": {
+      "source_voltage_v": 200.0,
+      "droop_resistance_ohm": 0.048,
+      "inductance_h": 5e-05,
+      "paper_lower_and_upper_voltage_limits_w": [
+        70000,
+        -90000
+      ],
+      "cases": {
+        "25mF": {
+          "capacitance_f": 0.025,
+          "phase_portrait_loads_w": [
+            -60000,
+            -80000,
+            -100000,
+            50000,
+            100000,
+            150000,
+            220000
+          ],
+          "paper_stability_limit_w": 210000,
+          "paper_intersection_ohm": 0.015
+        },
+        "6mF": {
+          "capacitance_f": 0.006,
+          "phase_portrait_loads_w": [
+            -60000,
+            -80000,
+            -100000,
+            40000,
+            80000,
+            120000,
+            160000
+          ],
+          "paper_stability_limit_w": 140000,
+          "paper_intersection_ohm": 0.031
+        }
+      }
+    },
+    "four_converter_system": {
+      "source_voltage_v": 100.0,
+      "resistances_ohm": [
+        2.0,
+        2.0,
+        4.0,
+        4.0
+      ],
+      "inductances_h": [
+        0.0022,
+        0.0023,
+        0.0022,
+        0.002
+      ],
+      "printed_equivalent_resistance_ohm": 0.67,
+      "printed_equivalent_inductance_h": 0.00054,
+      "cases": {
+        "0.5mF": {
+          "branch_capacitances_f": [
+            0.0001,
+            0.0001,
+            0.0001,
+            0.0002
+          ],
+          "change_times_s": [
+            0.025,
+            0.05,
+            0.075,
+            0.1
+          ],
+          "load_levels_w": [
+            1000,
+            1500,
+            2500,
+            3300
+          ],
+          "end_s": 0.15,
+          "paper_stability_limit_w": 3100,
+          "paper_voltage_limit_w": 1350
+        },
+        "2.5mF": {
+          "branch_capacitances_f": [
+            0.0006,
+            0.0006,
+            0.0006,
+            0.0007
+          ],
+          "change_times_s": [
+            0.025,
+            0.05,
+            0.075,
+            0.1,
+            0.125
+          ],
+          "load_levels_w": [
+            1000,
+            1500,
+            2500,
+            3500,
+            3800
+          ],
+          "end_s": 0.16,
+          "paper_stability_limit_w": 3750,
+          "paper_voltage_limit_w": 1350
+        }
+      }
+    }
+  },
+  "canonical_gates": {
+    "table_iii_stability_error_w": 5000.0,
+    "table_iii_voltage_error_w": 5000.0,
+    "table_iii_intersection_tolerance_ohm": 0.0005,
+    "table_v_actual_components_limit_error_w": 10.0,
+    "independent_equilibrium_error_v": 1e-07,
+    "independent_stability_boundary_error_w": 0.002,
+    "independent_bus_waveform_error_v": 0.0002,
+    "independent_current_waveform_error_a": 0.004,
+    "independent_crossing_time_error_s": 3e-08,
+    "linearization_max_scaled_error": 1e-07,
+    "energy_balance_error_j": 1e-05,
+    "counterexample_derivative_check_relative_error": 0.0005
+  },
+  "circuits": "Fig. 1b and Fig. 9b. Each buck stage measures bus voltage and its own physical inductor current. The current demand is (U−u)/r. Applying bus feedforward and proportional coefficient r recovers the paper’s first-stage equivalent voltage U−ri. Additional finite-bandwidth PI cases integrate current error. Source voltage headroom, carrier and switching-device losses are independent assumptions. Four-converter cases use individual Table IV L, C and r. Neither a component value nor a controller gain is inferred from a target trace.",
+  "load": "The positive ideal-CPL branch is used down to 21% of rated voltage. The code regularizes current below 20% for numerical continuity. No comparison or collapse classification uses this continuation. Each receipt records the first valid guard crossing.",
+  "derivatives": "Two independent rational evaluations, plus physical voltage/current measurements in the 25 mF native circuit. Initial slopes on sampled traces use 2 D(1 µs)−D(2 µs); a five-grid timing sensitivity is included. The exact sign certificates do not require convergence of a numerical differentiator.",
+  "tolerance": "The earlier workbench catalog has a wider resistance-intersection tolerance than the paper-specific protocol. Both are retained. Under the stricter 0.0005 Ω limit the 6 mF intersection misses by 0.000571 Ω."
+}

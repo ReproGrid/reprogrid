@@ -1,0 +1,193 @@
+{
+  "project": "four2500-switch-20000-100-195.peproj.json",
+  "sha256": "96dd373623365d6585dfa70c4706571a4fb6e30409643a5573a5f5d5d1358bd5",
+  "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+  "samples": 28949,
+  "signals": [
+    "BUS.y",
+    "GC1L.y",
+    "GC1DUTY.y",
+    "GC2L.y",
+    "GC2DUTY.y",
+    "GC3L.y",
+    "GC3DUTY.y",
+    "GC4L.y",
+    "GC4DUTY.y",
+    "POWER.y"
+  ],
+  "observations": {
+    "conditions": {
+      "tag": "four2500",
+      "law": "switch",
+      "fs": 20000,
+      "ki": 100,
+      "dt": 1.953125e-07,
+      "ticks": 256,
+      "clock": 1.953125e-07,
+      "U": 100,
+      "rail": 150,
+      "R": [
+        2,
+        2,
+        4,
+        4
+      ],
+      "L": [
+        0.0022,
+        0.0023,
+        0.0022,
+        0.002
+      ],
+      "C": [
+        0.0006,
+        0.0006,
+        0.0006,
+        0.0007
+      ],
+      "i0": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "v0": 100,
+      "times": [
+        0.025,
+        0.05,
+        0.075,
+        0.1,
+        0.125
+      ],
+      "powers": [
+        0,
+        1000,
+        1500,
+        2500,
+        3500,
+        3800
+      ],
+      "stop": 0.14700000000000002
+    },
+    "first_21percent_voltage_crossing_s": null,
+    "limited_region_excluded": true,
+    "min_certified_region_V": 48.33576255896846,
+    "pre_event_endpoints": [
+      {
+        "load_W": 1000,
+        "window_end_s": 0.05,
+        "mean_V": 92.54940447599395
+      },
+      {
+        "load_W": 1500,
+        "window_end_s": 0.075,
+        "mean_V": 88.96595907982395
+      },
+      {
+        "load_W": 2500,
+        "window_end_s": 0.1,
+        "mean_V": 78.91978824471681
+      },
+      {
+        "load_W": 3500,
+        "window_end_s": 0.125,
+        "mean_V": 63.338985366949025
+      },
+      {
+        "load_W": 3800,
+        "window_end_s": 0.14700000000000002,
+        "mean_V": 48.686499545976304
+      }
+    ]
+  },
+  "halfStep": {
+    "conditions": {
+      "tag": "four2500",
+      "law": "switch",
+      "fs": 20000,
+      "ki": 100,
+      "dt": 1.953125e-07,
+      "ticks": 256,
+      "clock": 1.953125e-07,
+      "U": 100,
+      "rail": 150,
+      "R": [
+        2,
+        2,
+        4,
+        4
+      ],
+      "L": [
+        0.0022,
+        0.0023,
+        0.0022,
+        0.002
+      ],
+      "C": [
+        0.0006,
+        0.0006,
+        0.0006,
+        0.0007
+      ],
+      "i0": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "v0": 100,
+      "times": [
+        0.025,
+        0.05,
+        0.075,
+        0.1,
+        0.125
+      ],
+      "powers": [
+        0,
+        1000,
+        1500,
+        2500,
+        3500,
+        3800
+      ],
+      "stop": 0.14700000000000002
+    },
+    "first_21percent_voltage_crossing_s": null,
+    "limited_region_excluded": true,
+    "min_certified_region_V": 48.37295145935022,
+    "pre_event_endpoints": [
+      {
+        "load_W": 1000,
+        "window_end_s": 0.05,
+        "mean_V": 92.54542307041315
+      },
+      {
+        "load_W": 1500,
+        "window_end_s": 0.075,
+        "mean_V": 88.96975908902321
+      },
+      {
+        "load_W": 2500,
+        "window_end_s": 0.1,
+        "mean_V": 78.91463762296326
+      },
+      {
+        "load_W": 3500,
+        "window_end_s": 0.125,
+        "mean_V": 63.34428438103898
+      },
+      {
+        "load_W": 3800,
+        "window_end_s": 0.14700000000000002,
+        "mean_V": 48.721177903082676
+      }
+    ]
+  },
+  "identical": true,
+  "trace_sha256": "dba11a8bb037539b8a545d49a16fbbe7577d716afac6d7535f3fea400da937a6",
+  "half_trace_sha256": "96d29e37b59fe6230a822cc733adeaa64cd2d2e504494ab4c1208dc51bcee143",
+  "half_samples": 28949,
+  "parts": 33,
+  "wires": 62,
+  "scope": "Physical DC choppers, current-sensed droop, branch inductors and bus capacitors with a measured-voltage CPL. The assumed duty/current regulator is distinguished from the paper’s equivalent R–L criterion."
+}

@@ -1,0 +1,193 @@
+{
+  "project": "four2500-average-20000-1000-1000.peproj.json",
+  "sha256": "ce25a6cc797654ce6521f29915bd2262e9862d9b51e54b6fdbc359b3c8c5568f",
+  "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+  "samples": 29401,
+  "signals": [
+    "BUS.y",
+    "GC1L.y",
+    "GC1DUTY.y",
+    "GC2L.y",
+    "GC2DUTY.y",
+    "GC3L.y",
+    "GC3DUTY.y",
+    "GC4L.y",
+    "GC4DUTY.y",
+    "POWER.y"
+  ],
+  "observations": {
+    "conditions": {
+      "tag": "four2500",
+      "law": "average",
+      "fs": 20000,
+      "ki": 1000,
+      "dt": 1e-06,
+      "ticks": 64,
+      "clock": 1e-06,
+      "U": 100,
+      "rail": 150,
+      "R": [
+        2,
+        2,
+        4,
+        4
+      ],
+      "L": [
+        0.0022,
+        0.0023,
+        0.0022,
+        0.002
+      ],
+      "C": [
+        0.0006,
+        0.0006,
+        0.0006,
+        0.0007
+      ],
+      "i0": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "v0": 100,
+      "times": [
+        0.025,
+        0.05,
+        0.075,
+        0.1,
+        0.125
+      ],
+      "powers": [
+        0,
+        1000,
+        1500,
+        2500,
+        3500,
+        3800
+      ],
+      "stop": 0.147
+    },
+    "first_21percent_voltage_crossing_s": null,
+    "limited_region_excluded": true,
+    "min_certified_region_V": 48.63269174742896,
+    "pre_event_endpoints": [
+      {
+        "load_W": 1000,
+        "window_end_s": 0.05,
+        "mean_V": 92.82251792167884
+      },
+      {
+        "load_W": 1500,
+        "window_end_s": 0.075,
+        "mean_V": 88.7333953612687
+      },
+      {
+        "load_W": 2500,
+        "window_end_s": 0.1,
+        "mean_V": 78.88343935702864
+      },
+      {
+        "load_W": 3500,
+        "window_end_s": 0.125,
+        "mean_V": 63.05313092892846
+      },
+      {
+        "load_W": 3800,
+        "window_end_s": 0.147,
+        "mean_V": 49.07927013549414
+      }
+    ]
+  },
+  "halfStep": {
+    "conditions": {
+      "tag": "four2500",
+      "law": "average",
+      "fs": 20000,
+      "ki": 1000,
+      "dt": 1e-06,
+      "ticks": 64,
+      "clock": 1e-06,
+      "U": 100,
+      "rail": 150,
+      "R": [
+        2,
+        2,
+        4,
+        4
+      ],
+      "L": [
+        0.0022,
+        0.0023,
+        0.0022,
+        0.002
+      ],
+      "C": [
+        0.0006,
+        0.0006,
+        0.0006,
+        0.0007
+      ],
+      "i0": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "v0": 100,
+      "times": [
+        0.025,
+        0.05,
+        0.075,
+        0.1,
+        0.125
+      ],
+      "powers": [
+        0,
+        1000,
+        1500,
+        2500,
+        3500,
+        3800
+      ],
+      "stop": 0.147
+    },
+    "first_21percent_voltage_crossing_s": null,
+    "limited_region_excluded": true,
+    "min_certified_region_V": 48.63128968171781,
+    "pre_event_endpoints": [
+      {
+        "load_W": 1000,
+        "window_end_s": 0.05,
+        "mean_V": 92.82251930200817
+      },
+      {
+        "load_W": 1500,
+        "window_end_s": 0.075,
+        "mean_V": 88.73339664706174
+      },
+      {
+        "load_W": 2500,
+        "window_end_s": 0.1,
+        "mean_V": 78.88344819293593
+      },
+      {
+        "load_W": 3500,
+        "window_end_s": 0.125,
+        "mean_V": 63.05314926664886
+      },
+      {
+        "load_W": 3800,
+        "window_end_s": 0.147,
+        "mean_V": 49.07804042963078
+      }
+    ]
+  },
+  "identical": true,
+  "trace_sha256": "53bd25b44febfa608be361b72960914b4c01c0dff045d9063d443959071f2f15",
+  "half_trace_sha256": "dd411167f87a8be95b66eb0432b1ef0977f301497b332e123362620a44d75d24",
+  "half_samples": 29401,
+  "parts": 29,
+  "wires": 58,
+  "scope": "Physical DC choppers, current-sensed droop, branch inductors and bus capacitors with a measured-voltage CPL. The assumed duty/current regulator is distinguished from the paper’s equivalent R–L criterion."
+}
