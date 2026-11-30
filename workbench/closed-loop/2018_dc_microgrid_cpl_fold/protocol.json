@@ -1,0 +1,108 @@
+{
+  "doi": "10.1109/tpwrs.2018.2849974",
+  "primary": "https://arxiv.org/pdf/1711.06993v2",
+  "primary_sha256": "70363e6970aa9468326c6a8b9b242ecf76bc0b262380b18b2906ee03c3a6beba",
+  "table_i": {
+    "nodes": 10,
+    "sources": 4,
+    "resistive_edges": [
+      [
+        1,
+        5,
+        1
+      ],
+      [
+        5,
+        6,
+        1
+      ],
+      [
+        3,
+        7,
+        1
+      ],
+      [
+        6,
+        7,
+        0.2
+      ],
+      [
+        2,
+        8,
+        0.2
+      ],
+      [
+        6,
+        9,
+        0.2
+      ],
+      [
+        7,
+        8,
+        0.5
+      ],
+      [
+        9,
+        10,
+        0.5
+      ],
+      [
+        4,
+        10,
+        0.5
+      ]
+    ],
+    "converter_dc_in_v": 300,
+    "converter_l_h": 0.002,
+    "converter_c_f": [
+      0.002,
+      0.002,
+      0.002,
+      0.0025
+    ],
+    "virtual_r_ohm": 1
+  },
+  "table_ii": {
+    "powers_low_w": [
+      1000,
+      1000,
+      1000,
+      500,
+      500,
+      500
+    ],
+    "powers_high_w": [
+      2000,
+      2000,
+      2000,
+      1500,
+      1500,
+      1500
+    ],
+    "case_ref_volt": [
+      89.64,
+      89.6,
+      135.51,
+      135.4
+    ]
+  },
+  "source_dynamic_conditions": {
+    "case_5_ref_v": 200,
+    "case_5_b": 0.003,
+    "case_6_and_7_before_w": [
+      500,
+      500,
+      500,
+      500,
+      500,
+      500
+    ],
+    "case_6_and_7_power_step_s": 0.05,
+    "case_6_b": 0.001,
+    "case_7_b": 0.003
+  },
+  "measurement": "Table II loads were raised from half to full power over 85 ms from t=25 ms. Compare the six terminal voltages averaged over the final 10% of each 250 ms switched run to the archived 0.01 V band. Cases 6–7 separately use the 50 ms paper step from six 500 W loads. Case 5 covers the activated state only.",
+  "converter": "Four asynchronous buck choppers, their individual voltage and current meters, nine resistive edges and six voltage-sensed CPLs. Source Eq. (38) computes the desired duty. Sampled cases use the preceding carrier mean and a fractional-tick accumulator. These PWM choices, losses and diode parameters are independent implementation assumptions.",
+  "low_voltage": "The numerical load uses P/max(v,0.15 Vref); the first crossing of 1.05 times this floor ends interpretation. This guard is distinct from the instantaneous high-voltage algebraic solution boundary.",
+  "pole_case": "The one-source specialization has 1 ohm line and virtual droop, 5 V reference, 2 W CPL, 2 F, b=10 s. The matched-inductance experiment uses 10 H. Separate cases at 2 mH show the effect of sampled feedforward. These parameters apply to the theorem witness only."
+}

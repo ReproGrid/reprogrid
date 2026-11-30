@@ -1,0 +1,125 @@
+{
+  "project": "witness-1-20-1.05-3-0.008-g0.peproj.json",
+  "sha256": "b116b3ed6fdcd36cf66ff0075a1dced673318c6c85f86e88a2fc47ca9742f6de",
+  "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+  "samples": 6001,
+  "signals": [
+    "V1.y",
+    "I2.y",
+    "V2.y",
+    "V3.y"
+  ],
+  "observations": {
+    "conditions": {
+      "mode": "witness",
+      "tag": "1",
+      "witness": true,
+      "group": 0,
+      "clock": 1.9999999999999998e-05,
+      "initial": 1.05,
+      "stop": 3,
+      "cap": 0.008,
+      "l": 0.001,
+      "r": 0.025,
+      "kp": 2,
+      "ki": 900,
+      "ref": [
+        0.3660254037844386,
+        0.3660254037844386,
+        0.21961524227066315
+      ],
+      "edges": [
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          2,
+          3,
+          20
+        ]
+      ],
+      "ports": [
+        {
+          "bus": 2,
+          "power": -0.01,
+          "C": 0.02,
+          "vn": 1
+        }
+      ],
+      "slack": 1,
+      "shunt": 30
+    },
+    "measured_volts": {
+      "1": 0.3660254037847497,
+      "2": 0.3660254037847497,
+      "3": 0.21961524227084928
+    },
+    "measured_currents": {
+      "2": 0.007320508075665531
+    },
+    "max_voltage_error_pu": 3.1108449149996886e-13,
+    "minimum_voltage_after_first_sample": 0.21961524227085008
+  },
+  "halfStep": {
+    "conditions": {
+      "mode": "witness",
+      "tag": "1",
+      "witness": true,
+      "group": 0,
+      "clock": 1.9999999999999998e-05,
+      "initial": 1.05,
+      "stop": 3,
+      "cap": 0.008,
+      "l": 0.001,
+      "r": 0.025,
+      "kp": 2,
+      "ki": 900,
+      "ref": [
+        0.3660254037844386,
+        0.3660254037844386,
+        0.21961524227066315
+      ],
+      "edges": [
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          2,
+          3,
+          20
+        ]
+      ],
+      "ports": [
+        {
+          "bus": 2,
+          "power": -0.01,
+          "C": 0.02,
+          "vn": 1
+        }
+      ],
+      "slack": 1,
+      "shunt": 30
+    },
+    "measured_volts": {
+      "1": 0.3660254037849202,
+      "2": 0.3660254037849202,
+      "3": 0.219615242270953
+    },
+    "measured_currents": {
+      "2": 0.007320508075652709
+    },
+    "max_voltage_error_pu": 4.816147480823929e-13,
+    "minimum_voltage_after_first_sample": 0.21961524227095272
+  },
+  "identical": true,
+  "trace_sha256": "a7e499c2d02649eed2d87459f26f626ce1ee586b664fb9a77ebf2bd57fa59484",
+  "half_trace_sha256": "f19fe02848ce0f6fc2c7cbaf115be085b25e9ba7159a18e1c63ea21f02f15bf7",
+  "half_samples": 6001,
+  "parts": 12,
+  "wires": 19,
+  "scope": "ArXiv v1 Eq. (1) or (2) implemented with physical feeder resistances, measured terminal voltage and bidirectional current-tracking choppers. Carrier-average converter details and dynamic time constants are independent of the static load-flow study."
+}

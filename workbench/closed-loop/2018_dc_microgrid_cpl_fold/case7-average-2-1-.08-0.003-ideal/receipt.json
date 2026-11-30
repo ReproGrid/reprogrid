@@ -1,0 +1,165 @@
+{
+  "project": "case7-average-2-1-.08-0.003-ideal.peproj.json",
+  "sha256": "892a90b8eefc96bb346d4933aa3292bdfd31ee42cadf72fd42c425f293c336ea",
+  "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+  "samples": 8001,
+  "signals": [
+    "DG1I.y",
+    "DG1V.y",
+    "DG1DUTY.y",
+    "DG2I.y",
+    "DG2V.y",
+    "DG2DUTY.y",
+    "DG3I.y",
+    "DG3V.y",
+    "DG3DUTY.y",
+    "DG4I.y",
+    "DG4V.y",
+    "DG4DUTY.y",
+    "CPL5V.y",
+    "CPL6V.y",
+    "CPL7V.y",
+    "CPL8V.y",
+    "CPL9V.y",
+    "CPL10V.y"
+  ],
+  "observations": {
+    "conditions": {
+      "ref": 89.6,
+      "initial": {
+        "v": [
+          80.82440453569264,
+          77.13396055538247,
+          80.67855483646737,
+          77.9290757288735,
+          72.04880907138529,
+          70.21295357564016,
+          71.75710967293475,
+          74.64075266645897,
+          69.72586499767695,
+          72.09361359331025
+        ],
+        "i": [
+          8.775595464307344,
+          12.46603944461755,
+          8.921445163532624,
+          11.670924271126495
+        ],
+        "kcl_residual": 1.3322676295501878e-13
+      },
+      "power0": [
+        500,
+        500,
+        500,
+        500,
+        500,
+        500
+      ],
+      "power1": [
+        1000,
+        1000,
+        1000,
+        500,
+        500,
+        500
+      ],
+      "b": 0.003,
+      "tag": "case7",
+      "sw": false,
+      "fs": 2,
+      "ticks": 1,
+      "clock": 2e-06,
+      "dt": 2e-06,
+      "stop": 0.08,
+      "guard": 13.44,
+      "windingR": 0,
+      "ron": 1e-06,
+      "vf": 1e-05
+    },
+    "before_V": [
+      72.04880907138458,
+      70.21295357563938,
+      71.75710967293377,
+      74.64075266645885,
+      69.72586499767566,
+      72.09361359330798
+    ],
+    "final_window_V": null,
+    "final_window_pp_V": null,
+    "first_low_voltage_guard_s": 0.05511,
+    "first_clamped_command_s": null
+  },
+  "halfStep": {
+    "conditions": {
+      "ref": 89.6,
+      "initial": {
+        "v": [
+          80.82440453569264,
+          77.13396055538247,
+          80.67855483646737,
+          77.9290757288735,
+          72.04880907138529,
+          70.21295357564016,
+          71.75710967293475,
+          74.64075266645897,
+          69.72586499767695,
+          72.09361359331025
+        ],
+        "i": [
+          8.775595464307344,
+          12.46603944461755,
+          8.921445163532624,
+          11.670924271126495
+        ],
+        "kcl_residual": 1.3322676295501878e-13
+      },
+      "power0": [
+        500,
+        500,
+        500,
+        500,
+        500,
+        500
+      ],
+      "power1": [
+        1000,
+        1000,
+        1000,
+        500,
+        500,
+        500
+      ],
+      "b": 0.003,
+      "tag": "case7",
+      "sw": false,
+      "fs": 2,
+      "ticks": 1,
+      "clock": 2e-06,
+      "dt": 2e-06,
+      "stop": 0.08,
+      "guard": 13.44,
+      "windingR": 0,
+      "ron": 1e-06,
+      "vf": 1e-05
+    },
+    "before_V": [
+      72.04880907138536,
+      70.21295357563974,
+      71.75710967293458,
+      74.64075266645888,
+      69.72586499767682,
+      72.09361359331048
+    ],
+    "final_window_V": null,
+    "final_window_pp_V": null,
+    "first_low_voltage_guard_s": 0.05511,
+    "first_clamped_command_s": null
+  },
+  "identical": true,
+  "trace_sha256": "b88600adb016b1341c4b26967376b10540ec0cef9525ccfbe57c9ccae51e277f",
+  "half_trace_sha256": "024eb1b2d5eaf1e9fbed805cd7dba3e66b8f09081e3d6aebba4ed95cd0cb11b4",
+  "half_samples": 8001,
+  "parts": 56,
+  "wires": 120,
+  "scope": "Four source buck stages, independent current and voltage feedback in Eq. (38), original feeder edges and six measured-voltage CPL sinks. Time after a low-voltage guard is excluded."
+}

@@ -1,0 +1,160 @@
+{
+  "doi": "10.1109/tpwrs.2018.2820430",
+  "primary": "https://arxiv.org/abs/1809.06795v1",
+  "primary_sha256": "e8b34c8882e38fe6ecc65a4498d40a3916313389a6c5c51718d6e4ff27d1f249",
+  "table_I": [
+    [
+      1,
+      2,
+      0.0053,
+      -0.7,
+      0.05
+    ],
+    [
+      1,
+      3,
+      0.0054,
+      0,
+      0
+    ],
+    [
+      3,
+      4,
+      0.0054,
+      -0.36,
+      0.08
+    ],
+    [
+      4,
+      5,
+      0.0063,
+      -0.04,
+      0.06
+    ],
+    [
+      4,
+      6,
+      0.0051,
+      0.36,
+      0.07
+    ],
+    [
+      3,
+      7,
+      0.0037,
+      0,
+      0
+    ],
+    [
+      7,
+      8,
+      0.0079,
+      -0.32,
+      0.08
+    ],
+    [
+      7,
+      9,
+      0.0072,
+      0.8,
+      0.07
+    ],
+    [
+      3,
+      10,
+      0.0053,
+      0,
+      0
+    ],
+    [
+      10,
+      11,
+      0.0038,
+      -0.45,
+      0.06
+    ],
+    [
+      11,
+      12,
+      0.0079,
+      -0.68,
+      0.08
+    ],
+    [
+      11,
+      13,
+      0.0078,
+      0.1,
+      0.05
+    ],
+    [
+      10,
+      14,
+      0.0083,
+      0,
+      0
+    ],
+    [
+      14,
+      15,
+      0.0065,
+      0.22,
+      0.06
+    ],
+    [
+      15,
+      16,
+      0.0064,
+      -0.23,
+      0.05
+    ],
+    [
+      16,
+      17,
+      0.0074,
+      0.43,
+      0.06
+    ],
+    [
+      16,
+      18,
+      0.0081,
+      -0.34,
+      0.08
+    ],
+    [
+      14,
+      19,
+      0.0078,
+      0.09,
+      0.09
+    ],
+    [
+      19,
+      20,
+      0.0084,
+      0.21,
+      0.07
+    ],
+    [
+      19,
+      21,
+      0.0082,
+      0.21,
+      0.07
+    ]
+  ],
+  "table_II": {
+    "paper_master_alpha": 0.8,
+    "paper_master_rho": 0.2443,
+    "paper_master_mu": 0.1231,
+    "paper_master_h": 0.1827,
+    "paper_island_gamma": 0.0679,
+    "paper_pmax": 1.2406
+  },
+  "source_program_url": "https://www.mathworks.com/matlabcentral/fileexchange/66639-on-the-convergence-of-newton-s-method-in-power-flow-studies-for-dc-microgrids",
+  "source_program_archive_sha256": "db78ca3d037758bccb127cc59d244ebe00862f27a290ad1dd54f447105f961f6",
+  "physical": "All 20 feeder branches have their Table I resistance. Each active power port uses a carrier-averaged bidirectional converter with measured PCC voltage and physical inductor current. Master ports implement P/v. Island ports implement (P−C(v−vn))/v with C=1/k. Island setpoints vn are the preceding master solution, matching the author program. No final operating voltage is imposed on a controlled port. Capacitors initially at 1 pu and inductor currents initially zero in the original feeder cases. Internal energy storage, PI feedback gains, averaged rails and run time are independent choices for realizing the static current equation.",
+  "algorithm": "Physical terminals and the separate Newton circuit run side by side. Each sampled Newton stage assembles its local residual derivative, eliminates its children, and back-substitutes bus voltage using registered signals. Two complementary instrument views cover the workbench measurement limit. Independent computations use a Kron reduction and a full branch-current solve. The three-node witness additionally records the zero first iterate and an invalid-evaluation flag.",
+  "sensitivity": "Five original-feeder settings cover 0.999, 1, 1.001 pu master reference and 0.5, 1, 1.5 times all active powers. In the separate three-node example, several conductance scales and initial physical voltages are tested. The method witness uses the prescribed 1 pu flat algorithm start."
+}

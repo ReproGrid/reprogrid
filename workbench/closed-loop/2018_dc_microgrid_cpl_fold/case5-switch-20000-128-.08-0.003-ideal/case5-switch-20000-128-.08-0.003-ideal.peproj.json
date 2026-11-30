@@ -1,0 +1,1437 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "CPL equilibria · four buck converters with virtual inductances",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 50,
+      "y": 50,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "INPUT",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 72,
+      "y": 125,
+      "rotate": 90,
+      "params": {
+        "v": 300
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LOGIC",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 250,
+      "y": 125,
+      "rotate": 90,
+      "params": {
+        "v": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "FEED1B5",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 460,
+      "y": 960,
+      "rotate": 90,
+      "params": {
+        "r": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "FEED5B6",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 610,
+      "y": 960,
+      "rotate": 90,
+      "params": {
+        "r": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "FEED3B7",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 760,
+      "y": 960,
+      "rotate": 90,
+      "params": {
+        "r": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "FEED6B7",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 910,
+      "y": 960,
+      "rotate": 90,
+      "params": {
+        "r": 0.2
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "FEED2B8",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 1060,
+      "y": 960,
+      "rotate": 90,
+      "params": {
+        "r": 0.2
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "FEED6B9",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 460,
+      "y": 1050,
+      "rotate": 90,
+      "params": {
+        "r": 0.2
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "FEED7B8",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 610,
+      "y": 1050,
+      "rotate": 90,
+      "params": {
+        "r": 0.5
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "FEED9B10",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 760,
+      "y": 1050,
+      "rotate": 90,
+      "params": {
+        "r": 0.5
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "FEED4B10",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 910,
+      "y": 1050,
+      "rotate": 90,
+      "params": {
+        "r": 0.5
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DG1Q",
+      "kind": "mos",
+      "model": "mos@1.0.0",
+      "x": 240,
+      "y": 220,
+      "rotate": 0,
+      "params": {
+        "ron": 0.000001,
+        "roff": 10000000000,
+        "vf": 0.00001
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DG1D",
+      "kind": "diode",
+      "model": "diode@1.0.0",
+      "x": 340,
+      "y": 220,
+      "rotate": 0,
+      "params": {
+        "ron": 0.000001,
+        "roff": 10000000000,
+        "vf": 0.00001
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DG1I",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 480,
+      "y": 220,
+      "rotate": 0,
+      "params": {
+        "l": 0.002,
+        "r": 0,
+        "i0": 5.502183188759716
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "DG1V",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 650,
+      "y": 220,
+      "rotate": 90,
+      "params": {
+        "c": 0.002,
+        "esr": 0,
+        "v0": 194.4978168112403
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "DG1CONTROL",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 30,
+      "y": 220,
+      "rotate": 0,
+      "params": {
+        "ts": 3.90625e-7,
+        "nin": 2,
+        "nout": 2
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=(.002/0.003*(200-in[0]-in[1])+in[1])/300;\nout[1]=state[0];\nstate[1]=clamp(state[0],0,1);\nout[0]=(t*20000-floor(t*20000+.00000000001))<state[1]?1:0;"
+    },
+    {
+      "id": "DG1DUTY",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 880,
+      "y": 220,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "DG2Q",
+      "kind": "mos",
+      "model": "mos@1.0.0",
+      "x": 240,
+      "y": 370,
+      "rotate": 0,
+      "params": {
+        "ron": 0.000001,
+        "roff": 10000000000,
+        "vf": 0.00001
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DG2D",
+      "kind": "diode",
+      "model": "diode@1.0.0",
+      "x": 340,
+      "y": 370,
+      "rotate": 0,
+      "params": {
+        "ron": 0.000001,
+        "roff": 10000000000,
+        "vf": 0.00001
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DG2I",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 480,
+      "y": 370,
+      "rotate": 0,
+      "params": {
+        "l": 0.002,
+        "r": 0,
+        "i0": 6.872366286791788
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "DG2V",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 650,
+      "y": 370,
+      "rotate": 90,
+      "params": {
+        "c": 0.002,
+        "esr": 0,
+        "v0": 193.12763371320824
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "DG2CONTROL",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 30,
+      "y": 370,
+      "rotate": 0,
+      "params": {
+        "ts": 3.90625e-7,
+        "nin": 2,
+        "nout": 2
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=(.002/0.003*(200-in[0]-in[1])+in[1])/300;\nout[1]=state[0];\nstate[1]=clamp(state[0],0,1);\nout[0]=(t*20000-floor(t*20000+.00000000001))<state[1]?1:0;"
+    },
+    {
+      "id": "DG2DUTY",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 880,
+      "y": 370,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "DG3Q",
+      "kind": "mos",
+      "model": "mos@1.0.0",
+      "x": 240,
+      "y": 520,
+      "rotate": 0,
+      "params": {
+        "ron": 0.000001,
+        "roff": 10000000000,
+        "vf": 0.00001
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DG3D",
+      "kind": "diode",
+      "model": "diode@1.0.0",
+      "x": 340,
+      "y": 520,
+      "rotate": 0,
+      "params": {
+        "ron": 0.000001,
+        "roff": 10000000000,
+        "vf": 0.00001
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DG3I",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 480,
+      "y": 520,
+      "rotate": 0,
+      "params": {
+        "l": 0.002,
+        "r": 0,
+        "i0": 5.189631605765868
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "DG3V",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 650,
+      "y": 520,
+      "rotate": 90,
+      "params": {
+        "c": 0.002,
+        "esr": 0,
+        "v0": 194.81036839423413
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "DG3CONTROL",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 30,
+      "y": 520,
+      "rotate": 0,
+      "params": {
+        "ts": 3.90625e-7,
+        "nin": 2,
+        "nout": 2
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=(.002/0.003*(200-in[0]-in[1])+in[1])/300;\nout[1]=state[0];\nstate[1]=clamp(state[0],0,1);\nout[0]=(t*20000-floor(t*20000+.00000000001))<state[1]?1:0;"
+    },
+    {
+      "id": "DG3DUTY",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 880,
+      "y": 520,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "DG4Q",
+      "kind": "mos",
+      "model": "mos@1.0.0",
+      "x": 240,
+      "y": 670,
+      "rotate": 0,
+      "params": {
+        "ron": 0.000001,
+        "roff": 10000000000,
+        "vf": 0.00001
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DG4D",
+      "kind": "diode",
+      "model": "diode@1.0.0",
+      "x": 340,
+      "y": 670,
+      "rotate": 0,
+      "params": {
+        "ron": 0.000001,
+        "roff": 10000000000,
+        "vf": 0.00001
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DG4I",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 480,
+      "y": 670,
+      "rotate": 0,
+      "params": {
+        "l": 0.002,
+        "r": 0,
+        "i0": 6.172529921781347
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "DG4V",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 650,
+      "y": 670,
+      "rotate": 90,
+      "params": {
+        "c": 0.0025,
+        "esr": 0,
+        "v0": 193.82747007821865
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "DG4CONTROL",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 30,
+      "y": 670,
+      "rotate": 0,
+      "params": {
+        "ts": 3.90625e-7,
+        "nin": 2,
+        "nout": 2
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=(.002/0.003*(200-in[0]-in[1])+in[1])/300;\nout[1]=state[0];\nstate[1]=clamp(state[0],0,1);\nout[0]=(t*20000-floor(t*20000+.00000000001))<state[1]?1:0;"
+    },
+    {
+      "id": "DG4DUTY",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 880,
+      "y": 670,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "CPL5V",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 110,
+      "y": 1240,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "CPL5LAW",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 265,
+      "y": 1240,
+      "rotate": 0,
+      "params": {
+        "ts": 3.90625e-7,
+        "nin": 1,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=in[0]>0?in[0]:188.9956336224806;\nout[0]=(1000+(0)*(t>=.05?1:0))/(36.66666666666667*fmax(30,state[0]));"
+    },
+    {
+      "id": "CPL5DAC",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 460,
+      "y": 1240,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CPL5LOAD",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 650,
+      "y": 1240,
+      "rotate": 0,
+      "params": {
+        "gm": 36.66666666666667
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CPL6V",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 110,
+      "y": 1340,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "CPL6LAW",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 265,
+      "y": 1340,
+      "rotate": 0,
+      "params": {
+        "ts": 3.90625e-7,
+        "nin": 1,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=in[0]>0?in[0]:188.78457796314046;\nout[0]=(1000+(0)*(t>=.05?1:0))/(36.66666666666667*fmax(30,state[0]));"
+    },
+    {
+      "id": "CPL6DAC",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 460,
+      "y": 1340,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CPL6LOAD",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 650,
+      "y": 1340,
+      "rotate": 0,
+      "params": {
+        "gm": 36.66666666666667
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CPL7V",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 110,
+      "y": 1440,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "CPL7LAW",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 265,
+      "y": 1440,
+      "rotate": 0,
+      "params": {
+        "ts": 3.90625e-7,
+        "nin": 1,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=in[0]>0?in[0]:189.62073678846826;\nout[0]=(1000+(0)*(t>=.05?1:0))/(36.66666666666667*fmax(30,state[0]));"
+    },
+    {
+      "id": "CPL7DAC",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 460,
+      "y": 1440,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CPL7LOAD",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 650,
+      "y": 1440,
+      "rotate": 0,
+      "params": {
+        "gm": 36.66666666666667
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CPL8V",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 110,
+      "y": 1540,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "CPL8LAW",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 265,
+      "y": 1540,
+      "rotate": 0,
+      "params": {
+        "ts": 3.90625e-7,
+        "nin": 1,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=in[0]>0?in[0]:191.7531604558499;\nout[0]=(500+(0)*(t>=.05?1:0))/(18.333333333333336*fmax(30,state[0]));"
+    },
+    {
+      "id": "CPL8DAC",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 460,
+      "y": 1540,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CPL8LOAD",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 650,
+      "y": 1540,
+      "rotate": 0,
+      "params": {
+        "gm": 18.333333333333336
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CPL9V",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 110,
+      "y": 1640,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "CPL9LAW",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 265,
+      "y": 1640,
+      "rotate": 0,
+      "params": {
+        "ts": 3.90625e-7,
+        "nin": 1,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=in[0]>0?in[0]:188.96561657712058;\nout[0]=(500+(0)*(t>=.05?1:0))/(18.333333333333336*fmax(30,state[0]));"
+    },
+    {
+      "id": "CPL9DAC",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 460,
+      "y": 1640,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CPL9LOAD",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 650,
+      "y": 1640,
+      "rotate": 0,
+      "params": {
+        "gm": 18.333333333333336
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CPL10V",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 110,
+      "y": 1740,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "CPL10LAW",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 265,
+      "y": 1740,
+      "rotate": 0,
+      "params": {
+        "ts": 3.90625e-7,
+        "nin": 1,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=in[0]>0?in[0]:190.74120511732798;\nout[0]=(500+(0)*(t>=.05?1:0))/(18.333333333333336*fmax(30,state[0]));"
+    },
+    {
+      "id": "CPL10DAC",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 460,
+      "y": 1740,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CPL10LOAD",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 650,
+      "y": 1740,
+      "rotate": 0,
+      "params": {
+        "gm": 18.333333333333336
+      },
+      "record": false,
+      "unit": ""
+    }
+  ],
+  "wires": [
+    {
+      "a": "DG1I.y",
+      "b": "DG1CONTROL.u0",
+      "via": []
+    },
+    {
+      "a": "DG1V.y",
+      "b": "DG1CONTROL.u1",
+      "via": []
+    },
+    {
+      "a": "DG1CONTROL.y0",
+      "b": "DG1Q.g",
+      "via": []
+    },
+    {
+      "a": "DG1CONTROL.y1",
+      "b": "DG1DUTY.u",
+      "via": []
+    },
+    {
+      "a": "DG2I.y",
+      "b": "DG2CONTROL.u0",
+      "via": []
+    },
+    {
+      "a": "DG2V.y",
+      "b": "DG2CONTROL.u1",
+      "via": []
+    },
+    {
+      "a": "DG2CONTROL.y0",
+      "b": "DG2Q.g",
+      "via": []
+    },
+    {
+      "a": "DG2CONTROL.y1",
+      "b": "DG2DUTY.u",
+      "via": []
+    },
+    {
+      "a": "DG3I.y",
+      "b": "DG3CONTROL.u0",
+      "via": []
+    },
+    {
+      "a": "DG3V.y",
+      "b": "DG3CONTROL.u1",
+      "via": []
+    },
+    {
+      "a": "DG3CONTROL.y0",
+      "b": "DG3Q.g",
+      "via": []
+    },
+    {
+      "a": "DG3CONTROL.y1",
+      "b": "DG3DUTY.u",
+      "via": []
+    },
+    {
+      "a": "DG4I.y",
+      "b": "DG4CONTROL.u0",
+      "via": []
+    },
+    {
+      "a": "DG4V.y",
+      "b": "DG4CONTROL.u1",
+      "via": []
+    },
+    {
+      "a": "DG4CONTROL.y0",
+      "b": "DG4Q.g",
+      "via": []
+    },
+    {
+      "a": "DG4CONTROL.y1",
+      "b": "DG4DUTY.u",
+      "via": []
+    },
+    {
+      "a": "CPL5V.y",
+      "b": "CPL5LAW.u0",
+      "via": []
+    },
+    {
+      "a": "CPL5LAW.y0",
+      "b": "CPL5DAC.g",
+      "via": []
+    },
+    {
+      "a": "CPL6V.y",
+      "b": "CPL6LAW.u0",
+      "via": []
+    },
+    {
+      "a": "CPL6LAW.y0",
+      "b": "CPL6DAC.g",
+      "via": []
+    },
+    {
+      "a": "CPL7V.y",
+      "b": "CPL7LAW.u0",
+      "via": []
+    },
+    {
+      "a": "CPL7LAW.y0",
+      "b": "CPL7DAC.g",
+      "via": []
+    },
+    {
+      "a": "CPL8V.y",
+      "b": "CPL8LAW.u0",
+      "via": []
+    },
+    {
+      "a": "CPL8LAW.y0",
+      "b": "CPL8DAC.g",
+      "via": []
+    },
+    {
+      "a": "CPL9V.y",
+      "b": "CPL9LAW.u0",
+      "via": []
+    },
+    {
+      "a": "CPL9LAW.y0",
+      "b": "CPL9DAC.g",
+      "via": []
+    },
+    {
+      "a": "CPL10V.y",
+      "b": "CPL10LAW.u0",
+      "via": []
+    },
+    {
+      "a": "CPL10LAW.y0",
+      "b": "CPL10DAC.g",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "INPUT.n",
+      "via": []
+    },
+    {
+      "a": "INPUT.n",
+      "b": "LOGIC.n",
+      "via": []
+    },
+    {
+      "a": "LOGIC.n",
+      "b": "DG1D.p",
+      "via": []
+    },
+    {
+      "a": "DG1D.p",
+      "b": "DG2D.p",
+      "via": []
+    },
+    {
+      "a": "DG2D.p",
+      "b": "DG3D.p",
+      "via": []
+    },
+    {
+      "a": "DG3D.p",
+      "b": "DG4D.p",
+      "via": []
+    },
+    {
+      "a": "DG1D.p",
+      "b": "DG1V.n",
+      "via": []
+    },
+    {
+      "a": "DG1V.n",
+      "b": "DG2V.n",
+      "via": []
+    },
+    {
+      "a": "DG2V.n",
+      "b": "DG3V.n",
+      "via": []
+    },
+    {
+      "a": "DG3V.n",
+      "b": "DG4V.n",
+      "via": []
+    },
+    {
+      "a": "DG4V.n",
+      "b": "CPL5LOAD.cn",
+      "via": []
+    },
+    {
+      "a": "CPL5LOAD.cn",
+      "b": "CPL5LOAD.n",
+      "via": []
+    },
+    {
+      "a": "CPL5LOAD.cn",
+      "b": "CPL6LOAD.cn",
+      "via": []
+    },
+    {
+      "a": "CPL6LOAD.cn",
+      "b": "CPL6LOAD.n",
+      "via": []
+    },
+    {
+      "a": "CPL6LOAD.cn",
+      "b": "CPL7LOAD.cn",
+      "via": []
+    },
+    {
+      "a": "CPL7LOAD.cn",
+      "b": "CPL7LOAD.n",
+      "via": []
+    },
+    {
+      "a": "CPL7LOAD.cn",
+      "b": "CPL8LOAD.cn",
+      "via": []
+    },
+    {
+      "a": "CPL8LOAD.cn",
+      "b": "CPL8LOAD.n",
+      "via": []
+    },
+    {
+      "a": "CPL8LOAD.cn",
+      "b": "CPL9LOAD.cn",
+      "via": []
+    },
+    {
+      "a": "CPL9LOAD.cn",
+      "b": "CPL9LOAD.n",
+      "via": []
+    },
+    {
+      "a": "CPL9LOAD.cn",
+      "b": "CPL10LOAD.cn",
+      "via": []
+    },
+    {
+      "a": "CPL10LOAD.cn",
+      "b": "CPL10LOAD.n",
+      "via": []
+    },
+    {
+      "a": "CPL5LOAD.cn",
+      "b": "CPL5DAC.n",
+      "via": []
+    },
+    {
+      "a": "CPL5DAC.n",
+      "b": "CPL5DAC.b",
+      "via": []
+    },
+    {
+      "a": "CPL5DAC.n",
+      "b": "CPL6DAC.b",
+      "via": []
+    },
+    {
+      "a": "CPL6DAC.b",
+      "b": "CPL6DAC.n",
+      "via": []
+    },
+    {
+      "a": "CPL6DAC.n",
+      "b": "CPL7DAC.b",
+      "via": []
+    },
+    {
+      "a": "CPL7DAC.b",
+      "b": "CPL7DAC.n",
+      "via": []
+    },
+    {
+      "a": "CPL7DAC.n",
+      "b": "CPL8DAC.b",
+      "via": []
+    },
+    {
+      "a": "CPL8DAC.b",
+      "b": "CPL8DAC.n",
+      "via": []
+    },
+    {
+      "a": "CPL8DAC.n",
+      "b": "CPL9DAC.b",
+      "via": []
+    },
+    {
+      "a": "CPL9DAC.b",
+      "b": "CPL9DAC.n",
+      "via": []
+    },
+    {
+      "a": "CPL9DAC.n",
+      "b": "CPL10DAC.b",
+      "via": []
+    },
+    {
+      "a": "CPL10DAC.b",
+      "b": "CPL10DAC.n",
+      "via": []
+    },
+    {
+      "a": "CPL5DAC.n",
+      "b": "CPL5V.n",
+      "via": []
+    },
+    {
+      "a": "CPL5V.n",
+      "b": "CPL6V.n",
+      "via": []
+    },
+    {
+      "a": "CPL6V.n",
+      "b": "CPL7V.n",
+      "via": []
+    },
+    {
+      "a": "CPL7V.n",
+      "b": "CPL8V.n",
+      "via": []
+    },
+    {
+      "a": "CPL8V.n",
+      "b": "CPL9V.n",
+      "via": []
+    },
+    {
+      "a": "CPL9V.n",
+      "b": "CPL10V.n",
+      "via": []
+    },
+    {
+      "a": "INPUT.p",
+      "b": "DG1Q.p",
+      "via": []
+    },
+    {
+      "a": "DG1Q.p",
+      "b": "DG2Q.p",
+      "via": []
+    },
+    {
+      "a": "DG2Q.p",
+      "b": "DG3Q.p",
+      "via": []
+    },
+    {
+      "a": "DG3Q.p",
+      "b": "DG4Q.p",
+      "via": []
+    },
+    {
+      "a": "LOGIC.p",
+      "b": "CPL5DAC.p",
+      "via": []
+    },
+    {
+      "a": "CPL5DAC.p",
+      "b": "CPL6DAC.p",
+      "via": []
+    },
+    {
+      "a": "CPL6DAC.p",
+      "b": "CPL7DAC.p",
+      "via": []
+    },
+    {
+      "a": "CPL7DAC.p",
+      "b": "CPL8DAC.p",
+      "via": []
+    },
+    {
+      "a": "CPL8DAC.p",
+      "b": "CPL9DAC.p",
+      "via": []
+    },
+    {
+      "a": "CPL9DAC.p",
+      "b": "CPL10DAC.p",
+      "via": []
+    },
+    {
+      "a": "FEED1B5.p",
+      "b": "DG1I.n",
+      "via": []
+    },
+    {
+      "a": "DG1I.n",
+      "b": "DG1V.p",
+      "via": []
+    },
+    {
+      "a": "FEED1B5.n",
+      "b": "FEED5B6.p",
+      "via": []
+    },
+    {
+      "a": "FEED5B6.p",
+      "b": "CPL5LOAD.p",
+      "via": []
+    },
+    {
+      "a": "FEED1B5.n",
+      "b": "CPL5V.p",
+      "via": []
+    },
+    {
+      "a": "FEED5B6.n",
+      "b": "FEED6B9.p",
+      "via": []
+    },
+    {
+      "a": "FEED5B6.n",
+      "b": "FEED6B7.p",
+      "via": []
+    },
+    {
+      "a": "FEED5B6.n",
+      "b": "CPL6LOAD.p",
+      "via": []
+    },
+    {
+      "a": "CPL6LOAD.p",
+      "b": "CPL6V.p",
+      "via": []
+    },
+    {
+      "a": "FEED3B7.p",
+      "b": "DG3V.p",
+      "via": []
+    },
+    {
+      "a": "DG3V.p",
+      "b": "DG3I.n",
+      "via": []
+    },
+    {
+      "a": "FEED3B7.n",
+      "b": "FEED6B7.n",
+      "via": []
+    },
+    {
+      "a": "FEED3B7.n",
+      "b": "FEED7B8.p",
+      "via": []
+    },
+    {
+      "a": "FEED3B7.n",
+      "b": "CPL7LOAD.p",
+      "via": []
+    },
+    {
+      "a": "CPL7LOAD.p",
+      "b": "CPL7V.p",
+      "via": []
+    },
+    {
+      "a": "FEED2B8.p",
+      "b": "DG2V.p",
+      "via": []
+    },
+    {
+      "a": "DG2V.p",
+      "b": "DG2I.n",
+      "via": []
+    },
+    {
+      "a": "FEED2B8.n",
+      "b": "FEED7B8.n",
+      "via": []
+    },
+    {
+      "a": "FEED7B8.n",
+      "b": "CPL8LOAD.p",
+      "via": []
+    },
+    {
+      "a": "CPL8LOAD.p",
+      "b": "CPL8V.p",
+      "via": []
+    },
+    {
+      "a": "FEED6B9.n",
+      "b": "FEED9B10.p",
+      "via": []
+    },
+    {
+      "a": "FEED9B10.p",
+      "b": "CPL9LOAD.p",
+      "via": []
+    },
+    {
+      "a": "CPL9LOAD.p",
+      "b": "CPL9V.p",
+      "via": []
+    },
+    {
+      "a": "FEED9B10.n",
+      "b": "FEED4B10.n",
+      "via": []
+    },
+    {
+      "a": "FEED9B10.n",
+      "b": "CPL10LOAD.p",
+      "via": []
+    },
+    {
+      "a": "CPL10LOAD.p",
+      "b": "CPL10V.p",
+      "via": []
+    },
+    {
+      "a": "FEED4B10.p",
+      "b": "DG4V.p",
+      "via": []
+    },
+    {
+      "a": "DG4V.p",
+      "b": "DG4I.n",
+      "via": []
+    },
+    {
+      "a": "DG1Q.n",
+      "b": "DG1D.n",
+      "via": []
+    },
+    {
+      "a": "DG1D.n",
+      "b": "DG1I.p",
+      "via": []
+    },
+    {
+      "a": "DG2Q.n",
+      "b": "DG2D.n",
+      "via": []
+    },
+    {
+      "a": "DG2D.n",
+      "b": "DG2I.p",
+      "via": []
+    },
+    {
+      "a": "DG3Q.n",
+      "b": "DG3D.n",
+      "via": []
+    },
+    {
+      "a": "DG3D.n",
+      "b": "DG3I.p",
+      "via": []
+    },
+    {
+      "a": "DG4Q.n",
+      "b": "DG4D.n",
+      "via": []
+    },
+    {
+      "a": "DG4D.n",
+      "b": "DG4I.p",
+      "via": []
+    },
+    {
+      "a": "CPL5DAC.a",
+      "b": "CPL5LOAD.cp",
+      "via": []
+    },
+    {
+      "a": "CPL6DAC.a",
+      "b": "CPL6LOAD.cp",
+      "via": []
+    },
+    {
+      "a": "CPL7DAC.a",
+      "b": "CPL7LOAD.cp",
+      "via": []
+    },
+    {
+      "a": "CPL8DAC.a",
+      "b": "CPL8LOAD.cp",
+      "via": []
+    },
+    {
+      "a": "CPL9DAC.a",
+      "b": "CPL9LOAD.cp",
+      "via": []
+    },
+    {
+      "a": "CPL10DAC.a",
+      "b": "CPL10LOAD.cp",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 3.90625e-7,
+    "stop": 0.08,
+    "stride": 26,
+    "method": "be",
+    "align": false
+  },
+  "paper": null
+}

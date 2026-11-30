@@ -26,6 +26,22 @@ The Fig. 1 autotransformer dots, MOSFET, diode and two storage capacitors are wi
 
 [Paper](https://doi.org/10.1109/tpel.2017.2756626) · [Results and limitations](2018_a_source_ccm_power_stage/README.md) · [Editable circuit and results](2018_a_source_ccm_power_stage/native-projects.zip)
 
+## 2018 dc microgrid cpl fold
+
+Four feedback-controlled buck converters drive the ten-node network. After a half-to-full load ramp, all twelve Table II voltages meet the original ±0.01 V band. The Case 6 step recovers; Case 7 crosses the low-voltage guard at about 55.12 ms. Independent elimination of Eq. (39) gives a high-voltage example in which Eq. (42) predicts one positive real pole while both current-state poles decay.
+
+四台降压变换器接入十节点网络。两种参考电压下，从半负载升至额定负载后，六个负载端的电压共 12 项均通过原定 ±0.01 V 容差。原工况 6 的负载阶跃后电压恢复，工况 7 在约 55.12 ms 跨过低压判读界限。对公开稿式 (39) 独立消元，可构造一个高压工作点，使式 (42) 判出一个正实根，而电流状态模型的两根均衰减。
+
+[Paper](https://doi.org/10.1109/tpwrs.2018.2849974) · [Results and limitations](2018_dc_microgrid_cpl_fold/README.md) · [Editable circuit and results](2018_dc_microgrid_cpl_fold/native-projects.zip)
+
+## 2018 dc newton convergence
+
+The native 21-bus feeder, bidirectional converters and a separate bus-by-bus Newton solver converge from a flat start in master and island operation. In a second connected three-node island, the displayed conditions (9)–(13) hold, yet the first Newton iterate is exactly zero. The next current evaluation is undefined. The physical port settles at 0.366025 pu. Two rational calculations and native measurements independently check the result.
+
+工作台中搭建了原 21 节点馈线、双向变换器和独立的逐节点牛顿求解电路。主从和孤岛工况都从平坦初值收敛。另一个三节点孤岛满足公开稿式 (9)–(13) 所印条件，第一次牛顿迭代却精确落到 0，下一步的电流方程无定义；同一物理电路的正平衡电压为 0.366025 pu。两套有理数计算和工作台测量可独立复核。
+
+[Paper](https://doi.org/10.1109/tpwrs.2018.2820430) · [Results and limitations](2018_dc_newton_convergence/README.md) · [Editable circuit and results](2018_dc_newton_convergence/native-projects.zip)
+
 ## 2018 derivative droop virtual impedance poles
 
 A three-phase bridge, LC filter, RL feeder and Fig. 2 feedback realize all six Table II cases. The native waveforms match 1 of the twelve reduced-pole components within the original tolerances. Independently evaluating the reduced Eq. (33) gives 11/12. Positive reactive derivative destabilizes Case 3 and negative derivative restores decay in Case 4.

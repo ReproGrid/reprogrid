@@ -1,0 +1,269 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "Droop terminal · Newton flat-start witness",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 45,
+      "y": 55,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "HIGH",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 140,
+      "y": 140,
+      "rotate": 90,
+      "params": {
+        "v": 2
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LOW",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 350,
+      "y": 140,
+      "rotate": 90,
+      "params": {
+        "v": 2
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LINE1N2",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 100,
+      "y": 250,
+      "rotate": 90,
+      "params": {
+        "r": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LINE2N3",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 285,
+      "y": 250,
+      "rotate": 90,
+      "params": {
+        "r": 20
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "SHUNT",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 620,
+      "y": 250,
+      "rotate": 90,
+      "params": {
+        "r": 30
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "V1",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 70,
+      "y": 750,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "B2",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 720,
+      "y": 750,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "I2",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 855,
+      "y": 750,
+      "rotate": 0,
+      "params": {
+        "l": 0.001,
+        "r": 0.025,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "V2",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 1010,
+      "y": 750,
+      "rotate": 90,
+      "params": {
+        "c": 0.008,
+        "esr": 0,
+        "v0": 1.05
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "CTRL2",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 620,
+      "y": 850,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000019999999999999998,
+        "nin": 2,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=in[0]>.08?in[0]:1.05;\nstate[1]=(-0.01-(0.02)*(state[0]-(1)))/state[0];\nstate[2]=state[1]-in[1];\nstate[3]=clamp(state[3]+900*Ts*state[2],-1.2,1.2);\nstate[4]=state[0]+0.025*in[1]+2*state[2]+state[3];\nout[0]=clamp((state[4]+2)/4,0,1);"
+    },
+    {
+      "id": "V3",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 1170,
+      "y": 750,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    }
+  ],
+  "wires": [
+    {
+      "a": "V2.y",
+      "b": "CTRL2.u0",
+      "via": []
+    },
+    {
+      "a": "I2.y",
+      "b": "CTRL2.u1",
+      "via": []
+    },
+    {
+      "a": "CTRL2.y0",
+      "b": "B2.g",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "HIGH.n",
+      "via": []
+    },
+    {
+      "a": "HIGH.n",
+      "b": "LOW.p",
+      "via": []
+    },
+    {
+      "a": "LOW.p",
+      "b": "SHUNT.n",
+      "via": []
+    },
+    {
+      "a": "HIGH.n",
+      "b": "V1.n",
+      "via": []
+    },
+    {
+      "a": "SHUNT.n",
+      "b": "V2.n",
+      "via": []
+    },
+    {
+      "a": "V2.n",
+      "b": "V3.n",
+      "via": []
+    },
+    {
+      "a": "HIGH.p",
+      "b": "B2.p",
+      "via": []
+    },
+    {
+      "a": "LOW.n",
+      "b": "B2.b",
+      "via": []
+    },
+    {
+      "a": "B2.b",
+      "b": "B2.n",
+      "via": []
+    },
+    {
+      "a": "LINE1N2.p",
+      "b": "V1.p",
+      "via": []
+    },
+    {
+      "a": "LINE1N2.n",
+      "b": "LINE2N3.p",
+      "via": []
+    },
+    {
+      "a": "LINE2N3.p",
+      "b": "I2.n",
+      "via": []
+    },
+    {
+      "a": "I2.n",
+      "b": "V2.p",
+      "via": []
+    },
+    {
+      "a": "LINE2N3.n",
+      "b": "SHUNT.p",
+      "via": []
+    },
+    {
+      "a": "SHUNT.p",
+      "b": "V3.p",
+      "via": []
+    },
+    {
+      "a": "B2.a",
+      "b": "I2.p",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 0.000019999999999999998,
+    "stop": 2.9999999999999996,
+    "stride": 25,
+    "method": "be",
+    "align": false
+  },
+  "paper": null
+}
