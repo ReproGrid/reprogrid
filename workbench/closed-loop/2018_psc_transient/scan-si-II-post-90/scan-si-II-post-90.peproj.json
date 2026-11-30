@@ -1,0 +1,274 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "Terminal power-angle test · physical source, lines and shunt",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 50,
+      "y": 60,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "PCC",
+      "kind": "sequenceSource",
+      "model": "sequenceSource@1.0.0",
+      "x": 130,
+      "y": 200,
+      "rotate": 0,
+      "params": {
+        "f": 50,
+        "pos": 1,
+        "neg": 0,
+        "zero": 0,
+        "pp": 180,
+        "np": 0,
+        "zp": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "GCP",
+      "kind": "sequenceSource",
+      "model": "sequenceSource@1.0.0",
+      "x": 945,
+      "y": 200,
+      "rotate": 0,
+      "params": {
+        "f": 50,
+        "pos": 1,
+        "neg": 0,
+        "zero": 0,
+        "pp": 90,
+        "np": 0,
+        "zp": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Ta",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 370,
+      "y": 380,
+      "rotate": 0,
+      "params": {
+        "l": 0.002548209366391185,
+        "r": 0,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "Aa",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 615,
+      "y": 380,
+      "rotate": 0,
+      "params": {
+        "l": 0.0004820936639118458,
+        "r": 0,
+        "i0": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Va",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 195,
+      "y": 442,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "Tb",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 370,
+      "y": 525,
+      "rotate": 0,
+      "params": {
+        "l": 0.002548209366391185,
+        "r": 0,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "Ab",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 615,
+      "y": 525,
+      "rotate": 0,
+      "params": {
+        "l": 0.0004820936639118458,
+        "r": 0,
+        "i0": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Vb",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 195,
+      "y": 587,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "Tc",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 370,
+      "y": 670,
+      "rotate": 0,
+      "params": {
+        "l": 0.002548209366391185,
+        "r": 0,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "Ac",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 615,
+      "y": 670,
+      "rotate": 0,
+      "params": {
+        "l": 0.0004820936639118458,
+        "r": 0,
+        "i0": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Vc",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 195,
+      "y": 732,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    }
+  ],
+  "wires": [
+    {
+      "a": "GND.g",
+      "b": "PCC.n",
+      "via": []
+    },
+    {
+      "a": "PCC.n",
+      "b": "Va.n",
+      "via": []
+    },
+    {
+      "a": "Va.n",
+      "b": "Vb.n",
+      "via": []
+    },
+    {
+      "a": "Vb.n",
+      "b": "Vc.n",
+      "via": []
+    },
+    {
+      "a": "PCC.n",
+      "b": "GCP.n",
+      "via": []
+    },
+    {
+      "a": "PCC.a",
+      "b": "Va.p",
+      "via": []
+    },
+    {
+      "a": "Va.p",
+      "b": "Ta.p",
+      "via": []
+    },
+    {
+      "a": "PCC.b",
+      "b": "Vb.p",
+      "via": []
+    },
+    {
+      "a": "Vb.p",
+      "b": "Tb.p",
+      "via": []
+    },
+    {
+      "a": "PCC.c",
+      "b": "Vc.p",
+      "via": []
+    },
+    {
+      "a": "Vc.p",
+      "b": "Tc.p",
+      "via": []
+    },
+    {
+      "a": "GCP.a",
+      "b": "Aa.n",
+      "via": []
+    },
+    {
+      "a": "GCP.b",
+      "b": "Ab.n",
+      "via": []
+    },
+    {
+      "a": "GCP.c",
+      "b": "Ac.n",
+      "via": []
+    },
+    {
+      "a": "Ta.n",
+      "b": "Aa.p",
+      "via": []
+    },
+    {
+      "a": "Tb.n",
+      "b": "Ab.p",
+      "via": []
+    },
+    {
+      "a": "Tc.n",
+      "b": "Ac.p",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 0.00002,
+    "stop": 0.1,
+    "stride": 1,
+    "method": "trap",
+    "align": false
+  },
+  "paper": null
+}

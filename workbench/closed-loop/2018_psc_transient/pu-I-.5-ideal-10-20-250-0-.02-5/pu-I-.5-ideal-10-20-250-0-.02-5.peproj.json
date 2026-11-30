@@ -1,0 +1,1016 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "Power synchronization control · Figure 3 voltage loop and three-phase transmission circuit",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 40,
+      "y": 70,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "RAILP",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 160,
+      "y": 75,
+      "rotate": 90,
+      "params": {
+        "v": 3
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "RAILN",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 330,
+      "y": 75,
+      "rotate": 90,
+      "params": {
+        "v": 3
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "EVENTS",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 90,
+      "y": 220,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000019999999999999998,
+        "nin": 0,
+        "nout": 2
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=t<1?1:0;\nout[1]=0;"
+    },
+    {
+      "id": "GRID",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 910,
+      "y": 180,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000019999999999999998,
+        "nin": 0,
+        "nout": 3
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=.5+cos(314.1592653589793*t+(0))/6;\nout[1]=.5+cos(314.1592653589793*t+(-2.0943951023931953))/6;\nout[2]=.5+cos(314.1592653589793*t+(2.0943951023931953))/6;"
+    },
+    {
+      "id": "PSC",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 85,
+      "y": 430,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000019999999999999998,
+        "nin": 6,
+        "nout": 7
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=(2*in[0]-in[1]-in[2])/3;\nstate[1]=(in[1]-in[2])/sqrt(3);\nstate[2]=(2*in[3]-in[4]-in[5])/3;\nstate[3]=(in[4]-in[5])/sqrt(3);\nstate[4]=state[0]*state[2]+state[1]*state[3];\nstate[5]=sqrt(state[2]*state[2]+state[3]*state[3]);\nstate[6]=t<Ts*.1?1:state[6]+0.000999500166624978*(state[4]-state[6]);\nstate[7]=t<Ts*.1?0.46117426083475366:state[7]+Ts*9.3*(1-state[6]);\nstate[8]=314.1592653589793*t+state[7];\nstate[9]=cos(state[8]);\nstate[10]=sin(state[8]);\nstate[11]=t<Ts*.1?0.46117426083475366:state[11]+Ts*(state[12]+140*state[13]);\nstate[13]=-state[0]*sin(314.1592653589793*t+state[11])+state[1]*cos(314.1592653589793*t+state[11]);\nstate[12]=state[12]+Ts*10000*state[13];\nstate[14]=state[5]>1.8?1:state[14];\nstate[15]=1-state[0]*state[9]-state[1]*state[10];\nstate[16]=state[0]*state[10]-state[1]*state[9];\nstate[17]=clamp(state[17]+Ts*250*state[15],-1,1);\nstate[18]=clamp(state[18]+Ts*250*state[16],-1,1);\nstate[19]=state[9];\nstate[20]=state[10];\nout[0]=clamp(.5+(state[19]*cos(0)-state[20]*sin(0))/6,0,1);\nout[1]=clamp(.5+(state[19]*cos(-2.0943951023931953)-state[20]*sin(-2.0943951023931953))/6,0,1);\nout[2]=clamp(.5+(state[19]*cos(2.0943951023931953)-state[20]*sin(2.0943951023931953))/6,0,1);\nout[3]=state[7];\nout[4]=state[4];\nout[5]=state[5];\nout[6]=state[14];"
+    },
+    {
+      "id": "CONVA",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 280,
+      "y": 400,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "IFA",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 440,
+      "y": 400,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "VPA",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 525,
+      "y": 480,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "XTA",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 640,
+      "y": 400,
+      "rotate": 0,
+      "params": {
+        "l": 0.00006366197723675813,
+        "r": 0,
+        "i0": 1
+      },
+      "record": false,
+      "unit": "pu"
+    },
+    {
+      "id": "LINE1A",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 790,
+      "y": 400,
+      "rotate": 0,
+      "params": {
+        "l": 0.0027056340325622204,
+        "r": 0,
+        "i0": 0.5
+      },
+      "record": false,
+      "unit": "pu"
+    },
+    {
+      "id": "S3A",
+      "kind": "switch",
+      "model": "switch@1.0.0",
+      "x": 710,
+      "y": 505,
+      "rotate": 0,
+      "params": {
+        "ron": 1e-7,
+        "roff": 100000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LINE2A",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 935,
+      "y": 400,
+      "rotate": 0,
+      "params": {
+        "l": 0.0027056340325622204,
+        "r": 0,
+        "i0": 0.5
+      },
+      "record": false,
+      "unit": "pu"
+    },
+    {
+      "id": "S4A",
+      "kind": "switch",
+      "model": "switch@1.0.0",
+      "x": 1050,
+      "y": 505,
+      "rotate": 0,
+      "params": {
+        "ron": 1e-7,
+        "roff": 100000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "FAULTA",
+      "kind": "switch",
+      "model": "switch@1.0.0",
+      "x": 735,
+      "y": 572,
+      "rotate": 0,
+      "params": {
+        "ron": 1e-7,
+        "roff": 100000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "GNDLA",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 815,
+      "y": 400,
+      "rotate": 0,
+      "params": {
+        "l": 0.0015915494309189533,
+        "r": 0,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "pu"
+    },
+    {
+      "id": "INFINITEA",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 1200,
+      "y": 400,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CONVB",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 280,
+      "y": 650,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "IFB",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 440,
+      "y": 650,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": "pu"
+    },
+    {
+      "id": "VPB",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 525,
+      "y": 730,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "XTB",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 640,
+      "y": 650,
+      "rotate": 0,
+      "params": {
+        "l": 0.00006366197723675813,
+        "r": 0,
+        "i0": -0.2966894805136726
+      },
+      "record": false,
+      "unit": "pu"
+    },
+    {
+      "id": "LINE1B",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 790,
+      "y": 650,
+      "rotate": 0,
+      "params": {
+        "l": 0.0027056340325622204,
+        "r": 0,
+        "i0": -0.1483447402568363
+      },
+      "record": false,
+      "unit": "pu"
+    },
+    {
+      "id": "S3B",
+      "kind": "switch",
+      "model": "switch@1.0.0",
+      "x": 710,
+      "y": 755,
+      "rotate": 0,
+      "params": {
+        "ron": 1e-7,
+        "roff": 100000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LINE2B",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 935,
+      "y": 650,
+      "rotate": 0,
+      "params": {
+        "l": 0.0027056340325622204,
+        "r": 0,
+        "i0": -0.1483447402568363
+      },
+      "record": false,
+      "unit": "pu"
+    },
+    {
+      "id": "S4B",
+      "kind": "switch",
+      "model": "switch@1.0.0",
+      "x": 1050,
+      "y": 755,
+      "rotate": 0,
+      "params": {
+        "ron": 1e-7,
+        "roff": 100000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "FAULTB",
+      "kind": "switch",
+      "model": "switch@1.0.0",
+      "x": 735,
+      "y": 822,
+      "rotate": 0,
+      "params": {
+        "ron": 1e-7,
+        "roff": 100000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "GNDLB",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 815,
+      "y": 650,
+      "rotate": 0,
+      "params": {
+        "l": 0.0015915494309189533,
+        "r": 0,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "pu"
+    },
+    {
+      "id": "INFINITEB",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 1200,
+      "y": 650,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CONVC",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 280,
+      "y": 900,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "IFC",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 440,
+      "y": 900,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": "pu"
+    },
+    {
+      "id": "VPC",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 525,
+      "y": 980,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "XTC",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 640,
+      "y": 900,
+      "rotate": 0,
+      "params": {
+        "l": 0.00006366197723675813,
+        "r": 0,
+        "i0": -0.703310519486327
+      },
+      "record": false,
+      "unit": "pu"
+    },
+    {
+      "id": "LINE1C",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 790,
+      "y": 900,
+      "rotate": 0,
+      "params": {
+        "l": 0.0027056340325622204,
+        "r": 0,
+        "i0": -0.3516552597431635
+      },
+      "record": false,
+      "unit": "pu"
+    },
+    {
+      "id": "S3C",
+      "kind": "switch",
+      "model": "switch@1.0.0",
+      "x": 710,
+      "y": 1005,
+      "rotate": 0,
+      "params": {
+        "ron": 1e-7,
+        "roff": 100000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LINE2C",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 935,
+      "y": 900,
+      "rotate": 0,
+      "params": {
+        "l": 0.0027056340325622204,
+        "r": 0,
+        "i0": -0.3516552597431635
+      },
+      "record": false,
+      "unit": "pu"
+    },
+    {
+      "id": "S4C",
+      "kind": "switch",
+      "model": "switch@1.0.0",
+      "x": 1050,
+      "y": 1005,
+      "rotate": 0,
+      "params": {
+        "ron": 1e-7,
+        "roff": 100000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "FAULTC",
+      "kind": "switch",
+      "model": "switch@1.0.0",
+      "x": 735,
+      "y": 1072,
+      "rotate": 0,
+      "params": {
+        "ron": 1e-7,
+        "roff": 100000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "GNDLC",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 815,
+      "y": 900,
+      "rotate": 0,
+      "params": {
+        "l": 0.0015915494309189533,
+        "r": 0,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "pu"
+    },
+    {
+      "id": "INFINITEC",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 1200,
+      "y": 900,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DELTA",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 220,
+      "y": 1170,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "rad"
+    },
+    {
+      "id": "POWER",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 380,
+      "y": 1170,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "CURRENT",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 540,
+      "y": 1170,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "THRESHOLD",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 700,
+      "y": 1170,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "flag"
+    }
+  ],
+  "wires": [
+    {
+      "a": "PSC.y0",
+      "b": "CONVA.g",
+      "via": []
+    },
+    {
+      "a": "EVENTS.y0",
+      "b": "S3A.g",
+      "via": []
+    },
+    {
+      "a": "EVENTS.y0",
+      "b": "S4A.g",
+      "via": []
+    },
+    {
+      "a": "EVENTS.y1",
+      "b": "FAULTA.g",
+      "via": []
+    },
+    {
+      "a": "GRID.y0",
+      "b": "INFINITEA.g",
+      "via": []
+    },
+    {
+      "a": "VPA.y",
+      "b": "PSC.u0",
+      "via": []
+    },
+    {
+      "a": "IFA.y",
+      "b": "PSC.u3",
+      "via": []
+    },
+    {
+      "a": "PSC.y1",
+      "b": "CONVB.g",
+      "via": []
+    },
+    {
+      "a": "EVENTS.y0",
+      "b": "S3B.g",
+      "via": []
+    },
+    {
+      "a": "EVENTS.y0",
+      "b": "S4B.g",
+      "via": []
+    },
+    {
+      "a": "EVENTS.y1",
+      "b": "FAULTB.g",
+      "via": []
+    },
+    {
+      "a": "GRID.y1",
+      "b": "INFINITEB.g",
+      "via": []
+    },
+    {
+      "a": "VPB.y",
+      "b": "PSC.u1",
+      "via": []
+    },
+    {
+      "a": "IFB.y",
+      "b": "PSC.u4",
+      "via": []
+    },
+    {
+      "a": "PSC.y2",
+      "b": "CONVC.g",
+      "via": []
+    },
+    {
+      "a": "EVENTS.y0",
+      "b": "S3C.g",
+      "via": []
+    },
+    {
+      "a": "EVENTS.y0",
+      "b": "S4C.g",
+      "via": []
+    },
+    {
+      "a": "EVENTS.y1",
+      "b": "FAULTC.g",
+      "via": []
+    },
+    {
+      "a": "GRID.y2",
+      "b": "INFINITEC.g",
+      "via": []
+    },
+    {
+      "a": "VPC.y",
+      "b": "PSC.u2",
+      "via": []
+    },
+    {
+      "a": "IFC.y",
+      "b": "PSC.u5",
+      "via": []
+    },
+    {
+      "a": "PSC.y3",
+      "b": "DELTA.u",
+      "via": []
+    },
+    {
+      "a": "PSC.y4",
+      "b": "POWER.u",
+      "via": []
+    },
+    {
+      "a": "PSC.y5",
+      "b": "CURRENT.u",
+      "via": []
+    },
+    {
+      "a": "PSC.y6",
+      "b": "THRESHOLD.u",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "RAILP.n",
+      "via": []
+    },
+    {
+      "a": "RAILP.n",
+      "b": "RAILN.p",
+      "via": []
+    },
+    {
+      "a": "RAILN.p",
+      "b": "VPA.n",
+      "via": []
+    },
+    {
+      "a": "VPA.n",
+      "b": "VPB.n",
+      "via": []
+    },
+    {
+      "a": "VPB.n",
+      "b": "VPC.n",
+      "via": []
+    },
+    {
+      "a": "VPA.n",
+      "b": "GNDLA.n",
+      "via": []
+    },
+    {
+      "a": "GNDLA.n",
+      "b": "GNDLB.n",
+      "via": []
+    },
+    {
+      "a": "GNDLB.n",
+      "b": "GNDLC.n",
+      "via": []
+    },
+    {
+      "a": "RAILP.p",
+      "b": "CONVA.p",
+      "via": []
+    },
+    {
+      "a": "CONVA.p",
+      "b": "CONVB.p",
+      "via": []
+    },
+    {
+      "a": "CONVB.p",
+      "b": "CONVC.p",
+      "via": []
+    },
+    {
+      "a": "CONVA.p",
+      "b": "INFINITEA.p",
+      "via": []
+    },
+    {
+      "a": "INFINITEA.p",
+      "b": "INFINITEB.p",
+      "via": []
+    },
+    {
+      "a": "INFINITEB.p",
+      "b": "INFINITEC.p",
+      "via": []
+    },
+    {
+      "a": "RAILN.n",
+      "b": "CONVA.b",
+      "via": []
+    },
+    {
+      "a": "CONVA.b",
+      "b": "CONVA.n",
+      "via": []
+    },
+    {
+      "a": "CONVA.n",
+      "b": "CONVB.b",
+      "via": []
+    },
+    {
+      "a": "CONVB.b",
+      "b": "CONVB.n",
+      "via": []
+    },
+    {
+      "a": "CONVB.n",
+      "b": "CONVC.b",
+      "via": []
+    },
+    {
+      "a": "CONVC.b",
+      "b": "CONVC.n",
+      "via": []
+    },
+    {
+      "a": "CONVA.b",
+      "b": "INFINITEA.b",
+      "via": []
+    },
+    {
+      "a": "INFINITEA.b",
+      "b": "INFINITEA.n",
+      "via": []
+    },
+    {
+      "a": "INFINITEA.n",
+      "b": "INFINITEB.b",
+      "via": []
+    },
+    {
+      "a": "INFINITEB.b",
+      "b": "INFINITEB.n",
+      "via": []
+    },
+    {
+      "a": "INFINITEB.n",
+      "b": "INFINITEC.b",
+      "via": []
+    },
+    {
+      "a": "INFINITEC.b",
+      "b": "INFINITEC.n",
+      "via": []
+    },
+    {
+      "a": "CONVA.a",
+      "b": "IFA.p",
+      "via": []
+    },
+    {
+      "a": "IFA.n",
+      "b": "VPA.p",
+      "via": []
+    },
+    {
+      "a": "IFA.n",
+      "b": "XTA.p",
+      "via": []
+    },
+    {
+      "a": "XTA.n",
+      "b": "LINE1A.p",
+      "via": []
+    },
+    {
+      "a": "XTA.n",
+      "b": "S3A.p",
+      "via": []
+    },
+    {
+      "a": "LINE1A.n",
+      "b": "INFINITEA.a",
+      "via": []
+    },
+    {
+      "a": "INFINITEA.a",
+      "b": "S4A.n",
+      "via": []
+    },
+    {
+      "a": "S3A.n",
+      "b": "FAULTA.p",
+      "via": []
+    },
+    {
+      "a": "S3A.n",
+      "b": "LINE2A.p",
+      "via": []
+    },
+    {
+      "a": "LINE2A.n",
+      "b": "S4A.p",
+      "via": []
+    },
+    {
+      "a": "FAULTA.n",
+      "b": "GNDLA.p",
+      "via": []
+    },
+    {
+      "a": "CONVB.a",
+      "b": "IFB.p",
+      "via": []
+    },
+    {
+      "a": "IFB.n",
+      "b": "VPB.p",
+      "via": []
+    },
+    {
+      "a": "IFB.n",
+      "b": "XTB.p",
+      "via": []
+    },
+    {
+      "a": "XTB.n",
+      "b": "LINE1B.p",
+      "via": []
+    },
+    {
+      "a": "XTB.n",
+      "b": "S3B.p",
+      "via": []
+    },
+    {
+      "a": "LINE1B.n",
+      "b": "INFINITEB.a",
+      "via": []
+    },
+    {
+      "a": "INFINITEB.a",
+      "b": "S4B.n",
+      "via": []
+    },
+    {
+      "a": "S3B.n",
+      "b": "FAULTB.p",
+      "via": []
+    },
+    {
+      "a": "S3B.n",
+      "b": "LINE2B.p",
+      "via": []
+    },
+    {
+      "a": "LINE2B.n",
+      "b": "S4B.p",
+      "via": []
+    },
+    {
+      "a": "FAULTB.n",
+      "b": "GNDLB.p",
+      "via": []
+    },
+    {
+      "a": "CONVC.a",
+      "b": "IFC.p",
+      "via": []
+    },
+    {
+      "a": "IFC.n",
+      "b": "VPC.p",
+      "via": []
+    },
+    {
+      "a": "IFC.n",
+      "b": "XTC.p",
+      "via": []
+    },
+    {
+      "a": "XTC.n",
+      "b": "LINE1C.p",
+      "via": []
+    },
+    {
+      "a": "XTC.n",
+      "b": "S3C.p",
+      "via": []
+    },
+    {
+      "a": "LINE1C.n",
+      "b": "INFINITEC.a",
+      "via": []
+    },
+    {
+      "a": "INFINITEC.a",
+      "b": "S4C.n",
+      "via": []
+    },
+    {
+      "a": "S3C.n",
+      "b": "FAULTC.p",
+      "via": []
+    },
+    {
+      "a": "S3C.n",
+      "b": "LINE2C.p",
+      "via": []
+    },
+    {
+      "a": "LINE2C.n",
+      "b": "S4C.p",
+      "via": []
+    },
+    {
+      "a": "FAULTC.n",
+      "b": "GNDLC.p",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 0.000009999999999999999,
+    "stop": 5,
+    "stride": 20,
+    "method": "trap",
+    "align": false
+  },
+  "paper": null
+}

@@ -1,0 +1,56 @@
+{
+  "doi": "10.1109/tpel.2019.2937942",
+  "primary": "https://vbn.aau.dk/en/publications/design-oriented-transient-stability-analysis-of-pll-synchronized-/",
+  "primary_sha256": "e2711a74f5ce25801dbcd9d11e6493c2eab0ce3f4aef7feed9fa0204e90ae533",
+  "source_parameters": {
+    "Table_I": {
+      "rated_grid_ll_rms_v": 33000,
+      "rated_three_phase_w": 1000000,
+      "nominal_hz": 50,
+      "nominal_voltage_pu": 1,
+      "filter_inductance_pu": 0.096,
+      "line_inductance_pu": 0.28,
+      "line_resistance_pu": 0.1,
+      "rated_current_pu": 1,
+      "prefault_current_dq_pu": [
+        1,
+        0
+      ],
+      "fault_current_dq_pu": [
+        0,
+        -1
+      ]
+    },
+    "Table_II": {
+      "settling_time_s": 0.1,
+      "damping_case_i": 0.5,
+      "damping_case_ii_and_iii": 1.5
+    },
+    "Table_III": {
+      "GCP_RMS_V": 110,
+      "power_W": 3600,
+      "Hz": 50,
+      "Xf_pu": 0.096,
+      "Xline_pu": 0.28,
+      "Rline_pu": 0.1
+    },
+    "ROCOF": {
+      "lpf_s": 0.2,
+      "switch_on_hz_per_s": 5,
+      "switch_off_hz_per_s": 0.5,
+      "output_frequency_limits_hz": [
+        45,
+        55
+      ],
+      "section_iv_b_reference_line_r_pu": 0.02,
+      "section_iv_b_reference_fault_edge_s": 0.01,
+      "article_example_hz_per_s": 8.8
+    }
+  },
+  "limited_PLL": "2.5–3.1 s, Table I pre/fault dq references, PI frequency output clipped to 45–55 Hz; separate raw sweep. Digital mode uses a 0.2 s signed first-order filter of the discrete derivative of absolute unsaturated frequency deviation in Hz. Hysteresis 5 / 0.5 Hz/s. P-mode clears the integrator. Freeze holds the pre-fault relative phase through zero frequency deviation.",
+  "physical": "Three-phase floating converter bridge with dc source, capacitor, chopper, output reactors and R–L branches into an independent three-phase source. Per-unit main circuit uses unit phase peak and unit current peak. Table III dimensional variants explicitly select either phase or line-line interpretation of 110 V. Plant LL and lab LL/LN scale impedances, currents, capacitance and ADC channels. Same pu data do not constitute hardware validation.",
+  "feedback": "Measured phase currents and raw terminal voltages drive the dq inner PI; a separate PLL detects terminal voltage. DC voltage PI and reactive feedback set normal references, with bounded de-energization and restoration ramps around the fault. Input ramps (2,5,10 ms), 5 kHz bridge carrier, controller periods (20–50 us), inner gains and chopper parameters are inferred. No-load pole commands and test functions are labelled separately.",
+  "sequences": "Asymmetrical GCP amplitudes 0.42/0/0 and 0.30/0/0 give 0.14/0.10 positive sequence. A pair of exact ZOH-discretized 50 Hz SOGIs with inferred gain sqrt(2) extracts the positive sequence for the PLL. Inner control uses raw measured PCC voltages. Fig. 19 uses 0.20 pu, 5% fifth and 8% seventh harmonics with zero relative phases and distortion as percentages of instantaneous GCP magnitude. Original harmonic phases, distortion normalization and SOGI gains are missing.",
+  "reconstructed_current": "Figure 2 comparison uses a controlled current source on each actual line. A continuous-time RC smooths the DAC output with 0.2 or 0.5 ms time constant and fundamental lead and gain compensation. An independent analog three-phase sinusoid is scaled during the fault. The two older ZOH cases sample between current impulses and misread the pre-fault angle. Only the reconstructed cases are used for the Figure 2 physical operating point.",
+  "tolerances": "Figure 9 original text and vector reading each use ±0.015 on the same fault ratio. No tolerance change. Figures 15–16 use numerical time windows from the primary raster. Native and paper results have separate columns."
+}

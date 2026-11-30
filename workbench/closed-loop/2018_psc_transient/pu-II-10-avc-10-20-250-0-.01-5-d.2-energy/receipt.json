@@ -1,0 +1,122 @@
+{
+  "project": "pu-II-10-avc-10-20-250-0-.01-5-d.2-energy.peproj.json",
+  "sha256": "6a3749e901a685e285331017fd7e0d3118ea9342ec882a34cf275c92fcb723c7",
+  "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+  "samples": 25001,
+  "signals": [
+    "IFA.y",
+    "VPA.y",
+    "VGA.y",
+    "VPB.y",
+    "VGB.y",
+    "VPC.y",
+    "VGC.y",
+    "DELTA.y",
+    "POWER.y",
+    "CURRENT.y",
+    "THRESHOLD.y"
+  ],
+  "observations": {
+    "conditions": {
+      "which": "pu",
+      "scenario": "II",
+      "duration": 10,
+      "ctrl": "avc",
+      "dt": 9.999999999999999e-06,
+      "clock": 1.9999999999999998e-05,
+      "ki": 250,
+      "rx": 0,
+      "powerTau": 0.01,
+      "stop": 5,
+      "x": {
+        "T": 0.8,
+        "A": 0.15,
+        "B": 0.8,
+        "G": 0.5,
+        "F": 0.075
+      },
+      "delta0": 1.1845132254990638,
+      "damping": 0.2,
+      "meters": true,
+      "powerMeter": "energy"
+    },
+    "terminal": {
+      "pre": {
+        "pcc_relative_to_grid_deg": 68.02558471408135,
+        "grid_deg": -0.36000000000000726,
+        "command_deg": 67.6655836650991
+      },
+      "final": {
+        "pcc_relative_to_grid_deg": -124.56179219522912,
+        "grid_deg": -0.35999999999998716,
+        "command_deg": 955.663798332275
+      }
+    },
+    "pre_deg": 67.66548158037328,
+    "late_deg": 976.9193934471049,
+    "late_deg_mod360": 256.9193934471049,
+    "pre_power_pu": 1.0000222228995612,
+    "end_power_pu": -0.7149689055146743,
+    "max_current_pu": 1.9682631022963866,
+    "first_limit_model_s": 1.769,
+    "first_full_turn_model_s": 2.1689999999999996,
+    "clear_angle_deg": null,
+    "fault_max_current_pu": 1.9682631022963866,
+    "final_unwrapped_deg": 1038.322673031908
+  },
+  "halfStep": {
+    "conditions": {
+      "which": "pu",
+      "scenario": "II",
+      "duration": 10,
+      "ctrl": "avc",
+      "dt": 9.999999999999999e-06,
+      "clock": 1.9999999999999998e-05,
+      "ki": 250,
+      "rx": 0,
+      "powerTau": 0.01,
+      "stop": 5,
+      "x": {
+        "T": 0.8,
+        "A": 0.15,
+        "B": 0.8,
+        "G": 0.5,
+        "F": 0.075
+      },
+      "delta0": 1.1845132254990638,
+      "damping": 0.2,
+      "meters": true,
+      "powerMeter": "energy"
+    },
+    "terminal": {
+      "pre": {
+        "pcc_relative_to_grid_deg": 67.95209014763883,
+        "grid_deg": -0.36000000000000826,
+        "command_deg": 67.59209065250043
+      },
+      "final": {
+        "pcc_relative_to_grid_deg": -138.68055639353182,
+        "grid_deg": -0.35999999999998733,
+        "command_deg": 941.5117353268511
+      }
+    },
+    "pre_deg": 67.591936046616,
+    "late_deg": 961.3124380300543,
+    "late_deg_mod360": 241.3124380300543,
+    "pre_power_pu": 0.9999721362766941,
+    "end_power_pu": -0.6569121585913529,
+    "max_current_pu": 1.9704987204715414,
+    "first_limit_model_s": 1.7755999999999998,
+    "first_full_turn_model_s": 2.1752,
+    "clear_angle_deg": null,
+    "fault_max_current_pu": 1.9704987204715414,
+    "final_unwrapped_deg": 1021.7493482845018
+  },
+  "identical": true,
+  "trace_sha256": "76a6fe86f67daf0a6ec389bb92b7a059f451e2436a3260736f956ca8a7673884",
+  "half_trace_sha256": "9cb12b685cd3505d55fc87a88543abb1064510911da3a687294157317372b4aa",
+  "half_samples": 25001,
+  "parts": 46,
+  "wires": 90,
+  "scope": "Figure 1 breaker placement and Figure 3/4 converter circuits on phase-peak voltage/current bases. Add 2 s to the model time for the published waveform axis. Current threshold-only and independently latched current-limit mode are labeled separately."
+}

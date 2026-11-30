@@ -1,0 +1,649 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "Virtual synchronous generator · grid line, LC terminals, nested dq PIs and measured-power swing",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 50,
+      "y": 85,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "UPPER",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 85,
+      "y": 165,
+      "rotate": 90,
+      "params": {
+        "v": 14000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LOWER",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 235,
+      "y": 165,
+      "rotate": 90,
+      "params": {
+        "v": 14000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "GRID",
+      "kind": "sequenceSource",
+      "model": "sequenceSource@1.0.0",
+      "x": 1220,
+      "y": 325,
+      "rotate": 0,
+      "params": {
+        "f": 50,
+        "pos": 8165,
+        "neg": 0,
+        "zero": 0,
+        "pp": 90,
+        "np": 0,
+        "zp": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "VSC",
+      "kind": "twoLevel",
+      "model": "twoLevel@1.0.0",
+      "x": 265,
+      "y": 365,
+      "rotate": 0,
+      "params": {
+        "legs": 3,
+        "level": 2,
+        "external": 0,
+        "f": 5000,
+        "phase": 0,
+        "sampling": 0,
+        "dead": 0,
+        "comp": 0,
+        "device": 0,
+        "ron": 0.00001,
+        "roff": 10000000000,
+        "vf": 0,
+        "vce": 0,
+        "mid": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "STAR",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 855,
+      "y": 201,
+      "rotate": 90,
+      "params": {
+        "r": 100000000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "FILTERa",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 480,
+      "y": 405,
+      "rotate": 0,
+      "params": {
+        "l": 0.047,
+        "r": 0.0124,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "SHUNTa",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 670,
+      "y": 480,
+      "rotate": 90,
+      "params": {
+        "c": 0.000029,
+        "esr": 0.00001,
+        "v0": 8165
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "Ua",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 755,
+      "y": 405,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "LINEa",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 985,
+      "y": 405,
+      "rotate": 0,
+      "params": {
+        "l": 0.1,
+        "r": 0.0124,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "FILTERb",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 480,
+      "y": 525,
+      "rotate": 0,
+      "params": {
+        "l": 0.047,
+        "r": 0.0124,
+        "i0": 64.42207236902989
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "SHUNTb",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 670,
+      "y": 600,
+      "rotate": 90,
+      "params": {
+        "c": 0.000029,
+        "esr": 0.00001,
+        "v0": -4082.499999999998
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "Ub",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 755,
+      "y": 525,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "LINEb",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 985,
+      "y": 525,
+      "rotate": 0,
+      "params": {
+        "l": 0.1,
+        "r": 0.0124,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "FILTERc",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 480,
+      "y": 645,
+      "rotate": 0,
+      "params": {
+        "l": 0.047,
+        "r": 0.0124,
+        "i0": -64.42207236902989
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "SHUNTc",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 670,
+      "y": 720,
+      "rotate": 90,
+      "params": {
+        "c": 0.000029,
+        "esr": 0.00001,
+        "v0": -4082.499999999998
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "Uc",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 755,
+      "y": 645,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "LINEc",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 985,
+      "y": 645,
+      "rotate": 0,
+      "params": {
+        "l": 0.1,
+        "r": 0.0124,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "CLARKE0",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 215,
+      "y": 888,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000019999999999999998,
+        "nin": 3,
+        "nout": 2
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=(2*in[0]-in[1]-in[2])/3;\nout[1]=(in[1]-in[2])/sqrt(3);"
+    },
+    {
+      "id": "CLARKE1",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 415,
+      "y": 888,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000019999999999999998,
+        "nin": 3,
+        "nout": 2
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=(2*in[0]-in[1]-in[2])/3;\nout[1]=(in[1]-in[2])/sqrt(3);"
+    },
+    {
+      "id": "CLARKE2",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 615,
+      "y": 888,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000019999999999999998,
+        "nin": 3,
+        "nout": 2
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=(2*in[0]-in[1]-in[2])/3;\nout[1]=(in[1]-in[2])/sqrt(3);"
+    },
+    {
+      "id": "CONTROL",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 150,
+      "y": 1060,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000019999999999999998,
+        "nin": 6,
+        "nout": 8
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=1.5*(in[0]*in[4]+in[1]*in[5]);\nstate[1]=state[1]+1*(state[0]-state[1]);\nstate[2]=state[2]+Ts*((500000*(t>=0.5))-state[1]-(1591500)*state[2])/(2600);\nstate[3]=state[3]+Ts*state[2];\nstate[4]=314.1592653589793*t+state[3];\nstate[5]=cos(state[4]);\nstate[6]=sin(state[4]);\nstate[7]=in[0]*state[5]+in[1]*state[6];\nstate[8]=-in[0]*state[6]+in[1]*state[5];\nstate[9]=in[2]*state[5]+in[3]*state[6];\nstate[10]=-in[2]*state[6]+in[3]*state[5];\nstate[11]=in[4]*state[5]+in[5]*state[6];\nstate[12]=-in[4]*state[6]+in[5]*state[5];\nstate[13]=state[13]+(0.03921056084767678)*(state[11]-state[13]);\nstate[14]=state[14]+(0.03921056084767678)*(state[12]-state[14]);\nstate[15]=8165-(0)*state[11]+(-31.415926535897935)*state[12]-(-200)*(state[11]-state[13]);\nstate[16]=-(0)*state[12]-(-31.415926535897935)*state[11]-(-200)*(state[12]-state[14]);\nstate[17]=state[15]-state[7];\nstate[18]=state[16]-state[8];\nstate[19]=clamp(state[19]+Ts*4.36*state[17],-2000,2000);\nstate[20]=clamp(state[20]+Ts*4.36*state[18],-2000,2000);\nstate[21]=.02*state[17]+state[19]+state[11]-(0.0091106186954104)*state[8];\nstate[22]=.02*state[18]+state[20]+state[12]+(0.0091106186954104)*state[7];\nstate[23]=state[21]-state[9];\nstate[24]=state[22]-state[10];\nstate[25]=clamp(state[25]+Ts*326.6*state[23],-20000,20000);\nstate[26]=clamp(state[26]+Ts*326.6*state[24],-20000,20000);\nstate[27]=state[7]+95.5*state[23]+state[25]-(14.765485471872028)*state[10];\nstate[28]=state[8]+95.5*state[24]+state[26]+(14.765485471872028)*state[9];\nstate[29]=state[27]*cos(state[4]+(0))-state[28]*sin(state[4]+(0));\nstate[30]=state[27]*cos(state[4]+(-2.0943951023931953))-state[28]*sin(state[4]+(-2.0943951023931953));\nstate[31]=state[27]*cos(state[4]+(2.0943951023931953))-state[28]*sin(state[4]+(2.0943951023931953));\nstate[32]=-.5*(fmax(state[29],fmax(state[30],state[31]))+fmin(state[29],fmin(state[30],state[31])));\nout[0]=clamp(.5+(state[29]+state[32])/28000,0,1);\nout[1]=clamp(.5+(state[30]+state[32])/28000,0,1);\nout[2]=clamp(.5+(state[31]+state[32])/28000,0,1);\nout[3]=state[0]/1e6;\nout[4]=state[3];\nout[5]=state[2];\nout[6]=sqrt(state[11]*state[11]+state[12]*state[12]);\nout[7]=(fmax(state[29],fmax(state[30],state[31]))-fmin(state[29],fmin(state[30],state[31])))/28000;"
+    },
+    {
+      "id": "POWER",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 390,
+      "y": 1085,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "MW"
+    },
+    {
+      "id": "ANGLE",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 545,
+      "y": 1085,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "rad"
+    },
+    {
+      "id": "SPEED",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 700,
+      "y": 1085,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "rad/s"
+    },
+    {
+      "id": "CURRENT",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 855,
+      "y": 1085,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "MODULATION",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1010,
+      "y": 1085,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "fraction"
+    }
+  ],
+  "wires": [
+    {
+      "a": "CONTROL.y0",
+      "b": "VSC.ga",
+      "via": []
+    },
+    {
+      "a": "CONTROL.y1",
+      "b": "VSC.gb",
+      "via": []
+    },
+    {
+      "a": "CONTROL.y2",
+      "b": "VSC.gc",
+      "via": []
+    },
+    {
+      "a": "Ua.y",
+      "b": "CLARKE0.u0",
+      "via": []
+    },
+    {
+      "a": "Ub.y",
+      "b": "CLARKE0.u1",
+      "via": []
+    },
+    {
+      "a": "Uc.y",
+      "b": "CLARKE0.u2",
+      "via": []
+    },
+    {
+      "a": "CLARKE0.y0",
+      "b": "CONTROL.u0",
+      "via": []
+    },
+    {
+      "a": "CLARKE0.y1",
+      "b": "CONTROL.u1",
+      "via": []
+    },
+    {
+      "a": "FILTERa.y",
+      "b": "CLARKE1.u0",
+      "via": []
+    },
+    {
+      "a": "FILTERb.y",
+      "b": "CLARKE1.u1",
+      "via": []
+    },
+    {
+      "a": "FILTERc.y",
+      "b": "CLARKE1.u2",
+      "via": []
+    },
+    {
+      "a": "CLARKE1.y0",
+      "b": "CONTROL.u2",
+      "via": []
+    },
+    {
+      "a": "CLARKE1.y1",
+      "b": "CONTROL.u3",
+      "via": []
+    },
+    {
+      "a": "LINEa.y",
+      "b": "CLARKE2.u0",
+      "via": []
+    },
+    {
+      "a": "LINEb.y",
+      "b": "CLARKE2.u1",
+      "via": []
+    },
+    {
+      "a": "LINEc.y",
+      "b": "CLARKE2.u2",
+      "via": []
+    },
+    {
+      "a": "CLARKE2.y0",
+      "b": "CONTROL.u4",
+      "via": []
+    },
+    {
+      "a": "CLARKE2.y1",
+      "b": "CONTROL.u5",
+      "via": []
+    },
+    {
+      "a": "CONTROL.y3",
+      "b": "POWER.u",
+      "via": []
+    },
+    {
+      "a": "CONTROL.y4",
+      "b": "ANGLE.u",
+      "via": []
+    },
+    {
+      "a": "CONTROL.y5",
+      "b": "SPEED.u",
+      "via": []
+    },
+    {
+      "a": "CONTROL.y6",
+      "b": "CURRENT.u",
+      "via": []
+    },
+    {
+      "a": "CONTROL.y7",
+      "b": "MODULATION.u",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "UPPER.n",
+      "via": []
+    },
+    {
+      "a": "UPPER.n",
+      "b": "LOWER.p",
+      "via": []
+    },
+    {
+      "a": "LOWER.p",
+      "b": "STAR.n",
+      "via": []
+    },
+    {
+      "a": "STAR.n",
+      "b": "GRID.n",
+      "via": []
+    },
+    {
+      "a": "UPPER.p",
+      "b": "VSC.p",
+      "via": []
+    },
+    {
+      "a": "LOWER.n",
+      "b": "VSC.n",
+      "via": []
+    },
+    {
+      "a": "GRID.a",
+      "b": "LINEa.n",
+      "via": []
+    },
+    {
+      "a": "GRID.b",
+      "b": "LINEb.n",
+      "via": []
+    },
+    {
+      "a": "GRID.c",
+      "b": "LINEc.n",
+      "via": []
+    },
+    {
+      "a": "VSC.a",
+      "b": "FILTERa.p",
+      "via": []
+    },
+    {
+      "a": "VSC.b",
+      "b": "FILTERb.p",
+      "via": []
+    },
+    {
+      "a": "VSC.c",
+      "b": "FILTERc.p",
+      "via": []
+    },
+    {
+      "a": "STAR.p",
+      "b": "Ua.n",
+      "via": []
+    },
+    {
+      "a": "Ua.n",
+      "b": "Ub.n",
+      "via": []
+    },
+    {
+      "a": "Ub.n",
+      "b": "Uc.n",
+      "via": []
+    },
+    {
+      "a": "Ub.n",
+      "b": "SHUNTa.n",
+      "via": []
+    },
+    {
+      "a": "SHUNTa.n",
+      "b": "SHUNTb.n",
+      "via": []
+    },
+    {
+      "a": "SHUNTb.n",
+      "b": "SHUNTc.n",
+      "via": []
+    },
+    {
+      "a": "FILTERa.n",
+      "b": "SHUNTa.p",
+      "via": []
+    },
+    {
+      "a": "SHUNTa.p",
+      "b": "Ua.p",
+      "via": []
+    },
+    {
+      "a": "Ua.p",
+      "b": "LINEa.p",
+      "via": []
+    },
+    {
+      "a": "FILTERb.n",
+      "b": "SHUNTb.p",
+      "via": []
+    },
+    {
+      "a": "SHUNTb.p",
+      "b": "Ub.p",
+      "via": []
+    },
+    {
+      "a": "Ub.p",
+      "b": "LINEb.p",
+      "via": []
+    },
+    {
+      "a": "FILTERc.n",
+      "b": "SHUNTc.p",
+      "via": []
+    },
+    {
+      "a": "SHUNTc.p",
+      "b": "Uc.p",
+      "via": []
+    },
+    {
+      "a": "Uc.p",
+      "b": "LINEc.p",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 0.0000049999999999999996,
+    "stop": 0.9999999999999999,
+    "stride": 20,
+    "method": "trap",
+    "align": false
+  },
+  "paper": null
+}

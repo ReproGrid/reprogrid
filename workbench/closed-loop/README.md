@@ -90,6 +90,14 @@ At 45° standstill the Table I terminal-current norm gives 0.7538, against 1.066
 
 [Paper](https://doi.org/10.1109/tpel.2017.2773094) · [Results and limitations](2018_pmsm_hfi_initial_position/README.md) · [Editable circuit and results](2018_pmsm_hfi_initial_position/native-projects.zip)
 
+## 2018 psc transient
+
+Type I gives measured terminal angles of 26.428° / 60.505° before and after opening and 26.425° / 60.476° on the finer grid. Both meet ±0.05° below the 1.8 pu current limit. The original per-unit Type II static model gives 108.195° and 0.58027 s. Full circuits cover 0.5 s, 0.7 s and uncleared faults with power and angle windows read from Figs. 9–10.
+
+工况 I 用变流器、电压反馈和两条实体支路测得开断前后相角 26.428° / 60.505°，半步长 26.425° / 60.476°，均通过原 ±0.05°，电流低于 1.8 pu。工况 II 的原标幺静态模型给出 108.195° 和 0.58027 s。完整电路分别复跑了 0.5 s、0.7 s 和持续故障，并核对了图 9、10 的功率与相角。
+
+[Paper](https://doi.org/10.1109/tie.2018.2875669) · [Results and limitations](2018_psc_transient/README.md) · [Editable circuit and results](2018_psc_transient/native-projects.zip)
+
 ## 2018 six phase induction virtual mpc
 
 Six physical switch legs and two isolated winding stars couple to one induction rotor. At 100/200 µs the large-vector fraction from gate-command clocks is 0.73202/0.73196, yielding ideal command-vector magnitude reductions of 7.1804%/7.1822%. Both satisfy the Fig. 4 tolerances of 0.73 ± 0.005 and 7.2 ± 0.05 percentage points. Terminal voltage projections including 4 µs dead time fall by 11.34%/9.59%.
@@ -210,6 +218,14 @@ A physical switch and 5-ohm load excite the three-section line. The 10 Hz, 0.5% 
 
 [Paper](https://doi.org/10.1109/tpel.2018.2836660) · [Results and limitations](2019_traction_impedance_spectral_id/README.md) · [Editable circuit and results](2019_traction_impedance_spectral_id/native-projects.zip)
 
+## 2019 vsg parameter constraints
+
+With source inertia, damping and grid data and zero virtual impedance, both Eq. (8) crossover bounds hold while the full model has an unstable pair near +0.646/s. Independent calculations verify the roots and the native terminal circuit measures +0.648/s free growth. A separate switched LC converter with cascaded PIs meets the two original Case 1 Fig. 5 power gates.
+
+在论文列出的惯量、阻尼和线路参数下取零虚拟阻抗，式 (8) 两项交越条件都成立，完整模型仍有一对实部约 +0.646/s 的极点。两种独立计算核实了这对根，工作台端口电路测得自由振荡增长约 +0.648/s。另用开关桥、LC 滤波器及双 PI 重跑了图 5，工况 1 的有功峰值和末值均在原容差内。
+
+[Paper](https://doi.org/10.1109/tpwrs.2019.2896853) · [Results and limitations](2019_vsg_parameter_constraints/README.md) · [Editable circuit and results](2019_vsg_parameter_constraints/native-projects.zip)
+
 ## 2020 complex gain rogi fll
 
 Measured three-phase terminal voltages drive the paper’s ROGI frequency-locked loop. Its angle also controls an independent grid-following converter. When the balanced voltage halves, the complex gain gives a 1.733 Hz frequency excursion and 5.738° terminal phase error. Both integration grids meet the Table I comparisons of 1.74 ± 0.04 Hz and 5.8 ± 0.15°. The amplitude enters the specified 5% band in 16.4 ms.
@@ -241,6 +257,14 @@ Four PWM buck stages, physical feeder inductances, local voltage/current PI loop
 四路 1.25 kHz 降压桥、馈线电感、双闭环 PI 与式 (12) 的环形二次反馈共同驱动阻性负荷。开关模型四段母线平台为 42.332、48.000、48.000、48.000 V，两个步长下均满足图 4(b) 的 ±0.5 V 容差。
 
 [Paper](https://doi.org/10.1109/tsg.2019.2956515) · [Results and limitations](2020_dc_secondary_virtual_drop/README.md) · [Editable circuit and results](2020_dc_secondary_virtual_drop/native-projects.zip)
+
+## 2020 pll transient stability
+
+The native converter, sensed dq current loops, grid and adaptive PLL replay fault entry at 2.5 s and clearing at 3.1 s. Frequency and angle windows are compared with Figs. 15–16. Pre-fault current is about 0.998/0.0003 pu. For the stated low-resistance example Eq. (20) gives 1.428 Hz/s, below the specified 2.5 Hz/s floor, confirmed by two derivations and a separate RC instrument.
+
+按 2.5 s 投入、3.1 s 切除故障，工作台重建了三相变流器、电网、dq 电流环及自适应 PLL，并对照图 15–16 的频率和相角。故障前电流约为 0.998/0.0003 pu。对文中低电阻算例，式 (20) 换算为 1.428 Hz/s，低于同段要求的 2.5 Hz/s 下界；两种推导与独立 RC 电路均支持这一结论。
+
+[Paper](https://doi.org/10.1109/tpel.2019.2937942) · [Results and limitations](2020_pll_transient_stability/README.md) · [Editable circuit and results](2020_pll_transient_stability/native-projects.zip)
 
 ## 2020 pmarel rls switching prediction
 

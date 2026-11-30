@@ -1,0 +1,59 @@
+{
+  "primary": "https://hdl.handle.net/10197/11484",
+  "primary_sha256": "e81bf08875fa793c5180b131a34453d8e6a020936151714156844938fc1fc6b8",
+  "parameters": {
+    "rated_line_to_line_rms_v": 10000,
+    "rated_active_power_w": 1000000,
+    "grid_frequency_hz": 50,
+    "internal_and_grid_phase_peak_v": 8165,
+    "initial_angle_rad": 0,
+    "grid_resistance_ohm": 0.0124,
+    "grid_inductance_h": 0.1,
+    "inertia": 2600,
+    "filter_inductance_h": 0.047,
+    "filter_capacitance_f": 2.9e-05,
+    "voltage_kp": 0.02,
+    "voltage_ki": 4.36,
+    "current_kp": 95.5,
+    "current_ki": 326.6,
+    "fig5_active_power_step_w": 500000
+  },
+  "published_cases": [
+    {
+      "id": "case1",
+      "figure": 2,
+      "virtual_r_ohm": 10.0,
+      "virtual_l_h": 0.0,
+      "damping": 159150,
+      "reported_crossover_rad_s": 17.4,
+      "reported_phase_margin_deg": 74.1,
+      "reported_stability": "stable"
+    },
+    {
+      "id": "case2",
+      "figure": 3,
+      "virtual_r_ohm": 0.0,
+      "virtual_l_h": -0.1,
+      "damping": 1591500,
+      "reported_crossover_rad_s": 414.2,
+      "reported_reduced_phase_margin_deg": 56.0,
+      "reported_gain_margin_db": -18.1,
+      "reported_phase_crossing_rad_s": 286.0,
+      "reported_stability": "unstable"
+    },
+    {
+      "id": "case3",
+      "figure": 4,
+      "virtual_r_ohm": 10.0,
+      "virtual_l_h": 0.0,
+      "damping": 15915,
+      "reported_crossover_rad_s": 33.0,
+      "reported_phase_margin_deg": 6.8,
+      "reported_stability": "unstable"
+    }
+  ],
+  "conditions": "Figure 1 uses a three-phase two-level bridge, per-phase physical filter inductor and shunt capacitor, separate R–L grid and independent sine source. Positive measured output active power slows the virtual swing. Capacitor voltage and inductor current are separately sensed by outer voltage and inner current PIs. Fixed EMF is the paper’s reactive-loop assumption. Inferred controller periods, DC link, capacitor precharge, losses, carrier, power filter, grid-current feedforward and dynamic virtual inductance are identified in each project.",
+  "time": "Primary Fig. 5 provides the 0.5 MW step. Its 0.50 s starting time is inferred from source trace onset. The registered native final sample is at 1 s; after-step peak uses 0.50–1.00 s. The last recovered source vector vertex can fall earlier, especially for a flat segment. Its time and the co-timed native power are reported separately. Duplicate abscissae are averaged as in the original comparison protocol. All four registered tolerances stay fixed.",
+  "witnesses": "Use the source 10 kV, E=8165 V, 50 Hz, Rg=0.0124 ohm, Lg=0.1 H, zero initial angle, Kp=0.02, Ki=4.36 and Cf=29 µF. Choose ti=0.5 ms in the stated range, zero virtual impedance and D=1591500 with source M=2600. A supplementary example uses M=100 and D=159150. Source Case 2 uses a negative virtual inductor and is a separate calculation.",
+  "ringdown": "Three physical grid inductors and terminal sensors feed the swing and Eq. (2) digital transfer. The port sources use the same clock at zero relative angle to start with zero line energy. A small 50 Hz active-power command lasts from 0.1 to 0.3 s and is then set to zero. Fit log RMS in consecutive 100 ms windows below 0.1 MW; unfit saturated and very large responses are explicitly marked. These experiments isolate the source transfer approximation."
+}
