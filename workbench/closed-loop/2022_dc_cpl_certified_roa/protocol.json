@@ -1,0 +1,202 @@
+{
+  "doi": "10.1109/tpwrs.2022.3167315",
+  "primary": "https://arxiv.org/abs/2205.10246",
+  "primary_sha256": "efdbddc9dfe2d31fa54b5a86eab33b75a8440576a23c36d32114b7ab3c46ca35",
+  "table_I": {
+    "r": 0.5,
+    "l": 0.001,
+    "c": 0.0005,
+    "power_w": 300,
+    "shunt_s": 0
+  },
+  "design_settings": {
+    "h_bisection_steps": 20,
+    "solver_regularization": 1e-05,
+    "trajectory_step_s": 2e-05,
+    "trajectory_duration_s": 0.17,
+    "collapse_v": 2,
+    "nominal_certificate_scaling": 0.99,
+    "actual_roa_grid_side": 39,
+    "note": "Reconstruct the printed Co-Design using dimensionless two-state coordinates and the symmetric lower block of the Lyapunov inequality. A slightly interior margin is explicitly set, and eigenvalues of the recovered certificate are recomputed. Numerical ROA is classified by convergence after finite time, with unresolved points kept distinct."
+  },
+  "onebus_cases": [
+    {
+      "name": "nominal",
+      "table": "I\u2013II",
+      "published_V": 64.8,
+      "half_widths": [
+        20,
+        20
+      ],
+      "changes": {}
+    },
+    {
+      "name": "range-current",
+      "table": "II",
+      "published_V": 56.2,
+      "half_widths": [
+        10,
+        20
+      ],
+      "changes": {}
+    },
+    {
+      "name": "range-voltage",
+      "table": "II",
+      "published_V": 59.7,
+      "half_widths": [
+        20,
+        10
+      ],
+      "changes": {}
+    },
+    {
+      "name": "3kW",
+      "table": "III",
+      "published_V": 145.9,
+      "half_widths": [
+        20,
+        20
+      ],
+      "changes": {
+        "power_w": 3000
+      }
+    },
+    {
+      "name": "5kW",
+      "table": "III",
+      "published_V": 181.8,
+      "half_widths": [
+        20,
+        20
+      ],
+      "changes": {
+        "power_w": 5000
+      }
+    },
+    {
+      "name": "10kW",
+      "table": "III",
+      "published_V": 248.1,
+      "half_widths": [
+        20,
+        20
+      ],
+      "changes": {
+        "power_w": 10000
+      }
+    },
+    {
+      "name": "100ohm",
+      "table": "IV",
+      "published_V": 64.2,
+      "half_widths": [
+        20,
+        20
+      ],
+      "changes": {
+        "shunt_s": 0.01
+      }
+    },
+    {
+      "name": "1ohm",
+      "table": "IV",
+      "published_V": 72.8,
+      "half_widths": [
+        20,
+        20
+      ],
+      "changes": {
+        "shunt_s": 1
+      }
+    },
+    {
+      "name": "1ohm-1kW",
+      "table": "IV",
+      "published_V": 92.7,
+      "half_widths": [
+        20,
+        20
+      ],
+      "changes": {
+        "shunt_s": 1,
+        "power_w": 1000
+      }
+    },
+    {
+      "name": "3mH",
+      "table": "V",
+      "published_V": 97.7,
+      "half_widths": [
+        20,
+        20
+      ],
+      "changes": {
+        "l": 0.003
+      }
+    },
+    {
+      "name": "10mH",
+      "table": "V",
+      "published_V": 170.4,
+      "half_widths": [
+        20,
+        20
+      ],
+      "changes": {
+        "l": 0.01
+      }
+    },
+    {
+      "name": "10mH-1ohm",
+      "table": "V",
+      "published_V": 144.1,
+      "half_widths": [
+        20,
+        20
+      ],
+      "changes": {
+        "l": 0.01,
+        "r": 1
+      }
+    },
+    {
+      "name": "300uF",
+      "table": "VI",
+      "published_V": 77.2,
+      "half_widths": [
+        20,
+        20
+      ],
+      "changes": {
+        "c": 0.0003
+      }
+    },
+    {
+      "name": "80uF",
+      "table": "VI",
+      "published_V": 135.3,
+      "half_widths": [
+        20,
+        20
+      ],
+      "changes": {
+        "c": 8e-05
+      }
+    },
+    {
+      "name": "80uF-1ohm",
+      "table": "VI",
+      "published_V": 117.7,
+      "half_widths": [
+        20,
+        20
+      ],
+      "changes": {
+        "c": 8e-05,
+        "r": 1
+      }
+    }
+  ],
+  "fig5": "Figure 4 generator-number order is G1=bus1, G2=bus8, G3=bus2, G4=bus3, G5=bus6. Original dispatch is [1.07,1.06,1.06,1.05,1.10] pu, with 500 V and 100 kW bases. Figure 5 plots bus 13 voltage and line 2\u20133 current. Source Fig. 5 does not state the other 32 initial coordinates for each curve."
+}

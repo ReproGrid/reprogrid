@@ -338,6 +338,14 @@ A feedback amplifier and resistive load reproduce all three Fig. 5 stability cla
 
 [Paper](https://doi.org/10.1109/tie.2020.2972454) · [Results and limitations](2021_phil_clock_quantization_and_stability/README.md) · [Editable circuit and results](2021_phil_clock_quantization_and_stability/native-projects.zip)
 
+## 2022 dc cpl certified roa
+
+The 300 W one-bus command is 64.774 V against 64.8±0.15 V. Both native integration grids locate the 49-state recovery boundary within 59.383–59.461 V against 59.4±0.35 V. All 15 reconstructed designs in Tables II–VI have strict box certificates; 9 published rounded commands pass the same certificates. In the 14-bus grid all four projected corners return to equilibrium. Rational checks cover the whole 34-dimensional box at the printed dispatch, and several independent sector choices yield feasible dispatches.
+
+300 W 单母线的设计电压为 64.774 V，原文 64.8±0.15 V。两种积分步长在 49 个初态上的恢复边界落在 59.383–59.461 V，均通过原 59.4±0.35 V。表 II–VI 的 15 个独立设计均给出覆盖整个扰动框的严格证书，其中 9 个原文舍入电压也通过同一证书。14 母线按原文设定值求解，图 5 的四个投影角点均返回平衡。有理数校验覆盖 34 维扰动框全部初态，并独立重算了不同扇区下的调度。
+
+[Paper](https://doi.org/10.1109/tpwrs.2022.3167315) · [Results and limitations](2022_dc_cpl_certified_roa/README.md) · [Editable circuit and results](2022_dc_cpl_certified_roa/native-projects.zip)
+
 ## 2022 optimal inverter voltage unbalance attenuation
 
 An averaged three-phase bridge injects current through physical filter and grid inductors. Following the 2 s sag, the controller measures the negative sequence at the PCC and closes the current loop. Case B gives 0.14988 pu with a 500 Hz loop and 0.14978 pu at half time step against the original 0.150 ± 0.006 pu. The 250 and 1,000 Hz cases also meet that tolerance.

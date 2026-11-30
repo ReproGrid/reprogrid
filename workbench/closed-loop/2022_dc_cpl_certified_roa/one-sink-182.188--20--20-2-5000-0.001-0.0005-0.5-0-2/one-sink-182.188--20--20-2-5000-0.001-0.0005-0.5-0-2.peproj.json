@@ -1,0 +1,250 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "CPL region of attraction · physical power circuit and selected source command",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 50,
+      "y": 70,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "HIGH",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 120,
+      "y": 130,
+      "rotate": 90,
+      "params": {
+        "v": 500
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LOGIC",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 380,
+      "y": 130,
+      "rotate": 90,
+      "params": {
+        "v": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "SOURCE",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 330,
+      "y": 330,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "I",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 510,
+      "y": 330,
+      "rotate": 0,
+      "params": {
+        "l": 0.001,
+        "r": 0.4,
+        "i0": 9.897267044905195
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "V",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 710,
+      "y": 330,
+      "rotate": 90,
+      "params": {
+        "c": 0.0005,
+        "esr": 0,
+        "v0": 147.23936647754738
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "DROOP",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 130,
+      "y": 345,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000002,
+        "nin": 1,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=clamp((182.188-0.1*(t<Ts*.5?9.897267044905195:in[0]))/500,0,1);"
+    },
+    {
+      "id": "CPL",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 130,
+      "y": 640,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000002,
+        "nin": 1,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=t<Ts*.5?147.23936647754738:in[0];\nout[0]=.75/fmax(.75,state[0]);"
+    },
+    {
+      "id": "DAC",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 345,
+      "y": 640,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "PROGRAMMABLE",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 535,
+      "y": 640,
+      "rotate": 0,
+      "params": {
+        "gm": 6666.666666666667
+      },
+      "record": false,
+      "unit": ""
+    }
+  ],
+  "wires": [
+    {
+      "a": "I.y",
+      "b": "DROOP.u0",
+      "via": []
+    },
+    {
+      "a": "DROOP.y0",
+      "b": "SOURCE.g",
+      "via": []
+    },
+    {
+      "a": "V.y",
+      "b": "CPL.u0",
+      "via": []
+    },
+    {
+      "a": "CPL.y0",
+      "b": "DAC.g",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "HIGH.n",
+      "via": []
+    },
+    {
+      "a": "HIGH.n",
+      "b": "LOGIC.n",
+      "via": []
+    },
+    {
+      "a": "LOGIC.n",
+      "b": "SOURCE.b",
+      "via": []
+    },
+    {
+      "a": "SOURCE.b",
+      "b": "SOURCE.n",
+      "via": []
+    },
+    {
+      "a": "SOURCE.n",
+      "b": "DAC.b",
+      "via": []
+    },
+    {
+      "a": "DAC.b",
+      "b": "DAC.n",
+      "via": []
+    },
+    {
+      "a": "DAC.n",
+      "b": "PROGRAMMABLE.cn",
+      "via": []
+    },
+    {
+      "a": "PROGRAMMABLE.cn",
+      "b": "PROGRAMMABLE.n",
+      "via": []
+    },
+    {
+      "a": "SOURCE.n",
+      "b": "V.n",
+      "via": []
+    },
+    {
+      "a": "HIGH.p",
+      "b": "SOURCE.p",
+      "via": []
+    },
+    {
+      "a": "LOGIC.p",
+      "b": "DAC.p",
+      "via": []
+    },
+    {
+      "a": "SOURCE.a",
+      "b": "I.p",
+      "via": []
+    },
+    {
+      "a": "I.n",
+      "b": "V.p",
+      "via": []
+    },
+    {
+      "a": "I.n",
+      "b": "PROGRAMMABLE.p",
+      "via": []
+    },
+    {
+      "a": "DAC.a",
+      "b": "PROGRAMMABLE.cp",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 0.000002,
+    "stop": 0.16999999999999998,
+    "stride": 5,
+    "method": "trap",
+    "align": false
+  },
+  "paper": null
+}

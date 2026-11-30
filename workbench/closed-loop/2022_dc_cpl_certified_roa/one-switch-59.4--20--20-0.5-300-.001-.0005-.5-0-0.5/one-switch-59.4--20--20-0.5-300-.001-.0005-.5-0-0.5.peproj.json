@@ -1,0 +1,264 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "CPL region of attraction · physical power circuit and selected source command",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 50,
+      "y": 70,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "HIGH",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 120,
+      "y": 130,
+      "rotate": 90,
+      "params": {
+        "v": 500
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "SOURCE",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 330,
+      "y": 330,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "I",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 510,
+      "y": 330,
+      "rotate": 0,
+      "params": {
+        "l": 0.001,
+        "r": 0.4,
+        "i0": -14.714323427351468
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "V",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 710,
+      "y": 330,
+      "rotate": 90,
+      "params": {
+        "c": 0.0005,
+        "esr": 0,
+        "v0": 36.75716171367573
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "DROOP",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 130,
+      "y": 345,
+      "rotate": 0,
+      "params": {
+        "ts": 5e-7,
+        "nin": 1,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=clamp((59.4-0.1*(t<Ts*.5?-14.714323427351468:in[0]))/500,0,1);"
+    },
+    {
+      "id": "BUCK",
+      "kind": "mos",
+      "model": "mos@1.0.0",
+      "x": 370,
+      "y": 640,
+      "rotate": 0,
+      "params": {
+        "ron": 0.00001,
+        "roff": 10000000000,
+        "vf": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "FREE",
+      "kind": "diode",
+      "model": "diode@1.0.0",
+      "x": 430,
+      "y": 755,
+      "rotate": 0,
+      "params": {
+        "ron": 0.00001,
+        "roff": 10000000000,
+        "vf": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LOADI",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 545,
+      "y": 640,
+      "rotate": 0,
+      "params": {
+        "l": 0.00004,
+        "r": 0,
+        "i0": 24.49489742783178
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "RLOAD",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 720,
+      "y": 640,
+      "rotate": 90,
+      "params": {
+        "r": 0.5
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CPL",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 100,
+      "y": 640,
+      "rotate": 0,
+      "params": {
+        "ts": 5e-7,
+        "nin": 2,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=fmax(1,t<Ts*.5?36.75716171367573:in[0]);\nstate[1]=24.49489742783178-in[1];\nstate[2]=clamp(state[2]+1800*Ts*state[1],-100,100);\nstate[3]=clamp((12.24744871391589+1.7*state[1]+state[2])/state[0],0,1);\nout[0]=(t*20000-floor(t*20000+.00000001))<state[3]?1:0;"
+    }
+  ],
+  "wires": [
+    {
+      "a": "I.y",
+      "b": "DROOP.u0",
+      "via": []
+    },
+    {
+      "a": "DROOP.y0",
+      "b": "SOURCE.g",
+      "via": []
+    },
+    {
+      "a": "V.y",
+      "b": "CPL.u0",
+      "via": []
+    },
+    {
+      "a": "LOADI.y",
+      "b": "CPL.u1",
+      "via": []
+    },
+    {
+      "a": "CPL.y0",
+      "b": "BUCK.g",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "HIGH.n",
+      "via": []
+    },
+    {
+      "a": "HIGH.n",
+      "b": "SOURCE.b",
+      "via": []
+    },
+    {
+      "a": "SOURCE.b",
+      "b": "SOURCE.n",
+      "via": []
+    },
+    {
+      "a": "SOURCE.n",
+      "b": "V.n",
+      "via": []
+    },
+    {
+      "a": "V.n",
+      "b": "RLOAD.n",
+      "via": []
+    },
+    {
+      "a": "RLOAD.n",
+      "b": "FREE.p",
+      "via": []
+    },
+    {
+      "a": "HIGH.p",
+      "b": "SOURCE.p",
+      "via": []
+    },
+    {
+      "a": "SOURCE.a",
+      "b": "I.p",
+      "via": []
+    },
+    {
+      "a": "I.n",
+      "b": "V.p",
+      "via": []
+    },
+    {
+      "a": "I.n",
+      "b": "BUCK.p",
+      "via": []
+    },
+    {
+      "a": "BUCK.n",
+      "b": "LOADI.p",
+      "via": []
+    },
+    {
+      "a": "LOADI.p",
+      "b": "FREE.n",
+      "via": []
+    },
+    {
+      "a": "LOADI.n",
+      "b": "RLOAD.p",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 5e-7,
+    "stop": 0.16999999999999998,
+    "stride": 20,
+    "method": "trap",
+    "align": false
+  },
+  "paper": null
+}
