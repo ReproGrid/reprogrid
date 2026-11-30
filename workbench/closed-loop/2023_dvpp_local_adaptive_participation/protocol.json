@@ -1,0 +1,29 @@
+{
+  "doi": "10.1109/tsg.2023.3311481",
+  "source": "https://arxiv.org/pdf/2202.02057",
+  "source_sha256": "8b9de9fe364a6ceadfddfff94c0bfa0ac28cd8eb83a58894faeb46a12ec433d7",
+  "table_V": {
+    "system_mva": 100,
+    "system_hz": 50,
+    "dvpp_mva": 96,
+    "ratings_mva": [
+      46,
+      73,
+      60
+    ],
+    "resource_delay_s": [
+      1.5,
+      0.6,
+      0.2
+    ],
+    "Dp": 33.33,
+    "Hp_s": 5.55,
+    "Dq": 0.01
+  },
+  "circuit": "Nine buses in abc with lines 1-4, 4-6, 6-9, 3-9, 9-8, 8-7, 7-2, 7-5, 5-4. Buses 1 and 3 have independent swing states, droop governors, impedances and physical current sensors; bus 2 contains three GFM converters. Ratings and event power are divided by 1000; network impedances are referred to 1 kV line-to-line. For each Table V converter, actual capacitor, parasitic conductance, converter current, average half-bridge, AC filter and transformer leakage are connected. The modulator uses rated DC voltage. Currents and PCC voltage close the P/Q matching loops, cascaded dq voltage/current PIs and DC controller. The BESS active reference is the residual of the wind and PV dynamic participations.",
+  "source_control": "Main runs use the cited converter architecture (reference [38], arXiv:2003.04715, Figs. 4–5, Eqs. (2),(3),(6)–(10)). The current limit is applied at the output of a first-order energy source. Three additional islanded/reheat sensitivity cases have the limit before the source lag. They are identified separately by case name without output-limit. Average switches omit carrier harmonics.",
+  "network_source": "Physical line R/X facts and a reheat-governor sensitivity are attributed to the authors’ companion Data_InitialSystem.m for a different study: https://github.com/VerenaHaeberle/DVPP-Case-Studies/blob/1eaf82373aec9c6d88d23d4660639aafcc2c7768/Data_InitialSystem.m . Only the grid data are transferred. This experiment places the DVPP at bus 2 as in the target paper. Two-machine fixed-excitation model; line charging and the original background dispatch are not supplied by the target paper and are omitted here.",
+  "experiments": "A resistance step at bus 2 draws 28 MW at nominal voltage. A separate weather case keeps the resistance unchanged and reduces the PV power set point by 28 MW. In the latter case the actual wind/PV dispatch is independently initialized, the wind/PV capability shares change online, and the BESS residual and reactive allocation are recomputed locally. Frequency support equals measured power change minus the exogenous set-point change. Raw terminal meters and corrected increments are both recorded.",
+  "assumptions": "Wind/PV rated powers are capacity proxies. After the event the frozen protocol tests a retained PV capability of 25%, separately from the stated 28 MW reduction in dispatch. The actual absolute operating heads, current PI gains, Q matching, virtual resistance, machine dynamics and LPV synthesis matrices are incomplete. Figure 10 can be used to infer the alternative 0.39861/0.66105 shares. This cross-panel sensitivity uses observed data. It is not independent validation of source headroom.",
+  "readback": "python3 analyze_release.py manuscript.pdf reads figure endpoints. Use --traces DIRECTORY --event SECONDS with an original/half JSON pair exported from replay.cjs for frequency readouts. Both operations use NumPy and PyMuPDF."
+}

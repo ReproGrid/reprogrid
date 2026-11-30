@@ -1,0 +1,1170 @@
+{
+  "primary": {
+    "primary_sha256": "8b9de9fe364a6ceadfddfff94c0bfa0ac28cd8eb83a58894faeb46a12ec433d7",
+    "figures": {
+      "baseline": {
+        "figure9_wind_pv_low_frequency": [
+          0.393596003197159,
+          0.5995432461393401
+        ],
+        "figure10_fractions_of_terminal_increments": [
+          0.3989678009446627,
+          0.601934215897661,
+          -0.0009020168423238086
+        ],
+        "figure10_terminal_increment_MW": [
+          2.602671278946863,
+          3.9267251437905806,
+          -0.005884317789766046
+        ],
+        "figure10_total_terminal_increment_MW": 6.523512104947677,
+        "figure10_nadir_delta_Hz": [
+          -0.16824585736185124,
+          -0.16989201581412375,
+          -0.17353726232000433
+        ],
+        "figure10_terminal_delta_Hz": [
+          -0.10214589520092619,
+          -0.10200384879463327,
+          -0.10191568692379606
+        ],
+        "figure10_wind_pv_fraction_excluding_BESS": [
+          0.3986082495900433,
+          0.6013917504099567
+        ]
+      },
+      "reduced_PV": {
+        "figure9_wind_pv_low_frequency": [
+          0.6643751604529766,
+          0.3287507143538651
+        ],
+        "figure10_fractions_of_terminal_increments": [
+          0.6616471935242623,
+          0.3392550207593473,
+          -0.0009022142836095868
+        ],
+        "figure10_terminal_increment_MW": [
+          4.315318901655021,
+          2.2126499105455575,
+          -0.005884317789766046
+        ],
+        "figure10_total_terminal_increment_MW": 6.522084494410813,
+        "figure10_nadir_delta_Hz": [
+          -0.16685924745732347,
+          -0.1709012929114682,
+          -0.17332652018395503
+        ],
+        "figure10_terminal_delta_Hz": [
+          -0.10215083226569308,
+          -0.1020478592005552,
+          -0.1019204829295696
+        ],
+        "figure10_wind_pv_fraction_excluding_BESS": [
+          0.6610507840646878,
+          0.3389492159353122
+        ]
+      }
+    },
+    "inverse_headroom_scenario_MW": {
+      "total_before": 70.52752325709429,
+      "wind": 28.112852593431423,
+      "PV_before": 42.41467066366286,
+      "PV_after": 14.41467066366286
+    },
+    "interpretation": "Figure 10 increments are extracted from an independent panel. If the whole 28 MW dispatch reduction also equals the reduction of the maximum PV capability, and wind capability is fixed, these are the implied limits. The paper gives the dispatch reduction, not a measurement of those limits."
+  },
+  "source_Fig9_gates": {
+    "ref38-0.38655-2200-1-28000-9-0.00001-0.15-rated-droop-output-limit": {
+      "observations": [
+        {
+          "resource": "Wind",
+          "source": 0.4,
+          "native": 0.38745603311513144,
+          "absolute_tolerance": 0.04,
+          "within": true
+        },
+        {
+          "resource": "PV",
+          "source": 0.6,
+          "native": 0.6182090016169945,
+          "absolute_tolerance": 0.04,
+          "within": true
+        },
+        {
+          "resource": "BESS",
+          "source": 0.0,
+          "native": -0.005665034732126096,
+          "absolute_tolerance": 0.04,
+          "within": true
+        }
+      ],
+      "halfStep": [
+        {
+          "resource": "Wind",
+          "source": 0.4,
+          "native": 0.3867180699453275,
+          "absolute_tolerance": 0.04,
+          "within": true
+        },
+        {
+          "resource": "PV",
+          "source": 0.6,
+          "native": 0.6170064132883387,
+          "absolute_tolerance": 0.04,
+          "within": true
+        },
+        {
+          "resource": "BESS",
+          "source": 0.0,
+          "native": -0.0037244832336662662,
+          "absolute_tolerance": 0.04,
+          "within": true
+        }
+      ]
+    },
+    "ref38-0.38655-1600-1-28000-28-0.000032-0.15-rated-droop-output-limit": {
+      "observations": [
+        {
+          "resource": "Wind",
+          "source": 0.4,
+          "native": 0.39620453570788017,
+          "absolute_tolerance": 0.04,
+          "within": true
+        },
+        {
+          "resource": "PV",
+          "source": 0.6,
+          "native": 0.6290812460704001,
+          "absolute_tolerance": 0.04,
+          "within": true
+        },
+        {
+          "resource": "BESS",
+          "source": 0.0,
+          "native": -0.025285781778280256,
+          "absolute_tolerance": 0.04,
+          "within": true
+        }
+      ],
+      "halfStep": [
+        {
+          "resource": "Wind",
+          "source": 0.4,
+          "native": 0.39368466539035396,
+          "absolute_tolerance": 0.04,
+          "within": true
+        },
+        {
+          "resource": "PV",
+          "source": 0.6,
+          "native": 0.6249976421525715,
+          "absolute_tolerance": 0.04,
+          "within": true
+        },
+        {
+          "resource": "BESS",
+          "source": 0.0,
+          "native": -0.01868230754292543,
+          "absolute_tolerance": 0.04,
+          "within": true
+        }
+      ]
+    },
+    "ref38-0.38655-1600-1-28000-28-0.000032-0.15-rated-droop-output-limit-load-W1000-PV2000": {
+      "observations": [
+        {
+          "resource": "Wind",
+          "source": 0.4,
+          "native": 0.3863931755653254,
+          "absolute_tolerance": 0.04,
+          "within": true
+        },
+        {
+          "resource": "PV",
+          "source": 0.6,
+          "native": 0.6137667883309348,
+          "absolute_tolerance": 0.04,
+          "within": true
+        },
+        {
+          "resource": "BESS",
+          "source": 0.0,
+          "native": -0.00015996389626020974,
+          "absolute_tolerance": 0.04,
+          "within": true
+        }
+      ],
+      "halfStep": [
+        {
+          "resource": "Wind",
+          "source": 0.4,
+          "native": 0.38642459640411086,
+          "absolute_tolerance": 0.04,
+          "within": true
+        },
+        {
+          "resource": "PV",
+          "source": 0.6,
+          "native": 0.6136720879332487,
+          "absolute_tolerance": 0.04,
+          "within": true
+        },
+        {
+          "resource": "BESS",
+          "source": 0.0,
+          "native": -9.6684337359527e-05,
+          "absolute_tolerance": 0.04,
+          "within": true
+        }
+      ]
+    },
+    "ref38-0.38655-1600-1-28000-28-0.000032-0.15-rated-droop-output-limit-load-W1000-PV30000": {
+      "observations": [
+        {
+          "resource": "Wind",
+          "source": 0.4,
+          "native": -0.18521004841449173,
+          "absolute_tolerance": 0.04,
+          "within": false
+        },
+        {
+          "resource": "PV",
+          "source": 0.6,
+          "native": 0.8829390482354103,
+          "absolute_tolerance": 0.04,
+          "within": false
+        },
+        {
+          "resource": "BESS",
+          "source": 0.0,
+          "native": 0.3022710001790816,
+          "absolute_tolerance": 0.04,
+          "within": false
+        }
+      ],
+      "halfStep": [
+        {
+          "resource": "Wind",
+          "source": 0.4,
+          "native": -0.10626146897357093,
+          "absolute_tolerance": 0.04,
+          "within": false
+        },
+        {
+          "resource": "PV",
+          "source": 0.6,
+          "native": 0.930017923758788,
+          "absolute_tolerance": 0.04,
+          "within": false
+        },
+        {
+          "resource": "BESS",
+          "source": 0.0,
+          "native": 0.17624354521478297,
+          "absolute_tolerance": 0.04,
+          "within": false
+        }
+      ]
+    },
+    "ref38-0.38655-1600-1-28000-28-0.000032-0.15-rated-droop-output-limit-dispatch-0.71595-W1000-PV30000": {
+      "observations": [
+        {
+          "resource": "Wind",
+          "source": 0.67,
+          "native": 0.7157885339352925,
+          "absolute_tolerance": 0.04,
+          "within": false
+        },
+        {
+          "resource": "PV",
+          "source": 0.33,
+          "native": 0.2847204466909681,
+          "absolute_tolerance": 0.04,
+          "within": false
+        },
+        {
+          "resource": "BESS",
+          "source": 0.0,
+          "native": -0.0005089806262606885,
+          "absolute_tolerance": 0.04,
+          "within": true
+        }
+      ],
+      "halfStep": [
+        {
+          "resource": "Wind",
+          "source": 0.67,
+          "native": 0.7158231718306234,
+          "absolute_tolerance": 0.04,
+          "within": false
+        },
+        {
+          "resource": "PV",
+          "source": 0.33,
+          "native": 0.28454608410296445,
+          "absolute_tolerance": 0.04,
+          "within": false
+        },
+        {
+          "resource": "BESS",
+          "source": 0.0,
+          "native": -0.00036925593358793534,
+          "absolute_tolerance": 0.04,
+          "within": true
+        }
+      ]
+    },
+    "ref38-0.39861-1600-1-28000-28-0.000032-0.15-rated-droop-output-limit-dispatch-0.66105-W1000-PV30000": {
+      "observations": [
+        {
+          "resource": "Wind",
+          "source": 0.67,
+          "native": 0.6608373345034323,
+          "absolute_tolerance": 0.04,
+          "within": true
+        },
+        {
+          "resource": "PV",
+          "source": 0.33,
+          "native": 0.33961438202668365,
+          "absolute_tolerance": 0.04,
+          "within": true
+        },
+        {
+          "resource": "BESS",
+          "source": 0.0,
+          "native": -0.00045171653011587715,
+          "absolute_tolerance": 0.04,
+          "within": true
+        }
+      ],
+      "halfStep": [
+        {
+          "resource": "Wind",
+          "source": 0.67,
+          "native": 0.6608812980668012,
+          "absolute_tolerance": 0.04,
+          "within": true
+        },
+        {
+          "resource": "PV",
+          "source": 0.33,
+          "native": 0.3394390875022601,
+          "absolute_tolerance": 0.04,
+          "within": true
+        },
+        {
+          "resource": "BESS",
+          "source": 0.0,
+          "native": -0.0003203855690613777,
+          "absolute_tolerance": 0.04,
+          "within": true
+        }
+      ]
+    }
+  },
+  "frequency_audit": {
+    "ref38-0.38655-2200-1-28000-9-0.00001-0.15-rated-droop-output-limit": {
+      "original": {
+        "sample_interval_s": 9.999999999976694e-05,
+        "cycle_samples": 200,
+        "local": {
+          "Wind": {
+            "raw_nadir_Hz": -1.9969093652720031,
+            "one_cycle_nadir_Hz": -0.4396277110949166
+          },
+          "PV": {
+            "raw_nadir_Hz": -0.799038931507413,
+            "one_cycle_nadir_Hz": -0.4101725657102515
+          },
+          "BESS": {
+            "raw_nadir_Hz": -0.11613072679479204,
+            "one_cycle_nadir_Hz": -0.11610881297876517
+          }
+        },
+        "PCC_zero_crossing_nadir_delta_Hz": -0.31812203513556625,
+        "scope": "One-cycle local angle-rate averages and independent phase-A rising crossings. The manuscript does not specify a display filter."
+      },
+      "half": {
+        "sample_interval_s": 9.999999999976694e-05,
+        "cycle_samples": 200,
+        "local": {
+          "Wind": {
+            "raw_nadir_Hz": -1.9973346967228578,
+            "one_cycle_nadir_Hz": -0.43948306568665907
+          },
+          "PV": {
+            "raw_nadir_Hz": -0.7991964869314914,
+            "one_cycle_nadir_Hz": -0.41000247684179764
+          },
+          "BESS": {
+            "raw_nadir_Hz": -0.11615542755759409,
+            "one_cycle_nadir_Hz": -0.11613345855231899
+          }
+        },
+        "PCC_zero_crossing_nadir_delta_Hz": -0.3170740653660076,
+        "scope": "One-cycle local angle-rate averages and independent phase-A rising crossings. The manuscript does not specify a display filter."
+      }
+    },
+    "ref38-0.38655-1600-1-28000-28-0.000032-0.15-rated-droop-output-limit": {
+      "original": {
+        "sample_interval_s": 0.0012799999999999478,
+        "cycle_samples": 16,
+        "local": {
+          "Wind": {
+            "raw_nadir_Hz": -1.9303650827368635,
+            "one_cycle_nadir_Hz": -0.4173733809683879
+          },
+          "PV": {
+            "raw_nadir_Hz": -0.774905327164445,
+            "one_cycle_nadir_Hz": -0.39735014750296105
+          },
+          "BESS": {
+            "raw_nadir_Hz": -0.1158757518777032,
+            "one_cycle_nadir_Hz": -0.11585313611595227
+          }
+        },
+        "PCC_zero_crossing_nadir_delta_Hz": -0.3185683797884664,
+        "scope": "One-cycle local angle-rate averages and independent phase-A rising crossings. The manuscript does not specify a display filter."
+      },
+      "half": {
+        "sample_interval_s": 0.0012799999999999478,
+        "cycle_samples": 16,
+        "local": {
+          "Wind": {
+            "raw_nadir_Hz": -1.9298847756075428,
+            "one_cycle_nadir_Hz": -0.4160204074272624
+          },
+          "PV": {
+            "raw_nadir_Hz": -0.7748214922274397,
+            "one_cycle_nadir_Hz": -0.3964934946325902
+          },
+          "BESS": {
+            "raw_nadir_Hz": -0.11595029721163189,
+            "one_cycle_nadir_Hz": -0.11592733932394328
+          }
+        },
+        "PCC_zero_crossing_nadir_delta_Hz": -0.31523644222929903,
+        "scope": "One-cycle local angle-rate averages and independent phase-A rising crossings. The manuscript does not specify a display filter."
+      }
+    },
+    "ref38-0.38655-1600-1-28000-28-0.000032-0.15-rated-droop-output-limit-dispatch-0.71595-W1000-PV30000": {
+      "original": {
+        "sample_interval_s": 0.0012799999999999478,
+        "cycle_samples": 16,
+        "local": {
+          "Wind": {
+            "raw_nadir_Hz": -0.6666723768297457,
+            "one_cycle_nadir_Hz": -0.2616245516893204
+          },
+          "PV": {
+            "raw_nadir_Hz": -5.5439049542465595,
+            "one_cycle_nadir_Hz": -1.5162835835949067
+          },
+          "BESS": {
+            "raw_nadir_Hz": -0.10855413951033771,
+            "one_cycle_nadir_Hz": -0.1085455269313762
+          }
+        },
+        "PCC_zero_crossing_nadir_delta_Hz": -0.4196133061076637,
+        "scope": "One-cycle local angle-rate averages and independent phase-A rising crossings. The manuscript does not specify a display filter."
+      },
+      "half": {
+        "sample_interval_s": 0.0012799999999999478,
+        "cycle_samples": 16,
+        "local": {
+          "Wind": {
+            "raw_nadir_Hz": -0.6681177562449984,
+            "one_cycle_nadir_Hz": -0.26148634522299746
+          },
+          "PV": {
+            "raw_nadir_Hz": -5.5437132744354365,
+            "one_cycle_nadir_Hz": -1.514106618174249
+          },
+          "BESS": {
+            "raw_nadir_Hz": -0.10854547148796954,
+            "one_cycle_nadir_Hz": -0.10853689082512918
+          }
+        },
+        "PCC_zero_crossing_nadir_delta_Hz": -0.4193561198073681,
+        "scope": "One-cycle local angle-rate averages and independent phase-A rising crossings. The manuscript does not specify a display filter."
+      }
+    },
+    "ref38-0.39861-1600-1-28000-28-0.000032-0.15-rated-droop-output-limit-dispatch-0.66105-W1000-PV30000": {
+      "original": {
+        "sample_interval_s": 0.0012799999999999478,
+        "cycle_samples": 16,
+        "local": {
+          "Wind": {
+            "raw_nadir_Hz": -0.6143190754987012,
+            "one_cycle_nadir_Hz": -0.25783049623727017
+          },
+          "PV": {
+            "raw_nadir_Hz": -4.6458963704638805,
+            "one_cycle_nadir_Hz": -1.3918256392003125
+          },
+          "BESS": {
+            "raw_nadir_Hz": -0.10866114982269845,
+            "one_cycle_nadir_Hz": -0.1086522987544587
+          }
+        },
+        "PCC_zero_crossing_nadir_delta_Hz": -0.4285421509447218,
+        "scope": "One-cycle local angle-rate averages and independent phase-A rising crossings. The manuscript does not specify a display filter."
+      },
+      "half": {
+        "sample_interval_s": 0.0012799999999999478,
+        "cycle_samples": 16,
+        "local": {
+          "Wind": {
+            "raw_nadir_Hz": -0.6158057284116858,
+            "one_cycle_nadir_Hz": -0.2576824326320277
+          },
+          "PV": {
+            "raw_nadir_Hz": -4.645741468396348,
+            "one_cycle_nadir_Hz": -1.3898373339689867
+          },
+          "BESS": {
+            "raw_nadir_Hz": -0.10865247455328376,
+            "one_cycle_nadir_Hz": -0.10864378715927625
+          }
+        },
+        "PCC_zero_crossing_nadir_delta_Hz": -0.42832068753930486,
+        "scope": "One-cycle local angle-rate averages and independent phase-A rising crossings. The manuscript does not specify a display filter."
+      }
+    }
+  },
+  "aggregate_check": {
+    "droop_only_balanced_load_MW": 6.556097560975609,
+    "droop_only_frequency_change_Hz": -0.1024390243902439,
+    "conditional_DC_terminal_linearization": "Freeze AC export at P, ignore incremental converter losses and measurement lag. At 1 pu, the DC subsystem has characteristic C*tau*s² + [C-tau*(P-G)]*s + kdc-P. Positive damping thus requires P<G+C/tau in this constant-power limit. This diagnostic does not describe the complete grid-connected converter.",
+    "wind_constant_power_damping_boundary_MW": 5.244,
+    "pv_constant_power_damping_boundary_MW": 15.330000000000002
+  },
+  "fig10_target_units": "MW, Hz; digitized endpoints are diagnostic except for the independently registered Fig. 9 static fractions.",
+  "operating_points": {
+    "ref38-0.38655-2200-1-28000-9-0.00001-0.15-rated-droop-output-limit": {
+      "observations": {
+        "before_MW": [
+          0.003100248595343735,
+          0.004276864622188788,
+          0.04992080021509679
+        ],
+        "after_MW": [
+          2.5292956194898797,
+          4.034970890919941,
+          0.012985036429993345
+        ],
+        "response_MW": [
+          2.526195370894536,
+          4.030694026297752,
+          -0.03693576378510344
+        ],
+        "contribution_sum_MW": 6.5199536334071855,
+        "min_DC_link_V": [
+          2434.255229963613,
+          2420.063533337558,
+          2394.121566447987
+        ]
+      },
+      "halfStep": {
+        "before_MW": [
+          0.0023247101420470363,
+          0.00321052112170232,
+          0.037324191003724576
+        ],
+        "after_MW": [
+          2.5291452739109186,
+          4.034737915987588,
+          0.012988372339831251
+        ],
+        "response_MW": [
+          2.5268205637688714,
+          4.031527394865885,
+          -0.024335818663893324
+        ],
+        "contribution_sum_MW": 6.534012139970864,
+        "min_DC_link_V": [
+          2434.3288672614526,
+          2420.099796460569,
+          2394.0918375454967
+        ]
+      }
+    },
+    "ref38-0.38655-1600-1-28000-28-0.000032-0.15-rated-droop-output-limit": {
+      "observations": {
+        "before_MW": [
+          0.0099123473365098,
+          0.013672295160279263,
+          0.16169073580596843
+        ],
+        "after_MW": [
+          2.5434537073017784,
+          4.0363505132434545,
+          7.307826504496129e-08
+        ],
+        "response_MW": [
+          2.5335413599652683,
+          4.0226782180831755,
+          -0.16169066272770338
+        ],
+        "contribution_sum_MW": 6.39452891532074,
+        "min_DC_link_V": [
+          2433.5387788638927,
+          2419.8079865483096,
+          2394.3882596073804
+        ]
+      },
+      "halfStep": {
+        "before_MW": [
+          0.007436558686975634,
+          0.010273900566257963,
+          0.12032391531774067
+        ],
+        "after_MW": [
+          2.542971965521065,
+          4.035586009927618,
+          7.133595355259729e-08
+        ],
+        "response_MW": [
+          2.5355354068340894,
+          4.02531210936136,
+          -0.12032384398178711
+        ],
+        "contribution_sum_MW": 6.440523672213663,
+        "min_DC_link_V": [
+          2433.7741341130204,
+          2419.9236818239087,
+          2394.2919722408938
+        ]
+      }
+    },
+    "ref38-0.38655-1600-1-28000-28-0.000032-0.15-rated-droop-output-limit-load-W1000-PV2000": {
+      "observations": {
+        "before_MW": [
+          1.002656547789337,
+          2.0004184529528164,
+          0.001051393988904672
+        ],
+        "after_MW": [
+          3.5433254267172494,
+          6.036147540948331,
+          -4.240003384053014e-07
+        ],
+        "response_MW": [
+          2.540668878927912,
+          4.035729087995514,
+          -0.0010518179892430772
+        ],
+        "contribution_sum_MW": 6.575346148934184,
+        "min_DC_link_V": [
+          2436.415199954781,
+          2419.6572182473674,
+          2394.141169632652
+        ]
+      },
+      "halfStep": {
+        "before_MW": [
+          1.0019924561315712,
+          2.0003151401239894,
+          0.0006353171662053828
+        ],
+        "after_MW": [
+          3.542846272687613,
+          6.0353871341139715,
+          -4.103984143434997e-07
+        ],
+        "response_MW": [
+          2.5408538165560417,
+          4.035071993989982,
+          -0.0006357275646197264
+        ],
+        "contribution_sum_MW": 6.575290082981404,
+        "min_DC_link_V": [
+          2436.3103736023522,
+          2419.7590467755263,
+          2394.108190298521
+        ]
+      }
+    },
+    "ref38-0.38655-1600-1-28000-28-0.000032-0.15-rated-droop-output-limit-dispatch-0.71595-W1000-PV30000": {
+      "observations": {
+        "before_MW": [
+          1.002987946156915,
+          29.996373192833616,
+          0.003077311319513738
+        ],
+        "after_MW": [
+          5.710515735784636,
+          3.8688946870017773,
+          -0.0002701025169880286
+        ],
+        "response_MW": [
+          4.70752778962772,
+          1.8725214941681596,
+          -0.0033474138365017663
+        ],
+        "contribution_sum_MW": 6.576701869959379,
+        "min_DC_link_V": [
+          2414.5123962627563,
+          2338.096389562662,
+          2414.883142199161
+        ]
+      },
+      "halfStep": {
+        "before_MW": [
+          1.0022422784289338,
+          29.99731370437562,
+          0.0021655992054577704
+        ],
+        "after_MW": [
+          5.709630006523743,
+          3.8685422383139834,
+          -0.0002626972212319974
+        ],
+        "response_MW": [
+          4.707387728094809,
+          1.8712285339383659,
+          -0.0024282964266897676
+        ],
+        "contribution_sum_MW": 6.576187965606485,
+        "min_DC_link_V": [
+          2415.3827881011393,
+          2321.3496284290122,
+          2414.8130878736565
+        ]
+      }
+    },
+    "ref38-0.39861-1600-1-28000-28-0.000032-0.15-rated-droop-output-limit-dispatch-0.66105-W1000-PV30000": {
+      "observations": {
+        "before_MW": [
+          1.0030735526131374,
+          29.99650227031028,
+          0.002877233674612235
+        ],
+        "after_MW": [
+          5.3493385179633055,
+          4.230114103759071,
+          -9.366343819606681e-05
+        ],
+        "response_MW": [
+          4.346264965350168,
+          2.2336118334487907,
+          -0.002970897112808302
+        ],
+        "contribution_sum_MW": 6.57690590168615,
+        "min_DC_link_V": [
+          2433.1223563736985,
+          2340.170115527182,
+          2415.611824850305
+        ]
+      },
+      "halfStep": {
+        "before_MW": [
+          1.0023065752833777,
+          29.997410043010866,
+          0.00201582673199266
+        ],
+        "after_MW": [
+          5.348519664534653,
+          4.229693827438231,
+          -9.115368632904138e-05
+        ],
+        "response_MW": [
+          4.3462130892512745,
+          2.23228378442737,
+          -0.0021069804183217015
+        ],
+        "contribution_sum_MW": 6.576389893260323,
+        "min_DC_link_V": [
+          2433.005507251455,
+          2320.118323501939,
+          2415.5402876436847
+        ]
+      }
+    },
+    "ref38-0.38655-1600-1-28000-28-0.000032-0.15-rated-droop-output-limit-load-W1000-PV30000": {
+      "observations": {
+        "before_MW": [
+          1.002987946156915,
+          29.996373192833616,
+          0.003077311319513738
+        ],
+        "after_MW": [
+          6.690885037837148,
+          2.880854960529375,
+          -9.279822604403137
+        ],
+        "response_MW": [
+          5.687897091680233,
+          -27.115518232304247,
+          -9.28289991572265
+        ],
+        "contribution_sum_MW": -30.71052105634666,
+        "min_DC_link_V": [
+          1056.693806139056,
+          902.2983897604829,
+          2132.521314696633
+        ]
+      },
+      "halfStep": {
+        "before_MW": [
+          1.0022422784289338,
+          29.99731370437562,
+          0.0021655992054577704
+        ],
+        "after_MW": [
+          6.5236262453179314,
+          -18.32675053793527,
+          -9.155512101058669
+        ],
+        "response_MW": [
+          5.5213839668889975,
+          -48.32406424231088,
+          -9.157677700264127
+        ],
+        "contribution_sum_MW": -51.96035797568601,
+        "min_DC_link_V": [
+          1051.8188482261753,
+          886.8808669564369,
+          2125.8653240941912
+        ]
+      }
+    },
+    "ref38-0.38655-2200-1-28000-9-0.00001-0.15-rated-droop-output-limit-dispatch-0.71595": {
+      "observations": {
+        "before_MW": [
+          18.000973823439605,
+          34.998801468033726,
+          0.0009119928517801971
+        ],
+        "after_MW": [
+          11.440794162114491,
+          10.302251166186624,
+          -1.9484335792061
+        ],
+        "response_MW": [
+          -6.5601796613251135,
+          3.3034496981528996,
+          -1.9493455720578803
+        ],
+        "contribution_sum_MW": -5.206075535230094,
+        "min_DC_link_V": [
+          978.5912929377798,
+          2332.724807766813,
+          2380.4986432313303
+        ]
+      },
+      "halfStep": {
+        "before_MW": [
+          18.000726760757736,
+          34.99910707999403,
+          0.0006702817223078549
+        ],
+        "after_MW": [
+          10.843894322380196,
+          10.366688079821005,
+          -2.1154568832898573
+        ],
+        "response_MW": [
+          -7.15683243837754,
+          3.36758099982697,
+          -2.1161271650121654
+        ],
+        "contribution_sum_MW": -5.905378603562736,
+        "min_DC_link_V": [
+          947.6406849176205,
+          2306.2099164124274,
+          2368.1432088331494
+        ]
+      }
+    },
+    "ref38-0.38655-1600-4-28000-28-0.000032-0.15-rated-droop-output-limit-dispatch-0.71595-W18000-PV35000": {
+      "observations": {
+        "before_MW": [
+          18.002657623973555,
+          35.00041557903097,
+          0.0029565529685103087
+        ],
+        "after_MW": [
+          -26.5973278084128,
+          9.061340226895362,
+          6.6120305716366135
+        ],
+        "response_MW": [
+          -44.59998543238636,
+          2.0609246478643897,
+          6.609074018668103
+        ],
+        "contribution_sum_MW": -35.92998676585386,
+        "min_DC_link_V": [
+          1106.6932413874229,
+          2351.92038599176,
+          2373.180545275243
+        ]
+      },
+      "halfStep": {
+        "before_MW": [
+          18.001994198554733,
+          35.00031628957954,
+          0.002010755081903588
+        ],
+        "after_MW": [
+          -15.334873763846426,
+          9.097434558156388,
+          -2.4390249290109587
+        ],
+        "response_MW": [
+          -33.33686796240116,
+          2.0971182685768515,
+          -2.441035684092862
+        ],
+        "contribution_sum_MW": -33.68078537791717,
+        "min_DC_link_V": [
+          1126.4919662391549,
+          2351.80519524345,
+          2375.2549099516427
+        ]
+      }
+    },
+    "ref38-0.39861-1600-4-28000-28-0.000032-0.15-rated-droop-output-limit-dispatch-0.66105-W18000-PV35000": {
+      "observations": {
+        "before_MW": [
+          18.002739659391906,
+          35.00041020739522,
+          0.002778048483022003
+        ],
+        "after_MW": [
+          22.34718134671713,
+          9.229283984293286,
+          0.03211280780759339
+        ],
+        "response_MW": [
+          4.344441687325222,
+          2.2288737768980624,
+          0.029334759324571382
+        ],
+        "contribution_sum_MW": 6.6026502235478555,
+        "min_DC_link_V": [
+          1503.3848500738395,
+          2352.2385078429807,
+          2430.732023056758
+        ]
+      },
+      "halfStep": {
+        "before_MW": [
+          18.002056035797434,
+          35.00031200965224,
+          0.0018770289817808174
+        ],
+        "after_MW": [
+          22.346588971853297,
+          9.228840057462627,
+          0.027024524595277828
+        ],
+        "response_MW": [
+          4.344532936055863,
+          2.228528047810384,
+          0.02514749561349701
+        ],
+        "contribution_sum_MW": 6.598208479479744,
+        "min_DC_link_V": [
+          1522.5642337731797,
+          2352.125586058848,
+          2430.6936629540855
+        ]
+      }
+    },
+    "ref38-0.71595-2200-1-28000-9-0.00001-0.15-rated-droop-output-limit": {
+      "observations": {
+        "before_MW": [
+          0.005742730233414006,
+          0.0020041751211397844,
+          0.04423302442224223
+        ],
+        "after_MW": [
+          4.684568975057647,
+          1.8684198410243262,
+          0.02364280784328067
+        ],
+        "response_MW": [
+          4.678826244824232,
+          1.8664156659031863,
+          -0.02059021657896156
+        ],
+        "contribution_sum_MW": 6.5246516941484565,
+        "min_DC_link_V": [
+          2422.5861473516507,
+          2433.886005068662,
+          2392.4900308298525
+        ]
+      },
+      "halfStep": {
+        "before_MW": [
+          0.004306492840825527,
+          0.0015044775470319759,
+          0.03306444040257084
+        ],
+        "after_MW": [
+          4.684290216687815,
+          1.8683120206554662,
+          0.023648996460317352
+        ],
+        "response_MW": [
+          4.6799837238469895,
+          1.866807543108434,
+          -0.009415443942253484
+        ],
+        "contribution_sum_MW": 6.5373758230131696,
+        "min_DC_link_V": [
+          2422.73236387875,
+          2433.889645377425,
+          2392.4618116284346
+        ]
+      }
+    },
+    "ref38-0.38655-2200-1-28000-9-0.00001-0.15-rated-reheat": {
+      "observations": {
+        "before_MW": [
+          0.00161897383439758,
+          0.00183581073843232,
+          0.09008708893202044
+        ],
+        "after_MW": [
+          2.9751986656357854,
+          4.485052018967538,
+          0.0623184429238628
+        ],
+        "response_MW": [
+          2.973579691801388,
+          4.483216208229106,
+          -0.027768646008157646
+        ],
+        "contribution_sum_MW": 7.429027254022336,
+        "min_DC_link_V": [
+          2434.258397670861,
+          2419.583639073715,
+          2378.005262907428
+        ]
+      },
+      "halfStep": {
+        "before_MW": [
+          0.0012139200127876675,
+          0.001380789248527017,
+          0.06741273466791756
+        ],
+        "after_MW": [
+          2.9750701427026263,
+          4.485065576101369,
+          0.07112003065548803
+        ],
+        "response_MW": [
+          2.9738562226898386,
+          4.483684786852842,
+          0.0037072959875704727
+        ],
+        "contribution_sum_MW": 7.461248305530251,
+        "min_DC_link_V": [
+          2434.330491212052,
+          2419.620797666442,
+          2377.9253048430774
+        ]
+      }
+    },
+    "ref38-0.38655-2200-1-6400-9-0.00001-0.15-rated": {
+      "observations": {
+        "before_MW": [
+          -3.963883747088721e-06,
+          1.183622538453092e-06,
+          3.880261141366296e-06
+        ],
+        "after_MW": [
+          2.4612112233195886,
+          3.9262652832657103,
+          0.012528762834452652
+        ],
+        "response_MW": [
+          2.461215187203336,
+          3.9262640996431717,
+          0.012524882573311285
+        ],
+        "contribution_sum_MW": 6.4000041694198195,
+        "min_DC_link_V": [
+          2440.716519752908,
+          2433.345555965342,
+          2422.1228080425976
+        ]
+      },
+      "halfStep": {
+        "before_MW": [
+          -3.976849637050293e-06,
+          1.3069521604434718e-06,
+          3.769897409451563e-06
+        ],
+        "after_MW": [
+          2.4612113376346887,
+          3.9262655994188114,
+          0.012528302186669907
+        ],
+        "response_MW": [
+          2.4612153144843254,
+          3.926264292466651,
+          0.012524532289260456
+        ],
+        "contribution_sum_MW": 6.400004139240237,
+        "min_DC_link_V": [
+          2440.7085087496635,
+          2433.3577461539053,
+          2422.115084765271
+        ]
+      }
+    },
+    "ref38-0.38655-2200-2-28000-9-0.00001-0.15-rated": {
+      "observations": {
+        "before_MW": [
+          -2.124306616133746e-06,
+          -7.897728283471812e-07,
+          4.014079384030947e-06
+        ],
+        "after_MW": [
+          10.767793495288824,
+          17.17739911768691,
+          0.05488016773440733
+        ],
+        "response_MW": [
+          10.76779561959544,
+          17.17739990745974,
+          0.054876153655023296
+        ],
+        "contribution_sum_MW": 28.0000716807102,
+        "min_DC_link_V": [
+          2423.2444940853243,
+          2410.1492597844654,
+          2213.6895112984284
+        ]
+      },
+      "halfStep": {
+        "before_MW": [
+          -2.122847692401519e-06,
+          -7.856511897322557e-07,
+          4.008498821082786e-06
+        ],
+        "after_MW": [
+          10.767794022947939,
+          17.17740050903982,
+          0.054878160387200114
+        ],
+        "response_MW": [
+          10.767796145795632,
+          17.177401294691013,
+          0.05487415188837903
+        ],
+        "contribution_sum_MW": 28.000071592375022,
+        "min_DC_link_V": [
+          2423.258413716524,
+          2410.176550465447,
+          2213.7416207590904
+        ]
+      }
+    }
+  }
+}

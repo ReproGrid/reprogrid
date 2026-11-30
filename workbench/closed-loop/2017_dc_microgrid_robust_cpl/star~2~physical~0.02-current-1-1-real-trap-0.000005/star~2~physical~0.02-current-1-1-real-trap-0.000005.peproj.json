@@ -1,0 +1,561 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "Robust DC microgrid · 2 buses with regulated source and load choppers",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 40,
+      "y": 60,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "RAIL",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 120,
+      "y": 140,
+      "rotate": 90,
+      "params": {
+        "v": 600
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "EDGE1N2",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 250,
+      "y": 160,
+      "rotate": 90,
+      "params": {
+        "r": 0.2
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "N1BUS",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 390,
+      "y": 620,
+      "rotate": 90,
+      "params": {
+        "c": 0.00075,
+        "esr": 0,
+        "v0": 387.5
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "N1SOURCE",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 90,
+      "y": 730,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "N1IS",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 275,
+      "y": 730,
+      "rotate": 0,
+      "params": {
+        "l": 0.0009,
+        "r": 0.05,
+        "i0": 50
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "N1DROOP",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 90,
+      "y": 850,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000001,
+        "nin": 1,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=clamp((400-0.2*in[0])/600,0,1);\nout[0]=state[0];"
+    },
+    {
+      "id": "N1IF",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 435,
+      "y": 850,
+      "rotate": 0,
+      "params": {
+        "l": 0.0009,
+        "r": 0.05,
+        "i0": 50
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "N1VL",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 630,
+      "y": 850,
+      "rotate": 90,
+      "params": {
+        "c": 0.0007,
+        "esr": 0,
+        "v0": 385.02
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "N1SINK",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 580,
+      "y": 985,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "N1IL",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 710,
+      "y": 985,
+      "rotate": 0,
+      "params": {
+        "l": 0.000005,
+        "r": 0,
+        "i0": 98.10708435174291
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "N1LOAD",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 790,
+      "y": 1065,
+      "rotate": 90,
+      "params": {
+        "r": 2
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "N1CPL",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 470,
+      "y": 1135,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000001,
+        "nin": 2,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=19250+0*((t>=0.2?1:0));\nstate[1]=in[0]>.1*400?in[0]:(t<Ts?385.02:.1*400);\nstate[2]=sqrt(state[0]*2)/state[1];\nstate[3]=sqrt(state[0]/2)-in[1];\nstate[4]=clamp(state[4]+1500*Ts*state[3],-100,100);\nstate[2]=state[2]+(1.2*state[3]+state[4])/state[1];\nstate[2]=clamp(state[2],0,1);\nout[0]=state[2];"
+    },
+    {
+      "id": "N2BUS",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 1260,
+      "y": 620,
+      "rotate": 90,
+      "params": {
+        "c": 0.00075,
+        "esr": 0,
+        "v0": 387.5
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "N2SOURCE",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 960,
+      "y": 730,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "N2IS",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1145,
+      "y": 730,
+      "rotate": 0,
+      "params": {
+        "l": 0.0009,
+        "r": 0.05,
+        "i0": 50
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "N2DROOP",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 960,
+      "y": 850,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000001,
+        "nin": 1,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=clamp((400-0.2*in[0])/600,0,1);\nout[0]=state[0];"
+    },
+    {
+      "id": "N2IF",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1305,
+      "y": 850,
+      "rotate": 0,
+      "params": {
+        "l": 0.0009,
+        "r": 0.05,
+        "i0": 50
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "N2VL",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 1500,
+      "y": 850,
+      "rotate": 90,
+      "params": {
+        "c": 0.0007,
+        "esr": 0,
+        "v0": 384.98
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "N2SINK",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 1450,
+      "y": 985,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "N2IL",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1580,
+      "y": 985,
+      "rotate": 0,
+      "params": {
+        "l": 0.000005,
+        "r": 0,
+        "i0": 98.10708435174291
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "N2LOAD",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 1660,
+      "y": 1065,
+      "rotate": 90,
+      "params": {
+        "r": 2
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "N2CPL",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 1340,
+      "y": 1135,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000001,
+        "nin": 2,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=19250+0*((t>=0.2?1:0));\nstate[1]=in[0]>.1*400?in[0]:(t<Ts?384.98:.1*400);\nstate[2]=sqrt(state[0]*2)/state[1];\nstate[3]=sqrt(state[0]/2)-in[1];\nstate[4]=clamp(state[4]+1500*Ts*state[3],-100,100);\nstate[2]=state[2]+(1.2*state[3]+state[4])/state[1];\nstate[2]=clamp(state[2],0,1);\nout[0]=state[2];"
+    }
+  ],
+  "wires": [
+    {
+      "a": "N1IS.y",
+      "b": "N1DROOP.u0",
+      "via": []
+    },
+    {
+      "a": "N1DROOP.y0",
+      "b": "N1SOURCE.g",
+      "via": []
+    },
+    {
+      "a": "N1VL.y",
+      "b": "N1CPL.u0",
+      "via": []
+    },
+    {
+      "a": "N1IL.y",
+      "b": "N1CPL.u1",
+      "via": []
+    },
+    {
+      "a": "N1CPL.y0",
+      "b": "N1SINK.g",
+      "via": []
+    },
+    {
+      "a": "N2IS.y",
+      "b": "N2DROOP.u0",
+      "via": []
+    },
+    {
+      "a": "N2DROOP.y0",
+      "b": "N2SOURCE.g",
+      "via": []
+    },
+    {
+      "a": "N2VL.y",
+      "b": "N2CPL.u0",
+      "via": []
+    },
+    {
+      "a": "N2IL.y",
+      "b": "N2CPL.u1",
+      "via": []
+    },
+    {
+      "a": "N2CPL.y0",
+      "b": "N2SINK.g",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "RAIL.n",
+      "via": []
+    },
+    {
+      "a": "RAIL.n",
+      "b": "N1SOURCE.b",
+      "via": []
+    },
+    {
+      "a": "N1SOURCE.b",
+      "b": "N1SOURCE.n",
+      "via": []
+    },
+    {
+      "a": "N1SOURCE.b",
+      "b": "N1BUS.n",
+      "via": []
+    },
+    {
+      "a": "N1BUS.n",
+      "b": "N1VL.n",
+      "via": []
+    },
+    {
+      "a": "N1VL.n",
+      "b": "N1SINK.b",
+      "via": []
+    },
+    {
+      "a": "N1SINK.b",
+      "b": "N1SINK.n",
+      "via": []
+    },
+    {
+      "a": "N1SINK.n",
+      "b": "N1LOAD.n",
+      "via": []
+    },
+    {
+      "a": "N1VL.n",
+      "b": "N2SOURCE.n",
+      "via": []
+    },
+    {
+      "a": "N2SOURCE.n",
+      "b": "N2SOURCE.b",
+      "via": []
+    },
+    {
+      "a": "N2SOURCE.b",
+      "b": "N2BUS.n",
+      "via": []
+    },
+    {
+      "a": "N2BUS.n",
+      "b": "N2VL.n",
+      "via": []
+    },
+    {
+      "a": "N2VL.n",
+      "b": "N2SINK.b",
+      "via": []
+    },
+    {
+      "a": "N2SINK.b",
+      "b": "N2SINK.n",
+      "via": []
+    },
+    {
+      "a": "N2SINK.n",
+      "b": "N2LOAD.n",
+      "via": []
+    },
+    {
+      "a": "RAIL.p",
+      "b": "N1SOURCE.p",
+      "via": []
+    },
+    {
+      "a": "N1SOURCE.p",
+      "b": "N2SOURCE.p",
+      "via": []
+    },
+    {
+      "a": "EDGE1N2.p",
+      "b": "N1BUS.p",
+      "via": []
+    },
+    {
+      "a": "N1BUS.p",
+      "b": "N1IS.n",
+      "via": []
+    },
+    {
+      "a": "N1IS.n",
+      "b": "N1IF.p",
+      "via": []
+    },
+    {
+      "a": "EDGE1N2.n",
+      "b": "N2BUS.p",
+      "via": []
+    },
+    {
+      "a": "N2BUS.p",
+      "b": "N2IS.n",
+      "via": []
+    },
+    {
+      "a": "N2IS.n",
+      "b": "N2IF.p",
+      "via": []
+    },
+    {
+      "a": "N1SOURCE.a",
+      "b": "N1IS.p",
+      "via": []
+    },
+    {
+      "a": "N1IF.n",
+      "b": "N1VL.p",
+      "via": []
+    },
+    {
+      "a": "N1IF.n",
+      "b": "N1SINK.p",
+      "via": []
+    },
+    {
+      "a": "N1SINK.a",
+      "b": "N1IL.p",
+      "via": []
+    },
+    {
+      "a": "N1IL.n",
+      "b": "N1LOAD.p",
+      "via": []
+    },
+    {
+      "a": "N2SOURCE.a",
+      "b": "N2IS.p",
+      "via": []
+    },
+    {
+      "a": "N2IF.n",
+      "b": "N2VL.p",
+      "via": []
+    },
+    {
+      "a": "N2IF.n",
+      "b": "N2SINK.p",
+      "via": []
+    },
+    {
+      "a": "N2SINK.a",
+      "b": "N2IL.p",
+      "via": []
+    },
+    {
+      "a": "N2IL.n",
+      "b": "N2LOAD.p",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 0.000001,
+    "stop": 0.21,
+    "stride": 20,
+    "method": "trap",
+    "align": false
+  },
+  "paper": null
+}

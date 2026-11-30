@@ -1,0 +1,837 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "More-electric aircraft · two active rectifiers and buck current regulation",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 50,
+      "y": 55,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "AR1SUPPLY",
+      "kind": "sequenceSource",
+      "model": "sequenceSource@1.0.0",
+      "x": 100,
+      "y": 700,
+      "rotate": 0,
+      "params": {
+        "f": 200,
+        "pos": 130.63945294843617,
+        "neg": 0,
+        "zero": 0,
+        "pp": 90,
+        "np": 0,
+        "zp": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "AR1LEAK",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 100,
+      "y": 785,
+      "rotate": 90,
+      "params": {
+        "r": 100000000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "AR1Ia",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 325,
+      "y": 700,
+      "rotate": 0,
+      "params": {
+        "l": 0.0012,
+        "r": 0.12,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "AR1Ea",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 480,
+      "y": 700,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "AR1Ib",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 325,
+      "y": 790,
+      "rotate": 0,
+      "params": {
+        "l": 0.0012,
+        "r": 0.12,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "AR1Eb",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 480,
+      "y": 790,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "AR1Ic",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 325,
+      "y": 880,
+      "rotate": 0,
+      "params": {
+        "l": 0.0012,
+        "r": 0.12,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "AR1BR",
+      "kind": "twoLevel",
+      "model": "twoLevel@1.0.0",
+      "x": 675,
+      "y": 700,
+      "rotate": 0,
+      "params": {
+        "legs": 3,
+        "level": 2,
+        "external": 0,
+        "f": 12000,
+        "phase": 0,
+        "sampling": 0,
+        "dead": 0,
+        "comp": 1,
+        "device": 0,
+        "ron": 0.0001,
+        "roff": 10000000000,
+        "vf": 0,
+        "vce": 0.8,
+        "mid": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "AR1DC",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 840,
+      "y": 700,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "AR1V",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 1080,
+      "y": 700,
+      "rotate": 90,
+      "params": {
+        "c": 0.002,
+        "esr": 0,
+        "v0": 270
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "AR1LINE",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1240,
+      "y": 700,
+      "rotate": 0,
+      "params": {
+        "l": 0.000005,
+        "r": 0.03,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "AR1LOOPS",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 825,
+      "y": 940,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000010416666666666666,
+        "nin": 7,
+        "nout": 4
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=state[0]+0.1453640008467666*(in[5]-state[0]);\nstate[1]=(270-in[6])/1-state[0];\nstate[2]=clamp(state[2]+766.8693885969674*Ts*state[1],-110,110);\nstate[3]=clamp(0.3444594950788841*state[1]+state[2],-100,100);\nstate[4]=in[3]/130.63945294843617;\nstate[5]=(in[3]+2*in[4])/226.27416997969522;\nstate[6]=(2*in[0]-in[1]-in[2])/3;\nstate[7]=(in[1]-in[2])/1.7320508075688772;\nstate[8]=state[4]*state[6]+state[5]*state[7];\nstate[9]=state[4]*state[7]-state[5]*state[6];\nstate[10]=state[3]-state[8];\nstate[11]=-state[9];\nstate[12]=clamp(state[12]+603.1857894892403*Ts*state[10],-100,100);\nstate[13]=clamp(state[13]+603.1857894892403*Ts*state[11],-100,100);\nstate[14]=130.63945294843617+1.5079644737231006*state[9]-6.031857894892402*state[10]-state[12];\nstate[15]=-1.5079644737231006*state[8]-6.031857894892402*state[11]-state[13];\nstate[16]=state[4]*state[14]-state[5]*state[15];\nstate[17]=state[5]*state[14]+state[4]*state[15];\nstate[18]=-.5*state[16]+0.8660254037844386*state[17];\nstate[19]=-.5*state[16]-0.8660254037844386*state[17];\nstate[20]=.5*(fmax(state[16],fmax(state[18],state[19]))+fmin(state[16],fmin(state[18],state[19])));\nout[0]=clamp(.5+(state[16]-state[20])/fmax(75,in[6]),.003,.997);\nout[1]=clamp(.5+(state[18]-state[20])/fmax(75,in[6]),.003,.997);\nout[2]=clamp(.5+(state[19]-state[20])/fmax(75,in[6]),.003,.997);\nout[3]=state[0];"
+    },
+    {
+      "id": "AR1RECTIFIED",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1110,
+      "y": 970,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "AR2SUPPLY",
+      "kind": "sequenceSource",
+      "model": "sequenceSource@1.0.0",
+      "x": 100,
+      "y": 1210,
+      "rotate": 0,
+      "params": {
+        "f": 200,
+        "pos": 130.63945294843617,
+        "neg": 0,
+        "zero": 0,
+        "pp": 90,
+        "np": 0,
+        "zp": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "AR2LEAK",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 100,
+      "y": 1295,
+      "rotate": 90,
+      "params": {
+        "r": 100000000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "AR2Ia",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 325,
+      "y": 1210,
+      "rotate": 0,
+      "params": {
+        "l": 0.0012,
+        "r": 0.12,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "AR2Ea",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 480,
+      "y": 1210,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "AR2Ib",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 325,
+      "y": 1300,
+      "rotate": 0,
+      "params": {
+        "l": 0.0012,
+        "r": 0.12,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "AR2Eb",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 480,
+      "y": 1300,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "AR2Ic",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 325,
+      "y": 1390,
+      "rotate": 0,
+      "params": {
+        "l": 0.0012,
+        "r": 0.12,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "AR2BR",
+      "kind": "twoLevel",
+      "model": "twoLevel@1.0.0",
+      "x": 675,
+      "y": 1210,
+      "rotate": 0,
+      "params": {
+        "legs": 3,
+        "level": 2,
+        "external": 0,
+        "f": 12000,
+        "phase": 0,
+        "sampling": 0,
+        "dead": 0,
+        "comp": 1,
+        "device": 0,
+        "ron": 0.0001,
+        "roff": 10000000000,
+        "vf": 0,
+        "vce": 0.8,
+        "mid": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "AR2DC",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 840,
+      "y": 1210,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "AR2V",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 1080,
+      "y": 1210,
+      "rotate": 90,
+      "params": {
+        "c": 0.002,
+        "esr": 0,
+        "v0": 270
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "AR2LINE",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1240,
+      "y": 1210,
+      "rotate": 0,
+      "params": {
+        "l": 0.000005,
+        "r": 0.03,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "AR2LOOPS",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 825,
+      "y": 1450,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000010416666666666666,
+        "nin": 7,
+        "nout": 4
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=state[0]+0.1453640008467666*(in[5]-state[0]);\nstate[1]=(270-in[6])/1-state[0];\nstate[2]=clamp(state[2]+766.8693885969674*Ts*state[1],-110,110);\nstate[3]=clamp(0.3444594950788841*state[1]+state[2],-100,100);\nstate[4]=in[3]/130.63945294843617;\nstate[5]=(in[3]+2*in[4])/226.27416997969522;\nstate[6]=(2*in[0]-in[1]-in[2])/3;\nstate[7]=(in[1]-in[2])/1.7320508075688772;\nstate[8]=state[4]*state[6]+state[5]*state[7];\nstate[9]=state[4]*state[7]-state[5]*state[6];\nstate[10]=state[3]-state[8];\nstate[11]=-state[9];\nstate[12]=clamp(state[12]+603.1857894892403*Ts*state[10],-100,100);\nstate[13]=clamp(state[13]+603.1857894892403*Ts*state[11],-100,100);\nstate[14]=130.63945294843617+1.5079644737231006*state[9]-6.031857894892402*state[10]-state[12];\nstate[15]=-1.5079644737231006*state[8]-6.031857894892402*state[11]-state[13];\nstate[16]=state[4]*state[14]-state[5]*state[15];\nstate[17]=state[5]*state[14]+state[4]*state[15];\nstate[18]=-.5*state[16]+0.8660254037844386*state[17];\nstate[19]=-.5*state[16]-0.8660254037844386*state[17];\nstate[20]=.5*(fmax(state[16],fmax(state[18],state[19]))+fmin(state[16],fmin(state[18],state[19])));\nout[0]=clamp(.5+(state[16]-state[20])/fmax(75,in[6]),.003,.997);\nout[1]=clamp(.5+(state[18]-state[20])/fmax(75,in[6]),.003,.997);\nout[2]=clamp(.5+(state[19]-state[20])/fmax(75,in[6]),.003,.997);\nout[3]=state[0];"
+    },
+    {
+      "id": "AR2RECTIFIED",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1110,
+      "y": 1480,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "BUS",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 1440,
+      "y": 980,
+      "rotate": 90,
+      "params": {
+        "c": 0.001,
+        "esr": 0,
+        "v0": 270
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "BUCK",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 890,
+      "y": 1910,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "IL",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1120,
+      "y": 1910,
+      "rotate": 0,
+      "params": {
+        "l": 0.0013,
+        "r": 0,
+        "i0": 14.359163172354762
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "LOAD",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 1320,
+      "y": 1910,
+      "rotate": 90,
+      "params": {
+        "r": 9.7
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LOADPI",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 560,
+      "y": 1910,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000010416666666666666,
+        "nin": 1,
+        "nout": 2
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=(t<0.06?2000:3000);\nstate[1]=sqrt(state[0]/9.7)-in[0];\nstate[2]=state[5]==0?0.5158662324883008:state[2];\nstate[5]=1;\nstate[2]=clamp(state[2]+30.413003191504988*Ts*state[1],0,1);\nstate[3]=clamp(state[2]+0.016941329272691624*state[1],0,1);\nout[1]=state[3];\nout[0]=state[3];"
+    },
+    {
+      "id": "DUTY",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1160,
+      "y": 2100,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    }
+  ],
+  "wires": [
+    {
+      "a": "AR1Ia.y",
+      "b": "AR1LOOPS.u0",
+      "via": []
+    },
+    {
+      "a": "AR1Ib.y",
+      "b": "AR1LOOPS.u1",
+      "via": []
+    },
+    {
+      "a": "AR1Ic.y",
+      "b": "AR1LOOPS.u2",
+      "via": []
+    },
+    {
+      "a": "AR1Ea.y",
+      "b": "AR1LOOPS.u3",
+      "via": []
+    },
+    {
+      "a": "AR1Eb.y",
+      "b": "AR1LOOPS.u4",
+      "via": []
+    },
+    {
+      "a": "AR1DC.y",
+      "b": "AR1LOOPS.u5",
+      "via": []
+    },
+    {
+      "a": "AR1V.y",
+      "b": "AR1LOOPS.u6",
+      "via": []
+    },
+    {
+      "a": "AR1LOOPS.y0",
+      "b": "AR1BR.ga",
+      "via": []
+    },
+    {
+      "a": "AR1LOOPS.y1",
+      "b": "AR1BR.gb",
+      "via": []
+    },
+    {
+      "a": "AR1LOOPS.y2",
+      "b": "AR1BR.gc",
+      "via": []
+    },
+    {
+      "a": "AR1LOOPS.y3",
+      "b": "AR1RECTIFIED.u",
+      "via": []
+    },
+    {
+      "a": "AR2Ia.y",
+      "b": "AR2LOOPS.u0",
+      "via": []
+    },
+    {
+      "a": "AR2Ib.y",
+      "b": "AR2LOOPS.u1",
+      "via": []
+    },
+    {
+      "a": "AR2Ic.y",
+      "b": "AR2LOOPS.u2",
+      "via": []
+    },
+    {
+      "a": "AR2Ea.y",
+      "b": "AR2LOOPS.u3",
+      "via": []
+    },
+    {
+      "a": "AR2Eb.y",
+      "b": "AR2LOOPS.u4",
+      "via": []
+    },
+    {
+      "a": "AR2DC.y",
+      "b": "AR2LOOPS.u5",
+      "via": []
+    },
+    {
+      "a": "AR2V.y",
+      "b": "AR2LOOPS.u6",
+      "via": []
+    },
+    {
+      "a": "AR2LOOPS.y0",
+      "b": "AR2BR.ga",
+      "via": []
+    },
+    {
+      "a": "AR2LOOPS.y1",
+      "b": "AR2BR.gb",
+      "via": []
+    },
+    {
+      "a": "AR2LOOPS.y2",
+      "b": "AR2BR.gc",
+      "via": []
+    },
+    {
+      "a": "AR2LOOPS.y3",
+      "b": "AR2RECTIFIED.u",
+      "via": []
+    },
+    {
+      "a": "IL.y",
+      "b": "LOADPI.u0",
+      "via": []
+    },
+    {
+      "a": "LOADPI.y0",
+      "b": "BUCK.g",
+      "via": []
+    },
+    {
+      "a": "LOADPI.y1",
+      "b": "DUTY.u",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "AR1LEAK.n",
+      "via": []
+    },
+    {
+      "a": "AR1LEAK.n",
+      "b": "AR2LEAK.n",
+      "via": []
+    },
+    {
+      "a": "AR1LEAK.n",
+      "b": "AR1BR.n",
+      "via": []
+    },
+    {
+      "a": "AR1BR.n",
+      "b": "AR1V.n",
+      "via": []
+    },
+    {
+      "a": "AR1BR.n",
+      "b": "AR2BR.n",
+      "via": []
+    },
+    {
+      "a": "AR2BR.n",
+      "b": "AR2V.n",
+      "via": []
+    },
+    {
+      "a": "AR2V.n",
+      "b": "BUS.n",
+      "via": []
+    },
+    {
+      "a": "AR2V.n",
+      "b": "BUCK.b",
+      "via": []
+    },
+    {
+      "a": "BUCK.b",
+      "b": "BUCK.n",
+      "via": []
+    },
+    {
+      "a": "BUCK.n",
+      "b": "LOAD.n",
+      "via": []
+    },
+    {
+      "a": "AR1SUPPLY.a",
+      "b": "AR1Ia.p",
+      "via": []
+    },
+    {
+      "a": "AR1Ia.p",
+      "b": "AR1Ea.p",
+      "via": []
+    },
+    {
+      "a": "AR1SUPPLY.b",
+      "b": "AR1Ib.p",
+      "via": []
+    },
+    {
+      "a": "AR1Ib.p",
+      "b": "AR1Eb.p",
+      "via": []
+    },
+    {
+      "a": "AR1SUPPLY.c",
+      "b": "AR1Ic.p",
+      "via": []
+    },
+    {
+      "a": "AR1SUPPLY.n",
+      "b": "AR1LEAK.p",
+      "via": []
+    },
+    {
+      "a": "AR1SUPPLY.n",
+      "b": "AR1Ea.n",
+      "via": []
+    },
+    {
+      "a": "AR1Ea.n",
+      "b": "AR1Eb.n",
+      "via": []
+    },
+    {
+      "a": "AR1Ia.n",
+      "b": "AR1BR.a",
+      "via": []
+    },
+    {
+      "a": "AR1Ib.n",
+      "b": "AR1BR.b",
+      "via": []
+    },
+    {
+      "a": "AR1Ic.n",
+      "b": "AR1BR.c",
+      "via": []
+    },
+    {
+      "a": "AR1BR.p",
+      "b": "AR1DC.p",
+      "via": []
+    },
+    {
+      "a": "AR1DC.n",
+      "b": "AR1V.p",
+      "via": []
+    },
+    {
+      "a": "AR1V.p",
+      "b": "AR1LINE.p",
+      "via": []
+    },
+    {
+      "a": "AR1LINE.n",
+      "b": "BUS.p",
+      "via": []
+    },
+    {
+      "a": "BUS.p",
+      "b": "AR2LINE.n",
+      "via": []
+    },
+    {
+      "a": "AR2LINE.n",
+      "b": "BUCK.p",
+      "via": []
+    },
+    {
+      "a": "AR2SUPPLY.a",
+      "b": "AR2Ia.p",
+      "via": []
+    },
+    {
+      "a": "AR2Ia.p",
+      "b": "AR2Ea.p",
+      "via": []
+    },
+    {
+      "a": "AR2SUPPLY.b",
+      "b": "AR2Ib.p",
+      "via": []
+    },
+    {
+      "a": "AR2Ib.p",
+      "b": "AR2Eb.p",
+      "via": []
+    },
+    {
+      "a": "AR2SUPPLY.c",
+      "b": "AR2Ic.p",
+      "via": []
+    },
+    {
+      "a": "AR2SUPPLY.n",
+      "b": "AR2LEAK.p",
+      "via": []
+    },
+    {
+      "a": "AR2SUPPLY.n",
+      "b": "AR2Ea.n",
+      "via": []
+    },
+    {
+      "a": "AR2Ea.n",
+      "b": "AR2Eb.n",
+      "via": []
+    },
+    {
+      "a": "AR2Ia.n",
+      "b": "AR2BR.a",
+      "via": []
+    },
+    {
+      "a": "AR2Ib.n",
+      "b": "AR2BR.b",
+      "via": []
+    },
+    {
+      "a": "AR2Ic.n",
+      "b": "AR2BR.c",
+      "via": []
+    },
+    {
+      "a": "AR2BR.p",
+      "b": "AR2DC.p",
+      "via": []
+    },
+    {
+      "a": "AR2DC.n",
+      "b": "AR2V.p",
+      "via": []
+    },
+    {
+      "a": "AR2V.p",
+      "b": "AR2LINE.p",
+      "via": []
+    },
+    {
+      "a": "BUCK.a",
+      "b": "IL.p",
+      "via": []
+    },
+    {
+      "a": "IL.n",
+      "b": "LOAD.p",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 0.000010416666666666666,
+    "stop": 0.19999999999999998,
+    "stride": 2,
+    "method": "be",
+    "align": false
+  },
+  "paper": null
+}

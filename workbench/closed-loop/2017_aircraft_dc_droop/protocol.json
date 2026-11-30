@@ -1,0 +1,68 @@
+{
+  "doi": "10.1109/tie.2017.2711552",
+  "primary": "https://ora.ox.ac.uk/objects/uuid%3A75649e17-cdf9-480d-b0c8-6385f72a9adc",
+  "primary_sha256": "c80b8abd9971d00dce91c94acb62160ae1a3a45be83c840f93263375f3701702",
+  "published": {
+    "bus_nominal_v": 270.0,
+    "transformer_line_line_rms_v": [
+      415.0,
+      160.0
+    ],
+    "ac_input_inductance_h": 0.0012,
+    "pwm_rectifier_hz": 12000,
+    "cable_resistance_ohm": 0.03,
+    "cable_inductance_h": 5e-06,
+    "buck_resistance_ohm": 9.7,
+    "buck_inductance_h": 0.0013,
+    "outer_to_inner_bandwidth_ratio": 0.1,
+    "fig11_load_w": 2600,
+    "fig11_droop_per_channel_ohm": [
+      2.0,
+      3.0,
+      4.0
+    ],
+    "fig12_shares_channel_1": [
+      0.5,
+      0.6,
+      0.8,
+      0.4
+    ],
+    "fig12_global_droop_ohm": 1.0,
+    "fig7_source_counts": [
+      1,
+      2,
+      3
+    ],
+    "fig7_droop_per_channel_ohm": 2.0,
+    "fig13_single_source_droop_ohm": 1.0,
+    "fig13_load_w": [
+      1000,
+      2000,
+      3000,
+      4000,
+      5000,
+      6000
+    ],
+    "fig14_parallel_droop_ohm": [
+      1.0,
+      1.0
+    ],
+    "fig14_load_w": [
+      3000,
+      4000,
+      5000,
+      6000,
+      7000
+    ],
+    "fig15_hp_share": [
+      0.3,
+      0.5,
+      0.7
+    ],
+    "fig15_total_droop_ohm": 1.0
+  },
+  "load": "Figs. 4 and 5. The resistor voltage is R times the physical inductor current. Eq. (10) sets the current reference. Eq. (12) sets PI gains. A separate comparison explicitly feeds the measured resistor voltage forward. At the exact witness, L=1.3 mH and R=9.7 ohm are Table II values; 250 V, zeta=0.7 and omega=1000 rad/s are independent design choices.",
+  "sources": "Fig. 10 transformer secondaries modeled as 160 V line-line stiff AC supplies, two 1.2 mH input filters, active three-phase bridges, individually sensed rectified current and local voltage, dq current PI (3), DC current droop (4) and outer PI (9). Each source has its own 30 milliohm, 5 microhenry DC cable. Angle comes from the balanced AC voltage. Source impedances beyond the filter and transformer dynamics are unavailable.",
+  "bandwidth": "The original outer-to-inner bandwidth ratio is 0.1. In the main run solve the exact averaged current-loop -3 dB equation for that bandwidth at normalized proportional gain 0.25. The absolute 800 Hz inner value, 0.12 ohm AC resistance, 2 mF local and 1 mF common capacitances, 2400 Hz current measurement filter, saturation and load-loop frequency are implementation choices. Runs setting the natural frequency directly to one tenth have a negative outer proportional gain with the example damping. Large excursion runs are included as implementation sensitivities; their magnitude is limited by saturation assumptions.",
+  "thresholds": "The original five Figure 14 voltage gates retain ±1.5 V. The mathematical counterexample concerns the PI load design. Inferred nominal voltage, alternative 9 ohm load and possible parallel consumption are independent sensitivities; they are excluded from the five original-condition gates."
+}

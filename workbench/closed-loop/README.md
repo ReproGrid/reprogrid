@@ -2,6 +2,22 @@
 
 Open a study for the editable power circuit, original comparison conditions, replay records and result figure. Studies with feedback include the implemented controller. 每项研究均提供可编辑功率电路、原文对照工况、复跑记录和结果图。涉及反馈控制的论文另附控制器实现。
 
+## 2017 aircraft dc droop
+
+Closing the current loop around the physical 9.7 Ω resistor adds R/L to the linear coefficient of the normalized characteristic polynomial. For gains from Eq. (12), Eq. (11) predicts a complex pair while the loaded circuit has two real poles. A 0.2 A step distinguishes the responses; resistor-voltage feedforward recovers the displayed response. Two active rectifiers and the buck are also replayed over the nine-second Fig. 14 sequence and in switched device tests.
+
+按图 4、5 将 9.7 Ω 电阻接回电流环，特征多项式的一次项增加 R/L。按式 (12) 设计的一组增益，式 (11) 预测共轭极点，实际负载电路却有两个负实极点。0.2 A 指令阶跃可区分两种响应；加入电阻电压前馈后可恢复所印响应。另在工作台搭出两台三相有源整流器与降压负载，按图 14 运行 9 秒，并用器件开关模型复核各功率平台。
+
+[Paper](https://doi.org/10.1109/tie.2017.2711552) · [Results and limitations](2017_aircraft_dc_droop/README.md) · [Editable circuit and results](2017_aircraft_dc_droop/native-projects.zip)
+
+## 2017 dc microgrid robust cpl
+
+A ten-bus star tests the line coefficient printed after Eq. (4). The resulting 40-state model admits a strict Lyapunov certificate over an independent load-gain box. With the capacitor KCL in Eq. (3), the same operating point has two right-half-plane poles. The predicted growth rate is +10.47/s and the measured rate is about +10.44/s. The original eight- and nine-bus droop networks replay Figs. 4, 5, 7 and 8 at their published times.
+
+十母线星形网络给出了式 (4) 后线路系数的反例。按所印系数组装，40 状态系统在独立负载扰动区间内有严格李雅普诺夫证书。用式 (3) 的电容电流平衡后，同一工作点出现一对右半平面极点，增长率约 +10.47/s，工作台测得约 +10.44/s。另搭建原八、九母线的电路和下垂控制器，按原时间重跑图 4、5、7、8。
+
+[Paper](https://doi.org/10.1109/tpwrs.2017.2697765) · [Results and limitations](2017_dc_microgrid_robust_cpl/README.md) · [Editable circuit and results](2017_dc_microgrid_robust_cpl/native-projects.zip)
+
 ## 2017 four dgu sliding mode voltage
 
 Four three-phase LC-filtered DGUs and four RL lines close the local voltage loops. The DGU2 reference changes at 40 ms and DGU4 load changes at 60 ms. All four sliding-mode windows and both held-out cascaded-PI windows with zero outer integrator preload meet their registered tolerances.
@@ -353,6 +369,14 @@ A three-wire bridge implements the paper’s decoupled current control and quart
 按论文的解耦电流控制和四分之一周波延迟搭建三线并网桥，并在同一端口运行论文公布的两条黑箱传递函数。图 10 实测负序 d、q 电流阶跃为 −0.653、−2.011 A；两条原文传递函数在工作台给出 −0.657、−1.986 A。独立功率级两条电流均出现持续响应，满足两项登记的定性对照。
 
 [Paper](https://doi.org/10.1109/tpel.2023.3296786) · [Results and limitations](2023_asymmetric_sequence_blackbox_inverter_model/README.md) · [Editable circuit and results](2023_asymmetric_sequence_blackbox_inverter_model/native-projects.zip)
+
+## 2023 dvpp local adaptive participation
+
+Three grid-forming converters share bus 2. Starting at 1 MW wind and 2 MW PV, a 28 MW load increase yields about 6.58 MW of support after 25 s on both grids, versus 6.52 MW in Fig. 10. All three baseline shares meet ±0.04. A separate 30-to-2 MW PV dispatch event gives wind/PV shares of 0.716/0.285 with the rating proxy, both outside the frozen band. Weights independently read from Fig. 10 give 0.661/0.340 in a calibrated sensitivity.
+
+三台构网变流器接入九母线。从风电 1 MW、光伏 2 MW 的工作点增加 28 MW 负荷，25 秒后两种步长均得约 6.58 MW 调频功率，原图为 6.52 MW，三个静态份额通过原 ±0.04。另将光伏设定从 30 降到 2 MW，按铭牌估算的风/光份额为 0.716/0.285，两项均超差。采用独立从图 10 读出的权重可得 0.661/0.340，这组依赖原图校准。
+
+[Paper](https://doi.org/10.1109/tsg.2023.3311481) · [Results and limitations](2023_dvpp_local_adaptive_participation/README.md) · [Editable circuit and results](2023_dvpp_local_adaptive_participation/native-projects.zip)
 
 ## 2023 series end winding zero sequence mpcc
 

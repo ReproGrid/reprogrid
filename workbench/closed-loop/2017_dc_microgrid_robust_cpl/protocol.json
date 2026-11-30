@@ -1,0 +1,263 @@
+{
+  "doi": "10.1109/tpwrs.2017.2697765",
+  "primary": "https://arxiv.org/pdf/1702.07580",
+  "primary_sha256": "eda8457b926ca300205df242ecd2a944a1e02f63481fa8827e1da3a8f9fa9f17",
+  "components": {
+    "source_r_ohm": 0.05,
+    "load_r_ohm": 0.05,
+    "source_l_h": 0.0009,
+    "load_l_h": 0.0009,
+    "bus_c_f": 0.00075,
+    "load_c_f": 0.0007,
+    "reference_v": 400.0,
+    "line_r_ohm": 1.0
+  },
+  "eight_bus": {
+    "buses": 8,
+    "sources": [
+      2,
+      4,
+      5
+    ],
+    "loads": [
+      1,
+      3,
+      6,
+      7,
+      8
+    ],
+    "edges": [
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        5,
+        8
+      ]
+    ],
+    "symmetric_leaves": [
+      6,
+      8
+    ],
+    "droop_ohm": 0.2,
+    "line_r_ohm": [
+      1.0,
+      0.3
+    ],
+    "box_delta_floor_per_s": 0,
+    "paper_delta_upper_per_s": {
+      "1.0": {
+        "7": 220,
+        "9": 51,
+        "10": 201
+      },
+      "0.3": {
+        "7": 170,
+        "10": 153
+      }
+    },
+    "boundary_resolution_per_s": 0.125
+  },
+  "nine_bus": {
+    "buses": 9,
+    "sources": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "loads": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "edges": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        7,
+        8
+      ]
+    ],
+    "cycle": [
+      2,
+      3,
+      6,
+      5,
+      7,
+      4
+    ],
+    "pendant_buses": {
+      "2": 1,
+      "6": 9,
+      "7": 8
+    },
+    "droop_ohm": [
+      0.06,
+      0.1,
+      0.2
+    ],
+    "cpl_limits_w": [
+      5000,
+      20000
+    ],
+    "nominal_cpl_w": 15000,
+    "equilibrium_load_voltage_bounds_v": [
+      360,
+      440
+    ],
+    "uniform_power_grid_w": [
+      5000,
+      20000,
+      301
+    ]
+  },
+  "trajectories": {
+    "4": {
+      "buses": 9,
+      "droop_ohm": 0.06,
+      "line_r_ohm": 1.0,
+      "reference_v": 400,
+      "start_s": 0,
+      "stop_s": 25.672,
+      "first_step_s": 3,
+      "step_period_s": 2,
+      "first_kw": 5,
+      "increment_kw": 1,
+      "steps": 12,
+      "probe_bus": 1,
+      "probe_state": "bus_voltage"
+    },
+    "5": {
+      "buses": 9,
+      "droop_ohm": 0.2,
+      "line_r_ohm": 1.0,
+      "reference_v": 400,
+      "start_s": 0,
+      "stop_s": 32,
+      "first_step_s": 2,
+      "step_period_s": 2,
+      "first_kw": 5,
+      "increment_kw": 1,
+      "steps": 15,
+      "probe_bus": 1,
+      "probe_state": "bus_voltage"
+    },
+    "7": {
+      "buses": 8,
+      "droop_ohm": 0.2,
+      "line_r_ohm": 0.3,
+      "reference_v": 400,
+      "start_s": 0,
+      "stop_s": 6.842,
+      "first_step_s": 2,
+      "step_period_s": 2,
+      "first_kw": 11,
+      "increment_kw": 2,
+      "steps": 3,
+      "probe_bus": 7,
+      "probe_state": "load_voltage"
+    },
+    "8": {
+      "buses": 8,
+      "droop_ohm": 0.2,
+      "line_r_ohm": 0.3,
+      "reference_v": 440,
+      "start_s": 2,
+      "stop_s": 24,
+      "first_step_s": 4,
+      "step_period_s": 2,
+      "first_kw": 10,
+      "increment_kw": 1,
+      "steps": 10,
+      "probe_bus": 7,
+      "probe_state": "load_voltage"
+    }
+  },
+  "source_plateaus_V": [
+    432.7365703927159,
+    430.9322666691174,
+    429.11083489756487,
+    427.2739637588426,
+    425.42161879007745,
+    423.5503881668279,
+    421.66371817640857,
+    419.7564393878475,
+    417.83199808845933,
+    415.88867113458673,
+    413.9253824529198
+  ],
+  "source_meter": "Fig. 8 legend, load terminal of bus 7. Source caption names bus 7 and calls the trace bus voltage. The old catalog description names bus 6. Both independent bus readings, the unchanged source values and original 0.04 V band are included.",
+  "realization": "Source choppers use Eq. (1) measured-branch-current droop. Each source and each active load has its original filter R and L; every bus and load has its original capacitor. For the ideal CPL the voltage-sensed carrier-average load chopper drives a resistor at d = sqrt(P R)/v. Additional switched and current-regulated projects use a physical output choke and PI controller. The rail voltage, resistor, PWM and inner gains are independent realizations of the specified terminal characteristic. Each named real-time replay retains original step durations; compressed switching tests are labeled separately.",
+  "proof": "At the uniform 385 V load equilibrium, ten buses form a star of 1 ohm cables. The one-source/one-load filters on each bus and their SI values are from Table I. Droop 0.2 ohm, source 400 V and load 19.25 kW are in the studied range. Changing only the scaling of the capacitive line current reverses the sign of the dominant differential mode."
+}

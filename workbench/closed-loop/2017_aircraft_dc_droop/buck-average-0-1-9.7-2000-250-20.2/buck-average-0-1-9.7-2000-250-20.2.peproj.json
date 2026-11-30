@@ -1,0 +1,185 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "Aircraft load · current PI and measured resistor voltage",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 45,
+      "y": 70,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BUS",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 140,
+      "y": 165,
+      "rotate": 90,
+      "params": {
+        "v": 250
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CHOPPER",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 325,
+      "y": 310,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "IL",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 560,
+      "y": 310,
+      "rotate": 0,
+      "params": {
+        "l": 0.0013,
+        "r": 0,
+        "i0": 20
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "RLOAD",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 750,
+      "y": 310,
+      "rotate": 90,
+      "params": {
+        "r": 9.7
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "UR",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 740,
+      "y": 478,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "CURRENT",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 90,
+      "y": 345,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000001,
+        "nin": 2,
+        "nout": 2
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=(t<.01?20:20.2);\nstate[1]=state[0]-in[0];\nstate[2]=state[5]==0?0.776:state[2];\nstate[2]=clamp(state[2]+20.8*Ts*state[1],-.99,.99);\nstate[5]=1;\nstate[3]=clamp(0.014559999999999998*state[1]+state[2],0,1);\nout[1]=state[3];\nout[0]=state[3];"
+    },
+    {
+      "id": "DUTY",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 900,
+      "y": 320,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    }
+  ],
+  "wires": [
+    {
+      "a": "IL.y",
+      "b": "CURRENT.u0",
+      "via": []
+    },
+    {
+      "a": "UR.y",
+      "b": "CURRENT.u1",
+      "via": []
+    },
+    {
+      "a": "CURRENT.y0",
+      "b": "CHOPPER.g",
+      "via": []
+    },
+    {
+      "a": "CURRENT.y1",
+      "b": "DUTY.u",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "BUS.n",
+      "via": []
+    },
+    {
+      "a": "BUS.n",
+      "b": "CHOPPER.b",
+      "via": []
+    },
+    {
+      "a": "CHOPPER.b",
+      "b": "CHOPPER.n",
+      "via": []
+    },
+    {
+      "a": "CHOPPER.n",
+      "b": "RLOAD.n",
+      "via": []
+    },
+    {
+      "a": "RLOAD.n",
+      "b": "UR.n",
+      "via": []
+    },
+    {
+      "a": "BUS.p",
+      "b": "CHOPPER.p",
+      "via": []
+    },
+    {
+      "a": "CHOPPER.a",
+      "b": "IL.p",
+      "via": []
+    },
+    {
+      "a": "IL.n",
+      "b": "RLOAD.p",
+      "via": []
+    },
+    {
+      "a": "RLOAD.p",
+      "b": "UR.p",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 0.000001,
+    "stop": 0.065,
+    "stride": 5,
+    "method": "be",
+    "align": false
+  },
+  "paper": null
+}
