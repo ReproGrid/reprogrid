@@ -1,0 +1,100 @@
+{
+  "project": "bench-direct-20-edge-.9-4-.001-10-.1-600-.01-cold.peproj.json",
+  "sha256": "95cfd825742bbd356631947a6b9498c77320faa76371e3d6f824c23ef9ac305d",
+  "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+  "samples": 20001,
+  "signals": [
+    "IA0.y",
+    "IA1.y",
+    "IA2.y",
+    "IA3.y",
+    "OUTA.y",
+    "LOADA.y",
+    "COUNTA0.y",
+    "COUNTA1.y",
+    "COUNTA2.y",
+    "COUNTA3.y",
+    "LEVELA.y"
+  ],
+  "observations": {
+    "scale": "bench",
+    "mode": "direct",
+    "frames": 20,
+    "sort_period_us": 20,
+    "policy": "edge",
+    "R": 4,
+    "loadL": 0.001,
+    "branch_R_ohm": 0.01,
+    "bias_A": 10,
+    "legs": 4,
+    "bridge_edges_per_leg": [
+      368,
+      365,
+      355,
+      359
+    ],
+    "midpoint_counts": [
+      184,
+      191,
+      171,
+      173
+    ],
+    "voltage_levels_first_and_second": [
+      5,
+      5
+    ],
+    "load_current_peak_A": 6.618161369760449,
+    "load_voltage_peak_V": 26.554414255930965,
+    "per_leg_fundamental_A": [
+      1.648776500160027,
+      1.6229170786839653,
+      1.6547155103930313,
+      1.693882327360656
+    ],
+    "measured_avg_power_W": 87.61727458888237
+  },
+  "halfStep": {
+    "scale": "bench",
+    "mode": "direct",
+    "frames": 20,
+    "sort_period_us": 20,
+    "policy": "edge",
+    "R": 4,
+    "loadL": 0.001,
+    "branch_R_ohm": 0.01,
+    "bias_A": 10,
+    "legs": 4,
+    "bridge_edges_per_leg": [
+      365,
+      368,
+      355,
+      359
+    ],
+    "midpoint_counts": [
+      191,
+      184,
+      171,
+      173
+    ],
+    "voltage_levels_first_and_second": [
+      5,
+      5
+    ],
+    "load_current_peak_A": 6.618210482207438,
+    "load_voltage_peak_V": 26.55457906517586,
+    "per_leg_fundamental_A": [
+      1.622928729113845,
+      1.6487879924983584,
+      1.6547264448235968,
+      1.6938972700708326
+    ],
+    "measured_avg_power_W": 87.61858425664535
+  },
+  "identical": true,
+  "trace_sha256": "bb25260d41592e5d768dfcad935cc4fd8572e26d4645fccee7fa49cb773bfd6f",
+  "half_trace_sha256": "009ad77d2f9a74c674083fb2d5cd26bfca2b71ee331f7b749dbd25192d3216a2",
+  "half_samples": 20001,
+  "parts": 25,
+  "wires": 48,
+  "scope": "Counts are measured at the electrical pole voltages. Table I four-leg split-rail prototype or three-phase eighteen-pole simulation with load-current control. Current acquisition and ranking clocks are explicit assumptions."
+}

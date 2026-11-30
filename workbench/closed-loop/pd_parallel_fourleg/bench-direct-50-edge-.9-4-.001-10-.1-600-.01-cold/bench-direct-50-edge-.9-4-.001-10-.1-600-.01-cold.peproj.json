@@ -1,0 +1,582 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "Parallel converter legs · current sorting, gate-state feedback and electrical edge counters",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 55,
+      "y": 60,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "UP",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 140,
+      "y": 95,
+      "rotate": 90,
+      "params": {
+        "v": 30
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LOW",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 295,
+      "y": 95,
+      "rotate": 90,
+      "params": {
+        "v": 30
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DC_LINK",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 490,
+      "y": 95,
+      "rotate": 90,
+      "params": {
+        "c": 0.003,
+        "esr": 0.001,
+        "v0": 60
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "BRA0",
+      "kind": "half",
+      "model": "half@1.0.0",
+      "x": 110,
+      "y": 290,
+      "rotate": 0,
+      "params": {
+        "ron": 0.00001,
+        "roff": 1000000000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "IA0",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 110,
+      "y": 375,
+      "rotate": 0,
+      "params": {
+        "l": 0.006,
+        "r": 0.01,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "VA0",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 162,
+      "y": 342,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "BRA1",
+      "kind": "half",
+      "model": "half@1.0.0",
+      "x": 265,
+      "y": 290,
+      "rotate": 0,
+      "params": {
+        "ron": 0.00001,
+        "roff": 1000000000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "IA1",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 265,
+      "y": 375,
+      "rotate": 0,
+      "params": {
+        "l": 0.006,
+        "r": 0.01,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "VA1",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 317,
+      "y": 342,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "BRA2",
+      "kind": "half",
+      "model": "half@1.0.0",
+      "x": 420,
+      "y": 290,
+      "rotate": 0,
+      "params": {
+        "ron": 0.00001,
+        "roff": 1000000000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "IA2",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 420,
+      "y": 375,
+      "rotate": 0,
+      "params": {
+        "l": 0.006,
+        "r": 0.01,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "VA2",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 472,
+      "y": 342,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "BRA3",
+      "kind": "half",
+      "model": "half@1.0.0",
+      "x": 575,
+      "y": 290,
+      "rotate": 0,
+      "params": {
+        "ron": 0.00001,
+        "roff": 1000000000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "IA3",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 575,
+      "y": 375,
+      "rotate": 0,
+      "params": {
+        "l": 0.006,
+        "r": 0.01,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "VA3",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 627,
+      "y": 342,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "OUTA",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1105,
+      "y": 343,
+      "rotate": 0,
+      "params": {
+        "l": 0.001,
+        "r": 4,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "LOADA",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 1250,
+      "y": 343,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "SORTA",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 170,
+      "y": 518,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000001,
+        "nin": 4,
+        "nout": 4
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=state[0]>=.999999999?0:state[0];\nstate[1]=1-2*fabs(state[0]-.5);\nstate[2]=in[0]+in[1]+in[2]+in[3];\nstate[5]=.9*sin(314.1592653589793*t+(0));\nstate[6]=2*(1+state[5]);\nstate[7]=0+(state[6]>=state[1]+0)+(state[6]>=state[1]+1)+(state[6]>=state[1]+2)+(state[6]>=state[1]+3);\nstate[8]=state[10]<.5?1:0;\nstate[9]=state[7]!=state[11]?1:0;\nstate[10]=state[10]+1>=50?0:state[10]+1;\nstate[12]=state[8]>.5?in[0]:state[12];\nstate[13]=state[8]>.5?in[1]:state[13];\nstate[14]=state[8]>.5?in[2]:state[14];\nstate[15]=state[8]>.5?in[3]:state[15];\nstate[20]=state[12]-(10)*(0)*state[30];\nstate[21]=state[13]-(10)*(0)*state[31];\nstate[22]=state[14]-(10)*(0)*state[32];\nstate[23]=state[15]-(10)*(0)*state[33];\nstate[40]=(state[9])>.5||t<Ts*.1?(0+(state[21]<state[20])+(state[22]<state[20])+(state[23]<state[20])):state[40];\nstate[41]=(state[9])>.5||t<Ts*.1?((state[20]<=state[21])+0+(state[22]<state[21])+(state[23]<state[21])):state[41];\nstate[42]=(state[9])>.5||t<Ts*.1?((state[20]<=state[22])+(state[21]<=state[22])+0+(state[23]<state[22])):state[42];\nstate[43]=(state[9])>.5||t<Ts*.1?((state[20]<=state[23])+(state[21]<=state[23])+(state[22]<=state[23])+0):state[43];\nstate[30]=state[40]<state[7]?1:0;\nout[0]=state[30];\nstate[31]=state[41]<state[7]?1:0;\nout[1]=state[31];\nstate[32]=state[42]<state[7]?1:0;\nout[2]=state[32];\nstate[33]=state[43]<state[7]?1:0;\nout[3]=state[33];\nstate[11]=state[7];\nstate[0]=state[0]+0.005;"
+    },
+    {
+      "id": "METERA",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 475,
+      "y": 518,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000001,
+        "nin": 4,
+        "nout": 5
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[10]=in[0]>0?1:0;\nstate[0]=state[0]+((t>Ts*.5)&&(state[10]!=state[20]));\nstate[20]=state[10];\nout[0]=state[0];\nstate[11]=in[1]>0?1:0;\nstate[1]=state[1]+((t>Ts*.5)&&(state[11]!=state[21]));\nstate[21]=state[11];\nout[1]=state[1];\nstate[12]=in[2]>0?1:0;\nstate[2]=state[2]+((t>Ts*.5)&&(state[12]!=state[22]));\nstate[22]=state[12];\nout[2]=state[2];\nstate[13]=in[3]>0?1:0;\nstate[3]=state[3]+((t>Ts*.5)&&(state[13]!=state[23]));\nstate[23]=state[13];\nout[3]=state[3];\nout[4]=state[10]+state[11]+state[12]+state[13];"
+    },
+    {
+      "id": "COUNTA0",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 745,
+      "y": 531,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "edges"
+    },
+    {
+      "id": "COUNTA1",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 805,
+      "y": 531,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "edges"
+    },
+    {
+      "id": "COUNTA2",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 865,
+      "y": 531,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "edges"
+    },
+    {
+      "id": "COUNTA3",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 925,
+      "y": 531,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "edges"
+    },
+    {
+      "id": "LEVELA",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1150,
+      "y": 531,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "legs"
+    }
+  ],
+  "wires": [
+    {
+      "a": "SORTA.y0",
+      "b": "BRA0.g",
+      "via": []
+    },
+    {
+      "a": "SORTA.y1",
+      "b": "BRA1.g",
+      "via": []
+    },
+    {
+      "a": "SORTA.y2",
+      "b": "BRA2.g",
+      "via": []
+    },
+    {
+      "a": "SORTA.y3",
+      "b": "BRA3.g",
+      "via": []
+    },
+    {
+      "a": "IA0.y",
+      "b": "SORTA.u0",
+      "via": []
+    },
+    {
+      "a": "VA0.y",
+      "b": "METERA.u0",
+      "via": []
+    },
+    {
+      "a": "METERA.y0",
+      "b": "COUNTA0.u",
+      "via": []
+    },
+    {
+      "a": "IA1.y",
+      "b": "SORTA.u1",
+      "via": []
+    },
+    {
+      "a": "VA1.y",
+      "b": "METERA.u1",
+      "via": []
+    },
+    {
+      "a": "METERA.y1",
+      "b": "COUNTA1.u",
+      "via": []
+    },
+    {
+      "a": "IA2.y",
+      "b": "SORTA.u2",
+      "via": []
+    },
+    {
+      "a": "VA2.y",
+      "b": "METERA.u2",
+      "via": []
+    },
+    {
+      "a": "METERA.y2",
+      "b": "COUNTA2.u",
+      "via": []
+    },
+    {
+      "a": "IA3.y",
+      "b": "SORTA.u3",
+      "via": []
+    },
+    {
+      "a": "VA3.y",
+      "b": "METERA.u3",
+      "via": []
+    },
+    {
+      "a": "METERA.y3",
+      "b": "COUNTA3.u",
+      "via": []
+    },
+    {
+      "a": "METERA.y4",
+      "b": "LEVELA.u",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "UP.n",
+      "via": []
+    },
+    {
+      "a": "UP.n",
+      "b": "LOW.p",
+      "via": []
+    },
+    {
+      "a": "UP.n",
+      "b": "VA0.n",
+      "via": []
+    },
+    {
+      "a": "VA0.n",
+      "b": "VA1.n",
+      "via": []
+    },
+    {
+      "a": "VA1.n",
+      "b": "VA2.n",
+      "via": []
+    },
+    {
+      "a": "VA2.n",
+      "b": "VA3.n",
+      "via": []
+    },
+    {
+      "a": "VA3.n",
+      "b": "OUTA.n",
+      "via": []
+    },
+    {
+      "a": "OUTA.n",
+      "b": "LOADA.n",
+      "via": []
+    },
+    {
+      "a": "UP.p",
+      "b": "BRA0.p",
+      "via": []
+    },
+    {
+      "a": "BRA0.p",
+      "b": "BRA1.p",
+      "via": []
+    },
+    {
+      "a": "BRA1.p",
+      "b": "BRA2.p",
+      "via": []
+    },
+    {
+      "a": "BRA2.p",
+      "b": "BRA3.p",
+      "via": []
+    },
+    {
+      "a": "BRA3.p",
+      "b": "DC_LINK.p",
+      "via": []
+    },
+    {
+      "a": "LOW.n",
+      "b": "DC_LINK.n",
+      "via": []
+    },
+    {
+      "a": "DC_LINK.n",
+      "b": "BRA3.n",
+      "via": []
+    },
+    {
+      "a": "BRA3.n",
+      "b": "BRA2.n",
+      "via": []
+    },
+    {
+      "a": "BRA2.n",
+      "b": "BRA1.n",
+      "via": []
+    },
+    {
+      "a": "BRA1.n",
+      "b": "BRA0.n",
+      "via": []
+    },
+    {
+      "a": "BRA0.sw",
+      "b": "VA0.p",
+      "via": []
+    },
+    {
+      "a": "VA0.p",
+      "b": "IA0.p",
+      "via": []
+    },
+    {
+      "a": "IA0.n",
+      "b": "IA1.n",
+      "via": []
+    },
+    {
+      "a": "IA1.n",
+      "b": "IA2.n",
+      "via": []
+    },
+    {
+      "a": "IA2.n",
+      "b": "IA3.n",
+      "via": []
+    },
+    {
+      "a": "IA3.n",
+      "b": "OUTA.p",
+      "via": []
+    },
+    {
+      "a": "OUTA.p",
+      "b": "LOADA.p",
+      "via": []
+    },
+    {
+      "a": "BRA1.sw",
+      "b": "VA1.p",
+      "via": []
+    },
+    {
+      "a": "VA1.p",
+      "b": "IA1.p",
+      "via": []
+    },
+    {
+      "a": "BRA2.sw",
+      "b": "VA2.p",
+      "via": []
+    },
+    {
+      "a": "VA2.p",
+      "b": "IA2.p",
+      "via": []
+    },
+    {
+      "a": "BRA3.sw",
+      "b": "VA3.p",
+      "via": []
+    },
+    {
+      "a": "VA3.p",
+      "b": "IA3.p",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 5e-7,
+    "stop": 0.09999999999999999,
+    "stride": 10,
+    "method": "be",
+    "align": false
+  },
+  "paper": null
+}

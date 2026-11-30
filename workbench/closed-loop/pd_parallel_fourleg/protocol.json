@@ -1,0 +1,39 @@
+{
+  "doi": "10.1109/tie.2017.2767541",
+  "primary_sha256": "3e6058f9ac799e6208cea602576fa770fac835100f30790c049931e0a7767cef",
+  "prototype_inputs": {
+    "Vdc_V": 60.0,
+    "L_branch_H": 0.006,
+    "Cdc_F": 0.003,
+    "n_leg": 4,
+    "carrier_Hz": 5000.0,
+    "f_Hz": 50.0,
+    "bias_A": 10.0,
+    "load_R_ohm_assumed": 4.0,
+    "load_L_H_assumed": 0.001,
+    "winding_R_ohm_assumed": 0.01,
+    "dt_s": 1e-06,
+    "Tsample_s_assumed": 5e-06,
+    "time_s": 0.1,
+    "m_transition": [
+      0.3,
+      0.9
+    ],
+    "step_s": 0.05,
+    "native_count_tolerance": 0.0
+  },
+  "simulation_inputs": {
+    "legs_per_phase": 6,
+    "phases": 3,
+    "DC_V": 1000,
+    "CDC_F": 0.003,
+    "L_branch_H": 0.0008,
+    "carrier_Hz": 3000,
+    "bias_A": 2500,
+    "frequency_Hz": 50
+  },
+  "implementation": "The prototype uses four actual pole switches and current sensors, split supply, DC capacitor and series load. A common level-shifted carrier selects how many switches conduct. Rank the actual branch currents with deterministic tie breaking; subtract ΔI times the previous gate when state feedback is enabled. Count electrical transitions from the measured pole voltages. Both phase level and all arm currents come from the native circuit.",
+  "timing": "Compare both ADC-frame sorting and requested-level-event sorting, fixed ADC acquisition periods, different comparator clocks and an explicitly labelled minimum requested-level dwell. The source does not state their exact implementation. The printed 5 kHz carrier remains fixed. Source Fig. 17 changes modulation from 0.3 to 0.9 at 50 ms.",
+  "plant": "Three independent six-leg banks drive a wye load. A phase-current PI with inferred bandwidth plus R–L feedforward generates the modulation reference. Rated 2 MW. The original Fig. 8 traces imply about 0.130 ohm and near-zero load voltage/current displacement, so those data condition the reference and load. Reproducing the nominal amplitude is not an independent discovery. Fig. 9 spectra and measured loss-distribution proxies use separate leg data.",
+  "loss": "Current-weighted switching-edge sum and ∫i²dt are computed at electrical contacts before normalizing each leg by the six-leg mean in each 20 ms window. Actual device switching/conduction energy curves are missing. Fig. 10 text and caption mention 0.2 and 0.3 s for feedback activation; both, and the 0.1 s Fig. 9 event, are available."
+}

@@ -538,6 +538,14 @@ The physical three-phase averaged bridge uses the authors’ published parameter
 
 [Paper](https://doi.org/10.1109/tpwrs.2026.3731445) · [Results and limitations](2026_passivity_relative_degree_wall/README.md) · [Editable circuit and results](2026_passivity_relative_degree_wall/native-projects.zip)
 
+## pd parallel fourleg
+
+The four-leg prototype circuit and three-phase eighteen-leg simulation use the published electrical scales. Reallocating legs at requested level transitions with 100 µs current acquisition gives a measured switching-count ratio near 0.753, within 0.73 ± 0.20. The 50 ms modulation step changes the terminal from three to five levels. The eighteen-leg model measures current sharing and harmonic spectra.
+
+按原表搭建四桥臂实验电路与三相十八桥臂仿真电路。四桥臂按电平变化分配器件、每 100 µs 读取电流时，实测开关次数比约 0.753，通过原 0.73 ± 0.20；50 ms 改调制度前后分别得到 3 和 5 个电平。十八桥臂复跑包含分流、谐波和电流反馈切换。
+
+[Paper](https://doi.org/10.1109/tie.2017.2767541) · [Results and limitations](pd_parallel_fourleg/README.md) · [Editable circuit and results](pd_parallel_fourleg/native-projects.zip)
+
 ## vcc dpc
 
 A three-phase switched converter closes the power loop on measured voltages and currents. The 5 to 10 A active-current step gives 4.9997 and 9.9994 A. Active power is 1,166.7 and 2,333.3 W against the Fig. 3 plateaus of 1,200 and 2,400 W, within ±110 W. Reactive current and power also meet the original limits.
