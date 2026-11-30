@@ -538,6 +538,14 @@ The physical three-phase averaged bridge uses the authors’ published parameter
 
 [Paper](https://doi.org/10.1109/tpwrs.2026.3731445) · [Results and limitations](2026_passivity_relative_degree_wall/README.md) · [Editable circuit and results](2026_passivity_relative_degree_wall/native-projects.zip)
 
+## lcl active damping
+
+A three-phase switching bridge connects the LCL filter, dq current PI, capacitor-current feedback and measured DC voltage loop. Five of six Fig. 4 classifications pass on both grids. A 6.6 A DC supply gives 414.996–414.998 V in the six operating points against 415 V in Table I. Signed dq injection at 2.29 kHz measures about 9.8 and 20.5 dBΩ at 5 and 15 Ω damping, versus 9.31 and 20.44 dBΩ read from Fig. 6 at the same frequency.
+
+三相开关桥接入 LCL、dq 电流 PI、电容电流反馈和直流电压外环。六项图 4 稳定性分类在两个步长上通过五项。按表 I 输入 6.6 A 时，六种工况的直流工作点为 414.996–414.998 V，原值 415 V。用正负 dq 扰动测得 2.29 kHz 端口阻抗，阻尼 5 Ω 和 15 Ω 时分别约 9.8 和 20.5 dBΩ，原图 6 同频读数约 9.31 和 20.44 dBΩ。
+
+[Paper](https://doi.org/10.1109/tie.2017.2696494) · [Results and limitations](lcl_active_damping/README.md) · [Editable circuit and results](lcl_active_damping/native-projects.zip)
+
 ## pd parallel fourleg
 
 The four-leg prototype circuit and three-phase eighteen-leg simulation use the published electrical scales. Reallocating legs at requested level transitions with 100 µs current acquisition gives a measured switching-count ratio near 0.753, within 0.73 ± 0.20. The 50 ms modulation step changes the terminal from three to five levels. The eighteen-leg model measures current sharing and harmonic spectra.

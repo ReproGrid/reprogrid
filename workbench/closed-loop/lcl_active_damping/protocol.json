@@ -1,0 +1,109 @@
+{
+  "doi": "10.1109/tie.2017.2696494",
+  "source_pdf_sha256": "0dad8b870331d497db929a95aee6db5a4c85e3d2265834977182bac7153bfa41",
+  "frozen_inputs": {
+    "Udc_V": 415.0,
+    "Idc_A": 6.6,
+    "Cdc_F": 0.0019,
+    "Vgrid_rms": 120.0,
+    "f_grid_Hz": 60.0,
+    "L1_H": 0.0025,
+    "L2_H": 0.0006,
+    "C_F": 1e-05,
+    "r1_ohm": 0.022,
+    "r2_ohm": 0.065,
+    "rC_ohm": 0.01,
+    "rsw_ohm": 0.01,
+    "kp_per_A": 0.018,
+    "ki_per_As": 22.4,
+    "sample_step_ref_A_assumed": 0.4,
+    "native_duration_s": 0.1,
+    "reference_step_s_assumed": 0.025,
+    "conditions": [
+      {
+        "id": "P20k",
+        "fs": 20000,
+        "Rd": 15.0,
+        "filter": "flat",
+        "cutoff_ratio": 1.0
+      },
+      {
+        "id": "HP20k",
+        "fs": 20000,
+        "Rd": 15.0,
+        "filter": "hp",
+        "cutoff_ratio": 1.0
+      },
+      {
+        "id": "P8k",
+        "fs": 8000,
+        "Rd": -10.0,
+        "filter": "flat",
+        "cutoff_ratio": 1.0
+      },
+      {
+        "id": "HP8k",
+        "fs": 8000,
+        "Rd": -10.0,
+        "filter": "hp",
+        "cutoff_ratio": 1.0
+      },
+      {
+        "id": "HP8k_half",
+        "fs": 8000,
+        "Rd": -10.0,
+        "filter": "hp",
+        "cutoff_ratio": 0.5
+      },
+      {
+        "id": "LP8k",
+        "fs": 8000,
+        "Rd": -10.0,
+        "filter": "lp",
+        "cutoff_ratio": 1.0
+      }
+    ],
+    "native_current_peak_tolerance_A": 1.0,
+    "native_sustained_band_peak_A": 1.2
+  },
+  "original_targets": [
+    {
+      "id": "LCL_natural_frequency_Hz",
+      "source": 2290.0,
+      "atol": 35.0,
+      "locator": "Table I, PDF p.2",
+      "basis": "undamped LCL pole frequency"
+    },
+    {
+      "id": "fig4_stability_flags",
+      "source": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "atol": 0.0,
+      "locator": "Fig. 4(a)–(f) and text, PDF p.3–4",
+      "basis": "binary stability for the shown gain and cutoff regions"
+    },
+    {
+      "id": "fs_over_resonance",
+      "source": [
+        2.6,
+        3.5,
+        8.7
+      ],
+      "atol": 0.08,
+      "locator": "Table I, PDF p.2",
+      "basis": "6, 8 and 20 kHz cases"
+    }
+  ],
+  "assumptions": [
+    "Use Table I electrical components and the inverter-side current loop of Fig. 2. Compare second-order Padé delay at 1.5 sampling periods for the single-axis local linearization of Fig. 4.",
+    "The native three-phase power stage runs actual sampling, inverter-side dq PI and capacitor-current feedback. Vdc and grid angle are stiff for this inner-loop comparison, and the nominal inverter current comes from stated DC input power and unity power factor.",
+    "The 0.4 A reference step is an independent measurement stimulus. The absent matching PLL/DC voltage processes are outside Fig. 4 and are not counted as validation of the later system impedance plots."
+  ],
+  "independent_conditions": "The DC port receives 6.6 A. Eq. (16) PI uses Kp 0.36 and Ki 4.47. The 20 kHz outputs are probed with opposite signs on each dq axis at 0.5 and 1 V per frequency. The direct impedance is the (d,d) entry of the negative inverse terminal admittance with current defined outward."
+}
