@@ -1,0 +1,108 @@
+{
+  "doi": "10.1109/tpel.2020.2996418",
+  "original_fixed_threshold_pu": 0.012,
+  "original_conditions": {
+    "Vbase_V": 100.0,
+    "Ibase_A": 10.0,
+    "load_pu": 0.5,
+    "f0_Hz": 50.0,
+    "X_base_pu": 0.1,
+    "ripple_coeffs": [
+      0.075,
+      0.05
+    ],
+    "dt_s": 5e-07,
+    "duration_s": 0.04,
+    "stride": 10,
+    "native_harmonic_atol_pu": 0.012,
+    "native_refine_atol_pu": 0.002,
+    "cases": [
+      {
+        "id": "flat",
+        "mode": "flat",
+        "mhat": 0.2,
+        "fsw": 5000.0
+      },
+      {
+        "id": "uncompensated",
+        "mode": "raw",
+        "mhat": 0.2,
+        "fsw": 5000.0
+      },
+      {
+        "id": "normalized",
+        "mode": "ratio",
+        "mhat": 0.2,
+        "fsw": 5000.0
+      },
+      {
+        "id": "normalized_2500",
+        "mode": "ratio",
+        "mhat": 0.2,
+        "fsw": 2500.0
+      },
+      {
+        "id": "normalized_10000",
+        "mode": "ratio",
+        "mhat": 0.2,
+        "fsw": 10000.0
+      },
+      {
+        "id": "fig7_raw",
+        "mode": "raw",
+        "mhat": 0.9,
+        "fsw": 5000.0
+      },
+      {
+        "id": "fig7_normalized",
+        "mode": "ratio",
+        "mhat": 0.9,
+        "fsw": 5000.0
+      }
+    ]
+  },
+  "original_targets": [
+    {
+      "id": "feedforward_2f_3f_VL",
+      "source": [
+        0.0,
+        0.0
+      ],
+      "atol": 1e-12,
+      "locator": "Eqs. (4)–(5)",
+      "basis": "average inductor voltage at 2f and 3f",
+      "unit": "pu"
+    },
+    {
+      "id": "flat_fundamental",
+      "source": 0.1,
+      "atol": 1e-12,
+      "locator": "Eq. (3), Fig. 5(a)",
+      "basis": "inductor voltage peak for 1 pu current at X=0.1 pu",
+      "unit": "pu"
+    }
+  ],
+  "additional_bench_inputs": {
+    "table": "Table I and Eq. (25)",
+    "measured_output": "Open-circuit voltage with a 100 MΩ observation resistor",
+    "source_voltage_V": 45,
+    "ripple_50_cos_amplitude_V": 3.5,
+    "ripple_100_sin_amplitude_V": 1.75,
+    "measurement_window_s": [
+      0.04,
+      0.08
+    ],
+    "fundamental_Hz": 50,
+    "carrier_Hz": 5000,
+    "modulation_depth": 0.9,
+    "sampling_implementations": [
+      "natural",
+      "symmetric single update",
+      "asymmetric double update"
+    ],
+    "bench_reference_tolerance": null,
+    "comment": "The figures do not specify transfer-function estimates for the voltage sensor, deadtime, or lab comparison tolerances."
+  },
+  "fig5_text_and_plot_phase": "The paper text uses cosine ripple while the vector bus in Fig. 5 shows sine ripple. These are documented as separate conditions.",
+  "fig7_plot_phase": "The visible bus is 1 + .075 sin(theta) + .05 sin(2 theta). Report the observed Fourier coefficients and explicit phase basis."
+}

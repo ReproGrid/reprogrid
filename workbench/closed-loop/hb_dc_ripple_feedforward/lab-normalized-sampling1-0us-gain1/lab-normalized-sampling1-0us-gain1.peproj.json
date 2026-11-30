@@ -1,0 +1,245 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "Table I half-bridge, normalized, PWM sampling 1, dc sensor lag 0 us and gain 1",
+  "parts": [
+    {
+      "id": "BASE",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 86,
+      "y": 270,
+      "rotate": 90,
+      "params": {
+        "v": 45
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "RIPPLE0",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 180,
+      "y": 211,
+      "rotate": 90,
+      "params": {
+        "amp": 3.5,
+        "f": 50,
+        "phase": 90
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "RIPPLE1",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 306,
+      "y": 211,
+      "rotate": 90,
+      "params": {
+        "amp": 1.75,
+        "f": 100,
+        "phase": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "VBUS",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 358,
+      "y": 359,
+      "rotate": 90,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "HB",
+      "kind": "half",
+      "model": "half@1.0.0",
+      "x": 540,
+      "y": 272,
+      "rotate": 0,
+      "params": {
+        "ron": 1e-05,
+        "roff": 1000000000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "MOD",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 327,
+      "y": 112,
+      "rotate": 0,
+      "params": {
+        "ts": 2e-06,
+        "nin": 1,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=t<0.5*Ts?in[0]:state[0]+1*(in[0]-state[0]); out[0]=clamp((0.5+0.45*cos(314.1592653589793*t))*45/fmax(20,1*state[0]),0,1);"
+    },
+    {
+      "id": "D",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1030,
+      "y": 100,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "PWM",
+      "kind": "triPwm",
+      "model": "triPwm@1.0.0",
+      "x": 497,
+      "y": 111,
+      "rotate": 0,
+      "params": {
+        "f": 5000,
+        "phase": 0,
+        "sampling": 1,
+        "dead": 0,
+        "low": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "VL",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 915,
+      "y": 378,
+      "rotate": 90,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 82,
+      "y": 476,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "ZIN",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "rotate": 90,
+      "x": 740,
+      "y": 394,
+      "record": false,
+      "unit": "",
+      "params": {
+        "r": 100000000.0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "a": "VBUS.y",
+      "b": "MOD.u0",
+      "via": []
+    },
+    {
+      "a": "MOD.y0",
+      "b": "D.u",
+      "via": []
+    },
+    {
+      "a": "MOD.y0",
+      "b": "PWM.d",
+      "via": []
+    },
+    {
+      "a": "PWM.y",
+      "b": "HB.g",
+      "via": []
+    },
+    {
+      "a": "BASE.p",
+      "b": "RIPPLE0.n",
+      "via": []
+    },
+    {
+      "a": "BASE.n",
+      "b": "GND.g",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "VBUS.n",
+      "via": []
+    },
+    {
+      "a": "VBUS.n",
+      "b": "HB.n",
+      "via": []
+    },
+    {
+      "a": "RIPPLE0.p",
+      "b": "RIPPLE1.n",
+      "via": []
+    },
+    {
+      "a": "RIPPLE1.p",
+      "b": "VBUS.p",
+      "via": []
+    },
+    {
+      "a": "VBUS.p",
+      "b": "HB.p",
+      "via": []
+    },
+    {
+      "a": "HB.sw",
+      "b": "VL.p",
+      "via": []
+    },
+    {
+      "a": "HB.n",
+      "b": "VL.n",
+      "via": []
+    },
+    {
+      "a": "HB.sw",
+      "b": "ZIN.p",
+      "via": []
+    },
+    {
+      "a": "HB.n",
+      "b": "ZIN.n",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 2.5e-07,
+    "stop": 0.08,
+    "stride": 8,
+    "method": "trap",
+    "align": false
+  },
+  "paper": null,
+  "ieeeEvidence": {
+    "doi": "10.1109/tpel.2020.2996418",
+    "caseKey": "hb_dc_ripple_feedforward",
+    "condition": "fig7_normalized",
+    "protocolSha256": "05f89a033b0ee68226b6b60fc2ac391955d62ac9822d0b2e7bf77660a4b8b451"
+  }
+}

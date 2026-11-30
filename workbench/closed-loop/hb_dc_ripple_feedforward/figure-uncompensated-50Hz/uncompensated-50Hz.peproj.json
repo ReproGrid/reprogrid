@@ -1,0 +1,270 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "Half-bridge PR current regulation · uncompensated · 50 Hz design",
+  "parts": [
+    {
+      "id": "BASE",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 86,
+      "y": 270,
+      "rotate": 90,
+      "params": {
+        "v": 100
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "RIPPLE0",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 180,
+      "y": 211,
+      "rotate": 90,
+      "params": {
+        "amp": 7.5,
+        "f": 50,
+        "phase": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "RIPPLE1",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 306,
+      "y": 211,
+      "rotate": 90,
+      "params": {
+        "amp": 5,
+        "f": 100,
+        "phase": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "VBUS",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 358,
+      "y": 359,
+      "rotate": 90,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "LOAD",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 1101,
+      "y": 344,
+      "rotate": 90,
+      "params": {
+        "v": 50
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "HB",
+      "kind": "half",
+      "model": "half@1.0.0",
+      "x": 540,
+      "y": 272,
+      "rotate": 0,
+      "params": {
+        "ron": 1e-05,
+        "roff": 1000000000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "MOD",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 327,
+      "y": 112,
+      "rotate": 0,
+      "params": {
+        "ts": 1e-05,
+        "nin": 2,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[2]=10.0*sin(314.1592653589793*t)-in[1]; state[3]=t<0.5*Ts?0.12732395447351627:state[0]; state[4]=1.0*state[2]+78.53981633974483*state[3]; state[0]=0.9999950652018582*state[3]-0.0031415874858795635*state[1]+9.99998355066745e-06*state[2]; state[1]=0.0031415874858795635*state[3]+0.9999950652018582*state[1]+1.5707950348521627e-08*state[2]; out[0]=clamp((50+state[4])/100,0,1);"
+    },
+    {
+      "id": "D",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1030,
+      "y": 100,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "PWM",
+      "kind": "triPwm",
+      "model": "triPwm@1.0.0",
+      "x": 497,
+      "y": 111,
+      "rotate": 0,
+      "params": {
+        "f": 5000,
+        "phase": 0,
+        "sampling": 0,
+        "dead": 0,
+        "low": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "IL",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 790,
+      "y": 254,
+      "rotate": 0,
+      "params": {
+        "l": 0.0031830988618379067,
+        "r": 0,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "VL",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 915,
+      "y": 378,
+      "rotate": 90,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 82,
+      "y": 476,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    }
+  ],
+  "wires": [
+    {
+      "a": "MOD.y0",
+      "b": "D.u",
+      "via": []
+    },
+    {
+      "a": "MOD.y0",
+      "b": "PWM.d",
+      "via": []
+    },
+    {
+      "a": "PWM.y",
+      "b": "HB.g",
+      "via": []
+    },
+    {
+      "a": "BASE.p",
+      "b": "RIPPLE0.n",
+      "via": []
+    },
+    {
+      "a": "BASE.n",
+      "b": "GND.g",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "VBUS.n",
+      "via": []
+    },
+    {
+      "a": "VBUS.n",
+      "b": "HB.n",
+      "via": []
+    },
+    {
+      "a": "HB.n",
+      "b": "LOAD.n",
+      "via": []
+    },
+    {
+      "a": "RIPPLE0.p",
+      "b": "RIPPLE1.n",
+      "via": []
+    },
+    {
+      "a": "RIPPLE1.p",
+      "b": "VBUS.p",
+      "via": []
+    },
+    {
+      "a": "VBUS.p",
+      "b": "HB.p",
+      "via": []
+    },
+    {
+      "a": "LOAD.p",
+      "b": "VL.n",
+      "via": []
+    },
+    {
+      "a": "VL.n",
+      "b": "IL.n",
+      "via": []
+    },
+    {
+      "a": "HB.sw",
+      "b": "IL.p",
+      "via": []
+    },
+    {
+      "a": "IL.p",
+      "b": "VL.p",
+      "via": []
+    },
+    {
+      "a": "VBUS.y",
+      "b": "MOD.u0",
+      "via": []
+    },
+    {
+      "a": "IL.y",
+      "b": "MOD.u1",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 5e-07,
+    "stop": 0.2,
+    "stride": 10,
+    "method": "trap",
+    "align": false
+  },
+  "paper": null,
+  "ieeeEvidence": {
+    "doi": "10.1109/tpel.2020.2996418",
+    "caseKey": "hb_dc_ripple_feedforward",
+    "condition": "uncompensated",
+    "protocolSha256": "05f89a033b0ee68226b6b60fc2ac391955d62ac9822d0b2e7bf77660a4b8b451"
+  }
+}

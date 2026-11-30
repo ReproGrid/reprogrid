@@ -546,6 +546,14 @@ The physical three-phase averaged bridge uses the authors’ published parameter
 
 [Paper](https://doi.org/10.1109/tpwrs.2026.3731445) · [Results and limitations](2026_passivity_relative_degree_wall/README.md) · [Editable circuit and results](2026_passivity_relative_degree_wall/native-projects.zip)
 
+## hb dc ripple feedforward
+
+An editable half-bridge, filter inductor and resonant current regulator reproduce seven low-frequency voltage checks from Eqs. (3)–(5) within ±0.012 pu on both grids. In the 45 V / 5 kHz no-load circuit, symmetric sampling reduces the 100 Hz term from 1.192 V to 0.055 V, compared with 1.217 V and 0.241 V read from the laboratory figures. The workbench and independent Fourier integration also reproduce the Fig. 7 modulation spectrum.
+
+用工作台搭建了半桥、滤波电感和电流谐振闭环。式 (3)–(5) 的 7 组低频电压对照在两种步长上均通过原定 ±0.012 pu。按表 I 搭建 45 V、5 kHz 空载试验电路后，单次采样时，100 Hz 电压分量由约 1.192 V 降为 0.055 V，原图实验读数约为 1.217 V 和 0.241 V。图 7 的调制频谱也用工作台和独立积分复算。
+
+[Paper](https://doi.org/10.1109/tpel.2020.2996418) · [Results and limitations](hb_dc_ripple_feedforward/README.md) · [Editable circuit and results](hb_dc_ripple_feedforward/native-projects.zip)
+
 ## lcl active damping
 
 A three-phase switching bridge connects the LCL filter, dq current PI, capacitor-current feedback and measured DC voltage loop. Five of six Fig. 4 classifications pass on both grids. A 6.6 A DC supply gives 414.996–414.998 V in the six operating points against 415 V in Table I. Signed dq injection at 2.29 kHz measures about 9.8 and 20.5 dBΩ at 5 and 15 Ω damping, versus 9.31 and 20.44 dBΩ read from Fig. 6 at the same frequency.

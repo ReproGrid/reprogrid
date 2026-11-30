@@ -1,0 +1,78 @@
+{
+  "project": "uncompensated.peproj.json",
+  "sha256": "2e0959ef93ec40c66ef6c7d7dacd8b96190195f754b9c9ff6e4d8dccf522164e",
+  "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+  "trace_sha256": "d1e98476e345440d549c27418fa2d79526250106deb2190fc5d7cc29aaf8e2b2",
+  "samples": 8001,
+  "signals": [
+    "VBUS.y",
+    "D.y",
+    "IL.y",
+    "VL.y"
+  ],
+  "half_trace_sha256": "d166e528f51e63f121f38b419ac1dfeaffc3ab06e744978acdb48ebb34370f3d",
+  "half_samples": 8001,
+  "identical": true,
+  "observations": {
+    "base": {
+      "condition": "uncompensated",
+      "claim": "low_frequency_inductor_voltage_peaks",
+      "comparison_basis": "source_equation",
+      "locator": "Eqs. (3)–(5), base band of ideal switched leg",
+      "unit": "pu",
+      "reference": [
+        0.14,
+        0.02875,
+        0.0025000000000000005
+      ],
+      "native": [
+        0.13328554507190954,
+        0.028379743452847255,
+        0.001040893215188192
+      ],
+      "error_native_minus_reference": [
+        -0.006714454928090474,
+        -0.0003702565471527461,
+        -0.0014591067848118086
+      ],
+      "relative_tolerance": null,
+      "absolute_tolerance": 0.012,
+      "within_tolerance_by_element": [
+        true,
+        true,
+        true
+      ],
+      "status": "within_tolerance"
+    },
+    "half": {
+      "condition": "uncompensated",
+      "claim": "low_frequency_inductor_voltage_peaks",
+      "comparison_basis": "source_equation",
+      "locator": "Eqs. (3)–(5), base band of ideal switched leg",
+      "unit": "pu",
+      "reference": [
+        0.14,
+        0.02875,
+        0.0025000000000000005
+      ],
+      "native": [
+        0.13175560384312987,
+        0.028233433875480572,
+        0.003824893839786919
+      ],
+      "error_native_minus_reference": [
+        -0.008244396156870143,
+        -0.000516566124519429,
+        0.0013248938397869186
+      ],
+      "relative_tolerance": null,
+      "absolute_tolerance": 0.012,
+      "within_tolerance_by_element": [
+        true,
+        true,
+        true
+      ],
+      "status": "within_tolerance"
+    }
+  }
+}
