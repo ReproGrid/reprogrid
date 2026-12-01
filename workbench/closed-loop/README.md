@@ -82,6 +82,14 @@ The four original PWM subregions produce exactly 6, 6, 6 and 4 leg commutations,
 
 [Paper](https://doi.org/10.1109/tie.2017.2767542) · [Results and limitations](2018_ipmsm_independent_phase_current/README.md) · [Editable circuit and results](2018_ipmsm_independent_phase_current/native-projects.zip)
 
+## 2018 lcl zoh robustness
+
+An editable three-phase switching bridge, LCL filter, grid branch and sampled current regulator reproduce the core operating conditions. Table VI resonances measure about 2511.8, 2335.1 and 3978.4 Hz, within the registered 10 Hz gate on both grids. PCC feedforward damps the Filter I insertion transient and the Filter II 2.5-to-5 A step. It increases oscillations in Filter III.
+
+搭建三相开关桥、LCL 滤波器、电网支路和采样电流控制。表 VI 三组谐振频率复算约 2511.8、2335.1、3978.4 Hz，两种步长均通过原定 ±10 Hz。滤波器 I 接入电感后出现振荡，开启 PCC 前馈后衰减。滤波器 II 的 2.5→5 A 阶跃中前馈降低了振荡，滤波器 III 开启前馈后振荡增长。
+
+[Paper](https://doi.org/10.1109/tpel.2017.2784685) · [Results and limitations](2018_lcl_zoh_robustness/README.md) · [Editable circuit and results](2018_lcl_zoh_robustness/native-projects.zip)
+
 ## 2018 pmsm fixed period smc
 
 A switched three-phase bridge, shaft-coupled PMSM and predictive sliding-mode torque controller execute the Fig. 5 reversal from +8.1 to −8.1 N·m at 150 ms. Across 3,754 phase-A gate periods the mean is 79.888 µs (79.900 µs at half step), within the registered 80 ± 5 µs target. Mean torque before and after reversal is +8.103 and −8.099 N·m.

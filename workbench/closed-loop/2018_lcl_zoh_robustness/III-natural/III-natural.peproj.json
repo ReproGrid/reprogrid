@@ -1,0 +1,582 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "LCL grid-current feedback · Filter III · PCC feedforward false",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 50,
+      "y": 65,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BUS",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 155,
+      "y": 160,
+      "rotate": 90,
+      "params": {
+        "v": 700
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "GRID",
+      "kind": "sequenceSource",
+      "model": "sequenceSource@1.0.0",
+      "x": 1525,
+      "y": 310,
+      "rotate": 0,
+      "params": {
+        "f": 50,
+        "pos": 244.94897427831782,
+        "neg": 0,
+        "zero": 0,
+        "pp": 90,
+        "np": 0,
+        "zp": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "GRIDSTAR",
+      "kind": "localReference",
+      "model": "localReference@1.0.0",
+      "x": 1480,
+      "y": 532,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CTRLa",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 180,
+      "y": 335,
+      "rotate": 0,
+      "params": {
+        "ts": 0.0000015625,
+        "nin": 0,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=0.5+(244.89095309092792*cos((314.1592653589793*t+(0)))-(1.884657931897745)*sin((314.1592653589793*t+(0)))+1*(t>=0.075 && t<0.07517))/700;"
+    },
+    {
+      "id": "HBa",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 400,
+      "y": 240,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "L1a",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 570,
+      "y": 240,
+      "rotate": 0,
+      "params": {
+        "l": 0.0008,
+        "r": 0,
+        "i0": 2.4988156474718695
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Ca",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 690,
+      "y": 320,
+      "rotate": 90,
+      "params": {
+        "c": 0.000003,
+        "esr": 0,
+        "v0": 244.94897427831782
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "L2a",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 835,
+      "y": 240,
+      "rotate": 0,
+      "params": {
+        "l": 0.0008,
+        "r": 0,
+        "i0": 2.5
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "LGa",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1280,
+      "y": 240,
+      "rotate": 0,
+      "params": {
+        "l": 0.0008,
+        "r": 0,
+        "i0": 2.5
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "PCCa",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 1110,
+      "y": 315,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "CTRLb",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 180,
+      "y": 535,
+      "rotate": 0,
+      "params": {
+        "ts": 0.0000015625,
+        "nin": 0,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=0.5+(244.89095309092792*cos((314.1592653589793*t+(-2.0943951023931953)))-(1.884657931897745)*sin((314.1592653589793*t+(-2.0943951023931953)))+-0.4999999999999998*(t>=0.075 && t<0.07517))/700;"
+    },
+    {
+      "id": "HBb",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 400,
+      "y": 440,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "L1b",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 570,
+      "y": 440,
+      "rotate": 0,
+      "params": {
+        "l": 0.0008,
+        "r": 0,
+        "i0": -1.0494780915188078
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Cb",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 690,
+      "y": 520,
+      "rotate": 90,
+      "params": {
+        "c": 0.000003,
+        "esr": 0,
+        "v0": -121.38620752061833
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "L2b",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 835,
+      "y": 440,
+      "rotate": 0,
+      "params": {
+        "l": 0.0008,
+        "r": 0,
+        "i0": -1.2499999999999996
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "LGb",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1280,
+      "y": 440,
+      "rotate": 0,
+      "params": {
+        "l": 0.0008,
+        "r": 0,
+        "i0": -1.2499999999999996
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "PCCb",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 1110,
+      "y": 515,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "CTRLc",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 180,
+      "y": 735,
+      "rotate": 0,
+      "params": {
+        "ts": 0.0000015625,
+        "nin": 0,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=0.5+(244.89095309092792*cos((314.1592653589793*t+(-4.1887902047863905)))-(1.884657931897745)*sin((314.1592653589793*t+(-4.1887902047863905)))+-0.5000000000000004*(t>=0.075 && t<0.07517))/700;"
+    },
+    {
+      "id": "HBc",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 400,
+      "y": 640,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "L1c",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 570,
+      "y": 640,
+      "rotate": 0,
+      "params": {
+        "l": 0.0008,
+        "r": 0,
+        "i0": -1.4493375559530624
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Cc",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 690,
+      "y": 720,
+      "rotate": 90,
+      "params": {
+        "c": 0.000003,
+        "esr": 0,
+        "v0": -123.56276675769955
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "L2c",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 835,
+      "y": 640,
+      "rotate": 0,
+      "params": {
+        "l": 0.0008,
+        "r": 0,
+        "i0": -1.250000000000001
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "LGc",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1280,
+      "y": 640,
+      "rotate": 0,
+      "params": {
+        "l": 0.0008,
+        "r": 0,
+        "i0": -1.250000000000001
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "PCCc",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 1110,
+      "y": 715,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    }
+  ],
+  "wires": [
+    {
+      "a": "CTRLa.y0",
+      "b": "HBa.g",
+      "via": []
+    },
+    {
+      "a": "CTRLb.y0",
+      "b": "HBb.g",
+      "via": []
+    },
+    {
+      "a": "CTRLc.y0",
+      "b": "HBc.g",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "BUS.n",
+      "via": []
+    },
+    {
+      "a": "BUS.n",
+      "b": "HBa.b",
+      "via": []
+    },
+    {
+      "a": "HBa.b",
+      "b": "HBa.n",
+      "via": []
+    },
+    {
+      "a": "HBa.n",
+      "b": "HBb.b",
+      "via": []
+    },
+    {
+      "a": "HBb.b",
+      "b": "HBb.n",
+      "via": []
+    },
+    {
+      "a": "HBb.n",
+      "b": "HBc.b",
+      "via": []
+    },
+    {
+      "a": "HBc.b",
+      "b": "HBc.n",
+      "via": []
+    },
+    {
+      "a": "BUS.p",
+      "b": "HBa.p",
+      "via": []
+    },
+    {
+      "a": "HBa.p",
+      "b": "HBb.p",
+      "via": []
+    },
+    {
+      "a": "HBb.p",
+      "b": "HBc.p",
+      "via": []
+    },
+    {
+      "a": "GRID.a",
+      "b": "LGa.n",
+      "via": []
+    },
+    {
+      "a": "GRID.b",
+      "b": "LGb.n",
+      "via": []
+    },
+    {
+      "a": "GRID.c",
+      "b": "LGc.n",
+      "via": []
+    },
+    {
+      "a": "GRID.n",
+      "b": "GRIDSTAR.g",
+      "via": []
+    },
+    {
+      "a": "GRIDSTAR.g",
+      "b": "PCCb.n",
+      "via": []
+    },
+    {
+      "a": "PCCb.n",
+      "b": "PCCa.n",
+      "via": []
+    },
+    {
+      "a": "PCCb.n",
+      "b": "PCCc.n",
+      "via": []
+    },
+    {
+      "a": "HBa.a",
+      "b": "L1a.p",
+      "via": []
+    },
+    {
+      "a": "L1a.n",
+      "b": "Ca.p",
+      "via": []
+    },
+    {
+      "a": "Ca.p",
+      "b": "L2a.p",
+      "via": []
+    },
+    {
+      "a": "Ca.n",
+      "b": "Cb.n",
+      "via": []
+    },
+    {
+      "a": "Cb.n",
+      "b": "Cc.n",
+      "via": []
+    },
+    {
+      "a": "L2a.n",
+      "b": "PCCa.p",
+      "via": []
+    },
+    {
+      "a": "PCCa.p",
+      "b": "LGa.p",
+      "via": []
+    },
+    {
+      "a": "HBb.a",
+      "b": "L1b.p",
+      "via": []
+    },
+    {
+      "a": "L1b.n",
+      "b": "Cb.p",
+      "via": []
+    },
+    {
+      "a": "Cb.p",
+      "b": "L2b.p",
+      "via": []
+    },
+    {
+      "a": "L2b.n",
+      "b": "PCCb.p",
+      "via": []
+    },
+    {
+      "a": "PCCb.p",
+      "b": "LGb.p",
+      "via": []
+    },
+    {
+      "a": "HBc.a",
+      "b": "L1c.p",
+      "via": []
+    },
+    {
+      "a": "L1c.n",
+      "b": "Cc.p",
+      "via": []
+    },
+    {
+      "a": "Cc.p",
+      "b": "L2c.p",
+      "via": []
+    },
+    {
+      "a": "L2c.n",
+      "b": "PCCc.p",
+      "via": []
+    },
+    {
+      "a": "PCCc.p",
+      "b": "LGc.p",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 0.0000015625,
+    "stop": 0.16,
+    "stride": 8,
+    "method": "trap",
+    "align": false
+  },
+  "paper": null,
+  "ieeeEvidence": {
+    "doi": "10.1109/tpel.2017.2784685",
+    "filter": "III",
+    "sampled_current": "L2",
+    "feedforward": "Measured phase-to-star PCC voltage perturbation",
+    "nominalVoltage": "Inferred steady-state balanced feed-in",
+    "reference_step_s": null,
+    "reference_peak_A": [
+      2.5,
+      2.5
+    ],
+    "bridge_model": "held average",
+    "source_filter": {
+      "label": "III",
+      "l1_h": 0.0008,
+      "l2_h": 0.0008,
+      "c_f": 0.000003,
+      "lg_h": 0.0008,
+      "sampling_hz": 10000,
+      "printed_resonance_hz": 3980
+    },
+    "excitation": "1 V balanced pulse, no current feedback, for resonance measurement",
+    "proportional_gain_ohm": 5,
+    "resonant_gain_ohm_per_s": 0,
+    "feedforward_switch": false
+  }
+}

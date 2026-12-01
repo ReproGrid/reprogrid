@@ -1,0 +1,213 @@
+{
+  "project": "II-weak-off.peproj.json",
+  "sha256": "1a26f91fdb79a41aacbd5cea1b46579e0539bbc2359a1bab9678b4f52027eb32",
+  "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+  "trace_sha256": "a6e3588e224bcb49b56f47370b15e59f31cc762dcbbd2902c455b2fa396f128d",
+  "samples": 12801,
+  "signals": [
+    "Ca.y",
+    "L2a.y",
+    "PCCa.y",
+    "Cb.y",
+    "L2b.y",
+    "PCCb.y",
+    "Cc.y",
+    "L2c.y",
+    "PCCc.y"
+  ],
+  "half_trace_sha256": "3e3b4fa74f5d68aec88effddf0153067391246fbbb42bf0cd3c40460bf63d41d",
+  "half_samples": 12801,
+  "identical": true,
+  "observations": {
+    "id": "II-weak-off",
+    "parameters": {
+      "doi": "10.1109/tpel.2017.2784685",
+      "filter": "II",
+      "sampled_current": "L2",
+      "feedforward": "Measured phase-to-star PCC voltage perturbation",
+      "nominalVoltage": "Inferred steady-state balanced feed-in",
+      "reference_step_s": 0.075,
+      "reference_peak_A": [
+        2.5,
+        5
+      ],
+      "bridge_model": "switching",
+      "source_filter": {
+        "label": "II",
+        "l1_h": 0.0015,
+        "l2_h": 0.0008,
+        "c_f": 6e-06,
+        "lg_h": 0.0008,
+        "sampling_hz": 10000,
+        "printed_resonance_hz": 2340
+      },
+      "proportional_gain_ohm": 5,
+      "resonant_gain_ohm_per_s": 50,
+      "feedforward_switch": false
+    },
+    "base": {
+      "contacts_released_s": [],
+      "ringband_RMS": [
+        {
+          "window_s": [
+            0.057,
+            0.074
+          ],
+          "RMS_A_by_phase": [
+            0.37412070081588805,
+            0.4565587698712178,
+            0.4264173832307751
+          ],
+          "dominant_Hz_by_phase": [
+            2294.1176470588234,
+            2294.1176470588234,
+            2117.6470588235293
+          ]
+        },
+        {
+          "window_s": [
+            0.077,
+            0.093
+          ],
+          "RMS_A_by_phase": [
+            0.3224702504511079,
+            0.3931611749620918,
+            0.4466104331076077
+          ],
+          "dominant_Hz_by_phase": [
+            2312.5,
+            2187.5,
+            2187.5
+          ]
+        },
+        {
+          "window_s": [
+            0.12,
+            0.16
+          ],
+          "RMS_A_by_phase": [
+            0.4173997499956796,
+            0.47262208277933815,
+            0.6043411687334089
+          ],
+          "dominant_Hz_by_phase": [
+            2150.0,
+            2150.0,
+            2225.0
+          ]
+        }
+      ],
+      "pcc_max_abs_V_by_window": [
+        [
+          254.9596454930287,
+          258.4120329760873,
+          256.1404484011719
+        ],
+        [
+          259.0760294022637,
+          254.38272623286093,
+          251.23000138798972
+        ],
+        [
+          256.21384798910884,
+          256.1608095252124,
+          260.62662110375305
+        ]
+      ],
+      "operating_point_phase_peak_A": {
+        "before": [
+          2.82064403982737,
+          2.8016367382372085,
+          2.8185461485744803
+        ],
+        "after": [
+          5.1517508780542505,
+          5.146689092870799,
+          5.049620751446057
+        ]
+      }
+    },
+    "half": {
+      "contacts_released_s": [],
+      "ringband_RMS": [
+        {
+          "window_s": [
+            0.057,
+            0.074
+          ],
+          "RMS_A_by_phase": [
+            0.1697383172206425,
+            0.13100427019223806,
+            0.16191191007309527
+          ],
+          "dominant_Hz_by_phase": [
+            2294.1176470588234,
+            2176.470588235294,
+            2352.9411764705883
+          ]
+        },
+        {
+          "window_s": [
+            0.077,
+            0.093
+          ],
+          "RMS_A_by_phase": [
+            0.18732556751967894,
+            0.1669384144356434,
+            0.10422658194761752
+          ],
+          "dominant_Hz_by_phase": [
+            2250.0,
+            2250.0,
+            2125.0
+          ]
+        },
+        {
+          "window_s": [
+            0.12,
+            0.16
+          ],
+          "RMS_A_by_phase": [
+            0.14076774517572843,
+            0.1426087222965336,
+            0.15750477070175362
+          ],
+          "dominant_Hz_by_phase": [
+            2200.0,
+            2100.0,
+            2200.0
+          ]
+        }
+      ],
+      "pcc_max_abs_V_by_window": [
+        [
+          251.70781848308883,
+          251.1238752857647,
+          252.0311696969521
+        ],
+        [
+          251.0395069727844,
+          251.3471782508975,
+          251.48155982951624
+        ],
+        [
+          250.73231552656907,
+          252.51752753373128,
+          252.2862010843029
+        ]
+      ],
+      "operating_point_phase_peak_A": {
+        "before": [
+          2.912467524696876,
+          2.926524908362398,
+          2.9088994473789307
+        ],
+        "after": [
+          5.17583005378445,
+          5.215144799235753,
+          5.216980752607502
+        ]
+      }
+    }
+  }
+}

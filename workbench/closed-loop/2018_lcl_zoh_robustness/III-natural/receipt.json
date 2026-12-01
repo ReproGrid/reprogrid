@@ -1,0 +1,62 @@
+{
+  "project": "III-natural.peproj.json",
+  "sha256": "e6fd8482a4e53ce39c74e61e861c5d19746fe2e77fb6ec9e5fe62ded271be766",
+  "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+  "trace_sha256": "105a5f35520c3b752f0dbf1502c28964e2bad40671fd91ba0d9d82352170c548",
+  "samples": 12801,
+  "signals": [
+    "Ca.y",
+    "L2a.y",
+    "PCCa.y",
+    "Cb.y",
+    "L2b.y",
+    "PCCb.y",
+    "Cc.y",
+    "L2c.y",
+    "PCCc.y"
+  ],
+  "half_trace_sha256": "745467906d21c781eafc78d54ee33c87138bd7b333e31cba6907f38fe8505212",
+  "half_samples": 12801,
+  "identical": true,
+  "observations": {
+    "id": "III-natural",
+    "parameters": {
+      "doi": "10.1109/tpel.2017.2784685",
+      "filter": "III",
+      "sampled_current": "L2",
+      "feedforward": "Measured phase-to-star PCC voltage perturbation",
+      "nominalVoltage": "Inferred steady-state balanced feed-in",
+      "reference_step_s": null,
+      "reference_peak_A": [
+        2.5,
+        2.5
+      ],
+      "bridge_model": "held average",
+      "source_filter": {
+        "label": "III",
+        "l1_h": 0.0008,
+        "l2_h": 0.0008,
+        "c_f": 3e-06,
+        "lg_h": 0.0008,
+        "sampling_hz": 10000,
+        "printed_resonance_hz": 3980
+      },
+      "excitation": "1 V balanced pulse, no current feedback, for resonance measurement",
+      "proportional_gain_ohm": 5,
+      "resonant_gain_ohm_per_s": 0,
+      "feedforward_switch": false
+    },
+    "base": {
+      "reference_Hz": 3980,
+      "absolute_tolerance_Hz": 10,
+      "frequency_Hz": 3978.372524141299,
+      "resonance_current_peak_A": 0.028257196933305508
+    },
+    "half": {
+      "reference_Hz": 3980,
+      "absolute_tolerance_Hz": 10,
+      "frequency_Hz": 3978.7530584375795,
+      "resonance_current_peak_A": 0.028257881096592448
+    }
+  }
+}
