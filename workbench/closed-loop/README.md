@@ -114,6 +114,14 @@ Type I gives measured terminal angles of 26.428° / 60.505° before and after op
 
 [Paper](https://doi.org/10.1109/tie.2018.2875669) · [Results and limitations](2018_psc_transient/README.md) · [Editable circuit and results](2018_psc_transient/native-projects.zip)
 
+## 2018 q axis impedance reshaping
+
+At the Table I gain of −0.1 A/V, the 10 Hz resistance improves and the printed loop still has a negative real pole in [−1.1845, −1.1844]. Two exact derivations certify it. A measured-PCC and inductor-current feedback circuit reproduces alternating growth near −1.185 per sample on both grids. Separate three-phase averaged and switched bridges test sampling sensitivity.
+
+原表 Kqf＝−0.1 A/V 改善 10 Hz 阻抗实部，但按原式计算，闭环在 −1.1845 至 −1.1844 之间仍有一个负实极点。两个有理数推导均通过核验。工作台用实测 PCC 和电感电流闭环复现了相邻采样点交替增长，两种步长的倍率约 −1.185。另装入三相平均桥与实际 PWM 桥做时序核对。
+
+[Paper](https://doi.org/10.1109/tpel.2017.2777972) · [Results and limitations](2018_q_axis_impedance_reshaping/README.md) · [Editable circuit and results](2018_q_axis_impedance_reshaping/native-projects.zip)
+
 ## 2018 six phase induction virtual mpc
 
 Six physical switch legs and two isolated winding stars couple to one induction rotor. At 100/200 µs the large-vector fraction from gate-command clocks is 0.73202/0.73196, yielding ideal command-vector magnitude reductions of 7.1804%/7.1822%. Both satisfy the Fig. 4 tolerances of 0.73 ± 0.005 and 7.2 ± 0.05 percentage points. Terminal voltage projections including 4 µs dead time fall by 11.34%/9.59%.

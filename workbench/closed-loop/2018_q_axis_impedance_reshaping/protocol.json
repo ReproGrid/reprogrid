@@ -1,0 +1,23 @@
+{
+  "doi": "10.1109/TPEL.2017.2777972",
+  "table_i": {
+    "vdc_v": 250,
+    "vgd_v": 100,
+    "lc_h": 0.002,
+    "lg_h": 0.01,
+    "power_w": 600,
+    "sampling_hz": 10000,
+    "current_kp": 15,
+    "current_ki": 300,
+    "pll_kp": 15,
+    "pll_ki": 300,
+    "id_a": 4,
+    "iq_a": 0,
+    "kqf": -0.1
+  },
+  "source_pdf_sha256": "5dc73664da447e87b02820a116a341a016e3b823dd2ff14b9a860415b2422ed3",
+  "paper_source": "Accepted manuscript, PDF pp. 9–15, Eqs. (13), (16)–(20), Table I and Figs. 8–12.",
+  "claim_under_test": "Closed-loop stability under the constant gain at the Table I parameters. Preserve the printed q-axis transfer functions, Tustin integrators and one-sample computation delay.",
+  "independent_scope": "Physical series Lc/Lg, adjustable ADC placement, measured current/PCC into the controller, and actual feedback to average or switch bridges. Use nominal phasors at Iq=0. The three-phase PWM branch uses single carrier updates and is a timing sensitivity.",
+  "tabulated_filter": "The 500 Hz cutoff is an independent design applied to q feedforward. It is distinct from the paper's 1000 rad/s PLL filter."
+}

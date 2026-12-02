@@ -1,0 +1,237 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "Quadrature impedance reshaping · scalar · Kqf -0.085",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 50,
+      "y": 50,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "UP",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 244,
+      "y": 188,
+      "rotate": 90,
+      "params": {
+        "v": 125
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DOWN",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 244,
+      "y": 336,
+      "rotate": 90,
+      "params": {
+        "v": 125
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LOOP",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 450,
+      "y": 600,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000001,
+        "nin": 2,
+        "nout": 3
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[31]=round(t/Ts);\nstate[32]=state[31]-100*floor(state[31]/100);\nstate[9]=(state[32]==0)?state[8]:state[9];\nstate[11]=(state[32]==0)?state[10]:state[11];\nstate[18]=(state[32]==1)?(in[0]):state[18];\nstate[13]=(state[32]==1)?(in[1]):state[13];\nstate[19]=(state[32]==1)?(100):state[19];\nstate[14]=(state[32]==1)?(4):state[14];\nstate[15]=(state[32]==1)?(0):state[15];\nstate[0]=(state[32]==1)?((state[0]+0.00005*(state[1]+300*(state[2]+0.00005*state[3])+15.015*state[13]))/(1+0.0007507500000000001*state[19])):state[0];\nstate[17]=(state[32]==1)?(state[13]-state[19]*state[0]):state[17];\nstate[2]=(state[32]==1)?(state[2]+0.00005*(state[17]+state[3])):state[2];\nstate[3]=(state[32]==1)?(state[17]):state[3];\nstate[1]=(state[32]==1)?(15*state[3]+300*state[2]):state[1];\nstate[16]=(state[32]==1)?(state[16]+1*(state[13]-state[16])):state[16];\nstate[12]=(state[32]==1)?(-0.085*state[16]-state[18]+state[14]*state[0]):state[12];\nstate[4]=(state[32]==1)?(state[4]+0.00005*(state[12]+state[5])):state[4];\nstate[5]=(state[32]==1)?(state[12]):state[5];\nstate[6]=(state[32]==1)?(state[6]+0.00005*(state[15]+state[7])):state[6];\nstate[7]=(state[32]==1)?(state[15]):state[7];\nstate[8]=(state[32]==1)?(15*state[12]+300*state[4]+100*state[0]+(t>=.0019 && t<.002)*0.001):state[8];\nstate[10]=(state[32]==1)?(15*state[15]+300*state[6]):state[10];\nout[0]=clamp(0.5+state[9]/250,0,1);\nout[1]=state[9];\nout[2]=state[13];"
+    },
+    {
+      "id": "HBq",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 390,
+      "y": 230,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "ICq",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 620,
+      "y": 230,
+      "rotate": 0,
+      "params": {
+        "l": 0.002,
+        "r": 0,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "IGq",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1030,
+      "y": 230,
+      "rotate": 0,
+      "params": {
+        "l": 0.01,
+        "r": 0,
+        "i0": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "PCCq",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 804,
+      "y": 300,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "HELD",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 675,
+      "y": 575,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "SENSED",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 850,
+      "y": 575,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    }
+  ],
+  "wires": [
+    {
+      "a": "LOOP.y0",
+      "b": "HBq.g",
+      "via": []
+    },
+    {
+      "a": "ICq.y",
+      "b": "LOOP.u0",
+      "via": []
+    },
+    {
+      "a": "PCCq.y",
+      "b": "LOOP.u1",
+      "via": []
+    },
+    {
+      "a": "LOOP.y1",
+      "b": "HELD.u",
+      "via": []
+    },
+    {
+      "a": "LOOP.y2",
+      "b": "SENSED.u",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "UP.n",
+      "via": []
+    },
+    {
+      "a": "UP.n",
+      "b": "DOWN.p",
+      "via": []
+    },
+    {
+      "a": "DOWN.p",
+      "b": "PCCq.n",
+      "via": []
+    },
+    {
+      "a": "PCCq.n",
+      "b": "IGq.n",
+      "via": []
+    },
+    {
+      "a": "UP.p",
+      "b": "HBq.p",
+      "via": []
+    },
+    {
+      "a": "DOWN.n",
+      "b": "HBq.n",
+      "via": []
+    },
+    {
+      "a": "HBq.n",
+      "b": "HBq.b",
+      "via": []
+    },
+    {
+      "a": "HBq.a",
+      "b": "ICq.p",
+      "via": []
+    },
+    {
+      "a": "ICq.n",
+      "b": "PCCq.p",
+      "via": []
+    },
+    {
+      "a": "PCCq.p",
+      "b": "IGq.p",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 0.000001,
+    "stop": 0.016999999999999998,
+    "stride": 1,
+    "method": "trap",
+    "align": false
+  },
+  "paper": null,
+  "ieeeEvidence": {
+    "doi": "10.1109/tpel.2017.2777972",
+    "mode": "scalar",
+    "gain": -0.085,
+    "pllKp": 15,
+    "adc_ticks": 1,
+    "filter_hz": 0,
+    "filter_charge_state": "zero",
+    "Lg_H": 0.01,
+    "dq_operating_id_A": 0,
+    "injected_held_pulse_at_s": 0.002,
+    "injected_pulse_V": 0.001,
+    "control_clock_s": 0.0001,
+    "digital_oversampling_clock_s": 0.000001,
+    "input_to_impedance_reshaping": "grid-frame q voltage"
+  }
+}

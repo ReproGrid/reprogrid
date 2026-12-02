@@ -1,0 +1,65 @@
+{
+  "rational_transfer": {
+    "doi": "10.1109/tpel.2017.2777972",
+    "proof_protocol": "q_axis_negative_real_pole",
+    "conditions": {
+      "Ts_s": "1/10000",
+      "Lc_H": "1/500",
+      "Lg_H": "1/100",
+      "Vd_V": "100",
+      "Id_A": "4",
+      "Kcp": "15",
+      "Kci": "300",
+      "Kpll_p": "15",
+      "Kpll_i": "300",
+      "Kqf_A_per_V": "-1/10"
+    },
+    "negative_real_pole_interval": [
+      "-2369/2000",
+      "-2961/2500"
+    ],
+    "closed_factor_at_z_minus_one": "-9/11",
+    "limit_as_z_to_negative_infinity": "6",
+    "impedance_ratio_at_z_minus_one": "-20/11",
+    "open_converter_schur_margins": {
+      "current": [
+        "1003/4000",
+        "2981991/7017991",
+        "41982/11053991"
+      ],
+      "pll": [
+        "6000/43003",
+        "6/40003"
+      ]
+    },
+    "exact_boundary_gain_A_per_V": "-17/200",
+    "nominal_witness_positive_and_negative": [
+      5.6030070737687894e-05,
+      -0.0003424680771812108
+    ],
+    "notice": "For real z<-1 the Tustin integrator is positive, the plant and unit delay are negative, and both the converter and PLL denominators are positive. The closed factor therefore has a real zero in the bracket. At Nyquist the grid-to-converter impedance ratio is negative and its magnitude exceeds one. The Schur checks cover the uncoupled converter poles.",
+    "unmodified_factor_at_minus_one": "51/11"
+  },
+  "rational_nodal": {
+    "proof_protocol": "q_axis_negative_real_pole",
+    "nodal_pole_interval": [
+      "-2369/2000",
+      "-2961/2500"
+    ],
+    "exact_nodal_determinant_endpoints": [
+      "-5272706239066476092060003838081/8807014400000000000000000000000000",
+      "4799556456477739239699611643741111/1312347412109375000000000000000000000"
+    ],
+    "one_percent_sample_offset": {
+      "interval": [
+        "-1.186",
+        "-1.185"
+      ],
+      "exact_determinant": [
+        "-1626549574968812705066751724397/134384375000000000000000000000000",
+        "2699247610243537169042760363/88070144000000000000000000000"
+      ]
+    },
+    "edge_gain_check": "The determinant at z=-1 vanishes for Kqf=-17/200 A/V with no within-period sampling offset."
+  }
+}
