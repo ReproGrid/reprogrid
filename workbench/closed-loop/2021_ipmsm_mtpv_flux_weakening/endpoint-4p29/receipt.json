@@ -1,0 +1,91 @@
+{
+  "project": "endpoint-4p29.peproj.json",
+  "sha256": "8494cdd55c4adba421f816492d2c58f4a61ca2747c8ce51060467084d08570c8",
+  "kernel": "1ebb9be991a5c231b37382b83d35e1befddc6ba2f21720ae69829c3b1aa11907",
+  "trace_sha256": "15d76fa4676a4046e01acd268345fe3e75c29c9bb9d5d1c3e1d25c5157401f2f",
+  "samples": 24801,
+  "signals": [
+    "Ia.y",
+    "Va.y",
+    "Ib.y",
+    "Vb.y",
+    "Ic.y",
+    "Vc.y",
+    "SHAFT.y",
+    "ANGLE.y",
+    "TORQUE.y",
+    "ADVANCE.y",
+    "DREF.y",
+    "QREF.y",
+    "VREQ.y"
+  ],
+  "half_trace_sha256": "49c370a06344af1b52bbfab4d84b8678bab42d89c68d6d311289028575e82076",
+  "half_samples": 24801,
+  "identical": true,
+  "observations": {
+    "id_A": -454.1192961936872,
+    "iq_A": 41.87940022913814,
+    "shaft_rad_s": 147.55764144033944,
+    "torque_Nm": 34.03171197251421,
+    "voltage_V": 27.712812921102046,
+    "voltage_before_limit_V": 35.30745300361851,
+    "gamma_deg": 180.0,
+    "torque_pp_Nm": 6.302514066192089e-12
+  },
+  "halfStep": {
+    "id_A": -454.374774504492,
+    "iq_A": 41.275582646260226,
+    "shaft_rad_s": 147.55764144033944,
+    "torque_Nm": 33.543889586427284,
+    "voltage_V": 27.712812921102042,
+    "voltage_before_limit_V": 35.21188915065015,
+    "gamma_deg": 180.0,
+    "torque_pp_Nm": 1.0345502232667059e-11
+  },
+  "original_comparison": {
+    "source": "Fig. 8 conventional fixed current circle; original Table III except lossless derivation",
+    "source_ratio": 4.2,
+    "tolerance_pu": 0.1,
+    "independent_ratio": 4.157405867311062,
+    "check_by_grid": {
+      "installed/base": {
+        "calculated": 4.1572513568105025,
+        "abs_difference": 0.04274864318949767,
+        "pass_check": true,
+        "measured_endpoints_below": [
+          6.666124827499737,
+          6.6661519787618255
+        ]
+      },
+      "installed/half": {
+        "calculated": 4.1576765410535605,
+        "abs_difference": 0.04232345894643963,
+        "pass_check": true,
+        "measured_endpoints_below": [
+          6.665480493014286,
+          6.665432889718263
+        ]
+      },
+      "locked/base": {
+        "calculated": 4.1572513568105025,
+        "abs_difference": 0.04274864318949767,
+        "pass_check": true,
+        "measured_endpoints_below": [
+          6.666124827499736,
+          6.666151978761829
+        ]
+      },
+      "locked/half": {
+        "calculated": 4.157676541053559,
+        "abs_difference": 0.042323458946441406,
+        "pass_check": true,
+        "measured_endpoints_below": [
+          6.665480493014288,
+          6.665432889718265
+        ]
+      }
+    },
+    "registered_pass": true
+  },
+  "next_evidence": "已在工作台核对图 8 无电阻稳态工况及式 (15) 的表贴电机分支。补查原仿真机械惯量、负载曲线、限速和电压 PI 整定，以及硬件六步 PWM 切换和原始记录。台架未进入实际 CVLC 和 MTPV 区。"
+}

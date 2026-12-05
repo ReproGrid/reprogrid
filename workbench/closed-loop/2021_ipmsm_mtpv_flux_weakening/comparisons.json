@@ -1,0 +1,3920 @@
+{
+  "source_comparison": {
+    "source": "Fig. 8 conventional fixed current circle; original Table III except lossless derivation",
+    "source_ratio": 4.2,
+    "tolerance_pu": 0.1,
+    "independent_ratio": 4.157405867311062,
+    "check_by_grid": {
+      "installed/base": {
+        "calculated": 4.1572513568105025,
+        "abs_difference": 0.04274864318949767,
+        "pass_check": true,
+        "measured_endpoints_below": [
+          6.666124827499737,
+          6.6661519787618255
+        ]
+      },
+      "installed/half": {
+        "calculated": 4.1576765410535605,
+        "abs_difference": 0.04232345894643963,
+        "pass_check": true,
+        "measured_endpoints_below": [
+          6.665480493014286,
+          6.665432889718263
+        ]
+      },
+      "locked/base": {
+        "calculated": 4.1572513568105025,
+        "abs_difference": 0.04274864318949767,
+        "pass_check": true,
+        "measured_endpoints_below": [
+          6.666124827499736,
+          6.666151978761829
+        ]
+      },
+      "locked/half": {
+        "calculated": 4.157676541053559,
+        "abs_difference": 0.042323458946441406,
+        "pass_check": true,
+        "measured_endpoints_below": [
+          6.665480493014288,
+          6.665432889718265
+        ]
+      }
+    },
+    "registered_pass": true
+  },
+  "shape_check": {
+    "location": "Eqs. (7), (9), (10), (15) and Fig. 6",
+    "gamma_deg": 120,
+    "cos_gamma": "-1/2",
+    "positive_magnitude_definition": "sqrt(id^2+iq^2)",
+    "printed_is_pu": "-2",
+    "corrected_is_pu": "2",
+    "printed_coordinate_d_pu": "1",
+    "corrected_coordinate_d_pu": "-1",
+    "voltage_circle_radius_squared": 3,
+    "literal_uncapped_voltage_circle_distance_squared": 7,
+    "bound_after_printed_sign_and_Fig6_lower_clamp_pu": 0,
+    "current_cap_pu": 2.2,
+    "misconduct_inference": false
+  },
+  "cases": {
+    "endpoint-3p90": {
+      "case": {
+        "id": "endpoint-3p90",
+        "ratio": 3.9,
+        "law": "endpoint",
+        "w": 2682.866208006172,
+        "lq": 7.9e-05,
+        "current_cap_A": 467
+      },
+      "independent": {
+        "id_A": -467,
+        "iq_A": 0.0,
+        "torque_Nm": 0.0,
+        "voltage_V": 25.9969735555798
+      },
+      "record": {
+        "installed": {
+          "project": "endpoint-3p90.peproj.json",
+          "sha256": "05447c990982aa876c2875c36c4f5f2d085ceb7914795ee104da391dfad71904",
+          "kernel": "1ebb9be991a5c231b37382b83d35e1befddc6ba2f21720ae69829c3b1aa11907",
+          "trace_sha256": "a72fbe47614dd354152555063140ced768ae7d2aac541243c66c125b298b7795",
+          "samples": 24801,
+          "signals": [
+            "Ia.y",
+            "Va.y",
+            "Ib.y",
+            "Vb.y",
+            "Ic.y",
+            "Vc.y",
+            "SHAFT.y",
+            "ANGLE.y",
+            "TORQUE.y",
+            "ADVANCE.y",
+            "DREF.y",
+            "QREF.y",
+            "VREQ.y"
+          ],
+          "half_trace_sha256": "699c3bc2665eb50495b8ee3b40cb92f68ac752dffdad4475654d481bbed52023",
+          "half_samples": 24801,
+          "identical": true
+        },
+        "locked": {
+          "project": "endpoint-3p90.peproj.json",
+          "sha256": "05447c990982aa876c2875c36c4f5f2d085ceb7914795ee104da391dfad71904",
+          "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+          "trace_sha256": "668367bfbef28ff57ae8cc1e73518302827c8806bf0f40641c183bef802571a5",
+          "samples": 24801,
+          "signals": [
+            "Ia.y",
+            "Va.y",
+            "Ib.y",
+            "Vb.y",
+            "Ic.y",
+            "Vc.y",
+            "SHAFT.y",
+            "ANGLE.y",
+            "TORQUE.y",
+            "ADVANCE.y",
+            "DREF.y",
+            "QREF.y",
+            "VREQ.y"
+          ],
+          "half_trace_sha256": "0baa3d75db8ee8c9862835fbcaf321e6c20d4da33abf1ad1b86fac35151bb36f",
+          "half_samples": 24801,
+          "identical": true
+        }
+      },
+      "measurements": {
+        "installed/base": {
+          "id_A": -467.00000000000085,
+          "iq_A": 2.0708918837570846e-15,
+          "shaft_rad_s": 134.14331040030856,
+          "torque_Nm": 2.135904089900893e-15,
+          "voltage_V": 25.997886827248973,
+          "voltage_before_limit_V": 25.997886827248973,
+          "gamma_deg": 180.0,
+          "torque_pp_Nm": 2.32113915193461e-13
+        },
+        "installed/half": {
+          "id_A": -466.99999999999716,
+          "iq_A": 2.481213806540554e-15,
+          "shaft_rad_s": 134.14331040030856,
+          "torque_Nm": 1.9036949839829038e-15,
+          "voltage_V": 25.995373922755714,
+          "voltage_before_limit_V": 25.995373922755714,
+          "gamma_deg": 180.0,
+          "torque_pp_Nm": 4.36956836699135e-13
+        },
+        "locked/base": {
+          "id_A": -467.00000000000085,
+          "iq_A": 2.777732907737769e-15,
+          "shaft_rad_s": 134.14331040030856,
+          "torque_Nm": 2.8962938069088703e-15,
+          "voltage_V": 25.99788682724897,
+          "voltage_before_limit_V": 25.99788682724897,
+          "gamma_deg": 180.0,
+          "torque_pp_Nm": 2.582611348895162e-13
+        },
+        "locked/half": {
+          "id_A": -466.99999999999716,
+          "iq_A": -1.5236200153908896e-16,
+          "shaft_rad_s": 134.14331040030856,
+          "torque_Nm": -2.980793107942075e-16,
+          "voltage_V": 25.99537392275572,
+          "voltage_before_limit_V": 25.995373922755718,
+          "gamma_deg": 180.0,
+          "torque_pp_Nm": 4.202125589673574e-13
+        }
+      },
+      "checks": [
+        {
+          "check": "d current",
+          "calculated": -467.00000000000085,
+          "target": -467.0,
+          "tolerance": 3,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "q current",
+          "calculated": 2.0708918837570846e-15,
+          "target": 0.0,
+          "tolerance": 3,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "air-gap torque",
+          "calculated": 2.135904089900893e-15,
+          "target": 0.0,
+          "tolerance": 3,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "voltage magnitude",
+          "calculated": 25.997886827248973,
+          "target": 25.9969735555798,
+          "tolerance": 0.35,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "imposed speed",
+          "calculated": 134.14331040030856,
+          "target": 134.14331040030862,
+          "tolerance": 0.001,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "d current",
+          "calculated": -466.99999999999716,
+          "target": -467.0,
+          "tolerance": 3,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "q current",
+          "calculated": 2.481213806540554e-15,
+          "target": 0.0,
+          "tolerance": 3,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "air-gap torque",
+          "calculated": 1.9036949839829038e-15,
+          "target": 0.0,
+          "tolerance": 3,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "voltage magnitude",
+          "calculated": 25.995373922755714,
+          "target": 25.9969735555798,
+          "tolerance": 0.35,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "imposed speed",
+          "calculated": 134.14331040030856,
+          "target": 134.14331040030862,
+          "tolerance": 0.001,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "half-step torque",
+          "calculated": 1.9036949839829038e-15,
+          "target": 2.135904089900893e-15,
+          "tolerance": 1.2,
+          "grid": "installed",
+          "pass_check": true
+        },
+        {
+          "check": "half-step voltage",
+          "calculated": 25.995373922755714,
+          "target": 25.997886827248973,
+          "tolerance": 0.25,
+          "grid": "installed",
+          "pass_check": true
+        },
+        {
+          "check": "d current",
+          "calculated": -467.00000000000085,
+          "target": -467.0,
+          "tolerance": 3,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "q current",
+          "calculated": 2.777732907737769e-15,
+          "target": 0.0,
+          "tolerance": 3,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "air-gap torque",
+          "calculated": 2.8962938069088703e-15,
+          "target": 0.0,
+          "tolerance": 3,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "voltage magnitude",
+          "calculated": 25.99788682724897,
+          "target": 25.9969735555798,
+          "tolerance": 0.35,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "imposed speed",
+          "calculated": 134.14331040030856,
+          "target": 134.14331040030862,
+          "tolerance": 0.001,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "d current",
+          "calculated": -466.99999999999716,
+          "target": -467.0,
+          "tolerance": 3,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "q current",
+          "calculated": -1.5236200153908896e-16,
+          "target": 0.0,
+          "tolerance": 3,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "air-gap torque",
+          "calculated": -2.980793107942075e-16,
+          "target": 0.0,
+          "tolerance": 3,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "voltage magnitude",
+          "calculated": 25.99537392275572,
+          "target": 25.9969735555798,
+          "tolerance": 0.35,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "imposed speed",
+          "calculated": 134.14331040030856,
+          "target": 134.14331040030862,
+          "tolerance": 0.001,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "half-step torque",
+          "calculated": -2.980793107942075e-16,
+          "target": 2.8962938069088703e-15,
+          "tolerance": 1.2,
+          "grid": "locked",
+          "pass_check": true
+        },
+        {
+          "check": "half-step voltage",
+          "calculated": 25.99537392275572,
+          "target": 25.99788682724897,
+          "tolerance": 0.25,
+          "grid": "locked",
+          "pass_check": true
+        }
+      ]
+    },
+    "endpoint-4p12": {
+      "case": {
+        "id": "endpoint-4p12",
+        "ratio": 4.12,
+        "law": "endpoint",
+        "w": 2834.2073787142126,
+        "lq": 7.9e-05,
+        "current_cap_A": 467
+      },
+      "independent": {
+        "id_A": -467,
+        "iq_A": 0.0,
+        "torque_Nm": 0.0,
+        "voltage_V": 27.46346949974071
+      },
+      "record": {
+        "installed": {
+          "project": "endpoint-4p12.peproj.json",
+          "sha256": "e11b4cbb290403f5a85f8fe9934d48ddb1830d4f8b5a75d9967ab3fc19c4e897",
+          "kernel": "1ebb9be991a5c231b37382b83d35e1befddc6ba2f21720ae69829c3b1aa11907",
+          "trace_sha256": "d1340a78b719f2a1abee4d15a7411e643658bd0ff1501d4c12fb606af1d9d5e3",
+          "samples": 24801,
+          "signals": [
+            "Ia.y",
+            "Va.y",
+            "Ib.y",
+            "Vb.y",
+            "Ic.y",
+            "Vc.y",
+            "SHAFT.y",
+            "ANGLE.y",
+            "TORQUE.y",
+            "ADVANCE.y",
+            "DREF.y",
+            "QREF.y",
+            "VREQ.y"
+          ],
+          "half_trace_sha256": "89cf727d1a8a7ea0ad729469f85a561dfe970469ea65ad26e2af17a68aa9ade5",
+          "half_samples": 24801,
+          "identical": true
+        },
+        "locked": {
+          "project": "endpoint-4p12.peproj.json",
+          "sha256": "e11b4cbb290403f5a85f8fe9934d48ddb1830d4f8b5a75d9967ab3fc19c4e897",
+          "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+          "trace_sha256": "3d4c467c55e9a41c24bf1b1ed161c9cc5bf5e90c0eeb69e060d85cbc62b8a675",
+          "samples": 24801,
+          "signals": [
+            "Ia.y",
+            "Va.y",
+            "Ib.y",
+            "Vb.y",
+            "Ic.y",
+            "Vc.y",
+            "SHAFT.y",
+            "ANGLE.y",
+            "TORQUE.y",
+            "ADVANCE.y",
+            "DREF.y",
+            "QREF.y",
+            "VREQ.y"
+          ],
+          "half_trace_sha256": "d3cba87954d582c3fac951576ae51773b52264eea9239e8c7acf815166ae975e",
+          "half_samples": 24801,
+          "identical": true
+        }
+      },
+      "measurements": {
+        "installed/base": {
+          "id_A": -466.99999999999994,
+          "iq_A": 1.3040862991652516e-15,
+          "shaft_rad_s": 141.71036893571065,
+          "torque_Nm": -2.625231052466915e-16,
+          "voltage_V": 27.464546152498723,
+          "voltage_before_limit_V": 27.464546152498727,
+          "gamma_deg": 180.0,
+          "torque_pp_Nm": 3.3945236522243636e-13
+        },
+        "installed/half": {
+          "id_A": -467.0,
+          "iq_A": 1.5427061883917489e-16,
+          "shaft_rad_s": 141.71036893571065,
+          "torque_Nm": -1.8302359926671307e-16,
+          "voltage_V": 27.461583505639243,
+          "voltage_before_limit_V": 27.461583505639243,
+          "gamma_deg": 180.0,
+          "torque_pp_Nm": 3.236455851990885e-13
+        },
+        "locked/base": {
+          "id_A": -467.0,
+          "iq_A": -1.1710117641982934e-15,
+          "shaft_rad_s": 141.71036893571065,
+          "torque_Nm": -1.3104865184298078e-15,
+          "voltage_V": 27.464546152498738,
+          "voltage_before_limit_V": 27.46454615249873,
+          "gamma_deg": 180.0,
+          "torque_pp_Nm": 3.3715876816009627e-13
+        },
+        "locked/half": {
+          "id_A": -467.00000000000006,
+          "iq_A": -4.79732422545338e-16,
+          "shaft_rad_s": 141.71036893571065,
+          "torque_Nm": -1.050072310993757e-15,
+          "voltage_V": 27.461583505639254,
+          "voltage_before_limit_V": 27.461583505639254,
+          "gamma_deg": 180.0,
+          "torque_pp_Nm": 3.0667196839943877e-13
+        }
+      },
+      "checks": [
+        {
+          "check": "d current",
+          "calculated": -466.99999999999994,
+          "target": -467.0,
+          "tolerance": 3,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "q current",
+          "calculated": 1.3040862991652516e-15,
+          "target": 0.0,
+          "tolerance": 3,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "air-gap torque",
+          "calculated": -2.625231052466915e-16,
+          "target": 0.0,
+          "tolerance": 3,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "voltage magnitude",
+          "calculated": 27.464546152498723,
+          "target": 27.46346949974071,
+          "tolerance": 0.35,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "imposed speed",
+          "calculated": 141.71036893571065,
+          "target": 141.71036893571062,
+          "tolerance": 0.001,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "d current",
+          "calculated": -467.0,
+          "target": -467.0,
+          "tolerance": 3,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "q current",
+          "calculated": 1.5427061883917489e-16,
+          "target": 0.0,
+          "tolerance": 3,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "air-gap torque",
+          "calculated": -1.8302359926671307e-16,
+          "target": 0.0,
+          "tolerance": 3,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "voltage magnitude",
+          "calculated": 27.461583505639243,
+          "target": 27.46346949974071,
+          "tolerance": 0.35,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "imposed speed",
+          "calculated": 141.71036893571065,
+          "target": 141.71036893571062,
+          "tolerance": 0.001,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "half-step torque",
+          "calculated": -1.8302359926671307e-16,
+          "target": -2.625231052466915e-16,
+          "tolerance": 1.2,
+          "grid": "installed",
+          "pass_check": true
+        },
+        {
+          "check": "half-step voltage",
+          "calculated": 27.461583505639243,
+          "target": 27.464546152498723,
+          "tolerance": 0.25,
+          "grid": "installed",
+          "pass_check": true
+        },
+        {
+          "check": "d current",
+          "calculated": -467.0,
+          "target": -467.0,
+          "tolerance": 3,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "q current",
+          "calculated": -1.1710117641982934e-15,
+          "target": 0.0,
+          "tolerance": 3,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "air-gap torque",
+          "calculated": -1.3104865184298078e-15,
+          "target": 0.0,
+          "tolerance": 3,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "voltage magnitude",
+          "calculated": 27.464546152498738,
+          "target": 27.46346949974071,
+          "tolerance": 0.35,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "imposed speed",
+          "calculated": 141.71036893571065,
+          "target": 141.71036893571062,
+          "tolerance": 0.001,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "d current",
+          "calculated": -467.00000000000006,
+          "target": -467.0,
+          "tolerance": 3,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "q current",
+          "calculated": -4.79732422545338e-16,
+          "target": 0.0,
+          "tolerance": 3,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "air-gap torque",
+          "calculated": -1.050072310993757e-15,
+          "target": 0.0,
+          "tolerance": 3,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "voltage magnitude",
+          "calculated": 27.461583505639254,
+          "target": 27.46346949974071,
+          "tolerance": 0.35,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "imposed speed",
+          "calculated": 141.71036893571065,
+          "target": 141.71036893571062,
+          "tolerance": 0.001,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "half-step torque",
+          "calculated": -1.050072310993757e-15,
+          "target": -1.3104865184298078e-15,
+          "tolerance": 1.2,
+          "grid": "locked",
+          "pass_check": true
+        },
+        {
+          "check": "half-step voltage",
+          "calculated": 27.461583505639254,
+          "target": 27.464546152498738,
+          "tolerance": 0.25,
+          "grid": "locked",
+          "pass_check": true
+        }
+      ]
+    },
+    "endpoint-4p29": {
+      "case": {
+        "id": "endpoint-4p29",
+        "ratio": 4.29,
+        "law": "endpoint",
+        "sample_s": 6.25e-06,
+        "w": 2951.1528288067893,
+        "lq": 7.9e-05,
+        "current_cap_A": 467
+      },
+      "independent": {
+        "id_A": -467,
+        "iq_A": 0.0,
+        "torque_Nm": 0.0,
+        "voltage_V": 28.59667091113778
+      },
+      "record": {
+        "installed": {
+          "project": "endpoint-4p29.peproj.json",
+          "sha256": "8494cdd55c4adba421f816492d2c58f4a61ca2747c8ce51060467084d08570c8",
+          "kernel": "1ebb9be991a5c231b37382b83d35e1befddc6ba2f21720ae69829c3b1aa11907",
+          "trace_sha256": "15d76fa4676a4046e01acd268345fe3e75c29c9bb9d5d1c3e1d25c5157401f2f",
+          "samples": 24801,
+          "signals": [
+            "Ia.y",
+            "Va.y",
+            "Ib.y",
+            "Vb.y",
+            "Ic.y",
+            "Vc.y",
+            "SHAFT.y",
+            "ANGLE.y",
+            "TORQUE.y",
+            "ADVANCE.y",
+            "DREF.y",
+            "QREF.y",
+            "VREQ.y"
+          ],
+          "half_trace_sha256": "49c370a06344af1b52bbfab4d84b8678bab42d89c68d6d311289028575e82076",
+          "half_samples": 24801,
+          "identical": true
+        },
+        "locked": {
+          "project": "endpoint-4p29.peproj.json",
+          "sha256": "8494cdd55c4adba421f816492d2c58f4a61ca2747c8ce51060467084d08570c8",
+          "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+          "trace_sha256": "da84c1230f5343e3415c289cc6477b4dc7c937b388952cc9ea43ccb1896e8e57",
+          "samples": 24801,
+          "signals": [
+            "Ia.y",
+            "Va.y",
+            "Ib.y",
+            "Vb.y",
+            "Ic.y",
+            "Vc.y",
+            "SHAFT.y",
+            "ANGLE.y",
+            "TORQUE.y",
+            "ADVANCE.y",
+            "DREF.y",
+            "QREF.y",
+            "VREQ.y"
+          ],
+          "half_trace_sha256": "fb62c6d9f106845117876c876cb6b003df7e0c443567ed194beccf85de3d9184",
+          "half_samples": 24801,
+          "identical": true
+        }
+      },
+      "measurements": {
+        "installed/base": {
+          "id_A": -454.1192961936872,
+          "iq_A": 41.87940022913814,
+          "shaft_rad_s": 147.55764144033944,
+          "torque_Nm": 34.03171197251421,
+          "voltage_V": 27.712812921102046,
+          "voltage_before_limit_V": 35.30745300361851,
+          "gamma_deg": 180.0,
+          "torque_pp_Nm": 6.302514066192089e-12
+        },
+        "installed/half": {
+          "id_A": -454.374774504492,
+          "iq_A": 41.275582646260226,
+          "shaft_rad_s": 147.55764144033944,
+          "torque_Nm": 33.543889586427284,
+          "voltage_V": 27.712812921102042,
+          "voltage_before_limit_V": 35.21188915065015,
+          "gamma_deg": 180.0,
+          "torque_pp_Nm": 1.0345502232667059e-11
+        },
+        "locked/base": {
+          "id_A": -454.11929619368675,
+          "iq_A": 41.879400229139236,
+          "shaft_rad_s": 147.55764144033944,
+          "torque_Nm": 34.03171197251509,
+          "voltage_V": 27.712812921102035,
+          "voltage_before_limit_V": 35.30745300361869,
+          "gamma_deg": 180.0,
+          "torque_pp_Nm": 1.0082601420435822e-11
+        },
+        "locked/half": {
+          "id_A": -454.3747745044927,
+          "iq_A": 41.275582646258144,
+          "shaft_rad_s": 147.55764144033944,
+          "torque_Nm": 33.54388958642559,
+          "voltage_V": 27.712812921102042,
+          "voltage_before_limit_V": 35.21188915064979,
+          "gamma_deg": 180.0,
+          "torque_pp_Nm": 1.2008172234345693e-11
+        }
+      },
+      "checks": [
+        {
+          "check": "applied voltage boundary",
+          "calculated": 27.712812921102046,
+          "target": 27.71281292110204,
+          "tolerance": 0.35,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "imposed speed",
+          "calculated": 147.55764144033944,
+          "target": 147.55764144033947,
+          "tolerance": 0.001,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "applied voltage boundary",
+          "calculated": 27.712812921102042,
+          "target": 27.71281292110204,
+          "tolerance": 0.35,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "imposed speed",
+          "calculated": 147.55764144033944,
+          "target": 147.55764144033947,
+          "tolerance": 0.001,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "half-step torque",
+          "calculated": 33.543889586427284,
+          "target": 34.03171197251421,
+          "tolerance": 1.2,
+          "grid": "installed",
+          "pass_check": true
+        },
+        {
+          "check": "half-step voltage",
+          "calculated": 27.712812921102042,
+          "target": 27.712812921102046,
+          "tolerance": 0.25,
+          "grid": "installed",
+          "pass_check": true
+        },
+        {
+          "check": "applied voltage boundary",
+          "calculated": 27.712812921102035,
+          "target": 27.71281292110204,
+          "tolerance": 0.35,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "imposed speed",
+          "calculated": 147.55764144033944,
+          "target": 147.55764144033947,
+          "tolerance": 0.001,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "applied voltage boundary",
+          "calculated": 27.712812921102042,
+          "target": 27.71281292110204,
+          "tolerance": 0.35,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "imposed speed",
+          "calculated": 147.55764144033944,
+          "target": 147.55764144033947,
+          "tolerance": 0.001,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "half-step torque",
+          "calculated": 33.54388958642559,
+          "target": 34.03171197251509,
+          "tolerance": 1.2,
+          "grid": "locked",
+          "pass_check": true
+        },
+        {
+          "check": "half-step voltage",
+          "calculated": 27.712812921102042,
+          "target": 27.712812921102035,
+          "tolerance": 0.25,
+          "grid": "locked",
+          "pass_check": true
+        }
+      ]
+    },
+    "ipm-1p05-current-circle": {
+      "case": {
+        "id": "ipm-1p05-current-circle",
+        "ratio": 1.05,
+        "law": "circle",
+        "w": 722.3101329247387,
+        "lq": 7.9e-05,
+        "current_cap_A": 467
+      },
+      "independent": {
+        "id_A": -123.48588124263362,
+        "iq_A": 450.3778825983023,
+        "torque_Nm": 325.7768726185361,
+        "voltage_V": 27.71281292110204
+      },
+      "record": {
+        "installed": {
+          "project": "ipm-1p05-current-circle.peproj.json",
+          "sha256": "9033a5cd1aeda72d092304ab381417dbd569fa8a265ddd81d420a327dd6e3d48",
+          "kernel": "1ebb9be991a5c231b37382b83d35e1befddc6ba2f21720ae69829c3b1aa11907",
+          "trace_sha256": "abd2a27d5957d05bb69283735afefde3339530740af04405ae961311decef84a",
+          "samples": 24801,
+          "signals": [
+            "Ia.y",
+            "Va.y",
+            "Ib.y",
+            "Vb.y",
+            "Ic.y",
+            "Vc.y",
+            "SHAFT.y",
+            "ANGLE.y",
+            "TORQUE.y",
+            "ADVANCE.y",
+            "DREF.y",
+            "QREF.y",
+            "VREQ.y"
+          ],
+          "half_trace_sha256": "1a36e0defb4b340fe9c3cd6f9385e0f47893c81106c06c1559c21c2f850b7254",
+          "half_samples": 24801,
+          "identical": true
+        },
+        "locked": {
+          "project": "ipm-1p05-current-circle.peproj.json",
+          "sha256": "9033a5cd1aeda72d092304ab381417dbd569fa8a265ddd81d420a327dd6e3d48",
+          "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+          "trace_sha256": "054e89632900a06133d4bab930e202cccdbc82bf7b452ffa725cc70929fbdadd",
+          "samples": 24801,
+          "signals": [
+            "Ia.y",
+            "Va.y",
+            "Ib.y",
+            "Vb.y",
+            "Ic.y",
+            "Vc.y",
+            "SHAFT.y",
+            "ANGLE.y",
+            "TORQUE.y",
+            "ADVANCE.y",
+            "DREF.y",
+            "QREF.y",
+            "VREQ.y"
+          ],
+          "half_trace_sha256": "492f69aa7329aa972d6efb1fed5abe5b530902b5fea446f25f0b5af3a2e8ab89",
+          "half_samples": 24801,
+          "identical": true
+        }
+      },
+      "measurements": {
+        "installed/base": {
+          "id_A": -123.4881799935722,
+          "iq_A": 450.37725237020373,
+          "shaft_rad_s": 36.115506646236945,
+          "torque_Nm": 325.7766962809792,
+          "voltage_V": 27.712806340747935,
+          "voltage_before_limit_V": 27.712806340748305,
+          "gamma_deg": 105.33300605254325,
+          "torque_pp_Nm": 3.1573591570577264e-05
+        },
+        "installed/half": {
+          "id_A": -123.4828456813197,
+          "iq_A": 450.3787150737279,
+          "shaft_rad_s": 36.115506646236945,
+          "torque_Nm": 325.77710565119213,
+          "voltage_V": 27.712789658586566,
+          "voltage_before_limit_V": 27.712789658591213,
+          "gamma_deg": 105.33232777135822,
+          "torque_pp_Nm": 0.00011163397749669457
+        },
+        "locked/base": {
+          "id_A": -123.48817999357223,
+          "iq_A": 450.37725237020373,
+          "shaft_rad_s": 36.115506646236945,
+          "torque_Nm": 325.7766962809792,
+          "voltage_V": 27.71280634074793,
+          "voltage_before_limit_V": 27.712806340748305,
+          "gamma_deg": 105.33300605254325,
+          "torque_pp_Nm": 3.1573590092648374e-05
+        },
+        "locked/half": {
+          "id_A": -123.4828456813198,
+          "iq_A": 450.3787150737279,
+          "shaft_rad_s": 36.115506646236945,
+          "torque_Nm": 325.77710565119213,
+          "voltage_V": 27.712789658586566,
+          "voltage_before_limit_V": 27.71278965859122,
+          "gamma_deg": 105.33232777135822,
+          "torque_pp_Nm": 0.00011163397772406825
+        }
+      },
+      "checks": [
+        {
+          "check": "d current",
+          "calculated": -123.4881799935722,
+          "target": -123.48588124263362,
+          "tolerance": 3,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "q current",
+          "calculated": 450.37725237020373,
+          "target": 450.3778825983023,
+          "tolerance": 3,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "air-gap torque",
+          "calculated": 325.7766962809792,
+          "target": 325.7768726185361,
+          "tolerance": 3,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "voltage magnitude",
+          "calculated": 27.712806340747935,
+          "target": 27.71281292110204,
+          "tolerance": 0.35,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "imposed speed",
+          "calculated": 36.115506646236945,
+          "target": 36.11550664623694,
+          "tolerance": 0.001,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "d current",
+          "calculated": -123.4828456813197,
+          "target": -123.48588124263362,
+          "tolerance": 3,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "q current",
+          "calculated": 450.3787150737279,
+          "target": 450.3778825983023,
+          "tolerance": 3,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "air-gap torque",
+          "calculated": 325.77710565119213,
+          "target": 325.7768726185361,
+          "tolerance": 3,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "voltage magnitude",
+          "calculated": 27.712789658586566,
+          "target": 27.71281292110204,
+          "tolerance": 0.35,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "imposed speed",
+          "calculated": 36.115506646236945,
+          "target": 36.11550664623694,
+          "tolerance": 0.001,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "half-step torque",
+          "calculated": 325.77710565119213,
+          "target": 325.7766962809792,
+          "tolerance": 1.2,
+          "grid": "installed",
+          "pass_check": true
+        },
+        {
+          "check": "half-step voltage",
+          "calculated": 27.712789658586566,
+          "target": 27.712806340747935,
+          "tolerance": 0.25,
+          "grid": "installed",
+          "pass_check": true
+        },
+        {
+          "check": "d current",
+          "calculated": -123.48817999357223,
+          "target": -123.48588124263362,
+          "tolerance": 3,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "q current",
+          "calculated": 450.37725237020373,
+          "target": 450.3778825983023,
+          "tolerance": 3,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "air-gap torque",
+          "calculated": 325.7766962809792,
+          "target": 325.7768726185361,
+          "tolerance": 3,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "voltage magnitude",
+          "calculated": 27.71280634074793,
+          "target": 27.71281292110204,
+          "tolerance": 0.35,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "imposed speed",
+          "calculated": 36.115506646236945,
+          "target": 36.11550664623694,
+          "tolerance": 0.001,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "d current",
+          "calculated": -123.4828456813198,
+          "target": -123.48588124263362,
+          "tolerance": 3,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "q current",
+          "calculated": 450.3787150737279,
+          "target": 450.3778825983023,
+          "tolerance": 3,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "air-gap torque",
+          "calculated": 325.77710565119213,
+          "target": 325.7768726185361,
+          "tolerance": 3,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "voltage magnitude",
+          "calculated": 27.712789658586566,
+          "target": 27.71281292110204,
+          "tolerance": 0.35,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "imposed speed",
+          "calculated": 36.115506646236945,
+          "target": 36.11550664623694,
+          "tolerance": 0.001,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "half-step torque",
+          "calculated": 325.77710565119213,
+          "target": 325.7766962809792,
+          "tolerance": 1.2,
+          "grid": "locked",
+          "pass_check": true
+        },
+        {
+          "check": "half-step voltage",
+          "calculated": 27.712789658586566,
+          "target": 27.71280634074793,
+          "tolerance": 0.25,
+          "grid": "locked",
+          "pass_check": true
+        }
+      ]
+    },
+    "ipm-1p72-current-circle": {
+      "case": {
+        "id": "ipm-1p72-current-circle",
+        "ratio": 1.72,
+        "law": "circle",
+        "w": 1183.2127891719529,
+        "lq": 7.9e-05,
+        "current_cap_A": 467
+      },
+      "independent": {
+        "id_A": -362.03557189559757,
+        "iq_A": 294.9902450628285,
+        "torque_Nm": 232.37844885358643,
+        "voltage_V": 27.712812921102024
+      },
+      "record": {
+        "installed": {
+          "project": "ipm-1p72-current-circle.peproj.json",
+          "sha256": "076ca1909ab6994ed3dcc3e06448c65a9f92fa7c8fe7361f7fa1a29145cf1dea",
+          "kernel": "1ebb9be991a5c231b37382b83d35e1befddc6ba2f21720ae69829c3b1aa11907",
+          "trace_sha256": "1f7c6f24412a34a077dc687e7faa80b781a215b7e9a06359cdc8e7e60a71bf87",
+          "samples": 24801,
+          "signals": [
+            "Ia.y",
+            "Va.y",
+            "Ib.y",
+            "Vb.y",
+            "Ic.y",
+            "Vc.y",
+            "SHAFT.y",
+            "ANGLE.y",
+            "TORQUE.y",
+            "ADVANCE.y",
+            "DREF.y",
+            "QREF.y",
+            "VREQ.y"
+          ],
+          "half_trace_sha256": "e4a50f0414981896e94fb4d83e8f089f6d04f07c456b52ac9c7b3244ccfb658f",
+          "half_samples": 24801,
+          "identical": true
+        },
+        "locked": {
+          "project": "ipm-1p72-current-circle.peproj.json",
+          "sha256": "076ca1909ab6994ed3dcc3e06448c65a9f92fa7c8fe7361f7fa1a29145cf1dea",
+          "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+          "trace_sha256": "c13254e809b64016ec1fbb2d26088662357cc4302ca6345fecbb08ed96561456",
+          "samples": 24801,
+          "signals": [
+            "Ia.y",
+            "Va.y",
+            "Ib.y",
+            "Vb.y",
+            "Ic.y",
+            "Vc.y",
+            "SHAFT.y",
+            "ANGLE.y",
+            "TORQUE.y",
+            "ADVANCE.y",
+            "DREF.y",
+            "QREF.y",
+            "VREQ.y"
+          ],
+          "half_trace_sha256": "429744aac8b76591d0d38bc05621fee705fc40a6f779dcc0dcf838da5392c948",
+          "half_samples": 24801,
+          "identical": true
+        }
+      },
+      "measurements": {
+        "installed/base": {
+          "id_A": -362.03736168006907,
+          "iq_A": 294.9880484868699,
+          "shaft_rad_s": 59.16063945859764,
+          "torque_Nm": 232.37686105230168,
+          "voltage_V": 27.7128128772189,
+          "voltage_before_limit_V": 27.712812877218898,
+          "gamma_deg": 140.82685158266716,
+          "torque_pp_Nm": 1.5494182150632696e-06
+        },
+        "installed/half": {
+          "id_A": -362.03244021319296,
+          "iq_A": 294.99408847530657,
+          "shaft_rad_s": 59.16063945859764,
+          "torque_Nm": 232.38122706674065,
+          "voltage_V": 27.71281288020147,
+          "voltage_before_limit_V": 27.712812880201465,
+          "gamma_deg": 140.8258956915539,
+          "torque_pp_Nm": 1.4456275891916448e-06
+        },
+        "locked/base": {
+          "id_A": -362.0373616800689,
+          "iq_A": 294.9880484868701,
+          "shaft_rad_s": 59.16063945859764,
+          "torque_Nm": 232.37686105230185,
+          "voltage_V": 27.71281287721891,
+          "voltage_before_limit_V": 27.71281287721891,
+          "gamma_deg": 140.82685158266713,
+          "torque_pp_Nm": 1.5494177318942093e-06
+        },
+        "locked/half": {
+          "id_A": -362.03244021319284,
+          "iq_A": 294.99408847530674,
+          "shaft_rad_s": 59.16063945859764,
+          "torque_Nm": 232.38122706674073,
+          "voltage_V": 27.71281288020148,
+          "voltage_before_limit_V": 27.712812880201476,
+          "gamma_deg": 140.82589569155388,
+          "torque_pp_Nm": 1.4456257417805318e-06
+        }
+      },
+      "checks": [
+        {
+          "check": "d current",
+          "calculated": -362.03736168006907,
+          "target": -362.03557189559757,
+          "tolerance": 3,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "q current",
+          "calculated": 294.9880484868699,
+          "target": 294.9902450628285,
+          "tolerance": 3,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "air-gap torque",
+          "calculated": 232.37686105230168,
+          "target": 232.37844885358643,
+          "tolerance": 3,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "voltage magnitude",
+          "calculated": 27.7128128772189,
+          "target": 27.712812921102024,
+          "tolerance": 0.35,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "imposed speed",
+          "calculated": 59.16063945859764,
+          "target": 59.16063945859764,
+          "tolerance": 0.001,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "d current",
+          "calculated": -362.03244021319296,
+          "target": -362.03557189559757,
+          "tolerance": 3,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "q current",
+          "calculated": 294.99408847530657,
+          "target": 294.9902450628285,
+          "tolerance": 3,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "air-gap torque",
+          "calculated": 232.38122706674065,
+          "target": 232.37844885358643,
+          "tolerance": 3,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "voltage magnitude",
+          "calculated": 27.71281288020147,
+          "target": 27.712812921102024,
+          "tolerance": 0.35,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "imposed speed",
+          "calculated": 59.16063945859764,
+          "target": 59.16063945859764,
+          "tolerance": 0.001,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "half-step torque",
+          "calculated": 232.38122706674065,
+          "target": 232.37686105230168,
+          "tolerance": 1.2,
+          "grid": "installed",
+          "pass_check": true
+        },
+        {
+          "check": "half-step voltage",
+          "calculated": 27.71281288020147,
+          "target": 27.7128128772189,
+          "tolerance": 0.25,
+          "grid": "installed",
+          "pass_check": true
+        },
+        {
+          "check": "d current",
+          "calculated": -362.0373616800689,
+          "target": -362.03557189559757,
+          "tolerance": 3,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "q current",
+          "calculated": 294.9880484868701,
+          "target": 294.9902450628285,
+          "tolerance": 3,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "air-gap torque",
+          "calculated": 232.37686105230185,
+          "target": 232.37844885358643,
+          "tolerance": 3,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "voltage magnitude",
+          "calculated": 27.71281287721891,
+          "target": 27.712812921102024,
+          "tolerance": 0.35,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "imposed speed",
+          "calculated": 59.16063945859764,
+          "target": 59.16063945859764,
+          "tolerance": 0.001,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "d current",
+          "calculated": -362.03244021319284,
+          "target": -362.03557189559757,
+          "tolerance": 3,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "q current",
+          "calculated": 294.99408847530674,
+          "target": 294.9902450628285,
+          "tolerance": 3,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "air-gap torque",
+          "calculated": 232.38122706674073,
+          "target": 232.37844885358643,
+          "tolerance": 3,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "voltage magnitude",
+          "calculated": 27.71281288020148,
+          "target": 27.712812921102024,
+          "tolerance": 0.35,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "imposed speed",
+          "calculated": 59.16063945859764,
+          "target": 59.16063945859764,
+          "tolerance": 0.001,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "half-step torque",
+          "calculated": 232.38122706674073,
+          "target": 232.37686105230185,
+          "tolerance": 1.2,
+          "grid": "locked",
+          "pass_check": true
+        },
+        {
+          "check": "half-step voltage",
+          "calculated": 27.71281288020148,
+          "target": 27.71281287721891,
+          "tolerance": 0.25,
+          "grid": "locked",
+          "pass_check": true
+        }
+      ]
+    },
+    "ipm-2p60-current-circle": {
+      "case": {
+        "id": "ipm-2p60-current-circle",
+        "ratio": 2.6,
+        "law": "circle",
+        "w": 1788.5774720041147,
+        "lq": 7.9e-05,
+        "current_cap_A": 467
+      },
+      "independent": {
+        "id_A": -433.98944633182873,
+        "iq_A": 172.45915595465712,
+        "torque_Nm": 139.20509008276977,
+        "voltage_V": 27.712812921102046
+      },
+      "record": {
+        "installed": {
+          "project": "ipm-2p60-current-circle.peproj.json",
+          "sha256": "491afc46f8f61fa550d30043cd7f452200b9e4825836d8f5ef680db5ff05a049",
+          "kernel": "1ebb9be991a5c231b37382b83d35e1befddc6ba2f21720ae69829c3b1aa11907",
+          "trace_sha256": "893624c7e845582537a1b51b3a804707eee69774f5d38580320419d4eb68713b",
+          "samples": 24801,
+          "signals": [
+            "Ia.y",
+            "Va.y",
+            "Ib.y",
+            "Vb.y",
+            "Ic.y",
+            "Vc.y",
+            "SHAFT.y",
+            "ANGLE.y",
+            "TORQUE.y",
+            "ADVANCE.y",
+            "DREF.y",
+            "QREF.y",
+            "VREQ.y"
+          ],
+          "half_trace_sha256": "be08fe405f4b32e513efb0c2b3310165388e84c498865c8f6042c7af9781fae4",
+          "half_samples": 24801,
+          "identical": true
+        },
+        "locked": {
+          "project": "ipm-2p60-current-circle.peproj.json",
+          "sha256": "491afc46f8f61fa550d30043cd7f452200b9e4825836d8f5ef680db5ff05a049",
+          "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+          "trace_sha256": "db98127d3f626cb6c2f6a17fa18041c305380100c5ecbcc7c0cd1fdf6c8fd233",
+          "samples": 24801,
+          "signals": [
+            "Ia.y",
+            "Va.y",
+            "Ib.y",
+            "Vb.y",
+            "Ic.y",
+            "Vc.y",
+            "SHAFT.y",
+            "ANGLE.y",
+            "TORQUE.y",
+            "ADVANCE.y",
+            "DREF.y",
+            "QREF.y",
+            "VREQ.y"
+          ],
+          "half_trace_sha256": "1adba41d38381dcf0d56e5d0492db49fd5282cc11fe6e3a92e0effe7012d51f2",
+          "half_samples": 24801,
+          "identical": true
+        }
+      },
+      "measurements": {
+        "installed/base": {
+          "id_A": -433.9911567394089,
+          "iq_A": 172.45485169168617,
+          "shaft_rad_s": 89.42887360020573,
+          "torque_Nm": 139.20169542143296,
+          "voltage_V": 27.71281292098238,
+          "voltage_before_limit_V": 27.712812920982376,
+          "gamma_deg": 158.3286359979898,
+          "torque_pp_Nm": 5.208391939959256e-09
+        },
+        "installed/half": {
+          "id_A": -433.98645175131094,
+          "iq_A": 172.46669155612165,
+          "shaft_rad_s": 89.42887360020573,
+          "torque_Nm": 139.2110332024308,
+          "voltage_V": 27.712812921022252,
+          "voltage_before_limit_V": 27.712812921022245,
+          "gamma_deg": 158.32707288332477,
+          "torque_pp_Nm": 3.471882337180432e-09
+        },
+        "locked/base": {
+          "id_A": -433.9911567394089,
+          "iq_A": 172.45485169168623,
+          "shaft_rad_s": 89.42887360020573,
+          "torque_Nm": 139.20169542143302,
+          "voltage_V": 27.712812920982362,
+          "voltage_before_limit_V": 27.71281292098235,
+          "gamma_deg": 158.3286359979898,
+          "torque_pp_Nm": 5.210210929362802e-09
+        },
+        "locked/half": {
+          "id_A": -433.9864517513113,
+          "iq_A": 172.46669155612105,
+          "shaft_rad_s": 89.42887360020573,
+          "torque_Nm": 139.2110332024303,
+          "voltage_V": 27.712812921022184,
+          "voltage_before_limit_V": 27.712812921022184,
+          "gamma_deg": 158.32707288332483,
+          "torque_pp_Nm": 3.4708591556409374e-09
+        }
+      },
+      "checks": [
+        {
+          "check": "d current",
+          "calculated": -433.9911567394089,
+          "target": -433.98944633182873,
+          "tolerance": 3,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "q current",
+          "calculated": 172.45485169168617,
+          "target": 172.45915595465712,
+          "tolerance": 3,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "air-gap torque",
+          "calculated": 139.20169542143296,
+          "target": 139.20509008276977,
+          "tolerance": 3,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "voltage magnitude",
+          "calculated": 27.71281292098238,
+          "target": 27.712812921102046,
+          "tolerance": 0.35,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "imposed speed",
+          "calculated": 89.42887360020573,
+          "target": 89.42887360020573,
+          "tolerance": 0.001,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "d current",
+          "calculated": -433.98645175131094,
+          "target": -433.98944633182873,
+          "tolerance": 3,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "q current",
+          "calculated": 172.46669155612165,
+          "target": 172.45915595465712,
+          "tolerance": 3,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "air-gap torque",
+          "calculated": 139.2110332024308,
+          "target": 139.20509008276977,
+          "tolerance": 3,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "voltage magnitude",
+          "calculated": 27.712812921022252,
+          "target": 27.712812921102046,
+          "tolerance": 0.35,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "imposed speed",
+          "calculated": 89.42887360020573,
+          "target": 89.42887360020573,
+          "tolerance": 0.001,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "half-step torque",
+          "calculated": 139.2110332024308,
+          "target": 139.20169542143296,
+          "tolerance": 1.2,
+          "grid": "installed",
+          "pass_check": true
+        },
+        {
+          "check": "half-step voltage",
+          "calculated": 27.712812921022252,
+          "target": 27.71281292098238,
+          "tolerance": 0.25,
+          "grid": "installed",
+          "pass_check": true
+        },
+        {
+          "check": "d current",
+          "calculated": -433.9911567394089,
+          "target": -433.98944633182873,
+          "tolerance": 3,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "q current",
+          "calculated": 172.45485169168623,
+          "target": 172.45915595465712,
+          "tolerance": 3,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "air-gap torque",
+          "calculated": 139.20169542143302,
+          "target": 139.20509008276977,
+          "tolerance": 3,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "voltage magnitude",
+          "calculated": 27.712812920982362,
+          "target": 27.712812921102046,
+          "tolerance": 0.35,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "imposed speed",
+          "calculated": 89.42887360020573,
+          "target": 89.42887360020573,
+          "tolerance": 0.001,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "d current",
+          "calculated": -433.9864517513113,
+          "target": -433.98944633182873,
+          "tolerance": 3,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "q current",
+          "calculated": 172.46669155612105,
+          "target": 172.45915595465712,
+          "tolerance": 3,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "air-gap torque",
+          "calculated": 139.2110332024303,
+          "target": 139.20509008276977,
+          "tolerance": 3,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "voltage magnitude",
+          "calculated": 27.712812921022184,
+          "target": 27.712812921102046,
+          "tolerance": 0.35,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "imposed speed",
+          "calculated": 89.42887360020573,
+          "target": 89.42887360020573,
+          "tolerance": 0.001,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "half-step torque",
+          "calculated": 139.2110332024303,
+          "target": 139.20169542143302,
+          "tolerance": 1.2,
+          "grid": "locked",
+          "pass_check": true
+        },
+        {
+          "check": "half-step voltage",
+          "calculated": 27.712812921022184,
+          "target": 27.712812920982362,
+          "tolerance": 0.25,
+          "grid": "locked",
+          "pass_check": true
+        }
+      ]
+    },
+    "ipm-4p10-current-circle": {
+      "case": {
+        "id": "ipm-4p10-current-circle",
+        "ratio": 4.1,
+        "law": "circle",
+        "sample_s": 6.25e-06,
+        "w": 2820.449090468027,
+        "lq": 7.9e-05,
+        "current_cap_A": 467
+      },
+      "independent": {
+        "id_A": -466.407883588992,
+        "iq_A": 23.5092774460913,
+        "torque_Nm": 19.18192776915422,
+        "voltage_V": 27.712812921102024
+      },
+      "record": {
+        "installed": {
+          "project": "ipm-4p10-current-circle.peproj.json",
+          "sha256": "9f23de11b82db3baef26a0a325ef986a30c2a9ddd9d13951102ec84041cf9be9",
+          "kernel": "1ebb9be991a5c231b37382b83d35e1befddc6ba2f21720ae69829c3b1aa11907",
+          "trace_sha256": "11599cf7970cdb47747c77ecadd67a725a7ae654d05d1e08bdcdaae99809d34d",
+          "samples": 24801,
+          "signals": [
+            "Ia.y",
+            "Va.y",
+            "Ib.y",
+            "Vb.y",
+            "Ic.y",
+            "Vc.y",
+            "SHAFT.y",
+            "ANGLE.y",
+            "TORQUE.y",
+            "ADVANCE.y",
+            "DREF.y",
+            "QREF.y",
+            "VREQ.y"
+          ],
+          "half_trace_sha256": "ace87cf3f030f342ff92dd75f35b45783cdf22fb88a80836b87a3efe9788c0d6",
+          "half_samples": 24801,
+          "identical": true
+        },
+        "locked": {
+          "project": "ipm-4p10-current-circle.peproj.json",
+          "sha256": "9f23de11b82db3baef26a0a325ef986a30c2a9ddd9d13951102ec84041cf9be9",
+          "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+          "trace_sha256": "8eb70f20c4baf279a1ab00ec8355c3e74099b9c9eb238dee3b5d3bbd3761403a",
+          "samples": 24801,
+          "signals": [
+            "Ia.y",
+            "Va.y",
+            "Ib.y",
+            "Vb.y",
+            "Ic.y",
+            "Vc.y",
+            "SHAFT.y",
+            "ANGLE.y",
+            "TORQUE.y",
+            "ADVANCE.y",
+            "DREF.y",
+            "QREF.y",
+            "VREQ.y"
+          ],
+          "half_trace_sha256": "0e817bea348ddbb59cf4bb9f5b35b5bb647f777c99c1b9f7e96008b4459a2c65",
+          "half_samples": 24801,
+          "identical": true
+        }
+      },
+      "measurements": {
+        "installed/base": {
+          "id_A": -465.1980875102672,
+          "iq_A": 28.51857701033552,
+          "shaft_rad_s": 141.0224545234014,
+          "torque_Nm": 23.259850757736547,
+          "voltage_V": 27.712812921102042,
+          "voltage_before_limit_V": 32.98332671316998,
+          "gamma_deg": 180.0,
+          "torque_pp_Nm": 1.2473577726268559e-11
+        },
+        "installed/half": {
+          "id_A": -465.42194545844995,
+          "iq_A": 27.666768131301176,
+          "shaft_rad_s": 141.0224545234014,
+          "torque_Nm": 22.566784693616682,
+          "voltage_V": 27.712812921102042,
+          "voltage_before_limit_V": 32.853595820651464,
+          "gamma_deg": 180.0,
+          "torque_pp_Nm": 6.512124173241318e-12
+        },
+        "locked/base": {
+          "id_A": -465.19808751026756,
+          "iq_A": 28.518577010333864,
+          "shaft_rad_s": 141.0224545234014,
+          "torque_Nm": 23.259850757735194,
+          "voltage_V": 27.712812921102035,
+          "voltage_before_limit_V": 32.98332671316971,
+          "gamma_deg": 180.0,
+          "torque_pp_Nm": 7.144507208067807e-12
+        },
+        "locked/half": {
+          "id_A": -465.42194545844586,
+          "iq_A": 27.666768131320275,
+          "shaft_rad_s": 141.0224545234014,
+          "torque_Nm": 22.566784693632233,
+          "voltage_V": 27.712812921102042,
+          "voltage_before_limit_V": 32.85359582065452,
+          "gamma_deg": 180.0,
+          "torque_pp_Nm": 2.4506618956365855e-11
+        }
+      },
+      "checks": [
+        {
+          "check": "d current",
+          "calculated": -465.1980875102672,
+          "target": -466.407883588992,
+          "tolerance": 3,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "q current",
+          "calculated": 28.51857701033552,
+          "target": 23.5092774460913,
+          "tolerance": 3,
+          "grid": "installed/base",
+          "pass_check": false
+        },
+        {
+          "check": "air-gap torque",
+          "calculated": 23.259850757736547,
+          "target": 19.18192776915422,
+          "tolerance": 3,
+          "grid": "installed/base",
+          "pass_check": false
+        },
+        {
+          "check": "voltage magnitude",
+          "calculated": 27.712812921102042,
+          "target": 27.712812921102024,
+          "tolerance": 0.35,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "imposed speed",
+          "calculated": 141.0224545234014,
+          "target": 141.02245452340134,
+          "tolerance": 0.001,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "d current",
+          "calculated": -465.42194545844995,
+          "target": -466.407883588992,
+          "tolerance": 3,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "q current",
+          "calculated": 27.666768131301176,
+          "target": 23.5092774460913,
+          "tolerance": 3,
+          "grid": "installed/half",
+          "pass_check": false
+        },
+        {
+          "check": "air-gap torque",
+          "calculated": 22.566784693616682,
+          "target": 19.18192776915422,
+          "tolerance": 3,
+          "grid": "installed/half",
+          "pass_check": false
+        },
+        {
+          "check": "voltage magnitude",
+          "calculated": 27.712812921102042,
+          "target": 27.712812921102024,
+          "tolerance": 0.35,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "imposed speed",
+          "calculated": 141.0224545234014,
+          "target": 141.02245452340134,
+          "tolerance": 0.001,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "half-step torque",
+          "calculated": 22.566784693616682,
+          "target": 23.259850757736547,
+          "tolerance": 1.2,
+          "grid": "installed",
+          "pass_check": true
+        },
+        {
+          "check": "half-step voltage",
+          "calculated": 27.712812921102042,
+          "target": 27.712812921102042,
+          "tolerance": 0.25,
+          "grid": "installed",
+          "pass_check": true
+        },
+        {
+          "check": "d current",
+          "calculated": -465.19808751026756,
+          "target": -466.407883588992,
+          "tolerance": 3,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "q current",
+          "calculated": 28.518577010333864,
+          "target": 23.5092774460913,
+          "tolerance": 3,
+          "grid": "locked/base",
+          "pass_check": false
+        },
+        {
+          "check": "air-gap torque",
+          "calculated": 23.259850757735194,
+          "target": 19.18192776915422,
+          "tolerance": 3,
+          "grid": "locked/base",
+          "pass_check": false
+        },
+        {
+          "check": "voltage magnitude",
+          "calculated": 27.712812921102035,
+          "target": 27.712812921102024,
+          "tolerance": 0.35,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "imposed speed",
+          "calculated": 141.0224545234014,
+          "target": 141.02245452340134,
+          "tolerance": 0.001,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "d current",
+          "calculated": -465.42194545844586,
+          "target": -466.407883588992,
+          "tolerance": 3,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "q current",
+          "calculated": 27.666768131320275,
+          "target": 23.5092774460913,
+          "tolerance": 3,
+          "grid": "locked/half",
+          "pass_check": false
+        },
+        {
+          "check": "air-gap torque",
+          "calculated": 22.566784693632233,
+          "target": 19.18192776915422,
+          "tolerance": 3,
+          "grid": "locked/half",
+          "pass_check": false
+        },
+        {
+          "check": "voltage magnitude",
+          "calculated": 27.712812921102042,
+          "target": 27.712812921102024,
+          "tolerance": 0.35,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "imposed speed",
+          "calculated": 141.0224545234014,
+          "target": 141.02245452340134,
+          "tolerance": 0.001,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "half-step torque",
+          "calculated": 22.566784693632233,
+          "target": 23.259850757735194,
+          "tolerance": 1.2,
+          "grid": "locked",
+          "pass_check": true
+        },
+        {
+          "check": "half-step voltage",
+          "calculated": 27.712812921102042,
+          "target": 27.712812921102035,
+          "tolerance": 0.25,
+          "grid": "locked",
+          "pass_check": true
+        }
+      ]
+    },
+    "ipm-2p60-mtpv": {
+      "case": {
+        "id": "ipm-2p60-mtpv",
+        "ratio": 2.6,
+        "law": "mtpv",
+        "w": 1788.5774720041147,
+        "lq": 7.9e-05,
+        "current_cap_A": 467
+      },
+      "independent": {
+        "id_A": -345.36361679136746,
+        "iq_A": 195.56557688569794,
+        "torque_Nm": 153.176381488478,
+        "voltage_V": 27.712812921102035
+      },
+      "record": {
+        "installed": {
+          "project": "ipm-2p60-mtpv.peproj.json",
+          "sha256": "e967df751c255b5dad80cb5c7b862489623e430ef70c42b2d4c54a2e388fea5b",
+          "kernel": "1ebb9be991a5c231b37382b83d35e1befddc6ba2f21720ae69829c3b1aa11907",
+          "trace_sha256": "74035f78f8b09d8026ba5f778cc2d51f7b2f5e815acb51a818a106759c392bf1",
+          "samples": 24801,
+          "signals": [
+            "Ia.y",
+            "Va.y",
+            "Ib.y",
+            "Vb.y",
+            "Ic.y",
+            "Vc.y",
+            "SHAFT.y",
+            "ANGLE.y",
+            "TORQUE.y",
+            "ADVANCE.y",
+            "DREF.y",
+            "QREF.y",
+            "VREQ.y"
+          ],
+          "half_trace_sha256": "b28c8ef4ca64a41b24e2cc141dab7e580603f31f1752bacf5ae0da4f0978dfda",
+          "half_samples": 24801,
+          "identical": true
+        },
+        "locked": {
+          "project": "ipm-2p60-mtpv.peproj.json",
+          "sha256": "e967df751c255b5dad80cb5c7b862489623e430ef70c42b2d4c54a2e388fea5b",
+          "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+          "trace_sha256": "e240e45d80b1b02814c97d5199fa1d19969c7c8e1acc56434d3820d7cba7e09e",
+          "samples": 24801,
+          "signals": [
+            "Ia.y",
+            "Va.y",
+            "Ib.y",
+            "Vb.y",
+            "Ic.y",
+            "Vc.y",
+            "SHAFT.y",
+            "ANGLE.y",
+            "TORQUE.y",
+            "ADVANCE.y",
+            "DREF.y",
+            "QREF.y",
+            "VREQ.y"
+          ],
+          "half_trace_sha256": "00348574783019b1df54d6e89181b0cc942151ce66a153b25a9d5595a525eb3e",
+          "half_samples": 24801,
+          "identical": true
+        }
+      },
+      "measurements": {
+        "installed/base": {
+          "id_A": -345.3630985676696,
+          "iq_A": 195.56254002065737,
+          "shaft_rad_s": 89.42887360020573,
+          "torque_Nm": 153.17397550628405,
+          "voltage_V": 27.71281292110151,
+          "voltage_before_limit_V": 27.71281292110151,
+          "gamma_deg": 150.47920544033892,
+          "torque_pp_Nm": 4.121147867408581e-12
+        },
+        "installed/half": {
+          "id_A": -345.3645248843845,
+          "iq_A": 195.57089365214753,
+          "shaft_rad_s": 89.42887360020573,
+          "torque_Nm": 153.18059378717666,
+          "voltage_V": 27.71281292110124,
+          "voltage_before_limit_V": 27.71281292110124,
+          "gamma_deg": 150.4782575209058,
+          "torque_pp_Nm": 3.780087354243733e-12
+        },
+        "locked/base": {
+          "id_A": -345.36309856766786,
+          "iq_A": 195.56254002065938,
+          "shaft_rad_s": 89.42887360020573,
+          "torque_Nm": 153.17397550628556,
+          "voltage_V": 27.712812921102007,
+          "voltage_before_limit_V": 27.712812921102913,
+          "gamma_deg": 150.47920544033872,
+          "torque_pp_Nm": 4.092726157978177e-12
+        },
+        "locked/half": {
+          "id_A": -345.3645248843844,
+          "iq_A": 195.57089365214654,
+          "shaft_rad_s": 89.42887360020573,
+          "torque_Nm": 153.1805937871759,
+          "voltage_V": 27.7128129211012,
+          "voltage_before_limit_V": 27.7128129211012,
+          "gamma_deg": 150.47825752090588,
+          "torque_pp_Nm": 4.547473508864641e-12
+        }
+      },
+      "checks": [
+        {
+          "check": "d current",
+          "calculated": -345.3630985676696,
+          "target": -345.36361679136746,
+          "tolerance": 3,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "q current",
+          "calculated": 195.56254002065737,
+          "target": 195.56557688569794,
+          "tolerance": 3,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "air-gap torque",
+          "calculated": 153.17397550628405,
+          "target": 153.176381488478,
+          "tolerance": 3,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "voltage magnitude",
+          "calculated": 27.71281292110151,
+          "target": 27.712812921102035,
+          "tolerance": 0.35,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "imposed speed",
+          "calculated": 89.42887360020573,
+          "target": 89.42887360020573,
+          "tolerance": 0.001,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "d current",
+          "calculated": -345.3645248843845,
+          "target": -345.36361679136746,
+          "tolerance": 3,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "q current",
+          "calculated": 195.57089365214753,
+          "target": 195.56557688569794,
+          "tolerance": 3,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "air-gap torque",
+          "calculated": 153.18059378717666,
+          "target": 153.176381488478,
+          "tolerance": 3,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "voltage magnitude",
+          "calculated": 27.71281292110124,
+          "target": 27.712812921102035,
+          "tolerance": 0.35,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "imposed speed",
+          "calculated": 89.42887360020573,
+          "target": 89.42887360020573,
+          "tolerance": 0.001,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "half-step torque",
+          "calculated": 153.18059378717666,
+          "target": 153.17397550628405,
+          "tolerance": 1.2,
+          "grid": "installed",
+          "pass_check": true
+        },
+        {
+          "check": "half-step voltage",
+          "calculated": 27.71281292110124,
+          "target": 27.71281292110151,
+          "tolerance": 0.25,
+          "grid": "installed",
+          "pass_check": true
+        },
+        {
+          "check": "d current",
+          "calculated": -345.36309856766786,
+          "target": -345.36361679136746,
+          "tolerance": 3,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "q current",
+          "calculated": 195.56254002065938,
+          "target": 195.56557688569794,
+          "tolerance": 3,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "air-gap torque",
+          "calculated": 153.17397550628556,
+          "target": 153.176381488478,
+          "tolerance": 3,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "voltage magnitude",
+          "calculated": 27.712812921102007,
+          "target": 27.712812921102035,
+          "tolerance": 0.35,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "imposed speed",
+          "calculated": 89.42887360020573,
+          "target": 89.42887360020573,
+          "tolerance": 0.001,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "d current",
+          "calculated": -345.3645248843844,
+          "target": -345.36361679136746,
+          "tolerance": 3,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "q current",
+          "calculated": 195.57089365214654,
+          "target": 195.56557688569794,
+          "tolerance": 3,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "air-gap torque",
+          "calculated": 153.1805937871759,
+          "target": 153.176381488478,
+          "tolerance": 3,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "voltage magnitude",
+          "calculated": 27.7128129211012,
+          "target": 27.712812921102035,
+          "tolerance": 0.35,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "imposed speed",
+          "calculated": 89.42887360020573,
+          "target": 89.42887360020573,
+          "tolerance": 0.001,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "half-step torque",
+          "calculated": 153.1805937871759,
+          "target": 153.17397550628556,
+          "tolerance": 1.2,
+          "grid": "locked",
+          "pass_check": true
+        },
+        {
+          "check": "half-step voltage",
+          "calculated": 27.7128129211012,
+          "target": 27.712812921102007,
+          "tolerance": 0.25,
+          "grid": "locked",
+          "pass_check": true
+        }
+      ]
+    },
+    "ipm-4p10-mtpv": {
+      "case": {
+        "id": "ipm-4p10-mtpv",
+        "ratio": 4.1,
+        "law": "mtpv",
+        "w": 2820.449090468027,
+        "lq": 7.9e-05,
+        "current_cap_A": 467
+      },
+      "independent": {
+        "id_A": -335.37084126386844,
+        "iq_A": 124.22961131188512,
+        "torque_Nm": 96.96743890419931,
+        "voltage_V": 27.712812921102028
+      },
+      "record": {
+        "installed": {
+          "project": "ipm-4p10-mtpv.peproj.json",
+          "sha256": "cfd15981c6c588ed3714c097656c871da23d3fe4aa2174e8931dfccc3b1743a8",
+          "kernel": "1ebb9be991a5c231b37382b83d35e1befddc6ba2f21720ae69829c3b1aa11907",
+          "trace_sha256": "49da2c6d18720ac816cf2317610577d640d3e165fb1a50da0c3a7f0447dd631d",
+          "samples": 24801,
+          "signals": [
+            "Ia.y",
+            "Va.y",
+            "Ib.y",
+            "Vb.y",
+            "Ic.y",
+            "Vc.y",
+            "SHAFT.y",
+            "ANGLE.y",
+            "TORQUE.y",
+            "ADVANCE.y",
+            "DREF.y",
+            "QREF.y",
+            "VREQ.y"
+          ],
+          "half_trace_sha256": "52ad1bf1de21b3fd22e88d3a8cbb9af5eb25cef9073378b81f7e19df9da6d68a",
+          "half_samples": 24801,
+          "identical": true
+        },
+        "locked": {
+          "project": "ipm-4p10-mtpv.peproj.json",
+          "sha256": "cfd15981c6c588ed3714c097656c871da23d3fe4aa2174e8931dfccc3b1743a8",
+          "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+          "trace_sha256": "aa92d017db4fbae38ca454bb85132ed4ee003a5d0920914ac1d01fd6bc570f5d",
+          "samples": 24801,
+          "signals": [
+            "Ia.y",
+            "Va.y",
+            "Ib.y",
+            "Vb.y",
+            "Ic.y",
+            "Vc.y",
+            "SHAFT.y",
+            "ANGLE.y",
+            "TORQUE.y",
+            "ADVANCE.y",
+            "DREF.y",
+            "QREF.y",
+            "VREQ.y"
+          ],
+          "half_trace_sha256": "bbef8df0bc9428c5cd1ebd8cb143c7f78c7ad1331771a92b4ab88379de917b3d",
+          "half_samples": 24801,
+          "identical": true
+        }
+      },
+      "measurements": {
+        "installed/base": {
+          "id_A": -335.3703145478571,
+          "iq_A": 124.22479975132028,
+          "shaft_rad_s": 141.02245452340136,
+          "torque_Nm": 96.96366557356708,
+          "voltage_V": 27.712812921102035,
+          "voltage_before_limit_V": 27.71281292110419,
+          "gamma_deg": 159.67482418712265,
+          "torque_pp_Nm": 3.709033080667723e-12
+        },
+        "installed/half": {
+          "id_A": -335.37176060038445,
+          "iq_A": 124.23804078431937,
+          "shaft_rad_s": 141.0224545234014,
+          "torque_Nm": 96.97404936845284,
+          "voltage_V": 27.712812921101232,
+          "voltage_before_limit_V": 27.712812921101225,
+          "gamma_deg": 159.6729154740172,
+          "torque_pp_Nm": 6.991740519879386e-12
+        },
+        "locked/base": {
+          "id_A": -335.37031454785864,
+          "iq_A": 124.22479975131716,
+          "shaft_rad_s": 141.02245452340134,
+          "torque_Nm": 96.96366557356471,
+          "voltage_V": 27.712812921101307,
+          "voltage_before_limit_V": 27.712812921101374,
+          "gamma_deg": 159.67482418712302,
+          "torque_pp_Nm": 3.609557097661309e-12
+        },
+        "locked/half": {
+          "id_A": -335.37176060038473,
+          "iq_A": 124.23804078432137,
+          "shaft_rad_s": 141.0224545234014,
+          "torque_Nm": 96.97404936845442,
+          "voltage_V": 27.712812921101534,
+          "voltage_before_limit_V": 27.71281292110154,
+          "gamma_deg": 159.67291547401692,
+          "torque_pp_Nm": 7.16227077646181e-12
+        }
+      },
+      "checks": [
+        {
+          "check": "d current",
+          "calculated": -335.3703145478571,
+          "target": -335.37084126386844,
+          "tolerance": 3,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "q current",
+          "calculated": 124.22479975132028,
+          "target": 124.22961131188512,
+          "tolerance": 3,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "air-gap torque",
+          "calculated": 96.96366557356708,
+          "target": 96.96743890419931,
+          "tolerance": 3,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "voltage magnitude",
+          "calculated": 27.712812921102035,
+          "target": 27.712812921102028,
+          "tolerance": 0.35,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "imposed speed",
+          "calculated": 141.02245452340136,
+          "target": 141.02245452340134,
+          "tolerance": 0.001,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "d current",
+          "calculated": -335.37176060038445,
+          "target": -335.37084126386844,
+          "tolerance": 3,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "q current",
+          "calculated": 124.23804078431937,
+          "target": 124.22961131188512,
+          "tolerance": 3,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "air-gap torque",
+          "calculated": 96.97404936845284,
+          "target": 96.96743890419931,
+          "tolerance": 3,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "voltage magnitude",
+          "calculated": 27.712812921101232,
+          "target": 27.712812921102028,
+          "tolerance": 0.35,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "imposed speed",
+          "calculated": 141.0224545234014,
+          "target": 141.02245452340134,
+          "tolerance": 0.001,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "half-step torque",
+          "calculated": 96.97404936845284,
+          "target": 96.96366557356708,
+          "tolerance": 1.2,
+          "grid": "installed",
+          "pass_check": true
+        },
+        {
+          "check": "half-step voltage",
+          "calculated": 27.712812921101232,
+          "target": 27.712812921102035,
+          "tolerance": 0.25,
+          "grid": "installed",
+          "pass_check": true
+        },
+        {
+          "check": "d current",
+          "calculated": -335.37031454785864,
+          "target": -335.37084126386844,
+          "tolerance": 3,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "q current",
+          "calculated": 124.22479975131716,
+          "target": 124.22961131188512,
+          "tolerance": 3,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "air-gap torque",
+          "calculated": 96.96366557356471,
+          "target": 96.96743890419931,
+          "tolerance": 3,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "voltage magnitude",
+          "calculated": 27.712812921101307,
+          "target": 27.712812921102028,
+          "tolerance": 0.35,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "imposed speed",
+          "calculated": 141.02245452340134,
+          "target": 141.02245452340134,
+          "tolerance": 0.001,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "d current",
+          "calculated": -335.37176060038473,
+          "target": -335.37084126386844,
+          "tolerance": 3,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "q current",
+          "calculated": 124.23804078432137,
+          "target": 124.22961131188512,
+          "tolerance": 3,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "air-gap torque",
+          "calculated": 96.97404936845442,
+          "target": 96.96743890419931,
+          "tolerance": 3,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "voltage magnitude",
+          "calculated": 27.712812921101534,
+          "target": 27.712812921102028,
+          "tolerance": 0.35,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "imposed speed",
+          "calculated": 141.0224545234014,
+          "target": 141.02245452340134,
+          "tolerance": 0.001,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "half-step torque",
+          "calculated": 96.97404936845442,
+          "target": 96.96366557356471,
+          "tolerance": 1.2,
+          "grid": "locked",
+          "pass_check": true
+        },
+        {
+          "check": "half-step voltage",
+          "calculated": 27.712812921101534,
+          "target": 27.712812921101307,
+          "tolerance": 0.25,
+          "grid": "locked",
+          "pass_check": true
+        }
+      ]
+    },
+    "ipm-4p29-mtpv": {
+      "case": {
+        "id": "ipm-4p29-mtpv",
+        "ratio": 4.29,
+        "law": "mtpv",
+        "w": 2951.1528288067893,
+        "lq": 7.9e-05,
+        "current_cap_A": 467
+      },
+      "independent": {
+        "id_A": -334.7844092290095,
+        "iq_A": 118.73959049691089,
+        "torque_Nm": 92.66340163015127,
+        "voltage_V": 27.712812921102035
+      },
+      "record": {
+        "installed": {
+          "project": "ipm-4p29-mtpv.peproj.json",
+          "sha256": "0238b6adba2b2be41dd1b32bc463f08bc2fa9c9b64f6a0b2ad4569d77a792ff2",
+          "kernel": "1ebb9be991a5c231b37382b83d35e1befddc6ba2f21720ae69829c3b1aa11907",
+          "trace_sha256": "b3966c377e085b86946f69506381662091d2c995121a88815bf7c4fbaf63e592",
+          "samples": 24801,
+          "signals": [
+            "Ia.y",
+            "Va.y",
+            "Ib.y",
+            "Vb.y",
+            "Ic.y",
+            "Vc.y",
+            "SHAFT.y",
+            "ANGLE.y",
+            "TORQUE.y",
+            "ADVANCE.y",
+            "DREF.y",
+            "QREF.y",
+            "VREQ.y"
+          ],
+          "half_trace_sha256": "424d25344fab5f41acb5da7e1e95fe08a635d6a58d5d1744477ddeb4bb6b590a",
+          "half_samples": 24801,
+          "identical": true
+        },
+        "locked": {
+          "project": "ipm-4p29-mtpv.peproj.json",
+          "sha256": "0238b6adba2b2be41dd1b32bc463f08bc2fa9c9b64f6a0b2ad4569d77a792ff2",
+          "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+          "trace_sha256": "cf5b3c2f676d6f42512403195c0b065f8264d16eb96a288c034f955a609a7c9e",
+          "samples": 24801,
+          "signals": [
+            "Ia.y",
+            "Va.y",
+            "Ib.y",
+            "Vb.y",
+            "Ic.y",
+            "Vc.y",
+            "SHAFT.y",
+            "ANGLE.y",
+            "TORQUE.y",
+            "ADVANCE.y",
+            "DREF.y",
+            "QREF.y",
+            "VREQ.y"
+          ],
+          "half_trace_sha256": "6eb9770143a7c1196db8846b43ab3ea1e70b967be5ab6bcf56d98d327ded5f67",
+          "half_samples": 24801,
+          "identical": true
+        }
+      },
+      "measurements": {
+        "installed/base": {
+          "id_A": -334.7838871649407,
+          "iq_A": 118.73455448819404,
+          "shaft_rad_s": 147.5576414403395,
+          "torque_Nm": 92.65945483378975,
+          "voltage_V": 27.712812921101314,
+          "voltage_before_limit_V": 27.712812921101317,
+          "gamma_deg": 160.47242445862253,
+          "torque_pp_Nm": 5.7269744502264075e-12
+        },
+        "installed/half": {
+          "id_A": -334.7853344078354,
+          "iq_A": 118.74841350390591,
+          "shaft_rad_s": 147.55764144033944,
+          "torque_Nm": 92.67031669552746,
+          "voltage_V": 27.71281292109809,
+          "voltage_before_limit_V": 27.712812921098088,
+          "gamma_deg": 160.47039566326978,
+          "torque_pp_Nm": 5.002220859751105e-12
+        },
+        "locked/base": {
+          "id_A": -334.78388716494084,
+          "iq_A": 118.73455448819384,
+          "shaft_rad_s": 147.55764144033944,
+          "torque_Nm": 92.65945483378961,
+          "voltage_V": 27.71281292110125,
+          "voltage_before_limit_V": 27.71281292110126,
+          "gamma_deg": 160.47242445862253,
+          "torque_pp_Nm": 5.343281372915953e-12
+        },
+        "locked/half": {
+          "id_A": -334.7853344078354,
+          "iq_A": 118.74841350390602,
+          "shaft_rad_s": 147.55764144033944,
+          "torque_Nm": 92.67031669552752,
+          "voltage_V": 27.712812921098077,
+          "voltage_before_limit_V": 27.71281292109808,
+          "gamma_deg": 160.47039566326978,
+          "torque_pp_Nm": 4.661160346586257e-12
+        }
+      },
+      "checks": [
+        {
+          "check": "d current",
+          "calculated": -334.7838871649407,
+          "target": -334.7844092290095,
+          "tolerance": 3,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "q current",
+          "calculated": 118.73455448819404,
+          "target": 118.73959049691089,
+          "tolerance": 3,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "air-gap torque",
+          "calculated": 92.65945483378975,
+          "target": 92.66340163015127,
+          "tolerance": 3,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "voltage magnitude",
+          "calculated": 27.712812921101314,
+          "target": 27.712812921102035,
+          "tolerance": 0.35,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "imposed speed",
+          "calculated": 147.5576414403395,
+          "target": 147.55764144033947,
+          "tolerance": 0.001,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "d current",
+          "calculated": -334.7853344078354,
+          "target": -334.7844092290095,
+          "tolerance": 3,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "q current",
+          "calculated": 118.74841350390591,
+          "target": 118.73959049691089,
+          "tolerance": 3,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "air-gap torque",
+          "calculated": 92.67031669552746,
+          "target": 92.66340163015127,
+          "tolerance": 3,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "voltage magnitude",
+          "calculated": 27.71281292109809,
+          "target": 27.712812921102035,
+          "tolerance": 0.35,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "imposed speed",
+          "calculated": 147.55764144033944,
+          "target": 147.55764144033947,
+          "tolerance": 0.001,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "half-step torque",
+          "calculated": 92.67031669552746,
+          "target": 92.65945483378975,
+          "tolerance": 1.2,
+          "grid": "installed",
+          "pass_check": true
+        },
+        {
+          "check": "half-step voltage",
+          "calculated": 27.71281292109809,
+          "target": 27.712812921101314,
+          "tolerance": 0.25,
+          "grid": "installed",
+          "pass_check": true
+        },
+        {
+          "check": "d current",
+          "calculated": -334.78388716494084,
+          "target": -334.7844092290095,
+          "tolerance": 3,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "q current",
+          "calculated": 118.73455448819384,
+          "target": 118.73959049691089,
+          "tolerance": 3,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "air-gap torque",
+          "calculated": 92.65945483378961,
+          "target": 92.66340163015127,
+          "tolerance": 3,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "voltage magnitude",
+          "calculated": 27.71281292110125,
+          "target": 27.712812921102035,
+          "tolerance": 0.35,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "imposed speed",
+          "calculated": 147.55764144033944,
+          "target": 147.55764144033947,
+          "tolerance": 0.001,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "d current",
+          "calculated": -334.7853344078354,
+          "target": -334.7844092290095,
+          "tolerance": 3,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "q current",
+          "calculated": 118.74841350390602,
+          "target": 118.73959049691089,
+          "tolerance": 3,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "air-gap torque",
+          "calculated": 92.67031669552752,
+          "target": 92.66340163015127,
+          "tolerance": 3,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "voltage magnitude",
+          "calculated": 27.712812921098077,
+          "target": 27.712812921102035,
+          "tolerance": 0.35,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "imposed speed",
+          "calculated": 147.55764144033944,
+          "target": 147.55764144033947,
+          "tolerance": 0.001,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "half-step torque",
+          "calculated": 92.67031669552752,
+          "target": 92.65945483378961,
+          "tolerance": 1.2,
+          "grid": "locked",
+          "pass_check": true
+        },
+        {
+          "check": "half-step voltage",
+          "calculated": 27.712812921098077,
+          "target": 27.71281292110125,
+          "tolerance": 0.25,
+          "grid": "locked",
+          "pass_check": true
+        }
+      ]
+    },
+    "ipm-5p00-mtpv": {
+      "case": {
+        "id": "ipm-5p00-mtpv",
+        "ratio": 5,
+        "law": "mtpv",
+        "w": 3439.5720615463742,
+        "lq": 7.9e-05,
+        "current_cap_A": 467
+      },
+      "independent": {
+        "id_A": -333.1503709409327,
+        "iq_A": 101.90727162491862,
+        "torque_Nm": 79.48263766391726,
+        "voltage_V": 27.712812921102067
+      },
+      "record": {
+        "installed": {
+          "project": "ipm-5p00-mtpv.peproj.json",
+          "sha256": "5364a092f86b7b86912fcc635e5ee44b944ac249bc8f5bb30eb78e331b416bc5",
+          "kernel": "1ebb9be991a5c231b37382b83d35e1befddc6ba2f21720ae69829c3b1aa11907",
+          "trace_sha256": "fd838e912b69c3c7164ec33cbfcaf2cc4967050baf3fa4f941f3d5270dec435e",
+          "samples": 24801,
+          "signals": [
+            "Ia.y",
+            "Va.y",
+            "Ib.y",
+            "Vb.y",
+            "Ic.y",
+            "Vc.y",
+            "SHAFT.y",
+            "ANGLE.y",
+            "TORQUE.y",
+            "ADVANCE.y",
+            "DREF.y",
+            "QREF.y",
+            "VREQ.y"
+          ],
+          "half_trace_sha256": "de14c2e9ed86e07209cab06fcca1a10a2132a3c2bc9fa4dfe2bb389834bc8411",
+          "half_samples": 24801,
+          "identical": true
+        },
+        "locked": {
+          "project": "ipm-5p00-mtpv.peproj.json",
+          "sha256": "5364a092f86b7b86912fcc635e5ee44b944ac249bc8f5bb30eb78e331b416bc5",
+          "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+          "trace_sha256": "46989737a6e4ecc23945747b5b0ac66f661fb6171aa73e2d8e1b326ba40ca56a",
+          "samples": 24801,
+          "signals": [
+            "Ia.y",
+            "Va.y",
+            "Ib.y",
+            "Vb.y",
+            "Ic.y",
+            "Vc.y",
+            "SHAFT.y",
+            "ANGLE.y",
+            "TORQUE.y",
+            "ADVANCE.y",
+            "DREF.y",
+            "QREF.y",
+            "VREQ.y"
+          ],
+          "half_trace_sha256": "c685e29e5d30107549522ae9f1b0d9bfd0e585809cff7e303071014be9fe5340",
+          "half_samples": 24801,
+          "identical": true
+        }
+      },
+      "measurements": {
+        "installed/base": {
+          "id_A": -333.149843397642,
+          "iq_A": 101.90139863875206,
+          "shaft_rad_s": 171.9786030773187,
+          "torque_Nm": 79.47804251033416,
+          "voltage_V": 27.712812921101406,
+          "voltage_before_limit_V": 27.71281292110142,
+          "gamma_deg": 162.99256563431075,
+          "torque_pp_Nm": 5.6701310313655995e-12
+        },
+        "installed/half": {
+          "id_A": -333.1512940005231,
+          "iq_A": 101.9175659238708,
+          "shaft_rad_s": 171.9786030773187,
+          "torque_Nm": 79.49069210907956,
+          "voltage_V": 27.71281292110183,
+          "voltage_before_limit_V": 27.712812921101946,
+          "gamma_deg": 162.99009285620187,
+          "torque_pp_Nm": 4.916955731459893e-12
+        },
+        "locked/base": {
+          "id_A": -333.149843397642,
+          "iq_A": 101.90139863875253,
+          "shaft_rad_s": 171.9786030773187,
+          "torque_Nm": 79.47804251033455,
+          "voltage_V": 27.712812921101552,
+          "voltage_before_limit_V": 27.712812921101587,
+          "gamma_deg": 162.9925656343107,
+          "torque_pp_Nm": 5.7269744502264075e-12
+        },
+        "locked/half": {
+          "id_A": -333.1512940005231,
+          "iq_A": 101.9175659238683,
+          "shaft_rad_s": 171.9786030773187,
+          "torque_Nm": 79.49069210907761,
+          "voltage_V": 27.71281292110092,
+          "voltage_before_limit_V": 27.71281292110092,
+          "gamma_deg": 162.99009285620224,
+          "torque_pp_Nm": 5.3859139370615594e-12
+        }
+      },
+      "checks": [
+        {
+          "check": "d current",
+          "calculated": -333.149843397642,
+          "target": -333.1503709409327,
+          "tolerance": 3,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "q current",
+          "calculated": 101.90139863875206,
+          "target": 101.90727162491862,
+          "tolerance": 3,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "air-gap torque",
+          "calculated": 79.47804251033416,
+          "target": 79.48263766391726,
+          "tolerance": 3,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "voltage magnitude",
+          "calculated": 27.712812921101406,
+          "target": 27.712812921102067,
+          "tolerance": 0.35,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "imposed speed",
+          "calculated": 171.9786030773187,
+          "target": 171.97860307731872,
+          "tolerance": 0.001,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "d current",
+          "calculated": -333.1512940005231,
+          "target": -333.1503709409327,
+          "tolerance": 3,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "q current",
+          "calculated": 101.9175659238708,
+          "target": 101.90727162491862,
+          "tolerance": 3,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "air-gap torque",
+          "calculated": 79.49069210907956,
+          "target": 79.48263766391726,
+          "tolerance": 3,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "voltage magnitude",
+          "calculated": 27.71281292110183,
+          "target": 27.712812921102067,
+          "tolerance": 0.35,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "imposed speed",
+          "calculated": 171.9786030773187,
+          "target": 171.97860307731872,
+          "tolerance": 0.001,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "half-step torque",
+          "calculated": 79.49069210907956,
+          "target": 79.47804251033416,
+          "tolerance": 1.2,
+          "grid": "installed",
+          "pass_check": true
+        },
+        {
+          "check": "half-step voltage",
+          "calculated": 27.71281292110183,
+          "target": 27.712812921101406,
+          "tolerance": 0.25,
+          "grid": "installed",
+          "pass_check": true
+        },
+        {
+          "check": "d current",
+          "calculated": -333.149843397642,
+          "target": -333.1503709409327,
+          "tolerance": 3,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "q current",
+          "calculated": 101.90139863875253,
+          "target": 101.90727162491862,
+          "tolerance": 3,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "air-gap torque",
+          "calculated": 79.47804251033455,
+          "target": 79.48263766391726,
+          "tolerance": 3,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "voltage magnitude",
+          "calculated": 27.712812921101552,
+          "target": 27.712812921102067,
+          "tolerance": 0.35,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "imposed speed",
+          "calculated": 171.9786030773187,
+          "target": 171.97860307731872,
+          "tolerance": 0.001,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "d current",
+          "calculated": -333.1512940005231,
+          "target": -333.1503709409327,
+          "tolerance": 3,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "q current",
+          "calculated": 101.9175659238683,
+          "target": 101.90727162491862,
+          "tolerance": 3,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "air-gap torque",
+          "calculated": 79.49069210907761,
+          "target": 79.48263766391726,
+          "tolerance": 3,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "voltage magnitude",
+          "calculated": 27.71281292110092,
+          "target": 27.712812921102067,
+          "tolerance": 0.35,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "imposed speed",
+          "calculated": 171.9786030773187,
+          "target": 171.97860307731872,
+          "tolerance": 0.001,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "half-step torque",
+          "calculated": 79.49069210907761,
+          "target": 79.47804251033455,
+          "tolerance": 1.2,
+          "grid": "locked",
+          "pass_check": true
+        },
+        {
+          "check": "half-step voltage",
+          "calculated": 27.71281292110092,
+          "target": 27.712812921101552,
+          "tolerance": 0.25,
+          "grid": "locked",
+          "pass_check": true
+        }
+      ]
+    },
+    "sp-120-printed": {
+      "case": {
+        "id": "sp-120-printed",
+        "law": "printed",
+        "w": 695.6521739130436,
+        "lq": 7e-05,
+        "current_cap_A": 722.857142857143
+      },
+      "independent": {
+        "id_A": 0.0,
+        "iq_A": 0.0,
+        "torque_Nm": 0.0,
+        "voltage_V": 16.000000000000004
+      },
+      "record": {
+        "installed": {
+          "project": "sp-120-printed.peproj.json",
+          "sha256": "6647ba2b839153b85c78d3b3326bae56fc1cbdfa3fab9706a5913fe28a3aaac3",
+          "kernel": "1ebb9be991a5c231b37382b83d35e1befddc6ba2f21720ae69829c3b1aa11907",
+          "trace_sha256": "7792a21a19b3070f7fa99d9c89d5f76b6f7c0e37b5cc9a6e9978b81e4535d3e3",
+          "samples": 24801,
+          "signals": [
+            "Ia.y",
+            "Va.y",
+            "Ib.y",
+            "Vb.y",
+            "Ic.y",
+            "Vc.y",
+            "SHAFT.y",
+            "ANGLE.y",
+            "TORQUE.y",
+            "ADVANCE.y",
+            "DREF.y",
+            "QREF.y",
+            "VREQ.y"
+          ],
+          "half_trace_sha256": "ca2a40ed990490a136c1bc3c5c9939ce13f07040351633396798c2fe41ebd9a4",
+          "half_samples": 24801,
+          "identical": true
+        },
+        "locked": {
+          "project": "sp-120-printed.peproj.json",
+          "sha256": "6647ba2b839153b85c78d3b3326bae56fc1cbdfa3fab9706a5913fe28a3aaac3",
+          "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+          "trace_sha256": "ad472437115b0ec1cedc87246eea8ed759af513c5c03b30d7a6d5d3a1c82441f",
+          "samples": 24801,
+          "signals": [
+            "Ia.y",
+            "Va.y",
+            "Ib.y",
+            "Vb.y",
+            "Ic.y",
+            "Vc.y",
+            "SHAFT.y",
+            "ANGLE.y",
+            "TORQUE.y",
+            "ADVANCE.y",
+            "DREF.y",
+            "QREF.y",
+            "VREQ.y"
+          ],
+          "half_trace_sha256": "022a00adefead66523ff6e4a14d033ddb8904b3949063120237dd04c9cc146ae",
+          "half_samples": 24801,
+          "identical": true
+        }
+      },
+      "measurements": {
+        "installed/base": {
+          "id_A": 1.263234650345896e-15,
+          "iq_A": -1.808203417814756e-16,
+          "shaft_rad_s": 34.78260869565218,
+          "torque_Nm": -1.247660358292179e-16,
+          "voltage_V": 16.000037806066643,
+          "voltage_before_limit_V": 16.000037806066647,
+          "gamma_deg": 120.00000000000001,
+          "torque_pp_Nm": 2.359761939217685e-14
+        },
+        "installed/half": {
+          "id_A": 2.419302318934449e-15,
+          "iq_A": -1.8877305458772002e-16,
+          "shaft_rad_s": 34.78260869565218,
+          "torque_Nm": -1.3025340766552695e-16,
+          "voltage_V": 15.999933835468369,
+          "voltage_before_limit_V": 15.999933835468369,
+          "gamma_deg": 120.00000000000001,
+          "torque_pp_Nm": 2.5689985238896477e-14
+        },
+        "locked/base": {
+          "id_A": 1.2909093437365916e-15,
+          "iq_A": -2.8367262444583907e-16,
+          "shaft_rad_s": 34.78260869565218,
+          "torque_Nm": -1.9573411086762852e-16,
+          "voltage_V": 16.000037806066643,
+          "voltage_before_limit_V": 16.000037806066647,
+          "gamma_deg": 120.00000000000001,
+          "torque_pp_Nm": 2.303610692594471e-14
+        },
+        "locked/half": {
+          "id_A": 2.3099541944876053e-15,
+          "iq_A": -5.632634679207627e-17,
+          "shaft_rad_s": 34.78260869565218,
+          "torque_Nm": -3.886517928653263e-17,
+          "voltage_V": 15.999933835468369,
+          "voltage_before_limit_V": 15.999933835468369,
+          "gamma_deg": 120.00000000000001,
+          "torque_pp_Nm": 2.432164689041158e-14
+        }
+      },
+      "checks": [
+        {
+          "check": "d current",
+          "calculated": 1.263234650345896e-15,
+          "target": 0.0,
+          "tolerance": 3,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "q current",
+          "calculated": -1.808203417814756e-16,
+          "target": 0.0,
+          "tolerance": 3,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "air-gap torque",
+          "calculated": -1.247660358292179e-16,
+          "target": 0.0,
+          "tolerance": 3,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "voltage magnitude",
+          "calculated": 16.000037806066643,
+          "target": 16.000000000000004,
+          "tolerance": 0.35,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "imposed speed",
+          "calculated": 34.78260869565218,
+          "target": 34.78260869565218,
+          "tolerance": 0.001,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "d current",
+          "calculated": 2.419302318934449e-15,
+          "target": 0.0,
+          "tolerance": 3,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "q current",
+          "calculated": -1.8877305458772002e-16,
+          "target": 0.0,
+          "tolerance": 3,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "air-gap torque",
+          "calculated": -1.3025340766552695e-16,
+          "target": 0.0,
+          "tolerance": 3,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "voltage magnitude",
+          "calculated": 15.999933835468369,
+          "target": 16.000000000000004,
+          "tolerance": 0.35,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "imposed speed",
+          "calculated": 34.78260869565218,
+          "target": 34.78260869565218,
+          "tolerance": 0.001,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "half-step torque",
+          "calculated": -1.3025340766552695e-16,
+          "target": -1.247660358292179e-16,
+          "tolerance": 1.2,
+          "grid": "installed",
+          "pass_check": true
+        },
+        {
+          "check": "half-step voltage",
+          "calculated": 15.999933835468369,
+          "target": 16.000037806066643,
+          "tolerance": 0.25,
+          "grid": "installed",
+          "pass_check": true
+        },
+        {
+          "check": "d current",
+          "calculated": 1.2909093437365916e-15,
+          "target": 0.0,
+          "tolerance": 3,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "q current",
+          "calculated": -2.8367262444583907e-16,
+          "target": 0.0,
+          "tolerance": 3,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "air-gap torque",
+          "calculated": -1.9573411086762852e-16,
+          "target": 0.0,
+          "tolerance": 3,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "voltage magnitude",
+          "calculated": 16.000037806066643,
+          "target": 16.000000000000004,
+          "tolerance": 0.35,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "imposed speed",
+          "calculated": 34.78260869565218,
+          "target": 34.78260869565218,
+          "tolerance": 0.001,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "d current",
+          "calculated": 2.3099541944876053e-15,
+          "target": 0.0,
+          "tolerance": 3,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "q current",
+          "calculated": -5.632634679207627e-17,
+          "target": 0.0,
+          "tolerance": 3,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "air-gap torque",
+          "calculated": -3.886517928653263e-17,
+          "target": 0.0,
+          "tolerance": 3,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "voltage magnitude",
+          "calculated": 15.999933835468369,
+          "target": 16.000000000000004,
+          "tolerance": 0.35,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "imposed speed",
+          "calculated": 34.78260869565218,
+          "target": 34.78260869565218,
+          "tolerance": 0.001,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "half-step torque",
+          "calculated": -3.886517928653263e-17,
+          "target": -1.9573411086762852e-16,
+          "tolerance": 1.2,
+          "grid": "locked",
+          "pass_check": true
+        },
+        {
+          "check": "half-step voltage",
+          "calculated": 15.999933835468369,
+          "target": 16.000037806066643,
+          "tolerance": 0.25,
+          "grid": "locked",
+          "pass_check": true
+        }
+      ]
+    },
+    "sp-120-corrected": {
+      "case": {
+        "id": "sp-120-corrected",
+        "law": "corrected",
+        "w": 695.6521739130436,
+        "lq": 7e-05,
+        "current_cap_A": 722.857142857143
+      },
+      "independent": {
+        "id_A": -328.5714285714286,
+        "iq_A": 569.1024082012026,
+        "torque_Nm": 392.68066165882976,
+        "voltage_V": 27.712812921102042
+      },
+      "record": {
+        "installed": {
+          "project": "sp-120-corrected.peproj.json",
+          "sha256": "8c0981add5710786e7bab12fbd891419b21b7a600336e6090a9f27d06be40bab",
+          "kernel": "1ebb9be991a5c231b37382b83d35e1befddc6ba2f21720ae69829c3b1aa11907",
+          "trace_sha256": "b22bb94bfdd4373be044a648edb15543e702ab5ed312a5f3345b0610066ba192",
+          "samples": 24801,
+          "signals": [
+            "Ia.y",
+            "Va.y",
+            "Ib.y",
+            "Vb.y",
+            "Ic.y",
+            "Vc.y",
+            "SHAFT.y",
+            "ANGLE.y",
+            "TORQUE.y",
+            "ADVANCE.y",
+            "DREF.y",
+            "QREF.y",
+            "VREQ.y"
+          ],
+          "half_trace_sha256": "4aebb069579945a616f6106183b447215d3d891f109d955370e3f54564100aaf",
+          "half_samples": 24801,
+          "identical": true
+        },
+        "locked": {
+          "project": "sp-120-corrected.peproj.json",
+          "sha256": "8c0981add5710786e7bab12fbd891419b21b7a600336e6090a9f27d06be40bab",
+          "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+          "trace_sha256": "ca85d278238d831099e87559d819f5edac78331b4f94defdeb72ca390ad9de43",
+          "samples": 24801,
+          "signals": [
+            "Ia.y",
+            "Va.y",
+            "Ib.y",
+            "Vb.y",
+            "Ic.y",
+            "Vc.y",
+            "SHAFT.y",
+            "ANGLE.y",
+            "TORQUE.y",
+            "ADVANCE.y",
+            "DREF.y",
+            "QREF.y",
+            "VREQ.y"
+          ],
+          "half_trace_sha256": "1884ed1429012f80f1bc31749746dee5c485a03a06da366223b5bea917e6cbe0",
+          "half_samples": 24801,
+          "identical": true
+        }
+      },
+      "measurements": {
+        "installed/base": {
+          "id_A": -328.22839169150046,
+          "iq_A": 569.1026004927725,
+          "shaft_rad_s": 34.78260869565218,
+          "torque_Nm": 392.68079434001305,
+          "voltage_V": 27.71281289800373,
+          "voltage_before_limit_V": 28.616360382761407,
+          "gamma_deg": 120.00000000000001,
+          "torque_pp_Nm": 0.0003498228319358532
+        },
+        "installed/half": {
+          "id_A": -328.5714285714286,
+          "iq_A": 569.1024082012026,
+          "shaft_rad_s": 34.78260869565218,
+          "torque_Nm": 392.68066165882976,
+          "voltage_V": 27.712698320770745,
+          "voltage_before_limit_V": 27.712698320770734,
+          "gamma_deg": 120.00000000000001,
+          "torque_pp_Nm": 7.219114195322618e-12
+        },
+        "locked/base": {
+          "id_A": -328.2283916914985,
+          "iq_A": 569.1026004927725,
+          "shaft_rad_s": 34.78260869565218,
+          "torque_Nm": 392.680794340013,
+          "voltage_V": 27.71281289800373,
+          "voltage_before_limit_V": 28.61636038275419,
+          "gamma_deg": 120.00000000000001,
+          "torque_pp_Nm": 0.0003498228298326467
+        },
+        "locked/half": {
+          "id_A": -328.5714285714286,
+          "iq_A": 569.1024082012026,
+          "shaft_rad_s": 34.78260869565218,
+          "torque_Nm": 392.68066165882976,
+          "voltage_V": 27.71269832077062,
+          "voltage_before_limit_V": 27.71269832077062,
+          "gamma_deg": 120.00000000000001,
+          "torque_pp_Nm": 6.423306331271306e-12
+        }
+      },
+      "checks": [
+        {
+          "check": "d current",
+          "calculated": -328.22839169150046,
+          "target": -328.5714285714286,
+          "tolerance": 3,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "q current",
+          "calculated": 569.1026004927725,
+          "target": 569.1024082012026,
+          "tolerance": 3,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "air-gap torque",
+          "calculated": 392.68079434001305,
+          "target": 392.68066165882976,
+          "tolerance": 3,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "voltage magnitude",
+          "calculated": 27.71281289800373,
+          "target": 27.712812921102042,
+          "tolerance": 0.35,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "imposed speed",
+          "calculated": 34.78260869565218,
+          "target": 34.78260869565218,
+          "tolerance": 0.001,
+          "grid": "installed/base",
+          "pass_check": true
+        },
+        {
+          "check": "d current",
+          "calculated": -328.5714285714286,
+          "target": -328.5714285714286,
+          "tolerance": 3,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "q current",
+          "calculated": 569.1024082012026,
+          "target": 569.1024082012026,
+          "tolerance": 3,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "air-gap torque",
+          "calculated": 392.68066165882976,
+          "target": 392.68066165882976,
+          "tolerance": 3,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "voltage magnitude",
+          "calculated": 27.712698320770745,
+          "target": 27.712812921102042,
+          "tolerance": 0.35,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "imposed speed",
+          "calculated": 34.78260869565218,
+          "target": 34.78260869565218,
+          "tolerance": 0.001,
+          "grid": "installed/half",
+          "pass_check": true
+        },
+        {
+          "check": "half-step torque",
+          "calculated": 392.68066165882976,
+          "target": 392.68079434001305,
+          "tolerance": 1.2,
+          "grid": "installed",
+          "pass_check": true
+        },
+        {
+          "check": "half-step voltage",
+          "calculated": 27.712698320770745,
+          "target": 27.71281289800373,
+          "tolerance": 0.25,
+          "grid": "installed",
+          "pass_check": true
+        },
+        {
+          "check": "d current",
+          "calculated": -328.2283916914985,
+          "target": -328.5714285714286,
+          "tolerance": 3,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "q current",
+          "calculated": 569.1026004927725,
+          "target": 569.1024082012026,
+          "tolerance": 3,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "air-gap torque",
+          "calculated": 392.680794340013,
+          "target": 392.68066165882976,
+          "tolerance": 3,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "voltage magnitude",
+          "calculated": 27.71281289800373,
+          "target": 27.712812921102042,
+          "tolerance": 0.35,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "imposed speed",
+          "calculated": 34.78260869565218,
+          "target": 34.78260869565218,
+          "tolerance": 0.001,
+          "grid": "locked/base",
+          "pass_check": true
+        },
+        {
+          "check": "d current",
+          "calculated": -328.5714285714286,
+          "target": -328.5714285714286,
+          "tolerance": 3,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "q current",
+          "calculated": 569.1024082012026,
+          "target": 569.1024082012026,
+          "tolerance": 3,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "air-gap torque",
+          "calculated": 392.68066165882976,
+          "target": 392.68066165882976,
+          "tolerance": 3,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "voltage magnitude",
+          "calculated": 27.71269832077062,
+          "target": 27.712812921102042,
+          "tolerance": 0.35,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "imposed speed",
+          "calculated": 34.78260869565218,
+          "target": 34.78260869565218,
+          "tolerance": 0.001,
+          "grid": "locked/half",
+          "pass_check": true
+        },
+        {
+          "check": "half-step torque",
+          "calculated": 392.68066165882976,
+          "target": 392.680794340013,
+          "tolerance": 1.2,
+          "grid": "locked",
+          "pass_check": true
+        },
+        {
+          "check": "half-step voltage",
+          "calculated": 27.71269832077062,
+          "target": 27.71281289800373,
+          "tolerance": 0.25,
+          "grid": "locked",
+          "pass_check": true
+        }
+      ]
+    }
+  }
+}

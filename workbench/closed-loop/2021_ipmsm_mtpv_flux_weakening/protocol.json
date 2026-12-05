@@ -1,0 +1,138 @@
+{
+  "id": "2021_ipmsm_mtpv_flux_weakening",
+  "doi": "10.1109/TIE.2020.3020029",
+  "table": {
+    "resistance_ohm": 0.017,
+    "ld_h": 0.00007,
+    "lq_h": 0.000079,
+    "magnet_flux_vs_per_rad": 0.023,
+    "battery_v": 48,
+    "peak_current_limit_a": 467,
+    "pole_pairs": 20
+  },
+  "baseSpeed": 687.9144123092749,
+  "ts": 0.000025,
+  "conditions": [
+    {
+      "id": "endpoint-3p90",
+      "ratio": 3.9,
+      "law": "endpoint",
+      "w": 2682.866208006172,
+      "lq": 0.000079,
+      "current_cap_A": 467
+    },
+    {
+      "id": "endpoint-4p12",
+      "ratio": 4.12,
+      "law": "endpoint",
+      "w": 2834.2073787142126,
+      "lq": 0.000079,
+      "current_cap_A": 467
+    },
+    {
+      "id": "endpoint-4p29",
+      "ratio": 4.29,
+      "law": "endpoint",
+      "sample_s": 0.00000625,
+      "w": 2951.1528288067893,
+      "lq": 0.000079,
+      "current_cap_A": 467
+    },
+    {
+      "id": "ipm-1p05-current-circle",
+      "ratio": 1.05,
+      "law": "circle",
+      "w": 722.3101329247387,
+      "lq": 0.000079,
+      "current_cap_A": 467
+    },
+    {
+      "id": "ipm-1p72-current-circle",
+      "ratio": 1.72,
+      "law": "circle",
+      "w": 1183.2127891719529,
+      "lq": 0.000079,
+      "current_cap_A": 467
+    },
+    {
+      "id": "ipm-2p60-current-circle",
+      "ratio": 2.6,
+      "law": "circle",
+      "w": 1788.5774720041147,
+      "lq": 0.000079,
+      "current_cap_A": 467
+    },
+    {
+      "id": "ipm-4p10-current-circle",
+      "ratio": 4.1,
+      "law": "circle",
+      "sample_s": 0.00000625,
+      "w": 2820.449090468027,
+      "lq": 0.000079,
+      "current_cap_A": 467
+    },
+    {
+      "id": "ipm-2p60-mtpv",
+      "ratio": 2.6,
+      "law": "mtpv",
+      "w": 1788.5774720041147,
+      "lq": 0.000079,
+      "current_cap_A": 467
+    },
+    {
+      "id": "ipm-4p10-mtpv",
+      "ratio": 4.1,
+      "law": "mtpv",
+      "w": 2820.449090468027,
+      "lq": 0.000079,
+      "current_cap_A": 467
+    },
+    {
+      "id": "ipm-4p29-mtpv",
+      "ratio": 4.29,
+      "law": "mtpv",
+      "w": 2951.1528288067893,
+      "lq": 0.000079,
+      "current_cap_A": 467
+    },
+    {
+      "id": "ipm-5p00-mtpv",
+      "ratio": 5,
+      "law": "mtpv",
+      "w": 3439.5720615463742,
+      "lq": 0.000079,
+      "current_cap_A": 467
+    },
+    {
+      "id": "sp-120-printed",
+      "law": "printed",
+      "w": 695.6521739130436,
+      "lq": 0.00007,
+      "current_cap_A": 722.857142857143
+    },
+    {
+      "id": "sp-120-corrected",
+      "law": "corrected",
+      "w": 695.6521739130436,
+      "lq": 0.00007,
+      "current_cap_A": 722.857142857143
+    }
+  ],
+  "steady_window_s": [
+    0.54,
+    0.61
+  ],
+  "source_comparison": {
+    "location": "Fig. 8 and Sec. IV first analytical study",
+    "conventional_zero_torque_speed_pu": 4.2,
+    "tolerance_pu": 0.1
+  },
+  "internal": {
+    "dq_A": 3,
+    "torque_Nm": 3,
+    "voltage_V": 0.35,
+    "convergence_torque_Nm": 1.2,
+    "convergence_voltage_V": 0.25
+  },
+  "scope": "Averaged bridge, measured currents, sampled current regulators, speed held by a dyno. The outer angle integrator solves a steady voltage constraint for Fig. 8; the selected integral gain is a reconstruction parameter. No Fig. 10–12 acceleration or Fig. 14–19 bench claim is included."
+}

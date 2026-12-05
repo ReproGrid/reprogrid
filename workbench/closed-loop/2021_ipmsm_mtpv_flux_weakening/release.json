@@ -1,0 +1,53 @@
+{
+  "id": "2021_ipmsm_mtpv_flux_weakening",
+  "doi": "10.1109/TIE.2020.3020029",
+  "physical_power_circuit": true,
+  "feedback_controller": true,
+  "full_paper": false,
+  "conditions": "Table III, 48 V DC, lossless Fig. 8 derivation. Two sub-ceiling endpoint voltages estimate the conventional cutoff; a third circuit above the limit checks clipping. The original 4.2 pu target has a 0.1 pu absolute tolerance.",
+  "scope_zh": "在 48 V 三相平均桥、表 III 电机和实测电流闭环上，核对图 8 常规电流圆的零转矩速度界限。原文为 4.2 ± 0.1 pu；两种积分步长由实测电压反算 4.1573 和 4.1577 pu。另记录 MTPV 高速转矩和表贴式电机电流幅值检查。",
+  "scope_en": "Using a 48 V three-phase averaged bridge, the Table III machine and measured-current feedback, two integration steps estimate the conventional current-circle cutoff as 4.1573 and 4.1577 pu. Fig. 8 gives 4.2 ± 0.1 pu. The study also records high-speed MTPV torque and the positive-current-magnitude check for the separate SPMSM branch.",
+  "gaps_zh": "核验范围是忽略定子电阻的图 8 稳态推导。工作台使用自定斜坡和控制增益。常规电流圆 4.10 pu 转矩超过独立解，见对照数据。原仿真惯量、负载轨迹、限速及电压 PI、实机六步 PWM 切换待核验。式 (15) 的符号问题适用于表贴式公式，原台架采用内嵌式电机。",
+  "gaps_en": "The checked scope is the lossless Fig. 8 steady-state derivation. The test uses a selected dynamometer ramp and regulator gains. The conventional 4.10 pu torque exceeds the independent answer and remains open in the comparison record. Original inertia, load and speed-limit transients, PI settings, and six-step hardware switching also remain open. The Eq. (15) sign finding concerns the SPMSM branch. The bench uses an IPMSM.",
+  "source": "10.1109/TIE.2020.3020029",
+  "project_files": [
+    "endpoint-3p90/endpoint-3p90.peproj.json",
+    "endpoint-4p12/endpoint-4p12.peproj.json",
+    "endpoint-4p29/endpoint-4p29.peproj.json",
+    "ipm-1p05-current-circle/ipm-1p05-current-circle.peproj.json",
+    "ipm-1p72-current-circle/ipm-1p72-current-circle.peproj.json",
+    "ipm-2p60-current-circle/ipm-2p60-current-circle.peproj.json",
+    "ipm-2p60-mtpv/ipm-2p60-mtpv.peproj.json",
+    "ipm-4p10-mtpv/ipm-4p10-mtpv.peproj.json",
+    "ipm-4p29-mtpv/ipm-4p29-mtpv.peproj.json",
+    "ipm-5p00-mtpv/ipm-5p00-mtpv.peproj.json",
+    "sp-120-corrected/sp-120-corrected.peproj.json",
+    "sp-120-printed/sp-120-printed.peproj.json"
+  ],
+  "receipts": [
+    "endpoint-3p90/receipt.json",
+    "endpoint-4p12/receipt.json",
+    "endpoint-4p29/receipt.json",
+    "ipm-1p05-current-circle/receipt.json",
+    "ipm-1p72-current-circle/receipt.json",
+    "ipm-2p60-current-circle/receipt.json",
+    "ipm-2p60-mtpv/receipt.json",
+    "ipm-4p10-mtpv/receipt.json",
+    "ipm-4p29-mtpv/receipt.json",
+    "ipm-5p00-mtpv/receipt.json",
+    "sp-120-corrected/receipt.json",
+    "sp-120-printed/receipt.json"
+  ],
+  "figure": "native.png",
+  "registered_pass": true,
+  "accepted_target": "Fig. 8 conventional cutoff only",
+  "independent_evidence": "comparisons.json",
+  "anomaly_evidence": [
+    {
+      "type": "equation_constraint_violation",
+      "source": "Accepted manuscript Eqs. (7), (9), (10), (15), Fig. 6",
+      "finding": "At 120 degrees, with a current cap of 2.2 pu and voltage circle radius sqrt(3), Eq. (15) gives -2 pu. Its lower limiter in Fig. 6 would then select zero. The unique maximum positive torque point has d=-1 and q=sqrt(3), with current magnitude +2 pu. This is the printed SPMSM branch.",
+      "misconduct_inference": false
+    }
+  ]
+}

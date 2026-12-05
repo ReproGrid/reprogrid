@@ -354,6 +354,14 @@ An averaged three-phase bridge, DC-link capacitor, filter and weak grid close th
 
 [Paper](https://doi.org/10.1109/tpwrs.2020.3040360) · [Results and limitations](2021_dq_admittance_event_era/README.md) · [Editable circuit and results](2021_dq_admittance_event_era/native-projects.zip)
 
+## 2021 ipmsm mtpv flux weakening
+
+Using a 48 V three-phase averaged bridge, the Table III machine and measured-current feedback, two integration steps estimate the conventional current-circle cutoff as 4.1573 and 4.1577 pu. Fig. 8 gives 4.2 ± 0.1 pu. The study also records high-speed MTPV torque and the positive-current-magnitude check for the separate SPMSM branch.
+
+在 48 V 三相平均桥、表 III 电机和实测电流闭环上，核对图 8 常规电流圆的零转矩速度界限。原文为 4.2 ± 0.1 pu；两种积分步长由实测电压反算 4.1573 和 4.1577 pu。另记录 MTPV 高速转矩和表贴式电机电流幅值检查。
+
+[Paper](https://doi.org/10.1109/TIE.2020.3020029) · [Results and limitations](2021_ipmsm_mtpv_flux_weakening/README.md) · [Editable circuit and results](2021_ipmsm_mtpv_flux_weakening/native-projects.zip)
+
 ## 2021 ladrc pll admittance weak grid
 
 The physical DC link, three bridge legs, damped LC filters, network and both PLLs reproduce all eight Table II cases on both integration grids. PI-PLL becomes unstable at SCR 1.2; LADRC-PLL still decays. Both 2×2 admittances are measured at 34 frequencies. Following a 5° phase drop at SCR 2, the rail enters a ±2 V band after 29.7 ms with LADRC and 214.2 ms with PI.
