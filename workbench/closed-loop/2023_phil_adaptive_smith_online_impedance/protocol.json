@@ -1,0 +1,182 @@
+{
+  "id": "2023_phil_adaptive_smith_online_impedance",
+  "doi": "10.1109/TIE.2022.3224196",
+  "source": {
+    "gain": [
+      0.2,
+      5
+    ],
+    "fc2": 8000,
+    "fc4": null,
+    "Zsim": 3,
+    "delay_us": [
+      50,
+      450,
+      50,
+      50
+    ],
+    "step_voltage": 10,
+    "measurement_fs": 20000,
+    "ident_base": 10,
+    "injection_peak": 0.05
+  },
+  "test": {
+    "dt_s": 5e-7,
+    "sample_s": 0.000002,
+    "end_s": 0.183,
+    "step_s": 0.05,
+    "limit_V": 120
+  },
+  "nominal": {
+    "R": 1,
+    "L": 0.001
+  },
+  "experiments": [
+    {
+      "key": "fig8a-plain",
+      "load": {
+        "R": 1,
+        "L": 0.001
+      },
+      "mode": "plain",
+      "comparison": "settles"
+    },
+    {
+      "key": "fig8a-matched",
+      "load": {
+        "R": 1,
+        "L": 0.001
+      },
+      "mode": "matched",
+      "comparison": "settles"
+    },
+    {
+      "key": "fig8b-caption-plain",
+      "load": {
+        "R": 0.769,
+        "L": 0.0007692
+      },
+      "mode": "plain",
+      "comparison": "grows"
+    },
+    {
+      "key": "fig8b-caption-matched",
+      "load": {
+        "R": 0.769,
+        "L": 0.0007692
+      },
+      "mode": "matched",
+      "comparison": "settles"
+    },
+    {
+      "key": "fig8b-prose-plain",
+      "load": {
+        "R": 0.769,
+        "L": 0.007692
+      },
+      "mode": "plain"
+    },
+    {
+      "key": "fig10b-post-switch-impedance",
+      "load": {
+        "R": 0.769,
+        "L": 0.0007692
+      },
+      "mode": "frozen"
+    },
+    {
+      "key": "fig10d-post-switch-impedance",
+      "load": {
+        "R": 0.345,
+        "L": 0.0003448
+      },
+      "mode": "frozen"
+    },
+    {
+      "key": "r265",
+      "ratio": 2.65,
+      "load": {
+        "R": 0.37735849056603776,
+        "L": 0.00037735849056603777
+      },
+      "mode": "frozen"
+    },
+    {
+      "key": "r275",
+      "ratio": 2.75,
+      "load": {
+        "R": 0.36363636363636365,
+        "L": 0.00036363636363636367
+      },
+      "mode": "frozen"
+    },
+    {
+      "key": "r280",
+      "ratio": 2.8,
+      "load": {
+        "R": 0.35714285714285715,
+        "L": 0.0003571428571428572
+      },
+      "mode": "frozen"
+    },
+    {
+      "key": "r282",
+      "ratio": 2.82,
+      "load": {
+        "R": 0.3546099290780142,
+        "L": 0.0003546099290780142
+      },
+      "mode": "frozen"
+    },
+    {
+      "key": "r286",
+      "ratio": 2.86,
+      "load": {
+        "R": 0.3496503496503497,
+        "L": 0.00034965034965034965
+      },
+      "mode": "frozen"
+    },
+    {
+      "key": "r288",
+      "ratio": 2.88,
+      "load": {
+        "R": 0.3472222222222222,
+        "L": 0.00034722222222222224
+      },
+      "mode": "frozen"
+    },
+    {
+      "key": "r280-fast-controller",
+      "ratio": 2.8,
+      "load": {
+        "R": 0.35714285714285715,
+        "L": 0.0003571428571428572
+      },
+      "mode": "frozen",
+      "sample_s": 5e-7,
+      "dt_s": 2.5e-7
+    },
+    {
+      "key": "r282-fast-controller",
+      "ratio": 2.82,
+      "load": {
+        "R": 0.3546099290780142,
+        "L": 0.0003546099290780142
+      },
+      "mode": "frozen",
+      "sample_s": 5e-7,
+      "dt_s": 2.5e-7
+    }
+  ],
+  "checks": {
+    "source_boundary_ratio": 2.88,
+    "source_boundary_abs_tolerance": 0.03,
+    "steady_abs_A": 0.03,
+    "root_frequency_abs_Hz": 8,
+    "root_growth_abs_per_s": 16,
+    "half_step_growth_abs_per_s": 7,
+    "linear_current_window_A": 50
+  },
+  "scope": "Original Table I linear interface with bounded averaged ports, Table II physical R-L loads and pure delays. The matched branch supplies the known impedance to the predictor. It does not reproduce online identification, the time-varying transition, or the hardware amplifier."
+}

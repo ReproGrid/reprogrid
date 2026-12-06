@@ -450,6 +450,14 @@ Three grid-forming converters share bus 2. Starting at 1 MW wind and 2 MW PV, a 
 
 [Paper](https://doi.org/10.1109/tsg.2023.3311481) · [Results and limitations](2023_dvpp_local_adaptive_participation/README.md) · [Editable circuit and results](2023_dvpp_local_adaptive_participation/native-projects.zip)
 
+## 2023 phil adaptive smith online impedance
+
+Measured-current feedback reproduces the Fig. 8 stability comparison at both time steps. With 1 Ω and 1 mH both the uncompensated and matched branches settle. With 0.769 Ω and the caption’s 0.7692 mH, uncompensated oscillations grow and matched compensation settles. A separate study computes the frozen-predictor stability boundary.
+
+按图 8 图注、表 I 及原 R–L 条件搭建测量电流反馈闭环。两种步长均核实：1 Ω/1 mH 的未补偿和匹配补偿均收敛；0.769 Ω/0.7692 mH 的未补偿振荡增长，匹配补偿后收敛。另独立重算冻结补偿的稳定边界。
+
+[Paper](https://doi.org/10.1109/TIE.2022.3224196) · [Results and limitations](2023_phil_adaptive_smith_online_impedance/README.md) · [Editable circuit and results](2023_phil_adaptive_smith_online_impedance/native-projects.zip)
+
 ## 2023 series end winding zero sequence mpcc
 
 Four native switch legs feed series-end windings, with measured phase currents closing all four predictive controllers. At 100 rpm and 0.4 N·m, refined scheme II gives phase-A THD of 54.67% and 55.08% against 53.9 ± 2.5 percentage points. Per-method results and all five speed/load cases are retained.

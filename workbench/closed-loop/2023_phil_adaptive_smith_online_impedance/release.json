@@ -1,0 +1,59 @@
+{
+  "id": "2023_phil_adaptive_smith_online_impedance",
+  "doi": "10.1109/TIE.2022.3224196",
+  "physical_power_circuit": true,
+  "feedback_controller": true,
+  "full_paper": false,
+  "conditions": "Fig. 8: 10 V step, 3 Ω software impedance, 8 kHz amplifier model, 600 µs total delay. The figure-caption loads are 1 Ω/1 mH and 0.769 Ω/0.7692 mH. The registered comparison is stability with and without a matched predictor. Numerical Fig. 9 comparisons use the separate original ±0.03 ratio tolerance.",
+  "scope_zh": "按图 8 图注、表 I 及原 R–L 条件搭建测量电流反馈闭环。两种步长均核实：1 Ω/1 mH 的未补偿和匹配补偿均收敛；0.769 Ω/0.7692 mH 的未补偿振荡增长，匹配补偿后收敛。另独立重算冻结补偿的稳定边界。",
+  "scope_en": "Measured-current feedback reproduces the Fig. 8 stability comparison at both time steps. With 1 Ω and 1 mH both the uncompensated and matched branches settle. With 0.769 Ω and the caption’s 0.7692 mH, uncompensated oscillations grow and matched compensation settles. A separate study computes the frozen-predictor stability boundary.",
+  "gaps_zh": "图 9 报 2.88 倍、原容差 ±0.03；600 µs 按式 (16) 得 2.6456，精确穿越得 2.8044，均超差。正文的 7.692 mH 单独复算为稳定。本试验采用匹配或冻结的已知模型，仍需原放大器、GSDFT 激励和时序、在线换版与 90 kVA 台架记录。",
+  "gaps_en": "Fig. 9 gives 2.88 times nominal with a registered ±0.03. At 600 µs, Eq. (16) gives 2.6456 and the exact crossing gives 2.8044, both outside that tolerance. The prose inductance of 7.692 mH settles. This test uses known matched or frozen impedance, with amplifier, GSDFT excitation and timing, online update and the 90 kVA hardware still open.",
+  "source": "10.1109/TIE.2022.3224196",
+  "project_files": [
+    "fig10b-post-switch-impedance/fig10b-post-switch-impedance.peproj.json",
+    "fig10d-post-switch-impedance/fig10d-post-switch-impedance.peproj.json",
+    "fig8a-matched/fig8a-matched.peproj.json",
+    "fig8a-plain/fig8a-plain.peproj.json",
+    "fig8b-caption-matched/fig8b-caption-matched.peproj.json",
+    "fig8b-caption-plain/fig8b-caption-plain.peproj.json",
+    "fig8b-prose-plain/fig8b-prose-plain.peproj.json",
+    "r265/r265.peproj.json",
+    "r275/r275.peproj.json",
+    "r280/r280.peproj.json",
+    "r280-fast-controller/r280-fast-controller.peproj.json",
+    "r282/r282.peproj.json",
+    "r282-fast-controller/r282-fast-controller.peproj.json",
+    "r286/r286.peproj.json",
+    "r288/r288.peproj.json"
+  ],
+  "receipts": [
+    "fig10b-post-switch-impedance/receipt.json",
+    "fig10d-post-switch-impedance/receipt.json",
+    "fig8a-matched/receipt.json",
+    "fig8a-plain/receipt.json",
+    "fig8b-caption-matched/receipt.json",
+    "fig8b-caption-plain/receipt.json",
+    "fig8b-prose-plain/receipt.json",
+    "r265/receipt.json",
+    "r275/receipt.json",
+    "r280/receipt.json",
+    "r280-fast-controller/receipt.json",
+    "r282/receipt.json",
+    "r282-fast-controller/receipt.json",
+    "r286/receipt.json",
+    "r288/receipt.json"
+  ],
+  "figure": "native.png",
+  "registered_pass": true,
+  "accepted_target": "Fig. 8 figure-caption R–L stability outcomes only",
+  "independent_evidence": "comparisons.json",
+  "anomaly_evidence": [
+    {
+      "type": "sufficiency_scope",
+      "source": "Section III-B Eq. (16) and Fig. 9",
+      "finding": "In the Table I delay model with proportional R–L variation and a frozen nominal predictor, Eq. (16) fails at 2.75 times nominal, but the exact loop is stable and the physical R–L replay decays. The inequality is sufficient. Its failure alone does not establish instability.",
+      "misconduct_inference": false
+    }
+  ]
+}

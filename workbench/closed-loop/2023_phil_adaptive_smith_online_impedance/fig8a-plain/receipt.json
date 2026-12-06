@@ -1,0 +1,63 @@
+{
+  "project": "fig8a-plain.peproj.json",
+  "sha256": "d812b0158f8ca7b67ab9c945d18af2857b6b8189b1f28ef019496578186ab047",
+  "kernel": "1ebb9be991a5c231b37382b83d35e1befddc6ba2f21720ae69829c3b1aa11907",
+  "trace_sha256": "8ab6cbcd909c0899d6d061557d6c7e9c6500ca8e89e058166c7ab21155eb5cd4",
+  "samples": 91501,
+  "signals": [
+    "HCURRENT.y",
+    "HV.y",
+    "HLIMIT.y",
+    "COMMAND.y"
+  ],
+  "half_trace_sha256": "d9e47c5e6bdc8d09c42c73738d6ea7e1f8a6a7a6dcd6c6f33cf05d96b0433abd",
+  "half_samples": 91501,
+  "identical": true,
+  "observations": {
+    "starts_s": 0.05,
+    "end_of_linear_assessment_s": null,
+    "steady_target_A": 2.5,
+    "late_steady_error_A": 0.00029706089200898234,
+    "mode_frequency_Hz": 478.06391949717084,
+    "mode_growth_per_s": -77.32803867591817,
+    "positive_peaks": 62,
+    "peak_in_linear_window_A": 5.075695255388235
+  },
+  "halfStep": {
+    "starts_s": 0.05,
+    "end_of_linear_assessment_s": null,
+    "steady_target_A": 2.5,
+    "late_steady_error_A": 0.00029051479672093095,
+    "mode_frequency_Hz": 478.1238732736593,
+    "mode_growth_per_s": -77.52789897179053,
+    "positive_peaks": 62,
+    "peak_in_linear_window_A": 5.075143780225317
+  },
+  "original_comparison": [
+    {
+      "grid": "installed/base",
+      "expected": "settles",
+      "observed": "settles",
+      "pass_check": true
+    },
+    {
+      "grid": "installed/half",
+      "expected": "settles",
+      "observed": "settles",
+      "pass_check": true
+    },
+    {
+      "grid": "locked/base",
+      "expected": "settles",
+      "observed": "settles",
+      "pass_check": true
+    },
+    {
+      "grid": "locked/half",
+      "expected": "settles",
+      "observed": "settles",
+      "pass_check": true
+    }
+  ],
+  "next_evidence": "图 8 图注工况已核对。图 9 的 2.88 倍未达到原容差，需核对放大器和整定口径。原始 GSDFT 注入、采样时序、模型换版和 90 kVA 台架记录仍缺。"
+}

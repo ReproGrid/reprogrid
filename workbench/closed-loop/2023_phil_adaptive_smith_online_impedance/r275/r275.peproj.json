@@ -1,0 +1,769 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "PHIL · delayed current feedback and Smith predictor · r275",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 90,
+      "y": 75,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "PLUS",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 125,
+      "y": 205,
+      "rotate": 90,
+      "params": {
+        "v": 120
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "MINUS",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 300,
+      "y": 205,
+      "rotate": 90,
+      "params": {
+        "v": 120
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "FORWARD1",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 315,
+      "y": 490,
+      "rotate": 0,
+      "params": {
+        "tau": 0.000049999999999999996,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "FORWARD2",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 425,
+      "y": 490,
+      "rotate": 0,
+      "params": {
+        "tau": 0.00008999999999999999,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "FORWARD3",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 535,
+      "y": 490,
+      "rotate": 0,
+      "params": {
+        "tau": 0.00008999999999999999,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "FORWARD4",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 645,
+      "y": 490,
+      "rotate": 0,
+      "params": {
+        "tau": 0.00008999999999999999,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "FORWARD5",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 755,
+      "y": 490,
+      "rotate": 0,
+      "params": {
+        "tau": 0.00008999999999999999,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "FORWARD6",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 865,
+      "y": 490,
+      "rotate": 0,
+      "params": {
+        "tau": 0.00008999999999999999,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "HAMP",
+      "kind": "lpf",
+      "model": "lpf@1.0.0",
+      "x": 910,
+      "y": 330,
+      "rotate": 0,
+      "params": {
+        "w": 50265.48245743669,
+        "initial": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "HDUTY",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 1050,
+      "y": 330,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000002,
+        "nin": 1,
+        "nout": 2
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=clamp(.5+in[0]/240,0,1);\nout[1]=fabs(in[0])>120?1:0;"
+    },
+    {
+      "id": "HBRIDGE",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 1000,
+      "y": 440,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "HCURRENT",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 1180,
+      "y": 440,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "HL",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1345,
+      "y": 440,
+      "rotate": 0,
+      "params": {
+        "l": 0.00036363636363636367,
+        "r": 0,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "HR",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 1520,
+      "y": 440,
+      "rotate": 90,
+      "params": {
+        "r": 0.36363636363636365
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "HV",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 1080,
+      "y": 545,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "HLIMIT",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1220,
+      "y": 545,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "1"
+    },
+    {
+      "id": "RETURN1",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 795,
+      "y": 675,
+      "rotate": 0,
+      "params": {
+        "tau": 0.000049999999999999996,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "RETURN2",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 905,
+      "y": 675,
+      "rotate": 0,
+      "params": {
+        "tau": 0.000049999999999999996,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "SEND",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 155,
+      "y": 610,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000002,
+        "nin": 3,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=(t>=0.05?10:0)-3*(in[0]+in[1]-in[2]);"
+    },
+    {
+      "id": "COMMAND",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 330,
+      "y": 610,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "MAMP",
+      "kind": "lpf",
+      "model": "lpf@1.0.0",
+      "x": 910,
+      "y": 790,
+      "rotate": 0,
+      "params": {
+        "w": 50265.48245743669,
+        "initial": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "MDUTY",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 1050,
+      "y": 790,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000002,
+        "nin": 1,
+        "nout": 2
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=clamp(.5+in[0]/240,0,1);\nout[1]=fabs(in[0])>120?1:0;"
+    },
+    {
+      "id": "MBRIDGE",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 1000,
+      "y": 900,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "MCURRENT",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 1180,
+      "y": 900,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "ML",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1345,
+      "y": 900,
+      "rotate": 0,
+      "params": {
+        "l": 0.001,
+        "r": 0,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "MR",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 1520,
+      "y": 900,
+      "rotate": 90,
+      "params": {
+        "r": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "MV",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 1080,
+      "y": 1005,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "MLIMIT",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1220,
+      "y": 1005,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "1"
+    },
+    {
+      "id": "SHADOW1",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 350,
+      "y": 1085,
+      "rotate": 0,
+      "params": {
+        "tau": 0.000049999999999999996,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "SHADOW2",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 460,
+      "y": 1085,
+      "rotate": 0,
+      "params": {
+        "tau": 0.00008999999999999999,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "SHADOW3",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 570,
+      "y": 1085,
+      "rotate": 0,
+      "params": {
+        "tau": 0.00008999999999999999,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "SHADOW4",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 680,
+      "y": 1085,
+      "rotate": 0,
+      "params": {
+        "tau": 0.00008999999999999999,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "SHADOW5",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 790,
+      "y": 1085,
+      "rotate": 0,
+      "params": {
+        "tau": 0.00008999999999999999,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "SHADOW6",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 900,
+      "y": 1085,
+      "rotate": 0,
+      "params": {
+        "tau": 0.00008999999999999999,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "SHADOW7",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 1010,
+      "y": 1085,
+      "rotate": 0,
+      "params": {
+        "tau": 0.000049999999999999996,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "SHADOW8",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 1120,
+      "y": 1085,
+      "rotate": 0,
+      "params": {
+        "tau": 0.000049999999999999996,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    }
+  ],
+  "wires": [
+    {
+      "a": "SEND.y0",
+      "b": "FORWARD1.u",
+      "via": []
+    },
+    {
+      "a": "FORWARD1.y",
+      "b": "FORWARD2.u",
+      "via": []
+    },
+    {
+      "a": "FORWARD2.y",
+      "b": "FORWARD3.u",
+      "via": []
+    },
+    {
+      "a": "FORWARD3.y",
+      "b": "FORWARD4.u",
+      "via": []
+    },
+    {
+      "a": "FORWARD4.y",
+      "b": "FORWARD5.u",
+      "via": []
+    },
+    {
+      "a": "FORWARD5.y",
+      "b": "FORWARD6.u",
+      "via": []
+    },
+    {
+      "a": "FORWARD6.y",
+      "b": "HAMP.u",
+      "via": []
+    },
+    {
+      "a": "HAMP.y",
+      "b": "HDUTY.u0",
+      "via": []
+    },
+    {
+      "a": "HDUTY.y0",
+      "b": "HBRIDGE.g",
+      "via": []
+    },
+    {
+      "a": "HDUTY.y1",
+      "b": "HLIMIT.u",
+      "via": []
+    },
+    {
+      "a": "HCURRENT.y",
+      "b": "RETURN1.u",
+      "via": []
+    },
+    {
+      "a": "RETURN1.y",
+      "b": "RETURN2.u",
+      "via": []
+    },
+    {
+      "a": "RETURN2.y",
+      "b": "SEND.u0",
+      "via": []
+    },
+    {
+      "a": "SEND.y0",
+      "b": "COMMAND.u",
+      "via": []
+    },
+    {
+      "a": "SEND.y0",
+      "b": "MAMP.u",
+      "via": []
+    },
+    {
+      "a": "MAMP.y",
+      "b": "MDUTY.u0",
+      "via": []
+    },
+    {
+      "a": "MDUTY.y0",
+      "b": "MBRIDGE.g",
+      "via": []
+    },
+    {
+      "a": "MDUTY.y1",
+      "b": "MLIMIT.u",
+      "via": []
+    },
+    {
+      "a": "MCURRENT.y",
+      "b": "SHADOW1.u",
+      "via": []
+    },
+    {
+      "a": "SHADOW1.y",
+      "b": "SHADOW2.u",
+      "via": []
+    },
+    {
+      "a": "SHADOW2.y",
+      "b": "SHADOW3.u",
+      "via": []
+    },
+    {
+      "a": "SHADOW3.y",
+      "b": "SHADOW4.u",
+      "via": []
+    },
+    {
+      "a": "SHADOW4.y",
+      "b": "SHADOW5.u",
+      "via": []
+    },
+    {
+      "a": "SHADOW5.y",
+      "b": "SHADOW6.u",
+      "via": []
+    },
+    {
+      "a": "SHADOW6.y",
+      "b": "SHADOW7.u",
+      "via": []
+    },
+    {
+      "a": "SHADOW7.y",
+      "b": "SHADOW8.u",
+      "via": []
+    },
+    {
+      "a": "MCURRENT.y",
+      "b": "SEND.u1",
+      "via": []
+    },
+    {
+      "a": "SHADOW8.y",
+      "b": "SEND.u2",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "PLUS.n",
+      "via": []
+    },
+    {
+      "a": "PLUS.n",
+      "b": "MINUS.p",
+      "via": []
+    },
+    {
+      "a": "MINUS.p",
+      "b": "HV.n",
+      "via": []
+    },
+    {
+      "a": "HV.n",
+      "b": "MV.n",
+      "via": []
+    },
+    {
+      "a": "HV.n",
+      "b": "HR.n",
+      "via": []
+    },
+    {
+      "a": "HR.n",
+      "b": "MR.n",
+      "via": []
+    },
+    {
+      "a": "PLUS.p",
+      "b": "HBRIDGE.p",
+      "via": []
+    },
+    {
+      "a": "HBRIDGE.p",
+      "b": "MBRIDGE.p",
+      "via": []
+    },
+    {
+      "a": "MINUS.n",
+      "b": "HBRIDGE.b",
+      "via": []
+    },
+    {
+      "a": "HBRIDGE.b",
+      "b": "HBRIDGE.n",
+      "via": []
+    },
+    {
+      "a": "HBRIDGE.n",
+      "b": "MBRIDGE.b",
+      "via": []
+    },
+    {
+      "a": "MBRIDGE.b",
+      "b": "MBRIDGE.n",
+      "via": []
+    },
+    {
+      "a": "HBRIDGE.a",
+      "b": "HCURRENT.p",
+      "via": []
+    },
+    {
+      "a": "HBRIDGE.a",
+      "b": "HV.p",
+      "via": []
+    },
+    {
+      "a": "HCURRENT.n",
+      "b": "HL.p",
+      "via": []
+    },
+    {
+      "a": "HL.n",
+      "b": "HR.p",
+      "via": []
+    },
+    {
+      "a": "MBRIDGE.a",
+      "b": "MCURRENT.p",
+      "via": []
+    },
+    {
+      "a": "MBRIDGE.a",
+      "b": "MV.p",
+      "via": []
+    },
+    {
+      "a": "MCURRENT.n",
+      "b": "ML.p",
+      "via": []
+    },
+    {
+      "a": "ML.n",
+      "b": "MR.p",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 5e-7,
+    "stop": 0.183,
+    "stride": 4,
+    "method": "trap",
+    "align": false
+  },
+  "paper": null
+}

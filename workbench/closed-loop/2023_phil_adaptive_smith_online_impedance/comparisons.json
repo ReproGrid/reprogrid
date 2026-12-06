@@ -1,0 +1,2184 @@
+{
+  "stability": {
+    "original_ratio": 2.88,
+    "registered_abs_tolerance": 0.03,
+    "inequality_boundary_ratio": 2.6456298665407676,
+    "exact_boundary_ratio": 2.8044388034278196,
+    "first_crossing_Hz": 616.3929166500412,
+    "polynomial": {
+      "a2": 1.989436788648692e-08,
+      "a1": 0.001019894367886487,
+      "a0": 4.0,
+      "squared_magnitude_increases": true
+    },
+    "eq16_ratio_at_2p75": 1.034784486195598,
+    "pole_at_2p75": {
+      "growth_per_s": -39.86067156322878,
+      "frequency_Hz": 615.3894185176206
+    },
+    "pole_at_2p86": {
+      "growth_per_s": 39.49629500497393,
+      "frequency_Hz": 617.377883159966
+    },
+    "inverse_delay_at_reported_exact_ratio_s": 0.0005388836453066987,
+    "inverse_delay_at_reported_eq16_ratio_s": 0.00041544792054130404,
+    "explanation": "Both magnitude and phase of (1+j*w/wa)(1+j*w*L/R)+3 increase in the relevant sense: magnitude is strictly increasing and the continuous phase plus w*Td is strictly increasing. The earliest negative real loop crossing has the greatest modulus, and determines the first pole crossing."
+  },
+  "fixed_load_independent": {
+    "fig8a-plain": {
+      "prediction": "settles",
+      "first_negative_axis_frequency_Hz": 484.7604996610156,
+      "first_negative_axis_gain": 0.9340910948658495
+    },
+    "fig8a-matched": {
+      "prediction": "settles",
+      "poles_per_s": [
+        [
+          -46986.32390396726,
+          0.0
+        ],
+        [
+          -4279.158553469432,
+          0.0
+        ]
+      ]
+    },
+    "fig8b-caption-plain": {
+      "prediction": "grows",
+      "first_negative_axis_frequency_Hz": 484.74339666293866,
+      "first_negative_axis_gain": 1.2144365549358505
+    },
+    "fig8b-caption-matched": {
+      "prediction": "settles",
+      "poles_per_s": [
+        [
+          -45899.21236712079,
+          0.0
+        ],
+        [
+          -5366.010079915481,
+          0.0
+        ]
+      ]
+    },
+    "fig8b-prose-plain": {
+      "prediction": "settles",
+      "first_negative_axis_frequency_Hz": 413.18833970133153,
+      "first_negative_axis_gain": 0.14991800529683633
+    },
+    "fig10b-post-switch-impedance": {
+      "prediction": "settles",
+      "characteristic_winding": 0
+    },
+    "fig10d-post-switch-impedance": {
+      "prediction": "grows",
+      "characteristic_winding": -2
+    }
+  },
+  "physical_replays": {
+    "fig8a-plain": {
+      "condition": {
+        "key": "fig8a-plain",
+        "load": {
+          "R": 1,
+          "L": 0.001
+        },
+        "mode": "plain",
+        "comparison": "settles"
+      },
+      "records": {
+        "installed": {
+          "project": "fig8a-plain.peproj.json",
+          "sha256": "d812b0158f8ca7b67ab9c945d18af2857b6b8189b1f28ef019496578186ab047",
+          "kernel": "1ebb9be991a5c231b37382b83d35e1befddc6ba2f21720ae69829c3b1aa11907",
+          "trace_sha256": "8ab6cbcd909c0899d6d061557d6c7e9c6500ca8e89e058166c7ab21155eb5cd4",
+          "samples": 91501,
+          "signals": [
+            "HCURRENT.y",
+            "HV.y",
+            "HLIMIT.y",
+            "COMMAND.y"
+          ],
+          "half_trace_sha256": "d9e47c5e6bdc8d09c42c73738d6ea7e1f8a6a7a6dcd6c6f33cf05d96b0433abd",
+          "half_samples": 91501,
+          "identical": true
+        },
+        "locked": {
+          "project": "fig8a-plain.peproj.json",
+          "sha256": "d812b0158f8ca7b67ab9c945d18af2857b6b8189b1f28ef019496578186ab047",
+          "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+          "trace_sha256": "8ab6cbcd909c0899d6d061557d6c7e9c6500ca8e89e058166c7ab21155eb5cd4",
+          "samples": 91501,
+          "signals": [
+            "HCURRENT.y",
+            "HV.y",
+            "HLIMIT.y",
+            "COMMAND.y"
+          ],
+          "half_trace_sha256": "d9e47c5e6bdc8d09c42c73738d6ea7e1f8a6a7a6dcd6c6f33cf05d96b0433abd",
+          "half_samples": 91501,
+          "identical": true
+        }
+      },
+      "metrics": {
+        "installed/base": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": null,
+          "steady_target_A": 2.5,
+          "late_steady_error_A": 0.00029706089200898234,
+          "mode_frequency_Hz": 478.06391949717084,
+          "mode_growth_per_s": -77.32803867591817,
+          "positive_peaks": 62,
+          "peak_in_linear_window_A": 5.075695255388235
+        },
+        "installed/half": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": null,
+          "steady_target_A": 2.5,
+          "late_steady_error_A": 0.00029051479672093095,
+          "mode_frequency_Hz": 478.1238732736593,
+          "mode_growth_per_s": -77.52789897179053,
+          "positive_peaks": 62,
+          "peak_in_linear_window_A": 5.075143780225317
+        },
+        "locked/base": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": null,
+          "steady_target_A": 2.5,
+          "late_steady_error_A": 0.00029706089200898234,
+          "mode_frequency_Hz": 478.06391949717084,
+          "mode_growth_per_s": -77.32803867591817,
+          "positive_peaks": 62,
+          "peak_in_linear_window_A": 5.075695255388235
+        },
+        "locked/half": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": null,
+          "steady_target_A": 2.5,
+          "late_steady_error_A": 0.00029051479672093095,
+          "mode_frequency_Hz": 478.1238732736593,
+          "mode_growth_per_s": -77.52789897179053,
+          "positive_peaks": 62,
+          "peak_in_linear_window_A": 5.075143780225317
+        }
+      },
+      "internal": [
+        [
+          "installed/base",
+          "independent fixed-load outcome",
+          true
+        ],
+        [
+          "installed/half",
+          "independent fixed-load outcome",
+          true
+        ],
+        [
+          "locked/base",
+          "independent fixed-load outcome",
+          true
+        ],
+        [
+          "locked/half",
+          "independent fixed-load outcome",
+          true
+        ]
+      ],
+      "source": [
+        {
+          "grid": "installed/base",
+          "expected": "settles",
+          "observed": "settles",
+          "pass_check": true
+        },
+        {
+          "grid": "installed/half",
+          "expected": "settles",
+          "observed": "settles",
+          "pass_check": true
+        },
+        {
+          "grid": "locked/base",
+          "expected": "settles",
+          "observed": "settles",
+          "pass_check": true
+        },
+        {
+          "grid": "locked/half",
+          "expected": "settles",
+          "observed": "settles",
+          "pass_check": true
+        }
+      ],
+      "predicted_pole": null
+    },
+    "fig8a-matched": {
+      "condition": {
+        "key": "fig8a-matched",
+        "load": {
+          "R": 1,
+          "L": 0.001
+        },
+        "mode": "matched",
+        "comparison": "settles"
+      },
+      "records": {
+        "installed": {
+          "project": "fig8a-matched.peproj.json",
+          "sha256": "6cffcbedcf9e39dc6d90a1b209fc7a3ecd4b56de0926a49481b686df0915f7b8",
+          "kernel": "1ebb9be991a5c231b37382b83d35e1befddc6ba2f21720ae69829c3b1aa11907",
+          "trace_sha256": "bd279efaf5fb7e9c562c8a0c57f2d5c2b402c3876bc9dbf57ce38fc9f09540a7",
+          "samples": 91501,
+          "signals": [
+            "HCURRENT.y",
+            "HV.y",
+            "HLIMIT.y",
+            "COMMAND.y",
+            "MCURRENT.y",
+            "MV.y",
+            "MLIMIT.y"
+          ],
+          "half_trace_sha256": "e944f2459187928aeeff94413ebeac0b75fb2735a7ca889c7412031026732990",
+          "half_samples": 91501,
+          "identical": true
+        },
+        "locked": {
+          "project": "fig8a-matched.peproj.json",
+          "sha256": "6cffcbedcf9e39dc6d90a1b209fc7a3ecd4b56de0926a49481b686df0915f7b8",
+          "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+          "trace_sha256": "bd279efaf5fb7e9c562c8a0c57f2d5c2b402c3876bc9dbf57ce38fc9f09540a7",
+          "samples": 91501,
+          "signals": [
+            "HCURRENT.y",
+            "HV.y",
+            "HLIMIT.y",
+            "COMMAND.y",
+            "MCURRENT.y",
+            "MV.y",
+            "MLIMIT.y"
+          ],
+          "half_trace_sha256": "e944f2459187928aeeff94413ebeac0b75fb2735a7ca889c7412031026732990",
+          "half_samples": 91501,
+          "identical": true
+        }
+      },
+      "metrics": {
+        "installed/base": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": null,
+          "steady_target_A": 2.5,
+          "late_steady_error_A": 1.91402449445377e-13,
+          "mode_frequency_Hz": null,
+          "mode_growth_per_s": null,
+          "positive_peaks": 0,
+          "peak_in_linear_window_A": 2.4999999999998086
+        },
+        "installed/half": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": null,
+          "steady_target_A": 2.5,
+          "late_steady_error_A": 4.001243780749064e-13,
+          "mode_frequency_Hz": null,
+          "mode_growth_per_s": null,
+          "positive_peaks": 0,
+          "peak_in_linear_window_A": 2.4999999999996003
+        },
+        "locked/base": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": null,
+          "steady_target_A": 2.5,
+          "late_steady_error_A": 1.91402449445377e-13,
+          "mode_frequency_Hz": null,
+          "mode_growth_per_s": null,
+          "positive_peaks": 0,
+          "peak_in_linear_window_A": 2.4999999999998086
+        },
+        "locked/half": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": null,
+          "steady_target_A": 2.5,
+          "late_steady_error_A": 4.001243780749064e-13,
+          "mode_frequency_Hz": null,
+          "mode_growth_per_s": null,
+          "positive_peaks": 0,
+          "peak_in_linear_window_A": 2.4999999999996003
+        }
+      },
+      "internal": [
+        [
+          "installed/base",
+          "independent fixed-load outcome",
+          true
+        ],
+        [
+          "installed/half",
+          "independent fixed-load outcome",
+          true
+        ],
+        [
+          "locked/base",
+          "independent fixed-load outcome",
+          true
+        ],
+        [
+          "locked/half",
+          "independent fixed-load outcome",
+          true
+        ]
+      ],
+      "source": [
+        {
+          "grid": "installed/base",
+          "expected": "settles",
+          "observed": "settles",
+          "pass_check": true
+        },
+        {
+          "grid": "installed/half",
+          "expected": "settles",
+          "observed": "settles",
+          "pass_check": true
+        },
+        {
+          "grid": "locked/base",
+          "expected": "settles",
+          "observed": "settles",
+          "pass_check": true
+        },
+        {
+          "grid": "locked/half",
+          "expected": "settles",
+          "observed": "settles",
+          "pass_check": true
+        }
+      ],
+      "predicted_pole": null
+    },
+    "fig8b-caption-plain": {
+      "condition": {
+        "key": "fig8b-caption-plain",
+        "load": {
+          "R": 0.769,
+          "L": 0.0007692
+        },
+        "mode": "plain",
+        "comparison": "grows"
+      },
+      "records": {
+        "installed": {
+          "project": "fig8b-caption-plain.peproj.json",
+          "sha256": "3b258ad9b9479f3d2b95c0b4782d64a5f1393921241819a3e3fe0d229242b6a8",
+          "kernel": "1ebb9be991a5c231b37382b83d35e1befddc6ba2f21720ae69829c3b1aa11907",
+          "trace_sha256": "2a4453670300f5206cfbafcfc79a9aa2584fafd27d328a2b51b853710b208b67",
+          "samples": 91501,
+          "signals": [
+            "HCURRENT.y",
+            "HV.y",
+            "HLIMIT.y",
+            "COMMAND.y"
+          ],
+          "half_trace_sha256": "12db18076a2b802156a12d1769467247f4606e7c8703f139a69df0f57c9c1892",
+          "half_samples": 91501,
+          "identical": true
+        },
+        "locked": {
+          "project": "fig8b-caption-plain.peproj.json",
+          "sha256": "3b258ad9b9479f3d2b95c0b4782d64a5f1393921241819a3e3fe0d229242b6a8",
+          "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+          "trace_sha256": "2a4453670300f5206cfbafcfc79a9aa2584fafd27d328a2b51b853710b208b67",
+          "samples": 91501,
+          "signals": [
+            "HCURRENT.y",
+            "HV.y",
+            "HLIMIT.y",
+            "COMMAND.y"
+          ],
+          "half_trace_sha256": "12db18076a2b802156a12d1769467247f4606e7c8703f139a69df0f57c9c1892",
+          "half_samples": 91501,
+          "identical": true
+        }
+      },
+      "metrics": {
+        "installed/base": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": 0.06274199999999999,
+          "steady_target_A": 2.6532236667551072,
+          "late_steady_error_A": 57.842123167422294,
+          "mode_frequency_Hz": null,
+          "mode_growth_per_s": null,
+          "positive_peaks": 5,
+          "peak_in_linear_window_A": 47.45983030593293
+        },
+        "installed/half": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": 0.06274199999999999,
+          "steady_target_A": 2.6532236667551072,
+          "late_steady_error_A": 57.82951670550596,
+          "mode_frequency_Hz": null,
+          "mode_growth_per_s": null,
+          "positive_peaks": 5,
+          "peak_in_linear_window_A": 47.35227628844505
+        },
+        "locked/base": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": 0.06274199999999999,
+          "steady_target_A": 2.6532236667551072,
+          "late_steady_error_A": 57.842123167422294,
+          "mode_frequency_Hz": null,
+          "mode_growth_per_s": null,
+          "positive_peaks": 5,
+          "peak_in_linear_window_A": 47.45983030593293
+        },
+        "locked/half": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": 0.06274199999999999,
+          "steady_target_A": 2.6532236667551072,
+          "late_steady_error_A": 57.82951670550596,
+          "mode_frequency_Hz": null,
+          "mode_growth_per_s": null,
+          "positive_peaks": 5,
+          "peak_in_linear_window_A": 47.35227628844505
+        }
+      },
+      "internal": [
+        [
+          "installed/base",
+          "independent fixed-load outcome",
+          true
+        ],
+        [
+          "installed/half",
+          "independent fixed-load outcome",
+          true
+        ],
+        [
+          "locked/base",
+          "independent fixed-load outcome",
+          true
+        ],
+        [
+          "locked/half",
+          "independent fixed-load outcome",
+          true
+        ]
+      ],
+      "source": [
+        {
+          "grid": "installed/base",
+          "expected": "grows",
+          "observed": "grows",
+          "pass_check": true
+        },
+        {
+          "grid": "installed/half",
+          "expected": "grows",
+          "observed": "grows",
+          "pass_check": true
+        },
+        {
+          "grid": "locked/base",
+          "expected": "grows",
+          "observed": "grows",
+          "pass_check": true
+        },
+        {
+          "grid": "locked/half",
+          "expected": "grows",
+          "observed": "grows",
+          "pass_check": true
+        }
+      ],
+      "predicted_pole": null
+    },
+    "fig8b-caption-matched": {
+      "condition": {
+        "key": "fig8b-caption-matched",
+        "load": {
+          "R": 0.769,
+          "L": 0.0007692
+        },
+        "mode": "matched",
+        "comparison": "settles"
+      },
+      "records": {
+        "installed": {
+          "project": "fig8b-caption-matched.peproj.json",
+          "sha256": "6e34d7e043b5796c50d8718c134f474c8e3889be12674b025647767486e8776e",
+          "kernel": "1ebb9be991a5c231b37382b83d35e1befddc6ba2f21720ae69829c3b1aa11907",
+          "trace_sha256": "88c6fee5f844f1293f00a0543d89c145dd3e62e76c5f2cbb070d7e6578c47d33",
+          "samples": 91501,
+          "signals": [
+            "HCURRENT.y",
+            "HV.y",
+            "HLIMIT.y",
+            "COMMAND.y",
+            "MCURRENT.y",
+            "MV.y",
+            "MLIMIT.y"
+          ],
+          "half_trace_sha256": "d94ba25126b7de006af5681fb3c3db228dce279de73b94ee89c1dada7dafe3cf",
+          "half_samples": 91501,
+          "identical": true
+        },
+        "locked": {
+          "project": "fig8b-caption-matched.peproj.json",
+          "sha256": "6e34d7e043b5796c50d8718c134f474c8e3889be12674b025647767486e8776e",
+          "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+          "trace_sha256": "88c6fee5f844f1293f00a0543d89c145dd3e62e76c5f2cbb070d7e6578c47d33",
+          "samples": 91501,
+          "signals": [
+            "HCURRENT.y",
+            "HV.y",
+            "HLIMIT.y",
+            "COMMAND.y",
+            "MCURRENT.y",
+            "MV.y",
+            "MLIMIT.y"
+          ],
+          "half_trace_sha256": "d94ba25126b7de006af5681fb3c3db228dce279de73b94ee89c1dada7dafe3cf",
+          "half_samples": 91501,
+          "identical": true
+        }
+      },
+      "metrics": {
+        "installed/base": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": null,
+          "steady_target_A": 2.6532236667551072,
+          "late_steady_error_A": 1.0347278589506459e-13,
+          "mode_frequency_Hz": null,
+          "mode_growth_per_s": null,
+          "positive_peaks": 0,
+          "peak_in_linear_window_A": 2.6532236667550038
+        },
+        "installed/half": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": null,
+          "steady_target_A": 2.6532236667551072,
+          "late_steady_error_A": 2.0383694732117874e-13,
+          "mode_frequency_Hz": null,
+          "mode_growth_per_s": null,
+          "positive_peaks": 0,
+          "peak_in_linear_window_A": 2.653223666754904
+        },
+        "locked/base": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": null,
+          "steady_target_A": 2.6532236667551072,
+          "late_steady_error_A": 1.0347278589506459e-13,
+          "mode_frequency_Hz": null,
+          "mode_growth_per_s": null,
+          "positive_peaks": 0,
+          "peak_in_linear_window_A": 2.6532236667550038
+        },
+        "locked/half": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": null,
+          "steady_target_A": 2.6532236667551072,
+          "late_steady_error_A": 2.0383694732117874e-13,
+          "mode_frequency_Hz": null,
+          "mode_growth_per_s": null,
+          "positive_peaks": 0,
+          "peak_in_linear_window_A": 2.653223666754904
+        }
+      },
+      "internal": [
+        [
+          "installed/base",
+          "independent fixed-load outcome",
+          true
+        ],
+        [
+          "installed/half",
+          "independent fixed-load outcome",
+          true
+        ],
+        [
+          "locked/base",
+          "independent fixed-load outcome",
+          true
+        ],
+        [
+          "locked/half",
+          "independent fixed-load outcome",
+          true
+        ]
+      ],
+      "source": [
+        {
+          "grid": "installed/base",
+          "expected": "settles",
+          "observed": "settles",
+          "pass_check": true
+        },
+        {
+          "grid": "installed/half",
+          "expected": "settles",
+          "observed": "settles",
+          "pass_check": true
+        },
+        {
+          "grid": "locked/base",
+          "expected": "settles",
+          "observed": "settles",
+          "pass_check": true
+        },
+        {
+          "grid": "locked/half",
+          "expected": "settles",
+          "observed": "settles",
+          "pass_check": true
+        }
+      ],
+      "predicted_pole": null
+    },
+    "fig8b-prose-plain": {
+      "condition": {
+        "key": "fig8b-prose-plain",
+        "load": {
+          "R": 0.769,
+          "L": 0.007692
+        },
+        "mode": "plain"
+      },
+      "records": {
+        "installed": {
+          "project": "fig8b-prose-plain.peproj.json",
+          "sha256": "c3c5491ff0e21a9a772701445546bc0b0a56940d90587e92f25812da9beb3b9b",
+          "kernel": "1ebb9be991a5c231b37382b83d35e1befddc6ba2f21720ae69829c3b1aa11907",
+          "trace_sha256": "8a7382c0d24dbb6f7ca3eac837c090e078bf7d80aec352c89b4a0a0716637a0e",
+          "samples": 91501,
+          "signals": [
+            "HCURRENT.y",
+            "HV.y",
+            "HLIMIT.y",
+            "COMMAND.y"
+          ],
+          "half_trace_sha256": "7e6362d0fbb87ab48a6de5f310cf78d7a9d0d0a4abf9b43bb4a80caeb9501465",
+          "half_samples": 91501,
+          "identical": true
+        },
+        "locked": {
+          "project": "fig8b-prose-plain.peproj.json",
+          "sha256": "c3c5491ff0e21a9a772701445546bc0b0a56940d90587e92f25812da9beb3b9b",
+          "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+          "trace_sha256": "8a7382c0d24dbb6f7ca3eac837c090e078bf7d80aec352c89b4a0a0716637a0e",
+          "samples": 91501,
+          "signals": [
+            "HCURRENT.y",
+            "HV.y",
+            "HLIMIT.y",
+            "COMMAND.y"
+          ],
+          "half_trace_sha256": "7e6362d0fbb87ab48a6de5f310cf78d7a9d0d0a4abf9b43bb4a80caeb9501465",
+          "half_samples": 91501,
+          "identical": true
+        }
+      },
+      "metrics": {
+        "installed/base": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": null,
+          "steady_target_A": 2.6532236667551072,
+          "late_steady_error_A": 1.0862422072932532e-12,
+          "mode_frequency_Hz": null,
+          "mode_growth_per_s": null,
+          "positive_peaks": 0,
+          "peak_in_linear_window_A": 2.6532236667540223
+        },
+        "installed/half": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": null,
+          "steady_target_A": 2.6532236667551072,
+          "late_steady_error_A": 2.1262991367621e-12,
+          "mode_frequency_Hz": null,
+          "mode_growth_per_s": null,
+          "positive_peaks": 0,
+          "peak_in_linear_window_A": 2.6532236667529827
+        },
+        "locked/base": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": null,
+          "steady_target_A": 2.6532236667551072,
+          "late_steady_error_A": 1.0862422072932532e-12,
+          "mode_frequency_Hz": null,
+          "mode_growth_per_s": null,
+          "positive_peaks": 0,
+          "peak_in_linear_window_A": 2.6532236667540223
+        },
+        "locked/half": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": null,
+          "steady_target_A": 2.6532236667551072,
+          "late_steady_error_A": 2.1262991367621e-12,
+          "mode_frequency_Hz": null,
+          "mode_growth_per_s": null,
+          "positive_peaks": 0,
+          "peak_in_linear_window_A": 2.6532236667529827
+        }
+      },
+      "internal": [
+        [
+          "installed/base",
+          "independent fixed-load outcome",
+          true
+        ],
+        [
+          "installed/half",
+          "independent fixed-load outcome",
+          true
+        ],
+        [
+          "locked/base",
+          "independent fixed-load outcome",
+          true
+        ],
+        [
+          "locked/half",
+          "independent fixed-load outcome",
+          true
+        ]
+      ],
+      "source": [],
+      "predicted_pole": null
+    },
+    "fig10b-post-switch-impedance": {
+      "condition": {
+        "key": "fig10b-post-switch-impedance",
+        "load": {
+          "R": 0.769,
+          "L": 0.0007692
+        },
+        "mode": "frozen"
+      },
+      "records": {
+        "installed": {
+          "project": "fig10b-post-switch-impedance.peproj.json",
+          "sha256": "0166c2dcb1ff80b523576c54b4fe0db71080a921e2c02f15b1d359ff0d25f919",
+          "kernel": "1ebb9be991a5c231b37382b83d35e1befddc6ba2f21720ae69829c3b1aa11907",
+          "trace_sha256": "ec187d1c22fea434e3d7b9f1b0801dc2219437b9df15d1e6daff20e5120a96cf",
+          "samples": 91501,
+          "signals": [
+            "HCURRENT.y",
+            "HV.y",
+            "HLIMIT.y",
+            "COMMAND.y",
+            "MCURRENT.y",
+            "MV.y",
+            "MLIMIT.y"
+          ],
+          "half_trace_sha256": "6140ea5ed1997309d5263ec50e1851b6ceabb91b84c8909778ccbcee27bd30c2",
+          "half_samples": 91501,
+          "identical": true
+        },
+        "locked": {
+          "project": "fig10b-post-switch-impedance.peproj.json",
+          "sha256": "0166c2dcb1ff80b523576c54b4fe0db71080a921e2c02f15b1d359ff0d25f919",
+          "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+          "trace_sha256": "ec187d1c22fea434e3d7b9f1b0801dc2219437b9df15d1e6daff20e5120a96cf",
+          "samples": 91501,
+          "signals": [
+            "HCURRENT.y",
+            "HV.y",
+            "HLIMIT.y",
+            "COMMAND.y",
+            "MCURRENT.y",
+            "MV.y",
+            "MLIMIT.y"
+          ],
+          "half_trace_sha256": "6140ea5ed1997309d5263ec50e1851b6ceabb91b84c8909778ccbcee27bd30c2",
+          "half_samples": 91501,
+          "identical": true
+        }
+      },
+      "metrics": {
+        "installed/base": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": null,
+          "steady_target_A": 2.6532236667551072,
+          "late_steady_error_A": 1.021405182655144e-13,
+          "mode_frequency_Hz": null,
+          "mode_growth_per_s": null,
+          "positive_peaks": 3,
+          "peak_in_linear_window_A": 3.0558736822790418
+        },
+        "installed/half": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": null,
+          "steady_target_A": 2.6532236667551072,
+          "late_steady_error_A": 6.217248937900877e-14,
+          "mode_frequency_Hz": null,
+          "mode_growth_per_s": null,
+          "positive_peaks": 3,
+          "peak_in_linear_window_A": 3.055590868119967
+        },
+        "locked/base": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": null,
+          "steady_target_A": 2.6532236667551072,
+          "late_steady_error_A": 1.021405182655144e-13,
+          "mode_frequency_Hz": null,
+          "mode_growth_per_s": null,
+          "positive_peaks": 3,
+          "peak_in_linear_window_A": 3.0558736822790418
+        },
+        "locked/half": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": null,
+          "steady_target_A": 2.6532236667551072,
+          "late_steady_error_A": 6.217248937900877e-14,
+          "mode_frequency_Hz": null,
+          "mode_growth_per_s": null,
+          "positive_peaks": 3,
+          "peak_in_linear_window_A": 3.055590868119967
+        }
+      },
+      "internal": [
+        [
+          "installed/base",
+          "independent fixed-load outcome",
+          true
+        ],
+        [
+          "installed/half",
+          "independent fixed-load outcome",
+          true
+        ],
+        [
+          "locked/base",
+          "independent fixed-load outcome",
+          true
+        ],
+        [
+          "locked/half",
+          "independent fixed-load outcome",
+          true
+        ]
+      ],
+      "source": [],
+      "predicted_pole": null
+    },
+    "fig10d-post-switch-impedance": {
+      "condition": {
+        "key": "fig10d-post-switch-impedance",
+        "load": {
+          "R": 0.345,
+          "L": 0.0003448
+        },
+        "mode": "frozen"
+      },
+      "records": {
+        "installed": {
+          "project": "fig10d-post-switch-impedance.peproj.json",
+          "sha256": "89e91af3bcc61a002d66da7f7bfd099f2e73c7add1ffd888996d3684eeb2fbbb",
+          "kernel": "1ebb9be991a5c231b37382b83d35e1befddc6ba2f21720ae69829c3b1aa11907",
+          "trace_sha256": "72c67d92e4e31989d9a85b4594769c1a286f3d0d48e6bb3d34eb111c1c011c03",
+          "samples": 91501,
+          "signals": [
+            "HCURRENT.y",
+            "HV.y",
+            "HLIMIT.y",
+            "COMMAND.y",
+            "MCURRENT.y",
+            "MV.y",
+            "MLIMIT.y"
+          ],
+          "half_trace_sha256": "e99954f14fe2bfaa1c9bf22499f674b1e9bbd5c2d4677ef44d63e137801814c5",
+          "half_samples": 91501,
+          "identical": true
+        },
+        "locked": {
+          "project": "fig10d-post-switch-impedance.peproj.json",
+          "sha256": "89e91af3bcc61a002d66da7f7bfd099f2e73c7add1ffd888996d3684eeb2fbbb",
+          "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+          "trace_sha256": "72c67d92e4e31989d9a85b4594769c1a286f3d0d48e6bb3d34eb111c1c011c03",
+          "samples": 91501,
+          "signals": [
+            "HCURRENT.y",
+            "HV.y",
+            "HLIMIT.y",
+            "COMMAND.y",
+            "MCURRENT.y",
+            "MV.y",
+            "MLIMIT.y"
+          ],
+          "half_trace_sha256": "e99954f14fe2bfaa1c9bf22499f674b1e9bbd5c2d4677ef44d63e137801814c5",
+          "half_samples": 91501,
+          "identical": true
+        }
+      },
+      "metrics": {
+        "installed/base": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": 0.08663599999999999,
+          "steady_target_A": 2.9895366218236177,
+          "late_steady_error_A": 100.41787036795431,
+          "mode_frequency_Hz": 617.0173381872032,
+          "mode_growth_per_s": 72.76392823707295,
+          "positive_peaks": 21,
+          "peak_in_linear_window_A": 49.9943832937279
+        },
+        "installed/half": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": 0.08664,
+          "steady_target_A": 2.9895366218236177,
+          "late_steady_error_A": 100.36850461553,
+          "mode_frequency_Hz": 617.0934896636841,
+          "mode_growth_per_s": 72.45993335595972,
+          "positive_peaks": 21,
+          "peak_in_linear_window_A": 49.9615019675764
+        },
+        "locked/base": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": 0.08663599999999999,
+          "steady_target_A": 2.9895366218236177,
+          "late_steady_error_A": 100.41787036795431,
+          "mode_frequency_Hz": 617.0173381872032,
+          "mode_growth_per_s": 72.76392823707295,
+          "positive_peaks": 21,
+          "peak_in_linear_window_A": 49.9943832937279
+        },
+        "locked/half": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": 0.08664,
+          "steady_target_A": 2.9895366218236177,
+          "late_steady_error_A": 100.36850461553,
+          "mode_frequency_Hz": 617.0934896636841,
+          "mode_growth_per_s": 72.45993335595972,
+          "positive_peaks": 21,
+          "peak_in_linear_window_A": 49.9615019675764
+        }
+      },
+      "internal": [
+        [
+          "installed/base",
+          "independent fixed-load outcome",
+          true
+        ],
+        [
+          "installed/half",
+          "independent fixed-load outcome",
+          true
+        ],
+        [
+          "locked/base",
+          "independent fixed-load outcome",
+          true
+        ],
+        [
+          "locked/half",
+          "independent fixed-load outcome",
+          true
+        ]
+      ],
+      "source": [],
+      "predicted_pole": null
+    },
+    "r265": {
+      "condition": {
+        "key": "r265",
+        "ratio": 2.65,
+        "load": {
+          "R": 0.37735849056603776,
+          "L": 0.00037735849056603777
+        },
+        "mode": "frozen"
+      },
+      "records": {
+        "installed": {
+          "project": "r265.peproj.json",
+          "sha256": "44c18d12d92147aae4577e8f09bfb1463da28977dd084710299b5ae5e757c593",
+          "kernel": "1ebb9be991a5c231b37382b83d35e1befddc6ba2f21720ae69829c3b1aa11907",
+          "trace_sha256": "5379a9098e8a8ebd0254d7064c18a6216325d2fd3563e3f1d2eb4c8800ad48d8",
+          "samples": 91501,
+          "signals": [
+            "HCURRENT.y",
+            "HV.y",
+            "HLIMIT.y",
+            "COMMAND.y",
+            "MCURRENT.y",
+            "MV.y",
+            "MLIMIT.y"
+          ],
+          "half_trace_sha256": "cbb7850910e16c658480e77aaeb997a36a3b0605e019126f5b253f1ea60fc1ef",
+          "half_samples": 91501,
+          "identical": true
+        },
+        "locked": {
+          "project": "r265.peproj.json",
+          "sha256": "44c18d12d92147aae4577e8f09bfb1463da28977dd084710299b5ae5e757c593",
+          "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+          "trace_sha256": "5379a9098e8a8ebd0254d7064c18a6216325d2fd3563e3f1d2eb4c8800ad48d8",
+          "samples": 91501,
+          "signals": [
+            "HCURRENT.y",
+            "HV.y",
+            "HLIMIT.y",
+            "COMMAND.y",
+            "MCURRENT.y",
+            "MV.y",
+            "MLIMIT.y"
+          ],
+          "half_trace_sha256": "cbb7850910e16c658480e77aaeb997a36a3b0605e019126f5b253f1ea60fc1ef",
+          "half_samples": 91501,
+          "identical": true
+        }
+      },
+      "metrics": {
+        "installed/base": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": null,
+          "steady_target_A": 2.9608938547486034,
+          "late_steady_error_A": 7.496096365855465e-06,
+          "mode_frequency_Hz": 612.4600738053152,
+          "mode_growth_per_s": -110.28290257877043,
+          "positive_peaks": 80,
+          "peak_in_linear_window_A": 6.153382807901777
+        },
+        "installed/half": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": null,
+          "steady_target_A": 2.9608938547486034,
+          "late_steady_error_A": 7.2155832282483345e-06,
+          "mode_frequency_Hz": 612.5075594287399,
+          "mode_growth_per_s": -110.61443473752867,
+          "positive_peaks": 80,
+          "peak_in_linear_window_A": 6.152658680577064
+        },
+        "locked/base": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": null,
+          "steady_target_A": 2.9608938547486034,
+          "late_steady_error_A": 7.496096365855465e-06,
+          "mode_frequency_Hz": 612.4600738053152,
+          "mode_growth_per_s": -110.28290257877043,
+          "positive_peaks": 80,
+          "peak_in_linear_window_A": 6.153382807901777
+        },
+        "locked/half": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": null,
+          "steady_target_A": 2.9608938547486034,
+          "late_steady_error_A": 7.2155832282483345e-06,
+          "mode_frequency_Hz": 612.5075594287399,
+          "mode_growth_per_s": -110.61443473752867,
+          "positive_peaks": 80,
+          "peak_in_linear_window_A": 6.152658680577064
+        }
+      },
+      "internal": [
+        [
+          "installed/base",
+          "root growth",
+          true
+        ],
+        [
+          "installed/base",
+          "root frequency",
+          true
+        ],
+        [
+          "installed/half",
+          "root growth",
+          true
+        ],
+        [
+          "installed/half",
+          "root frequency",
+          true
+        ],
+        [
+          "installed",
+          "half step growth",
+          true
+        ],
+        [
+          "locked/base",
+          "root growth",
+          true
+        ],
+        [
+          "locked/base",
+          "root frequency",
+          true
+        ],
+        [
+          "locked/half",
+          "root growth",
+          true
+        ],
+        [
+          "locked/half",
+          "root frequency",
+          true
+        ],
+        [
+          "locked",
+          "half step growth",
+          true
+        ]
+      ],
+      "source": [],
+      "predicted_pole": {
+        "growth_per_s": -116.3233107365383,
+        "frequency_Hz": 613.437420738502
+      }
+    },
+    "r275": {
+      "condition": {
+        "key": "r275",
+        "ratio": 2.75,
+        "load": {
+          "R": 0.36363636363636365,
+          "L": 0.00036363636363636367
+        },
+        "mode": "frozen"
+      },
+      "records": {
+        "installed": {
+          "project": "r275.peproj.json",
+          "sha256": "1e0900c50ca58a5e518edb7fc6f876abb5cd5fff66d684055f223db9cab6d293",
+          "kernel": "1ebb9be991a5c231b37382b83d35e1befddc6ba2f21720ae69829c3b1aa11907",
+          "trace_sha256": "777cbfc7e37e763c59b72ff39e6332c79486107fc1807b5003b8dbb00c908e36",
+          "samples": 91501,
+          "signals": [
+            "HCURRENT.y",
+            "HV.y",
+            "HLIMIT.y",
+            "COMMAND.y",
+            "MCURRENT.y",
+            "MV.y",
+            "MLIMIT.y"
+          ],
+          "half_trace_sha256": "cd8e51537597513a5f9a8578fac2cccff51fbfb60da3878cfa041778d60d89ae",
+          "half_samples": 91501,
+          "identical": true
+        },
+        "locked": {
+          "project": "r275.peproj.json",
+          "sha256": "1e0900c50ca58a5e518edb7fc6f876abb5cd5fff66d684055f223db9cab6d293",
+          "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+          "trace_sha256": "777cbfc7e37e763c59b72ff39e6332c79486107fc1807b5003b8dbb00c908e36",
+          "samples": 91501,
+          "signals": [
+            "HCURRENT.y",
+            "HV.y",
+            "HLIMIT.y",
+            "COMMAND.y",
+            "MCURRENT.y",
+            "MV.y",
+            "MLIMIT.y"
+          ],
+          "half_trace_sha256": "cd8e51537597513a5f9a8578fac2cccff51fbfb60da3878cfa041778d60d89ae",
+          "half_samples": 91501,
+          "identical": true
+        }
+      },
+      "metrics": {
+        "installed/base": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": null,
+          "steady_target_A": 2.972972972972973,
+          "late_steady_error_A": 0.0635104766943031,
+          "mode_frequency_Hz": 614.392135780662,
+          "mode_growth_per_s": -34.0250189864836,
+          "positive_peaks": 81,
+          "peak_in_linear_window_A": 6.383887621225311
+        },
+        "installed/half": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": null,
+          "steady_target_A": 2.972972972972973,
+          "late_steady_error_A": 0.06117529072490502,
+          "mode_frequency_Hz": 614.4393241167436,
+          "mode_growth_per_s": -34.345208660533096,
+          "positive_peaks": 81,
+          "peak_in_linear_window_A": 6.383108075447718
+        },
+        "locked/base": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": null,
+          "steady_target_A": 2.972972972972973,
+          "late_steady_error_A": 0.0635104766943031,
+          "mode_frequency_Hz": 614.392135780662,
+          "mode_growth_per_s": -34.0250189864836,
+          "positive_peaks": 81,
+          "peak_in_linear_window_A": 6.383887621225311
+        },
+        "locked/half": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": null,
+          "steady_target_A": 2.972972972972973,
+          "late_steady_error_A": 0.06117529072490502,
+          "mode_frequency_Hz": 614.4393241167436,
+          "mode_growth_per_s": -34.345208660533096,
+          "positive_peaks": 81,
+          "peak_in_linear_window_A": 6.383108075447718
+        }
+      },
+      "internal": [
+        [
+          "installed/base",
+          "root growth",
+          true
+        ],
+        [
+          "installed/base",
+          "root frequency",
+          true
+        ],
+        [
+          "installed/half",
+          "root growth",
+          true
+        ],
+        [
+          "installed/half",
+          "root frequency",
+          true
+        ],
+        [
+          "installed",
+          "half step growth",
+          true
+        ],
+        [
+          "locked/base",
+          "root growth",
+          true
+        ],
+        [
+          "locked/base",
+          "root frequency",
+          true
+        ],
+        [
+          "locked/half",
+          "root growth",
+          true
+        ],
+        [
+          "locked/half",
+          "root frequency",
+          true
+        ],
+        [
+          "locked",
+          "half step growth",
+          true
+        ]
+      ],
+      "source": [],
+      "predicted_pole": {
+        "growth_per_s": -39.86067156322878,
+        "frequency_Hz": 615.3894185176206
+      }
+    },
+    "r280": {
+      "condition": {
+        "key": "r280",
+        "ratio": 2.8,
+        "load": {
+          "R": 0.35714285714285715,
+          "L": 0.0003571428571428572
+        },
+        "mode": "frozen"
+      },
+      "records": {
+        "installed": {
+          "project": "r280.peproj.json",
+          "sha256": "7a2c01dd1e84cfc2c7e1cef42355aad65abb634b4a657171db975412b8d7f5eb",
+          "kernel": "1ebb9be991a5c231b37382b83d35e1befddc6ba2f21720ae69829c3b1aa11907",
+          "trace_sha256": "db88989fbc9bbbdf23afbcb6e2a0df871d076480f4ace8ee63f513467e538e1a",
+          "samples": 91501,
+          "signals": [
+            "HCURRENT.y",
+            "HV.y",
+            "HLIMIT.y",
+            "COMMAND.y",
+            "MCURRENT.y",
+            "MV.y",
+            "MLIMIT.y"
+          ],
+          "half_trace_sha256": "0e75b4f8330dec2521f54f6cb2bdeb494d3ca57bb5b361665178ed633e2998ec",
+          "half_samples": 91501,
+          "identical": true
+        },
+        "locked": {
+          "project": "r280.peproj.json",
+          "sha256": "7a2c01dd1e84cfc2c7e1cef42355aad65abb634b4a657171db975412b8d7f5eb",
+          "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+          "trace_sha256": "db88989fbc9bbbdf23afbcb6e2a0df871d076480f4ace8ee63f513467e538e1a",
+          "samples": 91501,
+          "signals": [
+            "HCURRENT.y",
+            "HV.y",
+            "HLIMIT.y",
+            "COMMAND.y",
+            "MCURRENT.y",
+            "MV.y",
+            "MLIMIT.y"
+          ],
+          "half_trace_sha256": "0e75b4f8330dec2521f54f6cb2bdeb494d3ca57bb5b361665178ed633e2998ec",
+          "half_samples": 91501,
+          "identical": true
+        }
+      },
+      "metrics": {
+        "installed/base": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": null,
+          "steady_target_A": 2.978723404255319,
+          "late_steady_error_A": 4.9345904659024455,
+          "mode_frequency_Hz": 615.2994200802966,
+          "mode_growth_per_s": 2.5310666808953544,
+          "positive_peaks": 81,
+          "peak_in_linear_window_A": 7.913313870157765
+        },
+        "installed/half": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": null,
+          "steady_target_A": 2.978723404255319,
+          "late_steady_error_A": 4.73277890007782,
+          "mode_frequency_Hz": 615.3562143285695,
+          "mode_growth_per_s": 2.2163195309983306,
+          "positive_peaks": 81,
+          "peak_in_linear_window_A": 7.711502304333139
+        },
+        "locked/base": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": null,
+          "steady_target_A": 2.978723404255319,
+          "late_steady_error_A": 4.9345904659024455,
+          "mode_frequency_Hz": 615.2994200802966,
+          "mode_growth_per_s": 2.5310666808953544,
+          "positive_peaks": 81,
+          "peak_in_linear_window_A": 7.913313870157765
+        },
+        "locked/half": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": null,
+          "steady_target_A": 2.978723404255319,
+          "late_steady_error_A": 4.73277890007782,
+          "mode_frequency_Hz": 615.3562143285695,
+          "mode_growth_per_s": 2.2163195309983306,
+          "positive_peaks": 81,
+          "peak_in_linear_window_A": 7.711502304333139
+        }
+      },
+      "internal": [
+        [
+          "installed/base",
+          "root growth",
+          true
+        ],
+        [
+          "installed/base",
+          "root frequency",
+          true
+        ],
+        [
+          "installed/half",
+          "root growth",
+          true
+        ],
+        [
+          "installed/half",
+          "root frequency",
+          true
+        ],
+        [
+          "installed",
+          "half step growth",
+          true
+        ],
+        [
+          "locked/base",
+          "root growth",
+          true
+        ],
+        [
+          "locked/base",
+          "root frequency",
+          true
+        ],
+        [
+          "locked/half",
+          "root growth",
+          true
+        ],
+        [
+          "locked/half",
+          "root frequency",
+          true
+        ],
+        [
+          "locked",
+          "half step growth",
+          true
+        ]
+      ],
+      "source": [],
+      "predicted_pole": {
+        "growth_per_s": -3.2061233057476493,
+        "frequency_Hz": 616.3125546495473
+      }
+    },
+    "r282": {
+      "condition": {
+        "key": "r282",
+        "ratio": 2.82,
+        "load": {
+          "R": 0.3546099290780142,
+          "L": 0.0003546099290780142
+        },
+        "mode": "frozen"
+      },
+      "records": {
+        "installed": {
+          "project": "r282.peproj.json",
+          "sha256": "f1e66bf2c12adee85dc651d32ae7b573b955fd1c30730f48f124ffe7dee02725",
+          "kernel": "1ebb9be991a5c231b37382b83d35e1befddc6ba2f21720ae69829c3b1aa11907",
+          "trace_sha256": "04e8da23fef3eadb41cc6203fa35f0dbbf297d93853e22af2bda14e24fcc72d3",
+          "samples": 91501,
+          "signals": [
+            "HCURRENT.y",
+            "HV.y",
+            "HLIMIT.y",
+            "COMMAND.y",
+            "MCURRENT.y",
+            "MV.y",
+            "MLIMIT.y"
+          ],
+          "half_trace_sha256": "ea6e87940e1fceb4673b7787777a67c333f0c16fbe0a33e436dd687e8f7d2fce",
+          "half_samples": 91501,
+          "identical": true
+        },
+        "locked": {
+          "project": "r282.peproj.json",
+          "sha256": "f1e66bf2c12adee85dc651d32ae7b573b955fd1c30730f48f124ffe7dee02725",
+          "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+          "trace_sha256": "04e8da23fef3eadb41cc6203fa35f0dbbf297d93853e22af2bda14e24fcc72d3",
+          "samples": 91501,
+          "signals": [
+            "HCURRENT.y",
+            "HV.y",
+            "HLIMIT.y",
+            "COMMAND.y",
+            "MCURRENT.y",
+            "MV.y",
+            "MLIMIT.y"
+          ],
+          "half_trace_sha256": "ea6e87940e1fceb4673b7787777a67c333f0c16fbe0a33e436dd687e8f7d2fce",
+          "half_samples": 91501,
+          "identical": true
+        }
+      },
+      "metrics": {
+        "installed/base": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": null,
+          "steady_target_A": 2.980972515856237,
+          "late_steady_error_A": 32.993320767871865,
+          "mode_frequency_Hz": 615.6498183833036,
+          "mode_growth_per_s": 16.87808732011625,
+          "positive_peaks": 81,
+          "peak_in_linear_window_A": 35.9742932837281
+        },
+        "installed/half": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": null,
+          "steady_target_A": 2.980972515856237,
+          "late_steady_error_A": 31.648211718258338,
+          "mode_frequency_Hz": 615.7066773389158,
+          "mode_growth_per_s": 16.56547195379456,
+          "positive_peaks": 81,
+          "peak_in_linear_window_A": 34.629184234114575
+        },
+        "locked/base": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": null,
+          "steady_target_A": 2.980972515856237,
+          "late_steady_error_A": 32.993320767871865,
+          "mode_frequency_Hz": 615.6498183833036,
+          "mode_growth_per_s": 16.87808732011625,
+          "positive_peaks": 81,
+          "peak_in_linear_window_A": 35.9742932837281
+        },
+        "locked/half": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": null,
+          "steady_target_A": 2.980972515856237,
+          "late_steady_error_A": 31.648211718258338,
+          "mode_frequency_Hz": 615.7066773389158,
+          "mode_growth_per_s": 16.56547195379456,
+          "positive_peaks": 81,
+          "peak_in_linear_window_A": 34.629184234114575
+        }
+      },
+      "internal": [
+        [
+          "installed/base",
+          "root growth",
+          true
+        ],
+        [
+          "installed/base",
+          "root frequency",
+          true
+        ],
+        [
+          "installed/half",
+          "root growth",
+          true
+        ],
+        [
+          "installed/half",
+          "root frequency",
+          true
+        ],
+        [
+          "installed",
+          "half step growth",
+          true
+        ],
+        [
+          "locked/base",
+          "root growth",
+          true
+        ],
+        [
+          "locked/base",
+          "root frequency",
+          true
+        ],
+        [
+          "locked/half",
+          "root growth",
+          true
+        ],
+        [
+          "locked/half",
+          "root frequency",
+          true
+        ],
+        [
+          "locked",
+          "half step growth",
+          true
+        ]
+      ],
+      "source": [],
+      "predicted_pole": {
+        "growth_per_s": 11.17960717209078,
+        "frequency_Hz": 616.6726555912438
+      }
+    },
+    "r286": {
+      "condition": {
+        "key": "r286",
+        "ratio": 2.86,
+        "load": {
+          "R": 0.3496503496503497,
+          "L": 0.00034965034965034965
+        },
+        "mode": "frozen"
+      },
+      "records": {
+        "installed": {
+          "project": "r286.peproj.json",
+          "sha256": "b3a4b8a1252605027211cdc18497817c18235121021e6123e4baed3b9cef2c0a",
+          "kernel": "1ebb9be991a5c231b37382b83d35e1befddc6ba2f21720ae69829c3b1aa11907",
+          "trace_sha256": "0609433916c295724000d0a5a854e301c4c7428417cef24242d10eda5e461811",
+          "samples": 91501,
+          "signals": [
+            "HCURRENT.y",
+            "HV.y",
+            "HLIMIT.y",
+            "COMMAND.y",
+            "MCURRENT.y",
+            "MV.y",
+            "MLIMIT.y"
+          ],
+          "half_trace_sha256": "5942fccf2903d6025f485cc2db268fe0ab6ec1a0476aeed24a54ca30cfcefb52",
+          "half_samples": 91501,
+          "identical": true
+        },
+        "locked": {
+          "project": "r286.peproj.json",
+          "sha256": "b3a4b8a1252605027211cdc18497817c18235121021e6123e4baed3b9cef2c0a",
+          "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+          "trace_sha256": "0609433916c295724000d0a5a854e301c4c7428417cef24242d10eda5e461811",
+          "samples": 91501,
+          "signals": [
+            "HCURRENT.y",
+            "HV.y",
+            "HLIMIT.y",
+            "COMMAND.y",
+            "MCURRENT.y",
+            "MV.y",
+            "MLIMIT.y"
+          ],
+          "half_trace_sha256": "5942fccf2903d6025f485cc2db268fe0ab6ec1a0476aeed24a54ca30cfcefb52",
+          "half_samples": 91501,
+          "identical": true
+        }
+      },
+      "metrics": {
+        "installed/base": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": 0.10782599999999999,
+          "steady_target_A": 2.9853862212943634,
+          "late_steady_error_A": 95.64620379980141,
+          "mode_frequency_Hz": 616.3385753240448,
+          "mode_growth_per_s": 45.10127849472136,
+          "positive_peaks": 34,
+          "peak_in_linear_window_A": 49.98184828543553
+        },
+        "installed/half": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": 0.10939,
+          "steady_target_A": 2.9853862212943634,
+          "late_steady_error_A": 95.59005578091171,
+          "mode_frequency_Hz": 616.3663391465138,
+          "mode_growth_per_s": 44.79419257323897,
+          "positive_peaks": 35,
+          "peak_in_linear_window_A": 49.99609216923749
+        },
+        "locked/base": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": 0.10782599999999999,
+          "steady_target_A": 2.9853862212943634,
+          "late_steady_error_A": 95.64620379980141,
+          "mode_frequency_Hz": 616.3385753240448,
+          "mode_growth_per_s": 45.10127849472136,
+          "positive_peaks": 34,
+          "peak_in_linear_window_A": 49.98184828543553
+        },
+        "locked/half": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": 0.10939,
+          "steady_target_A": 2.9853862212943634,
+          "late_steady_error_A": 95.59005578091171,
+          "mode_frequency_Hz": 616.3663391465138,
+          "mode_growth_per_s": 44.79419257323897,
+          "positive_peaks": 35,
+          "peak_in_linear_window_A": 49.99609216923749
+        }
+      },
+      "internal": [
+        [
+          "installed/base",
+          "root growth",
+          true
+        ],
+        [
+          "installed/base",
+          "root frequency",
+          true
+        ],
+        [
+          "installed/half",
+          "root growth",
+          true
+        ],
+        [
+          "installed/half",
+          "root frequency",
+          true
+        ],
+        [
+          "installed",
+          "half step growth",
+          true
+        ],
+        [
+          "locked/base",
+          "root growth",
+          true
+        ],
+        [
+          "locked/base",
+          "root frequency",
+          true
+        ],
+        [
+          "locked/half",
+          "root growth",
+          true
+        ],
+        [
+          "locked/half",
+          "root frequency",
+          true
+        ],
+        [
+          "locked",
+          "half step growth",
+          true
+        ]
+      ],
+      "source": [],
+      "predicted_pole": {
+        "growth_per_s": 39.49629500497393,
+        "frequency_Hz": 617.377883159966
+      }
+    },
+    "r288": {
+      "condition": {
+        "key": "r288",
+        "ratio": 2.88,
+        "load": {
+          "R": 0.3472222222222222,
+          "L": 0.00034722222222222224
+        },
+        "mode": "frozen"
+      },
+      "records": {
+        "installed": {
+          "project": "r288.peproj.json",
+          "sha256": "7072704ec75b1ddb7115bec937c4246496439ffc212537ae50940c7312c9a172",
+          "kernel": "1ebb9be991a5c231b37382b83d35e1befddc6ba2f21720ae69829c3b1aa11907",
+          "trace_sha256": "a25289a14df6bb2d9ecc45a4f7b1447a3522c7fcd648b1c3736031322a1eeaa5",
+          "samples": 91501,
+          "signals": [
+            "HCURRENT.y",
+            "HV.y",
+            "HLIMIT.y",
+            "COMMAND.y",
+            "MCURRENT.y",
+            "MV.y",
+            "MLIMIT.y"
+          ],
+          "half_trace_sha256": "f9aba4a0393d9d37eb4e541129f8a5546f37e6bf506dcd21b7e5107fa1f4cd2e",
+          "half_samples": 91501,
+          "identical": true
+        },
+        "locked": {
+          "project": "r288.peproj.json",
+          "sha256": "7072704ec75b1ddb7115bec937c4246496439ffc212537ae50940c7312c9a172",
+          "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+          "trace_sha256": "a25289a14df6bb2d9ecc45a4f7b1447a3522c7fcd648b1c3736031322a1eeaa5",
+          "samples": 91501,
+          "signals": [
+            "HCURRENT.y",
+            "HV.y",
+            "HLIMIT.y",
+            "COMMAND.y",
+            "MCURRENT.y",
+            "MV.y",
+            "MLIMIT.y"
+          ],
+          "half_trace_sha256": "f9aba4a0393d9d37eb4e541129f8a5546f37e6bf506dcd21b7e5107fa1f4cd2e",
+          "half_samples": 91501,
+          "identical": true
+        }
+      },
+      "metrics": {
+        "installed/base": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": 0.094784,
+          "steady_target_A": 2.987551867219917,
+          "late_steady_error_A": 98.12298944164573,
+          "mode_frequency_Hz": 616.6748889985199,
+          "mode_growth_per_s": 58.986276562616155,
+          "positive_peaks": 26,
+          "peak_in_linear_window_A": 49.98018468923694
+        },
+        "installed/half": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": 0.094792,
+          "steady_target_A": 2.987551867219917,
+          "late_steady_error_A": 98.0708715465718,
+          "mode_frequency_Hz": 616.7357410696665,
+          "mode_growth_per_s": 58.68007780605337,
+          "positive_peaks": 26,
+          "peak_in_linear_window_A": 49.95800717003071
+        },
+        "locked/base": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": 0.094784,
+          "steady_target_A": 2.987551867219917,
+          "late_steady_error_A": 98.12298944164573,
+          "mode_frequency_Hz": 616.6748889985199,
+          "mode_growth_per_s": 58.986276562616155,
+          "positive_peaks": 26,
+          "peak_in_linear_window_A": 49.98018468923694
+        },
+        "locked/half": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": 0.094792,
+          "steady_target_A": 2.987551867219917,
+          "late_steady_error_A": 98.0708715465718,
+          "mode_frequency_Hz": 616.7357410696665,
+          "mode_growth_per_s": 58.68007780605337,
+          "positive_peaks": 26,
+          "peak_in_linear_window_A": 49.95800717003071
+        }
+      },
+      "internal": [
+        [
+          "installed/base",
+          "root growth",
+          true
+        ],
+        [
+          "installed/base",
+          "root frequency",
+          true
+        ],
+        [
+          "installed/half",
+          "root growth",
+          true
+        ],
+        [
+          "installed/half",
+          "root frequency",
+          true
+        ],
+        [
+          "installed",
+          "half step growth",
+          true
+        ],
+        [
+          "locked/base",
+          "root growth",
+          true
+        ],
+        [
+          "locked/base",
+          "root frequency",
+          true
+        ],
+        [
+          "locked/half",
+          "root growth",
+          true
+        ],
+        [
+          "locked/half",
+          "root frequency",
+          true
+        ],
+        [
+          "locked",
+          "half step growth",
+          true
+        ]
+      ],
+      "source": [],
+      "predicted_pole": {
+        "growth_per_s": 53.433639843194435,
+        "frequency_Hz": 617.7232556221782
+      }
+    },
+    "r280-fast-controller": {
+      "condition": {
+        "key": "r280-fast-controller",
+        "ratio": 2.8,
+        "load": {
+          "R": 0.35714285714285715,
+          "L": 0.0003571428571428572
+        },
+        "mode": "frozen",
+        "sample_s": 5e-07,
+        "dt_s": 2.5e-07
+      },
+      "records": {
+        "installed": {
+          "project": "r280-fast-controller.peproj.json",
+          "sha256": "111e2e82adaa8949fc05b8a689f8fd8118524764c3ec886ef6a8bb0024e3caa2",
+          "kernel": "1ebb9be991a5c231b37382b83d35e1befddc6ba2f21720ae69829c3b1aa11907",
+          "trace_sha256": "bd5fcfa807c72f646d4b7fc6cb17d51349be21a224bd94f5d69e2e2b03a67dba",
+          "samples": 91501,
+          "signals": [
+            "HCURRENT.y",
+            "HV.y",
+            "HLIMIT.y",
+            "COMMAND.y",
+            "MCURRENT.y",
+            "MV.y",
+            "MLIMIT.y"
+          ],
+          "half_trace_sha256": "ade8537ad69bb01d8d79231c3236e7e84921f8180ea898e91b8041da0a884651",
+          "half_samples": 91501,
+          "identical": true
+        },
+        "locked": {
+          "project": "r280-fast-controller.peproj.json",
+          "sha256": "111e2e82adaa8949fc05b8a689f8fd8118524764c3ec886ef6a8bb0024e3caa2",
+          "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+          "trace_sha256": "bd5fcfa807c72f646d4b7fc6cb17d51349be21a224bd94f5d69e2e2b03a67dba",
+          "samples": 91501,
+          "signals": [
+            "HCURRENT.y",
+            "HV.y",
+            "HLIMIT.y",
+            "COMMAND.y",
+            "MCURRENT.y",
+            "MV.y",
+            "MLIMIT.y"
+          ],
+          "half_trace_sha256": "ade8537ad69bb01d8d79231c3236e7e84921f8180ea898e91b8041da0a884651",
+          "half_samples": 91501,
+          "identical": true
+        }
+      },
+      "metrics": {
+        "installed/base": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": null,
+          "steady_target_A": 2.978723404255319,
+          "late_steady_error_A": 2.9099100221857332,
+          "mode_frequency_Hz": 616.0195894229436,
+          "mode_growth_per_s": -1.622806535714591,
+          "positive_peaks": 81,
+          "peak_in_linear_window_A": 6.513626092048457
+        },
+        "installed/half": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": null,
+          "steady_target_A": 2.978723404255319,
+          "late_steady_error_A": 2.8558177434364245,
+          "mode_frequency_Hz": 616.0480517480363,
+          "mode_growth_per_s": -1.7810366750283633,
+          "positive_peaks": 81,
+          "peak_in_linear_window_A": 6.512168216941575
+        },
+        "locked/base": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": null,
+          "steady_target_A": 2.978723404255319,
+          "late_steady_error_A": 2.9099100221857332,
+          "mode_frequency_Hz": 616.0195894229436,
+          "mode_growth_per_s": -1.622806535714591,
+          "positive_peaks": 81,
+          "peak_in_linear_window_A": 6.513626092048457
+        },
+        "locked/half": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": null,
+          "steady_target_A": 2.978723404255319,
+          "late_steady_error_A": 2.8558177434364245,
+          "mode_frequency_Hz": 616.0480517480363,
+          "mode_growth_per_s": -1.7810366750283633,
+          "positive_peaks": 81,
+          "peak_in_linear_window_A": 6.512168216941575
+        }
+      },
+      "internal": [
+        [
+          "installed/base",
+          "root growth",
+          true
+        ],
+        [
+          "installed/base",
+          "root frequency",
+          true
+        ],
+        [
+          "installed/half",
+          "root growth",
+          true
+        ],
+        [
+          "installed/half",
+          "root frequency",
+          true
+        ],
+        [
+          "installed",
+          "half step growth",
+          true
+        ],
+        [
+          "locked/base",
+          "root growth",
+          true
+        ],
+        [
+          "locked/base",
+          "root frequency",
+          true
+        ],
+        [
+          "locked/half",
+          "root growth",
+          true
+        ],
+        [
+          "locked/half",
+          "root frequency",
+          true
+        ],
+        [
+          "locked",
+          "half step growth",
+          true
+        ]
+      ],
+      "source": [],
+      "predicted_pole": {
+        "growth_per_s": -3.2061233057476493,
+        "frequency_Hz": 616.3125546495473
+      }
+    },
+    "r282-fast-controller": {
+      "condition": {
+        "key": "r282-fast-controller",
+        "ratio": 2.82,
+        "load": {
+          "R": 0.3546099290780142,
+          "L": 0.0003546099290780142
+        },
+        "mode": "frozen",
+        "sample_s": 5e-07,
+        "dt_s": 2.5e-07
+      },
+      "records": {
+        "installed": {
+          "project": "r282-fast-controller.peproj.json",
+          "sha256": "d5b7d06ff42916aeabf0b5d3e7702ec570a9e7e3dd3bd1a6d633d5d3be5914d3",
+          "kernel": "1ebb9be991a5c231b37382b83d35e1befddc6ba2f21720ae69829c3b1aa11907",
+          "trace_sha256": "2985945719f0e1f0bbee6d39a614e8ed9ba110f0ccb0c2f981d77df72fec5b0a",
+          "samples": 91501,
+          "signals": [
+            "HCURRENT.y",
+            "HV.y",
+            "HLIMIT.y",
+            "COMMAND.y",
+            "MCURRENT.y",
+            "MV.y",
+            "MLIMIT.y"
+          ],
+          "half_trace_sha256": "40728cb16a14ed7c01544434d4ab68674df63d4b0ec997ab4836165f171e93a0",
+          "half_samples": 91501,
+          "identical": true
+        },
+        "locked": {
+          "project": "r282-fast-controller.peproj.json",
+          "sha256": "d5b7d06ff42916aeabf0b5d3e7702ec570a9e7e3dd3bd1a6d633d5d3be5914d3",
+          "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+          "trace_sha256": "2985945719f0e1f0bbee6d39a614e8ed9ba110f0ccb0c2f981d77df72fec5b0a",
+          "samples": 91501,
+          "signals": [
+            "HCURRENT.y",
+            "HV.y",
+            "HLIMIT.y",
+            "COMMAND.y",
+            "MCURRENT.y",
+            "MV.y",
+            "MLIMIT.y"
+          ],
+          "half_trace_sha256": "40728cb16a14ed7c01544434d4ab68674df63d4b0ec997ab4836165f171e93a0",
+          "half_samples": 91501,
+          "identical": true
+        }
+      },
+      "metrics": {
+        "installed/base": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": null,
+          "steady_target_A": 2.980972515856237,
+          "late_steady_error_A": 19.059190453220978,
+          "mode_frequency_Hz": 616.3898049126268,
+          "mode_growth_per_s": 12.752193944127898,
+          "positive_peaks": 81,
+          "peak_in_linear_window_A": 22.040162969077215
+        },
+        "installed/half": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": null,
+          "steady_target_A": 2.980972515856237,
+          "late_steady_error_A": 18.66543602331172,
+          "mode_frequency_Hz": 616.4183014593702,
+          "mode_growth_per_s": 12.595033924460692,
+          "positive_peaks": 81,
+          "peak_in_linear_window_A": 21.646408539167957
+        },
+        "locked/base": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": null,
+          "steady_target_A": 2.980972515856237,
+          "late_steady_error_A": 19.059190453220978,
+          "mode_frequency_Hz": 616.3898049126268,
+          "mode_growth_per_s": 12.752193944127898,
+          "positive_peaks": 81,
+          "peak_in_linear_window_A": 22.040162969077215
+        },
+        "locked/half": {
+          "starts_s": 0.05,
+          "end_of_linear_assessment_s": null,
+          "steady_target_A": 2.980972515856237,
+          "late_steady_error_A": 18.66543602331172,
+          "mode_frequency_Hz": 616.4183014593702,
+          "mode_growth_per_s": 12.595033924460692,
+          "positive_peaks": 81,
+          "peak_in_linear_window_A": 21.646408539167957
+        }
+      },
+      "internal": [
+        [
+          "installed/base",
+          "root growth",
+          true
+        ],
+        [
+          "installed/base",
+          "root frequency",
+          true
+        ],
+        [
+          "installed/half",
+          "root growth",
+          true
+        ],
+        [
+          "installed/half",
+          "root frequency",
+          true
+        ],
+        [
+          "installed",
+          "half step growth",
+          true
+        ],
+        [
+          "locked/base",
+          "root growth",
+          true
+        ],
+        [
+          "locked/base",
+          "root frequency",
+          true
+        ],
+        [
+          "locked/half",
+          "root growth",
+          true
+        ],
+        [
+          "locked/half",
+          "root frequency",
+          true
+        ],
+        [
+          "locked",
+          "half step growth",
+          true
+        ]
+      ],
+      "source": [],
+      "predicted_pole": {
+        "growth_per_s": 11.17960717209078,
+        "frequency_Hz": 616.6726555912438
+      }
+    }
+  },
+  "source_observations": 16,
+  "fig8_registered_pass": true
+}
