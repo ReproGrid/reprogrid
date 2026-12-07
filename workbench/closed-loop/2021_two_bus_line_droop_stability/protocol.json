@@ -1,0 +1,142 @@
+{
+  "id": "2021_two_bus_line_droop_stability",
+  "doi": "10.1109/TPWRS.2021.3061434",
+  "published": {
+    "filter_hz": 5,
+    "droop_pu": 0.02,
+    "approx_x_r": 10,
+    "approx_line_time_s": 0.03
+  },
+  "scale": {
+    "phase_peak_V": 100,
+    "impedance_ohm": 1,
+    "bridge_rail_V": 160
+  },
+  "wb": 314.1592653589793,
+  "dt_s": 0.0000125,
+  "control_sample_s": 0.000025,
+  "experiment": [
+    {
+      "key": "line-free-decay",
+      "kind": "decay",
+      "x": 0.14,
+      "xr": 10,
+      "stop": 0.55
+    },
+    {
+      "key": "magnitude-low-x",
+      "kind": "forced",
+      "x": 0.08,
+      "xr": 10,
+      "hz": 1,
+      "stop": 3.5
+    },
+    {
+      "key": "paper-ratio-0p5hz",
+      "kind": "forced",
+      "x": 0.14,
+      "xr": 10,
+      "hz": 0.5,
+      "stop": 6.5
+    },
+    {
+      "key": "paper-ratio-1hz",
+      "kind": "forced",
+      "x": 0.14,
+      "xr": 10,
+      "hz": 1,
+      "stop": 3.5
+    },
+    {
+      "key": "paper-ratio-2hz",
+      "kind": "forced",
+      "x": 0.14,
+      "xr": 10,
+      "hz": 2,
+      "stop": 2.1
+    },
+    {
+      "key": "ratio-5-at-1hz",
+      "kind": "forced",
+      "x": 0.14,
+      "xr": 5,
+      "hz": 1,
+      "stop": 3.5
+    },
+    {
+      "key": "ratio-20-at-1hz",
+      "kind": "forced",
+      "x": 0.14,
+      "xr": 20,
+      "hz": 1,
+      "stop": 3.5
+    },
+    {
+      "key": "one-end-nominal",
+      "kind": "droop",
+      "x": 0.14,
+      "xr": 10,
+      "gain": 0.02,
+      "ports": 1,
+      "stop": 1.3
+    },
+    {
+      "key": "one-end-0p300",
+      "kind": "droop",
+      "x": 0.14,
+      "xr": 10,
+      "gain": 0.3,
+      "ports": 1,
+      "stop": 0.85
+    },
+    {
+      "key": "one-end-0p350",
+      "kind": "droop",
+      "x": 0.14,
+      "xr": 10,
+      "gain": 0.35,
+      "ports": 1,
+      "stop": 0.72
+    },
+    {
+      "key": "two-end-nominal",
+      "kind": "droop",
+      "x": 0.14,
+      "xr": 10,
+      "gain": 0.02,
+      "ports": 2,
+      "stop": 1.3
+    },
+    {
+      "key": "two-end-0p150",
+      "kind": "droop",
+      "x": 0.14,
+      "xr": 10,
+      "gain": 0.15,
+      "ports": 2,
+      "stop": 0.85
+    },
+    {
+      "key": "two-end-0p180",
+      "kind": "droop",
+      "x": 0.14,
+      "xr": 10,
+      "gain": 0.18,
+      "ports": 2,
+      "stop": 0.72
+    }
+  ],
+  "original_tolerances": {
+    "line_time_s": 0.003,
+    "eq44_coefficient_pu_s": 0.0001
+  },
+  "internal": {
+    "physical_line_time_s": 0.00015,
+    "complex_power_transfer": 0.03,
+    "transfer_slope": 0.00012,
+    "decay_growth_per_s": 3,
+    "oscillation_Hz": 0.85,
+    "paired_growth_per_s": 1.2
+  },
+  "scope": "Appendix B fixed-magnitude three-phase endpoints and an R–L line; 50 Hz and 0.14 pu base reactance are declared scenario settings. Table I 5 Hz power filter and 2% nominal droop. No synchronous-machine or grid-following plant, inner voltage/current loops or Fig. 10 penetration reproduction."
+}

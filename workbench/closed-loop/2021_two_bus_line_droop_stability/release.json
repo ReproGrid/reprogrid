@@ -1,0 +1,55 @@
+{
+  "id": "2021_two_bus_line_droop_stability",
+  "doi": "10.1109/TPWRS.2021.3061434",
+  "physical_power_circuit": true,
+  "feedback_controller": true,
+  "full_paper": false,
+  "conditions": "Appendix B, equal nominal terminal voltages, 50 Hz, X/R = 10, X = 0.14 pu, Table I 5 Hz power filter and nominal 2% droop. The line reactance magnitude and voltage scale are declared settings. Run python3 analyze_release.py for the exact rational coefficient and Routh calculation.",
+  "scope_zh": "附录 B 的三相 R–L 线路与实测功率下垂闭环已复跑。原文线路时标约 30 ms，原容差 ±3 ms，工作台自由衰减测到 31.831 ms。另核对 0.5–2 Hz 的低频功率系数和 5 Hz 滤波下的稳定性。",
+  "scope_en": "The three-phase R–L line and measured-power droop circuits replay Appendix B. Native current decay gives 31.831 ms against the original 30 ms approximation and registered ±3 ms. Additional runs check the 0.5–2 Hz power coefficient and stability with the 5 Hz filter.",
+  "gaps_zh": "按公开作者稿式 (44) 求得的低频导数系数为 +0.004458 pu·s/rad，式 (38) 独立推导和实测为 −0.004458，超出原 ±0.0001。临界下垂只适用于声明的两端定幅模型。原 Fig. 10 的运行点、内环和混合设备尚待核验，正式排版版本的公式待查。",
+  "gaps_en": "At the declared operating point the author manuscript’s Eq. (44) gives +0.004458 pu·s/rad. Eq. (38) and native measurements give −0.004458, outside the registered ±0.0001. The droop boundary applies to the stated fixed-magnitude circuit. The Fig. 10 operating point, inner loops, mixed devices and version-of-record equation remain open.",
+  "source": "10.1109/TPWRS.2021.3061434",
+  "project_files": [
+    "line-free-decay/line-free-decay.peproj.json",
+    "magnitude-low-x/magnitude-low-x.peproj.json",
+    "one-end-0p300/one-end-0p300.peproj.json",
+    "one-end-0p350/one-end-0p350.peproj.json",
+    "one-end-nominal/one-end-nominal.peproj.json",
+    "paper-ratio-0p5hz/paper-ratio-0p5hz.peproj.json",
+    "paper-ratio-1hz/paper-ratio-1hz.peproj.json",
+    "paper-ratio-2hz/paper-ratio-2hz.peproj.json",
+    "ratio-20-at-1hz/ratio-20-at-1hz.peproj.json",
+    "ratio-5-at-1hz/ratio-5-at-1hz.peproj.json",
+    "two-end-0p150/two-end-0p150.peproj.json",
+    "two-end-0p180/two-end-0p180.peproj.json",
+    "two-end-nominal/two-end-nominal.peproj.json"
+  ],
+  "receipts": [
+    "line-free-decay/receipt.json",
+    "magnitude-low-x/receipt.json",
+    "one-end-0p300/receipt.json",
+    "one-end-0p350/receipt.json",
+    "one-end-nominal/receipt.json",
+    "paper-ratio-0p5hz/receipt.json",
+    "paper-ratio-1hz/receipt.json",
+    "paper-ratio-2hz/receipt.json",
+    "ratio-20-at-1hz/receipt.json",
+    "ratio-5-at-1hz/receipt.json",
+    "two-end-0p150/receipt.json",
+    "two-end-0p180/receipt.json",
+    "two-end-nominal/receipt.json"
+  ],
+  "figure": "native.png",
+  "registered_pass": true,
+  "accepted_target": "Appendix B line free-decay time constant only",
+  "independent_evidence": "comparisons.json",
+  "anomaly_evidence": [
+    {
+      "type": "low_frequency_coefficient_sign",
+      "source": "Public author manuscript, Appendix B Eqs. (38), (43)–(45)",
+      "finding": "The first-order coefficient of the sending-end active power transfer is negative for each positive R and X at unit terminal magnitudes and zero base angle. The rendered Eq. (44) shows a positive coefficient. At X/R=10, X=0.14 pu and 50 Hz the Eq. (38) slope is −0.004457685 pu·s/rad and the native 0.5 Hz measurement is −0.004457675. The signed derivative yields the damping direction used by Eq. (45).",
+      "misconduct_inference": false
+    }
+  ]
+}

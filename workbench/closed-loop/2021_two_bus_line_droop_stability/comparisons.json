@@ -1,0 +1,1579 @@
+{
+  "source_eq41": true,
+  "proof_scope": {
+    "exact_fraction_check": {
+      "r_pu": "7/500",
+      "x_pu": "7/50",
+      "exact_constant": "5000/707",
+      "exact_slope_per_lambda": "-100000/71407",
+      "eq44_slope_per_lambda": "100000/71407",
+      "two_port_critical_gain": "9191/56250",
+      "one_port_critical_gain": "9191/28125",
+      "planar_match": true,
+      "equations": "Eqs. (38), (41)–(45), public author manuscript"
+    },
+    "exact_slope_pu_s": -0.004457684627330523,
+    "printed_slope_pu_s": 0.004457684627330523,
+    "eq44_absolute_difference_pu_s": 0.008915369254661047,
+    "eq44_scope_tolerance_pu_s": 0.0001,
+    "eq44_registered_pass": false,
+    "line_time_constant_s": 0.03183098861837907
+  },
+  "cases": {
+    "line-free-decay": {
+      "condition": {
+        "key": "line-free-decay",
+        "kind": "decay",
+        "x": 0.14,
+        "xr": 10,
+        "stop": 0.55
+      },
+      "readings": {
+        "installed/base": {
+          "time_constant_s": 0.03183098820931949,
+          "physical_reference_s": 0.03183098861837907,
+          "source_time_s": 0.03
+        },
+        "installed/half": {
+          "time_constant_s": 0.03183098851610267,
+          "physical_reference_s": 0.03183098861837907,
+          "source_time_s": 0.03
+        },
+        "locked/base": {
+          "time_constant_s": 0.03183098820931949,
+          "physical_reference_s": 0.03183098861837907,
+          "source_time_s": 0.03
+        },
+        "locked/half": {
+          "time_constant_s": 0.03183098851610267,
+          "physical_reference_s": 0.03183098861837907,
+          "source_time_s": 0.03
+        }
+      },
+      "checks": {
+        "installed/base": {
+          "physical_decay": true,
+          "registered_eq41": true
+        },
+        "installed/half": {
+          "physical_decay": true,
+          "registered_eq41": true
+        },
+        "locked/base": {
+          "physical_decay": true,
+          "registered_eq41": true
+        },
+        "locked/half": {
+          "physical_decay": true,
+          "registered_eq41": true
+        }
+      },
+      "receipts": {
+        "installed": {
+          "project": "line-free-decay.peproj.json",
+          "sha256": "5326f24b35bdbf69d64594bf320f6aea1ceca41212c84b7cbb78a2c1e0208fdd",
+          "kernel": "1ebb9be991a5c231b37382b83d35e1befddc6ba2f21720ae69829c3b1aa11907",
+          "trace_sha256": "fdbfc2f52df30d82113be9d932a900599949715f83f0cd9c25aac8e495e87f90",
+          "samples": 2201,
+          "signals": [
+            "SDELTA.y",
+            "SVa.y",
+            "SVb.y",
+            "SVc.y",
+            "RDELTA.y",
+            "RVa.y",
+            "RVb.y",
+            "RVc.y",
+            "ILa.y",
+            "ILb.y",
+            "ILc.y"
+          ],
+          "half_trace_sha256": "708489c1ffa82bcb19e1afc510ad40598341fc893d92f365c36bb5b9ad7cefa3",
+          "half_samples": 2201,
+          "identical": true
+        },
+        "locked": {
+          "project": "line-free-decay.peproj.json",
+          "sha256": "5326f24b35bdbf69d64594bf320f6aea1ceca41212c84b7cbb78a2c1e0208fdd",
+          "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+          "trace_sha256": "fdbfc2f52df30d82113be9d932a900599949715f83f0cd9c25aac8e495e87f90",
+          "samples": 2201,
+          "signals": [
+            "SDELTA.y",
+            "SVa.y",
+            "SVb.y",
+            "SVc.y",
+            "RDELTA.y",
+            "RVa.y",
+            "RVb.y",
+            "RVc.y",
+            "ILa.y",
+            "ILb.y",
+            "ILc.y"
+          ],
+          "half_trace_sha256": "708489c1ffa82bcb19e1afc510ad40598341fc893d92f365c36bb5b9ad7cefa3",
+          "half_samples": 2201,
+          "identical": true
+        }
+      }
+    },
+    "magnitude-low-x": {
+      "condition": {
+        "key": "magnitude-low-x",
+        "kind": "forced",
+        "x": 0.08,
+        "xr": 10,
+        "hz": 1,
+        "stop": 3.5
+      },
+      "readings": {
+        "installed/base": {
+          "measured": [
+            12.378446228689052,
+            -0.049043094837611656
+          ],
+          "physical_reference": [
+            12.380946700161804,
+            -0.04905287916070444
+          ],
+          "coefficient_pu_s": -0.007805450967930509,
+          "limit_slope_pu_s": -0.007800948097828416,
+          "printed_slope_pu_s": 0.007800948097828416
+        },
+        "installed/half": {
+          "measured": [
+            12.377230741371937,
+            -0.049038277110358
+          ],
+          "physical_reference": [
+            12.380946700161804,
+            -0.04905287916070444
+          ],
+          "coefficient_pu_s": -0.007804684202823621,
+          "limit_slope_pu_s": -0.007800948097828416,
+          "printed_slope_pu_s": 0.007800948097828416
+        },
+        "locked/base": {
+          "measured": [
+            12.378446228689052,
+            -0.049043094837611656
+          ],
+          "physical_reference": [
+            12.380946700161804,
+            -0.04905287916070444
+          ],
+          "coefficient_pu_s": -0.007805450967930509,
+          "limit_slope_pu_s": -0.007800948097828416,
+          "printed_slope_pu_s": 0.007800948097828416
+        },
+        "locked/half": {
+          "measured": [
+            12.377230741371937,
+            -0.049038277110358
+          ],
+          "physical_reference": [
+            12.380946700161804,
+            -0.04905287916070444
+          ],
+          "coefficient_pu_s": -0.007804684202823621,
+          "limit_slope_pu_s": -0.007800948097828416,
+          "printed_slope_pu_s": 0.007800948097828416
+        }
+      },
+      "checks": {
+        "installed/base": {
+          "complex_transfer": true,
+          "low_frequency_slope": true
+        },
+        "installed/half": {
+          "complex_transfer": true,
+          "low_frequency_slope": true
+        },
+        "locked/base": {
+          "complex_transfer": true,
+          "low_frequency_slope": true
+        },
+        "locked/half": {
+          "complex_transfer": true,
+          "low_frequency_slope": true
+        }
+      },
+      "receipts": {
+        "installed": {
+          "project": "magnitude-low-x.peproj.json",
+          "sha256": "22aa3626954aa6776511acf10b511def14835dc519a688b2a62c3b2302954002",
+          "kernel": "1ebb9be991a5c231b37382b83d35e1befddc6ba2f21720ae69829c3b1aa11907",
+          "trace_sha256": "5d5154a7d1b4d00e60defa5306206a823b694f19ec8e5f18dc06f46851041bf3",
+          "samples": 14001,
+          "signals": [
+            "SDELTA.y",
+            "SVa.y",
+            "SVb.y",
+            "SVc.y",
+            "RDELTA.y",
+            "RVa.y",
+            "RVb.y",
+            "RVc.y",
+            "ILa.y",
+            "ILb.y",
+            "ILc.y"
+          ],
+          "half_trace_sha256": "f767474b78a771c5990a641bd5b93df413ca6112a99718da2f55667c841b56d3",
+          "half_samples": 14001,
+          "identical": true
+        },
+        "locked": {
+          "project": "magnitude-low-x.peproj.json",
+          "sha256": "22aa3626954aa6776511acf10b511def14835dc519a688b2a62c3b2302954002",
+          "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+          "trace_sha256": "5d5154a7d1b4d00e60defa5306206a823b694f19ec8e5f18dc06f46851041bf3",
+          "samples": 14001,
+          "signals": [
+            "SDELTA.y",
+            "SVa.y",
+            "SVb.y",
+            "SVc.y",
+            "RDELTA.y",
+            "RVa.y",
+            "RVb.y",
+            "RVc.y",
+            "ILa.y",
+            "ILb.y",
+            "ILc.y"
+          ],
+          "half_trace_sha256": "f767474b78a771c5990a641bd5b93df413ca6112a99718da2f55667c841b56d3",
+          "half_samples": 14001,
+          "identical": true
+        }
+      }
+    },
+    "paper-ratio-0p5hz": {
+      "condition": {
+        "key": "paper-ratio-0p5hz",
+        "kind": "forced",
+        "x": 0.14,
+        "xr": 10,
+        "hz": 0.5,
+        "stop": 6.5
+      },
+      "readings": {
+        "installed/base": {
+          "measured": [
+            7.071379926740371,
+            -0.01400419886935289
+          ],
+          "physical_reference": [
+            7.07280832652877,
+            -0.014006947869152925
+          ],
+          "coefficient_pu_s": -0.004457674948198889,
+          "limit_slope_pu_s": -0.004457684627330523,
+          "printed_slope_pu_s": 0.004457684627330523
+        },
+        "installed/half": {
+          "measured": [
+            7.070685561142584,
+            -0.014002823610802032
+          ],
+          "physical_reference": [
+            7.07280832652877,
+            -0.014006947869152925
+          ],
+          "coefficient_pu_s": -0.004457237189806091,
+          "limit_slope_pu_s": -0.004457684627330523,
+          "printed_slope_pu_s": 0.004457684627330523
+        },
+        "locked/base": {
+          "measured": [
+            7.071379926740371,
+            -0.01400419886935289
+          ],
+          "physical_reference": [
+            7.07280832652877,
+            -0.014006947869152925
+          ],
+          "coefficient_pu_s": -0.004457674948198889,
+          "limit_slope_pu_s": -0.004457684627330523,
+          "printed_slope_pu_s": 0.004457684627330523
+        },
+        "locked/half": {
+          "measured": [
+            7.070685561142584,
+            -0.014002823610802032
+          ],
+          "physical_reference": [
+            7.07280832652877,
+            -0.014006947869152925
+          ],
+          "coefficient_pu_s": -0.004457237189806091,
+          "limit_slope_pu_s": -0.004457684627330523,
+          "printed_slope_pu_s": 0.004457684627330523
+        }
+      },
+      "checks": {
+        "installed/base": {
+          "complex_transfer": true,
+          "low_frequency_slope": true
+        },
+        "installed/half": {
+          "complex_transfer": true,
+          "low_frequency_slope": true
+        },
+        "locked/base": {
+          "complex_transfer": true,
+          "low_frequency_slope": true
+        },
+        "locked/half": {
+          "complex_transfer": true,
+          "low_frequency_slope": true
+        }
+      },
+      "receipts": {
+        "installed": {
+          "project": "paper-ratio-0p5hz.peproj.json",
+          "sha256": "e71db1ca5bb21ca0f2b1c5538f5de0d79aa4cd65f190705a41abd11739dd28b3",
+          "kernel": "1ebb9be991a5c231b37382b83d35e1befddc6ba2f21720ae69829c3b1aa11907",
+          "trace_sha256": "e4607c4a31946adccbafb91624fcd6c596142c30335eb98969b015b092f199d6",
+          "samples": 26001,
+          "signals": [
+            "SDELTA.y",
+            "SVa.y",
+            "SVb.y",
+            "SVc.y",
+            "RDELTA.y",
+            "RVa.y",
+            "RVb.y",
+            "RVc.y",
+            "ILa.y",
+            "ILb.y",
+            "ILc.y"
+          ],
+          "half_trace_sha256": "585a67e4af9a179e1dade2025c8421c913eacf4d8f6becab30fa726d611987af",
+          "half_samples": 26001,
+          "identical": true
+        },
+        "locked": {
+          "project": "paper-ratio-0p5hz.peproj.json",
+          "sha256": "e71db1ca5bb21ca0f2b1c5538f5de0d79aa4cd65f190705a41abd11739dd28b3",
+          "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+          "trace_sha256": "e4607c4a31946adccbafb91624fcd6c596142c30335eb98969b015b092f199d6",
+          "samples": 26001,
+          "signals": [
+            "SDELTA.y",
+            "SVa.y",
+            "SVb.y",
+            "SVc.y",
+            "RDELTA.y",
+            "RVa.y",
+            "RVb.y",
+            "RVc.y",
+            "ILa.y",
+            "ILb.y",
+            "ILc.y"
+          ],
+          "half_trace_sha256": "585a67e4af9a179e1dade2025c8421c913eacf4d8f6becab30fa726d611987af",
+          "half_samples": 26001,
+          "identical": true
+        }
+      }
+    },
+    "paper-ratio-1hz": {
+      "condition": {
+        "key": "paper-ratio-1hz",
+        "kind": "forced",
+        "x": 0.14,
+        "xr": 10,
+        "hz": 1,
+        "stop": 3.5
+      },
+      "readings": {
+        "installed/base": {
+          "measured": [
+            7.07339784496521,
+            -0.02802462562148525
+          ],
+          "physical_reference": [
+            7.0748266858067455,
+            -0.028030216663259687
+          ],
+          "coefficient_pu_s": -0.004460257695959157,
+          "limit_slope_pu_s": -0.004457684627330523,
+          "printed_slope_pu_s": 0.004457684627330523
+        },
+        "installed/half": {
+          "measured": [
+            7.072703280783868,
+            -0.028021872634508643
+          ],
+          "physical_reference": [
+            7.0748266858067455,
+            -0.028030216663259687
+          ],
+          "coefficient_pu_s": -0.004459819544473563,
+          "limit_slope_pu_s": -0.004457684627330523,
+          "printed_slope_pu_s": 0.004457684627330523
+        },
+        "locked/base": {
+          "measured": [
+            7.07339784496521,
+            -0.02802462562148525
+          ],
+          "physical_reference": [
+            7.0748266858067455,
+            -0.028030216663259687
+          ],
+          "coefficient_pu_s": -0.004460257695959157,
+          "limit_slope_pu_s": -0.004457684627330523,
+          "printed_slope_pu_s": 0.004457684627330523
+        },
+        "locked/half": {
+          "measured": [
+            7.072703280783868,
+            -0.028021872634508643
+          ],
+          "physical_reference": [
+            7.0748266858067455,
+            -0.028030216663259687
+          ],
+          "coefficient_pu_s": -0.004459819544473563,
+          "limit_slope_pu_s": -0.004457684627330523,
+          "printed_slope_pu_s": 0.004457684627330523
+        }
+      },
+      "checks": {
+        "installed/base": {
+          "complex_transfer": true,
+          "low_frequency_slope": true
+        },
+        "installed/half": {
+          "complex_transfer": true,
+          "low_frequency_slope": true
+        },
+        "locked/base": {
+          "complex_transfer": true,
+          "low_frequency_slope": true
+        },
+        "locked/half": {
+          "complex_transfer": true,
+          "low_frequency_slope": true
+        }
+      },
+      "receipts": {
+        "installed": {
+          "project": "paper-ratio-1hz.peproj.json",
+          "sha256": "b528a6e5126117866af3e89c1bcc788350f4c6c9f3a4d2acb1a0c0d3a50f7e25",
+          "kernel": "1ebb9be991a5c231b37382b83d35e1befddc6ba2f21720ae69829c3b1aa11907",
+          "trace_sha256": "565afc98b6359d1b673d79914e81abd64cace5d8588741cbe0f9c3a255b41934",
+          "samples": 14001,
+          "signals": [
+            "SDELTA.y",
+            "SVa.y",
+            "SVb.y",
+            "SVc.y",
+            "RDELTA.y",
+            "RVa.y",
+            "RVb.y",
+            "RVc.y",
+            "ILa.y",
+            "ILb.y",
+            "ILc.y"
+          ],
+          "half_trace_sha256": "274cc77040dd3249608b08f87a308a5364185dc614685c5d7d0671ee55004bf3",
+          "half_samples": 14001,
+          "identical": true
+        },
+        "locked": {
+          "project": "paper-ratio-1hz.peproj.json",
+          "sha256": "b528a6e5126117866af3e89c1bcc788350f4c6c9f3a4d2acb1a0c0d3a50f7e25",
+          "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+          "trace_sha256": "565afc98b6359d1b673d79914e81abd64cace5d8588741cbe0f9c3a255b41934",
+          "samples": 14001,
+          "signals": [
+            "SDELTA.y",
+            "SVa.y",
+            "SVb.y",
+            "SVc.y",
+            "RDELTA.y",
+            "RVa.y",
+            "RVb.y",
+            "RVc.y",
+            "ILa.y",
+            "ILb.y",
+            "ILc.y"
+          ],
+          "half_trace_sha256": "274cc77040dd3249608b08f87a308a5364185dc614685c5d7d0671ee55004bf3",
+          "half_samples": 14001,
+          "identical": true
+        }
+      }
+    },
+    "paper-ratio-2hz": {
+      "condition": {
+        "key": "paper-ratio-2hz",
+        "kind": "forced",
+        "x": 0.14,
+        "xr": 10,
+        "hz": 2,
+        "stop": 2.1
+      },
+      "readings": {
+        "installed/base": {
+          "measured": [
+            7.081480867899404,
+            -0.056180210509482006
+          ],
+          "physical_reference": [
+            7.0829111588627125,
+            -0.05619128249791917
+          ],
+          "coefficient_pu_s": -0.0044706791032636545,
+          "limit_slope_pu_s": -0.004457684627330523,
+          "printed_slope_pu_s": 0.004457684627330523
+        },
+        "installed/half": {
+          "measured": [
+            7.0807855113702365,
+            -0.05617469298938721
+          ],
+          "physical_reference": [
+            7.0829111588627125,
+            -0.05619128249791917
+          ],
+          "coefficient_pu_s": -0.004470240032965307,
+          "limit_slope_pu_s": -0.004457684627330523,
+          "printed_slope_pu_s": 0.004457684627330523
+        },
+        "locked/base": {
+          "measured": [
+            7.081480867899404,
+            -0.056180210509482006
+          ],
+          "physical_reference": [
+            7.0829111588627125,
+            -0.05619128249791917
+          ],
+          "coefficient_pu_s": -0.0044706791032636545,
+          "limit_slope_pu_s": -0.004457684627330523,
+          "printed_slope_pu_s": 0.004457684627330523
+        },
+        "locked/half": {
+          "measured": [
+            7.0807855113702365,
+            -0.05617469298938721
+          ],
+          "physical_reference": [
+            7.0829111588627125,
+            -0.05619128249791917
+          ],
+          "coefficient_pu_s": -0.004470240032965307,
+          "limit_slope_pu_s": -0.004457684627330523,
+          "printed_slope_pu_s": 0.004457684627330523
+        }
+      },
+      "checks": {
+        "installed/base": {
+          "complex_transfer": true,
+          "low_frequency_slope": true
+        },
+        "installed/half": {
+          "complex_transfer": true,
+          "low_frequency_slope": true
+        },
+        "locked/base": {
+          "complex_transfer": true,
+          "low_frequency_slope": true
+        },
+        "locked/half": {
+          "complex_transfer": true,
+          "low_frequency_slope": true
+        }
+      },
+      "receipts": {
+        "installed": {
+          "project": "paper-ratio-2hz.peproj.json",
+          "sha256": "8c748d69ddeeb9ece28d0a303b9a66039e307c14bc3df68240057409bd72c841",
+          "kernel": "1ebb9be991a5c231b37382b83d35e1befddc6ba2f21720ae69829c3b1aa11907",
+          "trace_sha256": "db6823f001f81c4c4d2867f7f984e6895b7cc0a9c259b259d30b0982c775b5c5",
+          "samples": 8401,
+          "signals": [
+            "SDELTA.y",
+            "SVa.y",
+            "SVb.y",
+            "SVc.y",
+            "RDELTA.y",
+            "RVa.y",
+            "RVb.y",
+            "RVc.y",
+            "ILa.y",
+            "ILb.y",
+            "ILc.y"
+          ],
+          "half_trace_sha256": "210e42ea59f654400f02cbc8d3ebd2cbe41e927cbe56db21fa5b80a43cda9997",
+          "half_samples": 8401,
+          "identical": true
+        },
+        "locked": {
+          "project": "paper-ratio-2hz.peproj.json",
+          "sha256": "8c748d69ddeeb9ece28d0a303b9a66039e307c14bc3df68240057409bd72c841",
+          "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+          "trace_sha256": "db6823f001f81c4c4d2867f7f984e6895b7cc0a9c259b259d30b0982c775b5c5",
+          "samples": 8401,
+          "signals": [
+            "SDELTA.y",
+            "SVa.y",
+            "SVb.y",
+            "SVc.y",
+            "RDELTA.y",
+            "RVa.y",
+            "RVb.y",
+            "RVc.y",
+            "ILa.y",
+            "ILb.y",
+            "ILc.y"
+          ],
+          "half_trace_sha256": "210e42ea59f654400f02cbc8d3ebd2cbe41e927cbe56db21fa5b80a43cda9997",
+          "half_samples": 8401,
+          "identical": true
+        }
+      }
+    },
+    "ratio-5-at-1hz": {
+      "condition": {
+        "key": "ratio-5-at-1hz",
+        "kind": "forced",
+        "x": 0.14,
+        "xr": 5,
+        "hz": 1,
+        "stop": 3.5
+      },
+      "readings": {
+        "installed/base": {
+          "measured": [
+            6.867631598442534,
+            -0.05284840015692707
+          ],
+          "physical_reference": [
+            6.870367630173296,
+            -0.05286931612291877
+          ],
+          "coefficient_pu_s": -0.00841108411947344,
+          "limit_slope_pu_s": -0.008408439512462772,
+          "printed_slope_pu_s": 0.008408439512462772
+        },
+        "installed/half": {
+          "measured": [
+            6.8662826332014415,
+            -0.05283801672473089
+          ],
+          "physical_reference": [
+            6.870367630173296,
+            -0.05286931612291877
+          ],
+          "coefficient_pu_s": -0.008409431544913158,
+          "limit_slope_pu_s": -0.008408439512462772,
+          "printed_slope_pu_s": 0.008408439512462772
+        },
+        "locked/base": {
+          "measured": [
+            6.867631598442534,
+            -0.05284840015692707
+          ],
+          "physical_reference": [
+            6.870367630173296,
+            -0.05286931612291877
+          ],
+          "coefficient_pu_s": -0.00841108411947344,
+          "limit_slope_pu_s": -0.008408439512462772,
+          "printed_slope_pu_s": 0.008408439512462772
+        },
+        "locked/half": {
+          "measured": [
+            6.8662826332014415,
+            -0.05283801672473089
+          ],
+          "physical_reference": [
+            6.870367630173296,
+            -0.05286931612291877
+          ],
+          "coefficient_pu_s": -0.008409431544913158,
+          "limit_slope_pu_s": -0.008408439512462772,
+          "printed_slope_pu_s": 0.008408439512462772
+        }
+      },
+      "checks": {
+        "installed/base": {
+          "complex_transfer": true,
+          "low_frequency_slope": true
+        },
+        "installed/half": {
+          "complex_transfer": true,
+          "low_frequency_slope": true
+        },
+        "locked/base": {
+          "complex_transfer": true,
+          "low_frequency_slope": true
+        },
+        "locked/half": {
+          "complex_transfer": true,
+          "low_frequency_slope": true
+        }
+      },
+      "receipts": {
+        "installed": {
+          "project": "ratio-5-at-1hz.peproj.json",
+          "sha256": "b21bcbff8ebf6284a8f4151bbcbc6fde19456e732c021ecbd73b3bda9afda2fd",
+          "kernel": "1ebb9be991a5c231b37382b83d35e1befddc6ba2f21720ae69829c3b1aa11907",
+          "trace_sha256": "f229acda6272eb26d5462a0c2a3a3b636b3ed049d460f91ee028e2a7a93d72d1",
+          "samples": 14001,
+          "signals": [
+            "SDELTA.y",
+            "SVa.y",
+            "SVb.y",
+            "SVc.y",
+            "RDELTA.y",
+            "RVa.y",
+            "RVb.y",
+            "RVc.y",
+            "ILa.y",
+            "ILb.y",
+            "ILc.y"
+          ],
+          "half_trace_sha256": "66d60a24e916fac58d1717c1e67519d00115c116077f706cbf0f8fa211c3d930",
+          "half_samples": 14001,
+          "identical": true
+        },
+        "locked": {
+          "project": "ratio-5-at-1hz.peproj.json",
+          "sha256": "b21bcbff8ebf6284a8f4151bbcbc6fde19456e732c021ecbd73b3bda9afda2fd",
+          "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+          "trace_sha256": "f229acda6272eb26d5462a0c2a3a3b636b3ed049d460f91ee028e2a7a93d72d1",
+          "samples": 14001,
+          "signals": [
+            "SDELTA.y",
+            "SVa.y",
+            "SVb.y",
+            "SVc.y",
+            "RDELTA.y",
+            "RVa.y",
+            "RVb.y",
+            "RVc.y",
+            "ILa.y",
+            "ILb.y",
+            "ILc.y"
+          ],
+          "half_trace_sha256": "66d60a24e916fac58d1717c1e67519d00115c116077f706cbf0f8fa211c3d930",
+          "half_samples": 14001,
+          "identical": true
+        }
+      }
+    },
+    "ratio-20-at-1hz": {
+      "condition": {
+        "key": "ratio-20-at-1hz",
+        "kind": "forced",
+        "x": 0.14,
+        "xr": 20,
+        "hz": 1,
+        "stop": 3.5
+      },
+      "readings": {
+        "installed/base": {
+          "measured": [
+            7.12712027014468,
+            -0.014224403672422104
+          ],
+          "physical_reference": [
+            7.127860184776926,
+            -0.014225846092759058
+          ],
+          "coefficient_pu_s": -0.002263884157000487,
+          "limit_slope_pu_s": -0.002262316323077527,
+          "printed_slope_pu_s": 0.002262316323077527
+        },
+        "installed/half": {
+          "measured": [
+            7.126770384188958,
+            -0.014223704454895219
+          ],
+          "physical_reference": [
+            7.127860184776926,
+            -0.014225846092759058
+          ],
+          "coefficient_pu_s": -0.0022637728730747868,
+          "limit_slope_pu_s": -0.002262316323077527,
+          "printed_slope_pu_s": 0.002262316323077527
+        },
+        "locked/base": {
+          "measured": [
+            7.12712027014468,
+            -0.014224403672422104
+          ],
+          "physical_reference": [
+            7.127860184776926,
+            -0.014225846092759058
+          ],
+          "coefficient_pu_s": -0.002263884157000487,
+          "limit_slope_pu_s": -0.002262316323077527,
+          "printed_slope_pu_s": 0.002262316323077527
+        },
+        "locked/half": {
+          "measured": [
+            7.126770384188958,
+            -0.014223704454895219
+          ],
+          "physical_reference": [
+            7.127860184776926,
+            -0.014225846092759058
+          ],
+          "coefficient_pu_s": -0.0022637728730747868,
+          "limit_slope_pu_s": -0.002262316323077527,
+          "printed_slope_pu_s": 0.002262316323077527
+        }
+      },
+      "checks": {
+        "installed/base": {
+          "complex_transfer": true,
+          "low_frequency_slope": true
+        },
+        "installed/half": {
+          "complex_transfer": true,
+          "low_frequency_slope": true
+        },
+        "locked/base": {
+          "complex_transfer": true,
+          "low_frequency_slope": true
+        },
+        "locked/half": {
+          "complex_transfer": true,
+          "low_frequency_slope": true
+        }
+      },
+      "receipts": {
+        "installed": {
+          "project": "ratio-20-at-1hz.peproj.json",
+          "sha256": "aa0c6b642f4a924730dba507abed367cadfbcf1b1a5c65341a3f03f07e8cd02f",
+          "kernel": "1ebb9be991a5c231b37382b83d35e1befddc6ba2f21720ae69829c3b1aa11907",
+          "trace_sha256": "8105974f0f0e51994aec14e8e322d2aed4dcfdf1e2b4aaad3689420f273cc5e2",
+          "samples": 14001,
+          "signals": [
+            "SDELTA.y",
+            "SVa.y",
+            "SVb.y",
+            "SVc.y",
+            "RDELTA.y",
+            "RVa.y",
+            "RVb.y",
+            "RVc.y",
+            "ILa.y",
+            "ILb.y",
+            "ILc.y"
+          ],
+          "half_trace_sha256": "a9a84f3b483d60c9f257a4a0628060e6fc1d59452e00ef8d522232f832805ba7",
+          "half_samples": 14001,
+          "identical": true
+        },
+        "locked": {
+          "project": "ratio-20-at-1hz.peproj.json",
+          "sha256": "aa0c6b642f4a924730dba507abed367cadfbcf1b1a5c65341a3f03f07e8cd02f",
+          "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+          "trace_sha256": "8105974f0f0e51994aec14e8e322d2aed4dcfdf1e2b4aaad3689420f273cc5e2",
+          "samples": 14001,
+          "signals": [
+            "SDELTA.y",
+            "SVa.y",
+            "SVb.y",
+            "SVc.y",
+            "RDELTA.y",
+            "RVa.y",
+            "RVb.y",
+            "RVc.y",
+            "ILa.y",
+            "ILb.y",
+            "ILc.y"
+          ],
+          "half_trace_sha256": "a9a84f3b483d60c9f257a4a0628060e6fc1d59452e00ef8d522232f832805ba7",
+          "half_samples": 14001,
+          "identical": true
+        }
+      }
+    },
+    "one-end-nominal": {
+      "condition": {
+        "key": "one-end-nominal",
+        "kind": "droop",
+        "x": 0.14,
+        "xr": 10,
+        "gain": 0.02,
+        "ports": 1,
+        "stop": 1.3
+      },
+      "readings": {
+        "installed/base": {
+          "mode_growth_per_s": -15.481779893878763,
+          "independent_growth_per_s": -15.475962211108705,
+          "mode_frequency_Hz": 5.46075085324232,
+          "independent_frequency_Hz": 5.458757427790398,
+          "points": 3
+        },
+        "installed/half": {
+          "mode_growth_per_s": -15.482745260432715,
+          "independent_growth_per_s": -15.475962211108705,
+          "mode_frequency_Hz": 5.46075085324232,
+          "independent_frequency_Hz": 5.458757427790398,
+          "points": 3
+        },
+        "locked/base": {
+          "mode_growth_per_s": -15.481779893878763,
+          "independent_growth_per_s": -15.475962211108705,
+          "mode_frequency_Hz": 5.46075085324232,
+          "independent_frequency_Hz": 5.458757427790398,
+          "points": 3
+        },
+        "locked/half": {
+          "mode_growth_per_s": -15.482745260432715,
+          "independent_growth_per_s": -15.475962211108705,
+          "mode_frequency_Hz": 5.46075085324232,
+          "independent_frequency_Hz": 5.458757427790398,
+          "points": 3
+        }
+      },
+      "checks": {
+        "installed/base": {
+          "pole_growth": true,
+          "pole_frequency": true
+        },
+        "installed/half": {
+          "pole_growth": true,
+          "pole_frequency": true
+        },
+        "installed/paired": {
+          "paired_growth": true
+        },
+        "locked/base": {
+          "pole_growth": true,
+          "pole_frequency": true
+        },
+        "locked/half": {
+          "pole_growth": true,
+          "pole_frequency": true
+        },
+        "locked/paired": {
+          "paired_growth": true
+        }
+      },
+      "receipts": {
+        "installed": {
+          "project": "one-end-nominal.peproj.json",
+          "sha256": "c1133f4606421e41ef454dd8b1b45395f40ba6f0596a33a88588768cc1f7f9f9",
+          "kernel": "1ebb9be991a5c231b37382b83d35e1befddc6ba2f21720ae69829c3b1aa11907",
+          "trace_sha256": "a734dca14b295ecfbf53a519c84ed7d3a4fe8b5fc6ebef65c7f0905d0d71f62c",
+          "samples": 5201,
+          "signals": [
+            "SDELTA.y",
+            "SVa.y",
+            "SVb.y",
+            "SVc.y",
+            "RDELTA.y",
+            "RVa.y",
+            "RVb.y",
+            "RVc.y",
+            "ILa.y",
+            "ILb.y",
+            "ILc.y"
+          ],
+          "half_trace_sha256": "43ab795be1dd346eb34f8c86e58ccd79aa9002f58b6a3a1c8aad3810d040fd92",
+          "half_samples": 5201,
+          "identical": true
+        },
+        "locked": {
+          "project": "one-end-nominal.peproj.json",
+          "sha256": "c1133f4606421e41ef454dd8b1b45395f40ba6f0596a33a88588768cc1f7f9f9",
+          "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+          "trace_sha256": "a734dca14b295ecfbf53a519c84ed7d3a4fe8b5fc6ebef65c7f0905d0d71f62c",
+          "samples": 5201,
+          "signals": [
+            "SDELTA.y",
+            "SVa.y",
+            "SVb.y",
+            "SVc.y",
+            "RDELTA.y",
+            "RVa.y",
+            "RVb.y",
+            "RVc.y",
+            "ILa.y",
+            "ILb.y",
+            "ILc.y"
+          ],
+          "half_trace_sha256": "43ab795be1dd346eb34f8c86e58ccd79aa9002f58b6a3a1c8aad3810d040fd92",
+          "half_samples": 5201,
+          "identical": true
+        }
+      }
+    },
+    "one-end-0p300": {
+      "condition": {
+        "key": "one-end-0p300",
+        "kind": "droop",
+        "x": 0.14,
+        "xr": 10,
+        "gain": 0.3,
+        "ports": 1,
+        "stop": 0.85
+      },
+      "readings": {
+        "installed/base": {
+          "mode_growth_per_s": -4.59341717723024,
+          "independent_growth_per_s": -4.586149720384492,
+          "mode_frequency_Hz": 27.124773960216995,
+          "independent_frequency_Hz": 27.12511048904767,
+          "points": 16
+        },
+        "installed/half": {
+          "mode_growth_per_s": -4.597811288896972,
+          "independent_growth_per_s": -4.586149720384492,
+          "mode_frequency_Hz": 27.124773960216995,
+          "independent_frequency_Hz": 27.12511048904767,
+          "points": 16
+        },
+        "locked/base": {
+          "mode_growth_per_s": -4.59341717723024,
+          "independent_growth_per_s": -4.586149720384492,
+          "mode_frequency_Hz": 27.124773960216995,
+          "independent_frequency_Hz": 27.12511048904767,
+          "points": 16
+        },
+        "locked/half": {
+          "mode_growth_per_s": -4.597811288896972,
+          "independent_growth_per_s": -4.586149720384492,
+          "mode_frequency_Hz": 27.124773960216995,
+          "independent_frequency_Hz": 27.12511048904767,
+          "points": 16
+        }
+      },
+      "checks": {
+        "installed/base": {
+          "pole_growth": true,
+          "pole_frequency": true
+        },
+        "installed/half": {
+          "pole_growth": true,
+          "pole_frequency": true
+        },
+        "installed/paired": {
+          "paired_growth": true
+        },
+        "locked/base": {
+          "pole_growth": true,
+          "pole_frequency": true
+        },
+        "locked/half": {
+          "pole_growth": true,
+          "pole_frequency": true
+        },
+        "locked/paired": {
+          "paired_growth": true
+        }
+      },
+      "receipts": {
+        "installed": {
+          "project": "one-end-0p300.peproj.json",
+          "sha256": "220012818de685da7530cbf0cd302615cb1c9fd3e70c71c602eb38b2db9f8e98",
+          "kernel": "1ebb9be991a5c231b37382b83d35e1befddc6ba2f21720ae69829c3b1aa11907",
+          "trace_sha256": "5ef2600a32a105d4ae00c5e863f62d50bad135f3b734db22f032430cc072e8c1",
+          "samples": 3401,
+          "signals": [
+            "SDELTA.y",
+            "SVa.y",
+            "SVb.y",
+            "SVc.y",
+            "RDELTA.y",
+            "RVa.y",
+            "RVb.y",
+            "RVc.y",
+            "ILa.y",
+            "ILb.y",
+            "ILc.y"
+          ],
+          "half_trace_sha256": "1a2e8fd598159c807291d50ea978560ea2ebed686cc289e1c9044a1d48f9953d",
+          "half_samples": 3401,
+          "identical": true
+        },
+        "locked": {
+          "project": "one-end-0p300.peproj.json",
+          "sha256": "220012818de685da7530cbf0cd302615cb1c9fd3e70c71c602eb38b2db9f8e98",
+          "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+          "trace_sha256": "5ef2600a32a105d4ae00c5e863f62d50bad135f3b734db22f032430cc072e8c1",
+          "samples": 3401,
+          "signals": [
+            "SDELTA.y",
+            "SVa.y",
+            "SVb.y",
+            "SVc.y",
+            "RDELTA.y",
+            "RVa.y",
+            "RVb.y",
+            "RVc.y",
+            "ILa.y",
+            "ILb.y",
+            "ILc.y"
+          ],
+          "half_trace_sha256": "1a2e8fd598159c807291d50ea978560ea2ebed686cc289e1c9044a1d48f9953d",
+          "half_samples": 3401,
+          "identical": true
+        }
+      }
+    },
+    "one-end-0p350": {
+      "condition": {
+        "key": "one-end-0p350",
+        "kind": "droop",
+        "x": 0.14,
+        "xr": 10,
+        "gain": 0.35,
+        "ports": 1,
+        "stop": 0.72
+      },
+      "readings": {
+        "installed/base": {
+          "mode_growth_per_s": 5.871225415324393,
+          "independent_growth_per_s": 5.907219809683838,
+          "mode_frequency_Hz": 30.534351145038165,
+          "independent_frequency_Hz": 30.550502705679815,
+          "points": 14
+        },
+        "installed/half": {
+          "mode_growth_per_s": 5.861992039049505,
+          "independent_growth_per_s": 5.907219809683838,
+          "mode_frequency_Hz": 30.534351145038165,
+          "independent_frequency_Hz": 30.550502705679815,
+          "points": 14
+        },
+        "locked/base": {
+          "mode_growth_per_s": 5.871225415324393,
+          "independent_growth_per_s": 5.907219809683838,
+          "mode_frequency_Hz": 30.534351145038165,
+          "independent_frequency_Hz": 30.550502705679815,
+          "points": 14
+        },
+        "locked/half": {
+          "mode_growth_per_s": 5.861992039049505,
+          "independent_growth_per_s": 5.907219809683838,
+          "mode_frequency_Hz": 30.534351145038165,
+          "independent_frequency_Hz": 30.550502705679815,
+          "points": 14
+        }
+      },
+      "checks": {
+        "installed/base": {
+          "pole_growth": true,
+          "pole_frequency": true
+        },
+        "installed/half": {
+          "pole_growth": true,
+          "pole_frequency": true
+        },
+        "installed/paired": {
+          "paired_growth": true
+        },
+        "locked/base": {
+          "pole_growth": true,
+          "pole_frequency": true
+        },
+        "locked/half": {
+          "pole_growth": true,
+          "pole_frequency": true
+        },
+        "locked/paired": {
+          "paired_growth": true
+        }
+      },
+      "receipts": {
+        "installed": {
+          "project": "one-end-0p350.peproj.json",
+          "sha256": "4f3674d319b821090e9078634efa9601810988118ddd1158e4318d31e1d606a7",
+          "kernel": "1ebb9be991a5c231b37382b83d35e1befddc6ba2f21720ae69829c3b1aa11907",
+          "trace_sha256": "3b82c2175bc772af00dccdc2cedd1898510404de19d8291756a8ff87ac5645fa",
+          "samples": 2881,
+          "signals": [
+            "SDELTA.y",
+            "SVa.y",
+            "SVb.y",
+            "SVc.y",
+            "RDELTA.y",
+            "RVa.y",
+            "RVb.y",
+            "RVc.y",
+            "ILa.y",
+            "ILb.y",
+            "ILc.y"
+          ],
+          "half_trace_sha256": "46ae80571e2802a14b34356e1ea47c6a034a24a35e9e173c1442036bc183426e",
+          "half_samples": 2881,
+          "identical": true
+        },
+        "locked": {
+          "project": "one-end-0p350.peproj.json",
+          "sha256": "4f3674d319b821090e9078634efa9601810988118ddd1158e4318d31e1d606a7",
+          "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+          "trace_sha256": "3b82c2175bc772af00dccdc2cedd1898510404de19d8291756a8ff87ac5645fa",
+          "samples": 2881,
+          "signals": [
+            "SDELTA.y",
+            "SVa.y",
+            "SVb.y",
+            "SVc.y",
+            "RDELTA.y",
+            "RVa.y",
+            "RVb.y",
+            "RVc.y",
+            "ILa.y",
+            "ILb.y",
+            "ILc.y"
+          ],
+          "half_trace_sha256": "46ae80571e2802a14b34356e1ea47c6a034a24a35e9e173c1442036bc183426e",
+          "half_samples": 2881,
+          "identical": true
+        }
+      }
+    },
+    "two-end-nominal": {
+      "condition": {
+        "key": "two-end-nominal",
+        "kind": "droop",
+        "x": 0.14,
+        "xr": 10,
+        "gain": 0.02,
+        "ports": 2,
+        "stop": 1.3
+      },
+      "readings": {
+        "installed/base": {
+          "mode_growth_per_s": -15.224986990439191,
+          "independent_growth_per_s": -15.222285024272928,
+          "mode_frequency_Hz": 8.185538881309686,
+          "independent_frequency_Hz": 8.18093405085339,
+          "points": 4
+        },
+        "installed/half": {
+          "mode_growth_per_s": -15.213428769667578,
+          "independent_growth_per_s": -15.222285024272928,
+          "mode_frequency_Hz": 8.1799591002045,
+          "independent_frequency_Hz": 8.18093405085339,
+          "points": 4
+        },
+        "locked/base": {
+          "mode_growth_per_s": -15.224986990439191,
+          "independent_growth_per_s": -15.222285024272928,
+          "mode_frequency_Hz": 8.185538881309686,
+          "independent_frequency_Hz": 8.18093405085339,
+          "points": 4
+        },
+        "locked/half": {
+          "mode_growth_per_s": -15.213428769667578,
+          "independent_growth_per_s": -15.222285024272928,
+          "mode_frequency_Hz": 8.1799591002045,
+          "independent_frequency_Hz": 8.18093405085339,
+          "points": 4
+        }
+      },
+      "checks": {
+        "installed/base": {
+          "pole_growth": true,
+          "pole_frequency": true
+        },
+        "installed/half": {
+          "pole_growth": true,
+          "pole_frequency": true
+        },
+        "installed/paired": {
+          "paired_growth": true
+        },
+        "locked/base": {
+          "pole_growth": true,
+          "pole_frequency": true
+        },
+        "locked/half": {
+          "pole_growth": true,
+          "pole_frequency": true
+        },
+        "locked/paired": {
+          "paired_growth": true
+        }
+      },
+      "receipts": {
+        "installed": {
+          "project": "two-end-nominal.peproj.json",
+          "sha256": "4f9388f700839fa9b88347ac3bf8e547468f18bbb53386590541ea6e149461b0",
+          "kernel": "1ebb9be991a5c231b37382b83d35e1befddc6ba2f21720ae69829c3b1aa11907",
+          "trace_sha256": "8adda5d56794b08ae68675eee1e26d65efe6986600b2f5d3c1c0b2028278ecdd",
+          "samples": 5201,
+          "signals": [
+            "SDELTA.y",
+            "SVa.y",
+            "SVb.y",
+            "SVc.y",
+            "RDELTA.y",
+            "RVa.y",
+            "RVb.y",
+            "RVc.y",
+            "ILa.y",
+            "ILb.y",
+            "ILc.y"
+          ],
+          "half_trace_sha256": "10490c9de2ce0a3045f0c68970afb6cb7db57d12177a2a511bd55ae7bf43fedb",
+          "half_samples": 5201,
+          "identical": true
+        },
+        "locked": {
+          "project": "two-end-nominal.peproj.json",
+          "sha256": "4f9388f700839fa9b88347ac3bf8e547468f18bbb53386590541ea6e149461b0",
+          "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+          "trace_sha256": "8adda5d56794b08ae68675eee1e26d65efe6986600b2f5d3c1c0b2028278ecdd",
+          "samples": 5201,
+          "signals": [
+            "SDELTA.y",
+            "SVa.y",
+            "SVb.y",
+            "SVc.y",
+            "RDELTA.y",
+            "RVa.y",
+            "RVb.y",
+            "RVc.y",
+            "ILa.y",
+            "ILb.y",
+            "ILc.y"
+          ],
+          "half_trace_sha256": "10490c9de2ce0a3045f0c68970afb6cb7db57d12177a2a511bd55ae7bf43fedb",
+          "half_samples": 5201,
+          "identical": true
+        }
+      }
+    },
+    "two-end-0p150": {
+      "condition": {
+        "key": "two-end-0p150",
+        "kind": "droop",
+        "x": 0.14,
+        "xr": 10,
+        "gain": 0.15,
+        "ports": 2,
+        "stop": 0.85
+      },
+      "readings": {
+        "installed/base": {
+          "mode_growth_per_s": -4.593504231098393,
+          "independent_growth_per_s": -4.586149720384492,
+          "mode_frequency_Hz": 27.124773960216995,
+          "independent_frequency_Hz": 27.12511048904767,
+          "points": 16
+        },
+        "installed/half": {
+          "mode_growth_per_s": -4.597894750215323,
+          "independent_growth_per_s": -4.586149720384492,
+          "mode_frequency_Hz": 27.124773960216995,
+          "independent_frequency_Hz": 27.12511048904767,
+          "points": 16
+        },
+        "locked/base": {
+          "mode_growth_per_s": -4.593504231098393,
+          "independent_growth_per_s": -4.586149720384492,
+          "mode_frequency_Hz": 27.124773960216995,
+          "independent_frequency_Hz": 27.12511048904767,
+          "points": 16
+        },
+        "locked/half": {
+          "mode_growth_per_s": -4.597894750215323,
+          "independent_growth_per_s": -4.586149720384492,
+          "mode_frequency_Hz": 27.124773960216995,
+          "independent_frequency_Hz": 27.12511048904767,
+          "points": 16
+        }
+      },
+      "checks": {
+        "installed/base": {
+          "pole_growth": true,
+          "pole_frequency": true
+        },
+        "installed/half": {
+          "pole_growth": true,
+          "pole_frequency": true
+        },
+        "installed/paired": {
+          "paired_growth": true
+        },
+        "locked/base": {
+          "pole_growth": true,
+          "pole_frequency": true
+        },
+        "locked/half": {
+          "pole_growth": true,
+          "pole_frequency": true
+        },
+        "locked/paired": {
+          "paired_growth": true
+        }
+      },
+      "receipts": {
+        "installed": {
+          "project": "two-end-0p150.peproj.json",
+          "sha256": "6d6b8b5f5cfb1a1ae592082e9f9dfd35c7ba4bbf81fe347bd1d049ba3ac566bc",
+          "kernel": "1ebb9be991a5c231b37382b83d35e1befddc6ba2f21720ae69829c3b1aa11907",
+          "trace_sha256": "286ff0ed2b76c70e129eeccbfe4b750dd547e727928407bdd339a94b236412b8",
+          "samples": 3401,
+          "signals": [
+            "SDELTA.y",
+            "SVa.y",
+            "SVb.y",
+            "SVc.y",
+            "RDELTA.y",
+            "RVa.y",
+            "RVb.y",
+            "RVc.y",
+            "ILa.y",
+            "ILb.y",
+            "ILc.y"
+          ],
+          "half_trace_sha256": "d44ea899baf02c254d73922fc97bed0ff16f54b71970cbbc670e44af180bbd93",
+          "half_samples": 3401,
+          "identical": true
+        },
+        "locked": {
+          "project": "two-end-0p150.peproj.json",
+          "sha256": "6d6b8b5f5cfb1a1ae592082e9f9dfd35c7ba4bbf81fe347bd1d049ba3ac566bc",
+          "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+          "trace_sha256": "286ff0ed2b76c70e129eeccbfe4b750dd547e727928407bdd339a94b236412b8",
+          "samples": 3401,
+          "signals": [
+            "SDELTA.y",
+            "SVa.y",
+            "SVb.y",
+            "SVc.y",
+            "RDELTA.y",
+            "RVa.y",
+            "RVb.y",
+            "RVc.y",
+            "ILa.y",
+            "ILb.y",
+            "ILc.y"
+          ],
+          "half_trace_sha256": "d44ea899baf02c254d73922fc97bed0ff16f54b71970cbbc670e44af180bbd93",
+          "half_samples": 3401,
+          "identical": true
+        }
+      }
+    },
+    "two-end-0p180": {
+      "condition": {
+        "key": "two-end-0p180",
+        "kind": "droop",
+        "x": 0.14,
+        "xr": 10,
+        "gain": 0.18,
+        "ports": 2,
+        "stop": 0.72
+      },
+      "readings": {
+        "installed/base": {
+          "mode_growth_per_s": 8.939107598335303,
+          "independent_growth_per_s": 8.95095377806361,
+          "mode_frequency_Hz": 31.14186851211073,
+          "independent_frequency_Hz": 31.134829373373048,
+          "points": 10
+        },
+        "installed/half": {
+          "mode_growth_per_s": 8.922177572395277,
+          "independent_growth_per_s": 8.95095377806361,
+          "mode_frequency_Hz": 31.114952463267077,
+          "independent_frequency_Hz": 31.134829373373048,
+          "points": 10
+        },
+        "locked/base": {
+          "mode_growth_per_s": 8.939107598335303,
+          "independent_growth_per_s": 8.95095377806361,
+          "mode_frequency_Hz": 31.14186851211073,
+          "independent_frequency_Hz": 31.134829373373048,
+          "points": 10
+        },
+        "locked/half": {
+          "mode_growth_per_s": 8.922177572395277,
+          "independent_growth_per_s": 8.95095377806361,
+          "mode_frequency_Hz": 31.114952463267077,
+          "independent_frequency_Hz": 31.134829373373048,
+          "points": 10
+        }
+      },
+      "checks": {
+        "installed/base": {
+          "pole_growth": true,
+          "pole_frequency": true
+        },
+        "installed/half": {
+          "pole_growth": true,
+          "pole_frequency": true
+        },
+        "installed/paired": {
+          "paired_growth": true
+        },
+        "locked/base": {
+          "pole_growth": true,
+          "pole_frequency": true
+        },
+        "locked/half": {
+          "pole_growth": true,
+          "pole_frequency": true
+        },
+        "locked/paired": {
+          "paired_growth": true
+        }
+      },
+      "receipts": {
+        "installed": {
+          "project": "two-end-0p180.peproj.json",
+          "sha256": "a9c1e1909c999c56a57055964959b6f46da4c21d3595d66cbfa42e88d1e521c1",
+          "kernel": "1ebb9be991a5c231b37382b83d35e1befddc6ba2f21720ae69829c3b1aa11907",
+          "trace_sha256": "b76b3bd7e1789aa5b67611571c6817bb439e58eca4b49eed18fc34386e30e272",
+          "samples": 2881,
+          "signals": [
+            "SDELTA.y",
+            "SVa.y",
+            "SVb.y",
+            "SVc.y",
+            "RDELTA.y",
+            "RVa.y",
+            "RVb.y",
+            "RVc.y",
+            "ILa.y",
+            "ILb.y",
+            "ILc.y"
+          ],
+          "half_trace_sha256": "701295940d81ce40a24f28af5c384c705e1aeed72453b6b2390b18da61e4ad94",
+          "half_samples": 2881,
+          "identical": true
+        },
+        "locked": {
+          "project": "two-end-0p180.peproj.json",
+          "sha256": "a9c1e1909c999c56a57055964959b6f46da4c21d3595d66cbfa42e88d1e521c1",
+          "kernel": "4899aafae3242c3571479fa361551617e81257f54a13a2d54cc278c2869fefb0",
+          "trace_sha256": "b76b3bd7e1789aa5b67611571c6817bb439e58eca4b49eed18fc34386e30e272",
+          "samples": 2881,
+          "signals": [
+            "SDELTA.y",
+            "SVa.y",
+            "SVb.y",
+            "SVc.y",
+            "RDELTA.y",
+            "RVa.y",
+            "RVb.y",
+            "RVc.y",
+            "ILa.y",
+            "ILb.y",
+            "ILc.y"
+          ],
+          "half_trace_sha256": "701295940d81ce40a24f28af5c384c705e1aeed72453b6b2390b18da61e4ad94",
+          "half_samples": 2881,
+          "identical": true
+        }
+      }
+    }
+  }
+}

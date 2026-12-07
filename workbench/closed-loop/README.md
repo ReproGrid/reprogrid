@@ -402,6 +402,14 @@ A feedback amplifier and resistive load reproduce all three Fig. 5 stability cla
 
 [Paper](https://doi.org/10.1109/tie.2020.2972454) · [Results and limitations](2021_phil_clock_quantization_and_stability/README.md) · [Editable circuit and results](2021_phil_clock_quantization_and_stability/native-projects.zip)
 
+## 2021 two bus line droop stability
+
+The three-phase R–L line and measured-power droop circuits replay Appendix B. Native current decay gives 31.831 ms against the original 30 ms approximation and registered ±3 ms. Additional runs check the 0.5–2 Hz power coefficient and stability with the 5 Hz filter.
+
+附录 B 的三相 R–L 线路与实测功率下垂闭环已复跑。原文线路时标约 30 ms，原容差 ±3 ms，工作台自由衰减测到 31.831 ms。另核对 0.5–2 Hz 的低频功率系数和 5 Hz 滤波下的稳定性。
+
+[Paper](https://doi.org/10.1109/TPWRS.2021.3061434) · [Results and limitations](2021_two_bus_line_droop_stability/README.md) · [Editable circuit and results](2021_two_bus_line_droop_stability/native-projects.zip)
+
 ## 2022 dc cpl certified roa
 
 The 300 W one-bus command is 64.774 V against 64.8±0.15 V. Both native integration grids locate the 49-state recovery boundary within 59.383–59.461 V against 59.4±0.35 V. All 15 reconstructed designs in Tables II–VI have strict box certificates; 9 published rounded commands pass the same certificates. In the 14-bus grid all four projected corners return to equilibrium. Rational checks cover the whole 34-dimensional box at the printed dispatch, and several independent sector choices yield feasible dispatches.
