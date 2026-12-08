@@ -514,6 +514,14 @@ Native equilibria give 715.515 and 357.758 rad/s at 46 kW, and a critical capaci
 
 [Paper](https://doi.org/10.1109/TPEL.2023.3243138) · [Results and limitations](2023_virtual_inertia_dc_cpl_capacitance/README.md) · [Editable circuit and results](2023_virtual_inertia_dc_cpl_capacitance/native-projects.zip)
 
+## 2024 dual pmsm five leg overmodulation
+
+At the original 64 V and 5 kHz, a selected sector-I command of 20 V at 30° produces 23.0940 V under the manuscript’s Eq. (9). Exact volt-seconds give 20 V and the switched workbench gives 20.0457 V on both grids. Shared-leg states also determine the two disputed Table I entries, and Table III motors run in current feedback.
+
+在原 64 V、5 kHz 的共享桥臂内，取两电机 20 V、30° 的扇区 I 测试指令。作者稿式 (9) 给 23.0940 V；伏秒解给 20 V，开关电路双步长实测约 20.0457 V。另核对 Table I 的 (I, IV) 与 (I, VI) 两项，并用表 III 双电机完成电流闭环。
+
+[Paper](https://doi.org/10.1109/TIE.2023.3245221) · [Results and limitations](2024_dual_pmsm_five_leg_overmodulation/README.md) · [Editable circuit and results](2024_dual_pmsm_five_leg_overmodulation/native-projects.zip)
+
 ## 2024 gain phase gfl small system
 
 Example 2 closes the original LCL, average bridge, PQ loops, current loop and PLL. The 0.20 and 0.25 pu finite reactor steps decay. Interpreting the pre-event 1.0135 pu source-plot voltage as the filter voltage puts the small-disturbance boundary near 0.292 and 0.293 pu on the two grids, within the registered 0.295 ± 0.005 pu.

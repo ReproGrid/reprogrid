@@ -1,0 +1,187 @@
+{
+  "id": "2024_dual_pmsm_five_leg_overmodulation",
+  "doi": "10.1109/TIE.2023.3245221",
+  "params": {
+    "p": 5,
+    "R": 0.9,
+    "Ld": 0.0037,
+    "Lq": 0.005,
+    "psi": 0.055,
+    "J": 0.00005,
+    "Vdc": 64,
+    "fs": 5000,
+    "rpm_cases": [
+      [
+        600,
+        300
+      ],
+      [
+        200,
+        1000
+      ]
+    ],
+    "torque_cases": [
+      [
+        1,
+        1.5
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "rated_rpm": 1000,
+    "rated_Nm": 2,
+    "speed_PI": [
+      0.015,
+      0.5
+    ]
+  },
+  "conditions": [
+    {
+      "key": "midpoint-volt-second",
+      "kind": "voltage",
+      "law": "corrected",
+      "vdc": 64
+    },
+    {
+      "key": "midpoint-printed-eq9",
+      "kind": "voltage",
+      "law": "literal",
+      "vdc": 64
+    },
+    {
+      "key": "case1-adaptive-phase0",
+      "kind": "motor",
+      "law": "adaptive",
+      "vdc": 64,
+      "rpm": [
+        600,
+        300
+      ],
+      "Nm": [
+        1,
+        1.5
+      ],
+      "phi": 0
+    },
+    {
+      "key": "case1-adaptive-phase60",
+      "kind": "motor",
+      "law": "adaptive",
+      "vdc": 64,
+      "rpm": [
+        600,
+        300
+      ],
+      "Nm": [
+        1,
+        1.5
+      ],
+      "phi": 60
+    },
+    {
+      "key": "case1-half-phase0",
+      "kind": "motor",
+      "law": "half",
+      "vdc": 64,
+      "rpm": [
+        600,
+        300
+      ],
+      "Nm": [
+        1,
+        1.5
+      ],
+      "phi": 0
+    },
+    {
+      "key": "case1-literal-phase0",
+      "kind": "motor",
+      "law": "literal",
+      "vdc": 64,
+      "rpm": [
+        600,
+        300
+      ],
+      "Nm": [
+        1,
+        1.5
+      ],
+      "phi": 0
+    },
+    {
+      "key": "case2-adaptive-phase0",
+      "kind": "motor",
+      "law": "adaptive",
+      "vdc": 64,
+      "rpm": [
+        200,
+        1000
+      ],
+      "Nm": [
+        1,
+        1
+      ],
+      "phi": 0
+    },
+    {
+      "key": "case2-adaptive-phase60",
+      "kind": "motor",
+      "law": "adaptive",
+      "vdc": 64,
+      "rpm": [
+        200,
+        1000
+      ],
+      "Nm": [
+        1,
+        1
+      ],
+      "phi": 60
+    },
+    {
+      "key": "case2-half-phase0",
+      "kind": "motor",
+      "law": "half",
+      "vdc": 64,
+      "rpm": [
+        200,
+        1000
+      ],
+      "Nm": [
+        1,
+        1
+      ],
+      "phi": 0
+    },
+    {
+      "key": "case2-literal-phase0",
+      "kind": "motor",
+      "law": "literal",
+      "vdc": 64,
+      "rpm": [
+        200,
+        1000
+      ],
+      "Nm": [
+        1,
+        1
+      ],
+      "phi": 0
+    }
+  ],
+  "source_observations": {
+    "fig9_motor1_adaptive_V": 22.09,
+    "fig9_motor1_fixed_partition_V": 19.37,
+    "eq9_midpoint_test_V": 20,
+    "eq9_diagnostic_tolerance_V": 0.3
+  },
+  "internal": {
+    "replay_voltage_V": 0.12,
+    "replay_q_rms_A": 0.35,
+    "midpoint_expected_V": 0.12,
+    "span_over_bus_V": 0.01
+  },
+  "scope": "Figure 1 physical five-leg topology, 64 V bus, 5 kHz control, Table III PMSMs. Pair-speed and load references follow Figs. 7 and 10. Average-bridge Eq. (6) control uses the measured currents and rotor angle at imposed shaft speeds. The standalone midpoint regression uses 5 kHz switched pole states and a selected 20 V reference."
+}

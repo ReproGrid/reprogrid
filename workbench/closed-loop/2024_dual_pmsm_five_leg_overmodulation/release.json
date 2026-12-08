@@ -1,0 +1,52 @@
+{
+  "id": "2024_dual_pmsm_five_leg_overmodulation",
+  "doi": "10.1109/TIE.2023.3245221",
+  "physical_power_circuit": true,
+  "feedback_controller": true,
+  "full_paper": false,
+  "conditions": "Figure 1 five-leg wiring, Figure 2 vectors, 64 V DC, 5 kHz period and Table III motor windings. The selected witness commands both sectors to 20 V at 30 degrees, with a documented ±0.3 V diagnostic comparison band. The separate Figs. 7 and 10 cases hold shaft speeds and use the direct Eq. (6) update.",
+  "scope_zh": "在原 64 V、5 kHz 的共享桥臂内，取两电机 20 V、30° 的扇区 I 测试指令。作者稿式 (9) 给 23.0940 V；伏秒解给 20 V，开关电路双步长实测约 20.0457 V。另核对 Table I 的 (I, IV) 与 (I, VI) 两项，并用表 III 双电机完成电流闭环。",
+  "scope_en": "At the original 64 V and 5 kHz, a selected sector-I command of 20 V at 30° produces 23.0940 V under the manuscript’s Eq. (9). Exact volt-seconds give 20 V and the switched workbench gives 20.0457 V on both grids. Shared-leg states also determine the two disputed Table I entries, and Table III motors run in current feedback.",
+  "gaps_zh": "反例限定于作者稿的式 (9) 与表 I。采用原 600/300 rpm 指令和定速轴时，图 9 自适应平均电压复算 19.83 V，原台架为 22.09 V。仍缺实机初相、DSP 更新时序、速度环状态、开关死区与原电流和 THD 记录。",
+  "gaps_en": "The exact result is limited to Eq. (9) and Table I of the available manuscript. At the Fig. 9 operating points, the speed-held adaptive average gives 19.83 V versus the measured 22.09 V. Initial rotor phase, DSP timing, the speed-loop state, switching dead time, and original current and THD data remain open.",
+  "source": "10.1109/TIE.2023.3245221",
+  "project_files": [
+    "case1-adaptive-phase0/case1-adaptive-phase0.peproj.json",
+    "case1-adaptive-phase60/case1-adaptive-phase60.peproj.json",
+    "case1-half-phase0/case1-half-phase0.peproj.json",
+    "case1-literal-phase0/case1-literal-phase0.peproj.json",
+    "case2-adaptive-phase0/case2-adaptive-phase0.peproj.json",
+    "case2-adaptive-phase60/case2-adaptive-phase60.peproj.json",
+    "case2-half-phase0/case2-half-phase0.peproj.json",
+    "case2-literal-phase0/case2-literal-phase0.peproj.json",
+    "midpoint-printed-eq9/midpoint-printed-eq9.peproj.json",
+    "midpoint-volt-second/midpoint-volt-second.peproj.json"
+  ],
+  "receipts": [
+    "case1-adaptive-phase0/receipt.json",
+    "case1-adaptive-phase60/receipt.json",
+    "case1-half-phase0/receipt.json",
+    "case1-literal-phase0/receipt.json",
+    "case2-adaptive-phase0/receipt.json",
+    "case2-adaptive-phase60/receipt.json",
+    "case2-half-phase0/receipt.json",
+    "case2-literal-phase0/receipt.json",
+    "midpoint-printed-eq9/receipt.json",
+    "midpoint-volt-second/receipt.json"
+  ],
+  "figure": "native.png",
+  "registered_pass": false,
+  "method_verified": true,
+  "verification_kind": "method_counterexample",
+  "proof_protocol": "five_leg_eq9_volt_seconds",
+  "accepted_target": "Exact Eq. (9) volt-second witness in sector I",
+  "independent_evidence": "comparisons.json",
+  "anomaly_evidence": [
+    {
+      "type": "volt_second_synthesis",
+      "source": "Public author manuscript Fig. 2, Eq. (9) and Table I",
+      "finding": "For the interior sector-I midpoint at 20 V and a 64 V bus, each printed dwell is 5/16 of a period and the synthesized squared magnitude is exactly 1600/3 V². The correct total dwell is below one period. The two switched outputs use the same common C leg. The Fig. 2 shared-bit enumeration gives type C for (I,IV) and D for (I,VI).",
+      "misconduct_inference": false
+    }
+  ]
+}
