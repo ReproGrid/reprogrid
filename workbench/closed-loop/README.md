@@ -514,6 +514,14 @@ Native equilibria give 715.515 and 357.758 rad/s at 46 kW, and a critical capaci
 
 [Paper](https://doi.org/10.1109/TPEL.2023.3243138) · [Results and limitations](2023_virtual_inertia_dc_cpl_capacitance/README.md) · [Editable circuit and results](2023_virtual_inertia_dc_cpl_capacitance/native-projects.zip)
 
+## 2023 vsm harmonic sequence sink
+
+The editable ReproGrid circuits recreate three-phase average bridges, grid branches and virtual impedance ports. All 10 theoretical peak currents and 5 fifth-harmonic line-voltage values in Tables III and IV meet the registered ±0.1 A and ±0.2 V tolerances on both grids and in both runtimes. Eight additional circuits measure sensitivity to retaining the filter capacitor. Configuration C amplifies the injected fifth-harmonic PCC voltage by 1.40×, consistent with the paper’s prediction.
+
+在 ReproGrid 工作台搭建三相平均桥、线路和虚拟阻抗端口。表 III–IV 的 10 项理论峰值电流和 5 项五次谐波线电压，在两种步长和两个运行环境中均达到预先登记的 ±0.1 A、±0.2 V。另有 8 个算例保留滤波电容，评估该近似的灵敏度。构型 C 的五次谐波并网点电压放大到注入值的 1.40 倍，与原论文的理论预测一致。
+
+[Paper](https://doi.org/10.1109/TIE.2022.3222642) · [Results and limitations](2023_vsm_harmonic_sequence_sink/README.md) · [Editable circuit and results](2023_vsm_harmonic_sequence_sink/native-projects.zip)
+
 ## 2024 dual pmsm five leg overmodulation
 
 At the original 64 V and 5 kHz, a selected sector-I command of 20 V at 30° produces 23.0940 V under the manuscript’s Eq. (9). Exact volt-seconds give 20 V and the switched workbench gives 20.0457 V on both grids. Shared-leg states also determine the two disputed Table I entries, and Table III motors run in current feedback.

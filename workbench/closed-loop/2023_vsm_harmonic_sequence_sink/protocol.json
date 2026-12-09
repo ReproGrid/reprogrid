@@ -1,0 +1,184 @@
+{
+  "id": "2023_vsm_harmonic_sequence_sink",
+  "doi": "10.1109/TIE.2022.3222642",
+  "source": {
+    "S_VA": 15000,
+    "Vdc_V": 650,
+    "nominal_I_A": 30,
+    "Vphase_peak_V": 325.2691193458119,
+    "Zbase_ohm": 10.6,
+    "f_Hz": 50,
+    "Rv": 0.02,
+    "Lv": 0.15,
+    "Rf": 0.024,
+    "Lf": 0.059,
+    "Cf": 0.017,
+    "Rg": 0.007,
+    "Lg": 0.009,
+    "disturbance_pu": 0.05,
+    "stationary_orders": [
+      -5,
+      -1
+    ],
+    "table_fifth_analytic_A": [
+      1.93,
+      1.4,
+      14.18,
+      4.48,
+      7.74
+    ],
+    "table_negative_analytic_A": [
+      9.53,
+      6.85,
+      10.7,
+      20.44,
+      15.95
+    ]
+  },
+  "tests": {
+    "step_s": 5e-7,
+    "sample_s": 0.000001,
+    "trace_interval_s": 0.00001,
+    "stop_s": 0.24
+  },
+  "experiments": [
+    {
+      "key": "A-n5-series",
+      "mode": "A",
+      "q": -5,
+      "cap": false,
+      "source": true
+    },
+    {
+      "key": "B-n5-series",
+      "mode": "B",
+      "q": -5,
+      "cap": false,
+      "source": true
+    },
+    {
+      "key": "C-n5-series",
+      "mode": "C",
+      "q": -5,
+      "cap": false,
+      "source": true
+    },
+    {
+      "key": "D-n5-series",
+      "mode": "D",
+      "q": -5,
+      "cap": false,
+      "source": true
+    },
+    {
+      "key": "E-n5-series",
+      "mode": "E",
+      "q": -5,
+      "cap": false,
+      "source": true
+    },
+    {
+      "key": "A-n5-with-cap",
+      "mode": "A",
+      "q": -5,
+      "cap": true,
+      "source": false
+    },
+    {
+      "key": "B-n5-with-cap",
+      "mode": "B",
+      "q": -5,
+      "cap": true,
+      "source": false
+    },
+    {
+      "key": "D-n5-with-cap",
+      "mode": "D",
+      "q": -5,
+      "cap": true,
+      "source": false
+    },
+    {
+      "key": "E-n5-with-cap",
+      "mode": "E",
+      "q": -5,
+      "cap": true,
+      "source": false
+    },
+    {
+      "key": "A-n1-series",
+      "mode": "A",
+      "q": -1,
+      "cap": false,
+      "source": true
+    },
+    {
+      "key": "B-n1-series",
+      "mode": "B",
+      "q": -1,
+      "cap": false,
+      "source": true
+    },
+    {
+      "key": "C-n1-series",
+      "mode": "C",
+      "q": -1,
+      "cap": false,
+      "source": true
+    },
+    {
+      "key": "D-n1-series",
+      "mode": "D",
+      "q": -1,
+      "cap": false,
+      "source": true
+    },
+    {
+      "key": "E-n1-series",
+      "mode": "E",
+      "q": -1,
+      "cap": false,
+      "source": true
+    },
+    {
+      "key": "A-n1-with-cap",
+      "mode": "A",
+      "q": -1,
+      "cap": true,
+      "source": false
+    },
+    {
+      "key": "B-n1-with-cap",
+      "mode": "B",
+      "q": -1,
+      "cap": true,
+      "source": false
+    },
+    {
+      "key": "D-n1-with-cap",
+      "mode": "D",
+      "q": -1,
+      "cap": true,
+      "source": false
+    },
+    {
+      "key": "E-n1-with-cap",
+      "mode": "E",
+      "q": -1,
+      "cap": true,
+      "source": false
+    }
+  ],
+  "original_tolerance": {
+    "current_peak_A": 0.1,
+    "bench_current_peak_A": 0.2,
+    "fifth_line_line_peak_V": 0.2
+  },
+  "internal": {
+    "phasor_current_A": 0.15,
+    "phasor_voltage_V": 0.22,
+    "paired_current_A": 0.06,
+    "paired_voltage_V": 0.1
+  },
+  "scope": "The Table III/IV theoretical sequence model uses one physical three-phase average bridge and actual grid impedance. B, D, and E have the Table I LC filter in capacitor-retained sensitivity branches. A uses plant inversion for the ideal CVI current-source relation; C uses a PCC ideal SVI port equivalent. The original current-source regulator, VSM swing and excitation dynamics, DSP limits, and observed bench waveforms are separate targets."
+}

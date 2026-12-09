@@ -1,0 +1,166 @@
+{
+  "project": "B-n5-series.peproj.json",
+  "sha256": "75f060facf32faa763e3bb2454060c0efd9944ffdd62eb5cc4ff98fcfc03fa52",
+  "kernel": "f83b74c5ec448d6bca511aeaf209222d09f10bb10d24d6a737c3e436c3f66e30",
+  "trace_sha256": "6881aa9d03da8d2d3d0c250a158c1d723943909527faf122326b829b9f69cfbe",
+  "samples": 24001,
+  "signals": [
+    "IIa.y",
+    "VPa.y",
+    "IGa.y",
+    "VEa.y",
+    "IIb.y",
+    "VPb.y",
+    "IGb.y",
+    "VEb.y",
+    "IIc.y",
+    "VPc.y",
+    "IGc.y",
+    "VEc.y",
+    "LIMIT.y"
+  ],
+  "half_trace_sha256": "ca6f61b1bfd22ddb38e5c2dff6e2c2a3633226806cb121243686cb1d7a6ec91b",
+  "half_samples": 24001,
+  "identical": true,
+  "observations": {
+    "ig_A": [
+      -0.06986956783124945,
+      -1.4042545065593641
+    ],
+    "pcc_phase_V": [
+      15.588453102019928,
+      -0.07028688460489138
+    ],
+    "grid_harmonic_V": [
+      16.26345596729052,
+      -9.094947017729283e-14
+    ],
+    "ig_peak_A": 1.4059916342927539,
+    "ii_peak_A": 1.4059916342927539,
+    "cap_peak_A": 0.0,
+    "line_line_peak_V": 27.000267240900904,
+    "voltage_transfer": 0.9585054733187208,
+    "vuf_percent": 4.792615250527752,
+    "limiting_samples": 0
+  },
+  "halfStep": {
+    "ig_A": [
+      -0.06926240732468923,
+      -1.4042942681379889
+    ],
+    "pcc_phase_V": [
+      15.588484603946545,
+      -0.07028892518914018
+    ],
+    "grid_harmonic_V": [
+      16.26345596729052,
+      -9.00399754755199e-14
+    ],
+    "ig_peak_A": 1.406001306042644,
+    "ii_peak_A": 1.406001306042644,
+    "cap_peak_A": 0.0,
+    "line_line_peak_V": 27.00032181922001,
+    "voltage_transfer": 0.9585074108409356,
+    "vuf_percent": 4.792612094925695,
+    "limiting_samples": 0
+  },
+  "original_comparisons": {
+    "installed/base": {
+      "table": "III",
+      "analytic_current": {
+        "original": 1.4,
+        "measured": 1.4059916342927539,
+        "absolute_error": 0.005991634292753956,
+        "absolute_tolerance": 0.1,
+        "within_tolerance": true
+      },
+      "bench_current": {
+        "original": 1.17,
+        "measured": 1.4059916342927539,
+        "absolute_error": 0.23599163429275394,
+        "absolute_tolerance": 0.2,
+        "within_tolerance": false
+      },
+      "analytic_line_voltage": {
+        "original": 27.0,
+        "measured": 27.000267240900904,
+        "absolute_error": 0.0002672409009036869,
+        "absolute_tolerance": 0.2,
+        "within_tolerance": true
+      }
+    },
+    "installed/half": {
+      "table": "III",
+      "analytic_current": {
+        "original": 1.4,
+        "measured": 1.406001306042644,
+        "absolute_error": 0.006001306042644039,
+        "absolute_tolerance": 0.1,
+        "within_tolerance": true
+      },
+      "bench_current": {
+        "original": 1.17,
+        "measured": 1.406001306042644,
+        "absolute_error": 0.23600130604264402,
+        "absolute_tolerance": 0.2,
+        "within_tolerance": false
+      },
+      "analytic_line_voltage": {
+        "original": 27.0,
+        "measured": 27.00032181922001,
+        "absolute_error": 0.0003218192200087344,
+        "absolute_tolerance": 0.2,
+        "within_tolerance": true
+      }
+    },
+    "locked/base": {
+      "table": "III",
+      "analytic_current": {
+        "original": 1.4,
+        "measured": 1.4059916342927539,
+        "absolute_error": 0.005991634292753956,
+        "absolute_tolerance": 0.1,
+        "within_tolerance": true
+      },
+      "bench_current": {
+        "original": 1.17,
+        "measured": 1.4059916342927539,
+        "absolute_error": 0.23599163429275394,
+        "absolute_tolerance": 0.2,
+        "within_tolerance": false
+      },
+      "analytic_line_voltage": {
+        "original": 27.0,
+        "measured": 27.000267240900904,
+        "absolute_error": 0.0002672409009036869,
+        "absolute_tolerance": 0.2,
+        "within_tolerance": true
+      }
+    },
+    "locked/half": {
+      "table": "III",
+      "analytic_current": {
+        "original": 1.4,
+        "measured": 1.406001306042644,
+        "absolute_error": 0.006001306042644039,
+        "absolute_tolerance": 0.1,
+        "within_tolerance": true
+      },
+      "bench_current": {
+        "original": 1.17,
+        "measured": 1.406001306042644,
+        "absolute_error": 0.23600130604264402,
+        "absolute_tolerance": 0.2,
+        "within_tolerance": false
+      },
+      "analytic_line_voltage": {
+        "original": 27.0,
+        "measured": 27.00032181922001,
+        "absolute_error": 0.0003218192200087344,
+        "absolute_tolerance": 0.2,
+        "within_tolerance": true
+      }
+    }
+  },
+  "next_evidence": "工作台核验了原表中忽略电容支路的谐波预测。保留电容的对照和台架差异另列。需要原电流内环、完整 VSM 调节器、采样与限流及台架原波形，以验证实际硬件结果。"
+}
