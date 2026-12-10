@@ -1,0 +1,157 @@
+{
+  "id": "2019_starter_generator_phil_bandwidth",
+  "doi": "10.1109/TTE.2018.2881052",
+  "table": {
+    "rated_kw": 3.8,
+    "rated_rpm": 2500,
+    "rated_torque_nm": 15,
+    "rated_i_a": 16.5,
+    "max_i_a": 49.5,
+    "rotor_inertia_kgm2": 0.0123,
+    "pole_pairs": 4,
+    "flux_wb": 0.113,
+    "ldq_h": 0.000716,
+    "stator_r_ohm": 0.186,
+    "interface_l_h": 0.001513,
+    "interface_r_ohm": 0.038,
+    "cut_switch_hz": 5000,
+    "isge_switch_hz": 20000
+  },
+  "settings": {
+    "current_filter_us": 9.952,
+    "cut_design_bandwidth_hz": 350,
+    "figure_11_emulator_hz": [
+      350,
+      400,
+      600,
+      800,
+      1000
+    ],
+    "hardware_design_emulator_hz": 1100
+  },
+  "cases": [
+    {
+      "key": "machine",
+      "mode": "machine"
+    },
+    {
+      "key": "isge-350",
+      "mode": "coupled",
+      "hz": 350
+    },
+    {
+      "key": "isge-400",
+      "mode": "coupled",
+      "hz": 400
+    },
+    {
+      "key": "isge-600",
+      "mode": "coupled",
+      "hz": 600
+    },
+    {
+      "key": "isge-800",
+      "mode": "coupled",
+      "hz": 800
+    },
+    {
+      "key": "isge-1000",
+      "mode": "coupled",
+      "hz": 1000
+    },
+    {
+      "key": "isge-1100",
+      "mode": "coupled",
+      "hz": 1100
+    },
+    {
+      "key": "emulator-inner",
+      "mode": "inner",
+      "hz": 1100
+    },
+    {
+      "key": "isge-1100-delay50",
+      "mode": "coupled",
+      "hz": 1100,
+      "extraDelay": 0.00005
+    }
+  ],
+  "outerTones": [
+    50,
+    75,
+    100,
+    125,
+    150,
+    175,
+    200,
+    225,
+    250,
+    275,
+    290,
+    300,
+    305,
+    310,
+    315,
+    320,
+    330,
+    340,
+    345,
+    350,
+    355,
+    360,
+    365,
+    370,
+    375,
+    390,
+    400,
+    425,
+    450,
+    500,
+    550,
+    600,
+    700,
+    800
+  ],
+  "innerTones": [
+    500,
+    600,
+    700,
+    800,
+    900,
+    950,
+    1000,
+    1050,
+    1080,
+    1090,
+    1095,
+    1100,
+    1105,
+    1110,
+    1125,
+    1150,
+    1200,
+    1300,
+    1400,
+    1500,
+    1600
+  ],
+  "cutPeriod": 0.0002,
+  "emulatorPeriod": 0.00005,
+  "controllerStep": 0.000001,
+  "solverStep": 0.000001,
+  "stop": 0.32,
+  "traceStep": 0.00001,
+  "analysisStart": 0.12,
+  "rail": 40,
+  "originalTolerance": {
+    "machine_Hz": 3,
+    "emulator_inner_Hz": 5,
+    "fractional_crossover_deviation": 0.05
+  },
+  "internal": {
+    "max_magnitude_error_dB": 0.13,
+    "max_phase_error_deg": 1.5,
+    "max_paired_crossover_Hz": 0.4
+  },
+  "scope": "Frozen q-axis small-signal increments. Drawn electrical circuits and sampled PI, timer/transport blocks implement the uncoupled Eqs. (8)–(9) at fixed mechanical back EMF. Split rails only supply perturbation headroom. Original PWM, dq mechanical couplings, large-signal timing and hardware are outside this scope."
+}

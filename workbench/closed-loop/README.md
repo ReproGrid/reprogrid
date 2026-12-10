@@ -218,6 +218,14 @@ The accepted manuscript labels the upper blue ideal trace in Fig. 7 as current a
 
 [Paper](https://doi.org/10.1109/tie.2018.2821618) · [Results and limitations](2019_remote_hil_delay_observers/README.md) · [Editable circuit and results](2019_remote_hil_delay_observers/native-projects.zip)
 
+## 2019 starter generator phil bandwidth
+
+The Table I R–L branches, two average bridges and measured-current feedback reproduce the frozen q-axis current-loop design in Fig. 11 and Section IV. The 350 Hz and 1100 Hz settings yield 349.92 Hz and 1097.42 Hz within the registered ±3 Hz and ±5 Hz. With the 1100 Hz emulator connected, CUT crossover is 362.96 Hz, 3.73% from the replayed original-machine value and within the registered ±5%.
+
+将表 I 的 R–L 支路、双平均桥和实测电流反馈接入工作台，核对 Fig. 11 与 §IV 的冻结 q 轴电流环。设计值 350 Hz 和 1100 Hz 分别测得 349.92 Hz 和 1097.42 Hz，均满足预登记的 ±3 Hz、±5 Hz。1100 Hz 模拟器接入后，被测变流器交越为 362.96 Hz，偏离原机复算值 3.73%，在预登记的 ±5% 内。
+
+[Paper](https://doi.org/10.1109/TTE.2018.2881052) · [Results and limitations](2019_starter_generator_phil_bandwidth/README.md) · [Editable circuit and results](2019_starter_generator_phil_bandwidth/native-projects.zip)
+
 ## 2019 three switch inverter zoh prediction
 
 Mode 1 of Fig. 1 must give identical current derivatives in identical output branches at a symmetric initial state. Row 5, column 2 of Eq. (12) in the public author manuscript is zero. At 100 V and zero parasitics the two printed slopes are 83,333 and 166,667 A/s. An independent nodal calculation gives equal slopes in all 18 finite-resistance and load cases. Native circuits verify symmetry, all eight switching states and measured-state closed-loop prediction.

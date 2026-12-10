@@ -1,0 +1,518 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "ISGE · frozen q-axis current loop · isge-1000",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 80,
+      "y": 155,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "P",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 105,
+      "y": 302,
+      "rotate": 90,
+      "params": {
+        "v": 40
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "N",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 250,
+      "y": 302,
+      "rotate": 90,
+      "params": {
+        "v": 40
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "MEAS",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 615,
+      "y": 301,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "BRANCH",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 839,
+      "y": 303,
+      "rotate": 0,
+      "params": {
+        "l": 0.001513,
+        "r": 0.038,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "FILTER",
+      "kind": "lpf",
+      "model": "lpf@1.0.0",
+      "x": 610,
+      "y": 492,
+      "rotate": 0,
+      "params": {
+        "w": 100482.31511254021,
+        "initial": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "EXCITE",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 116,
+      "y": 690,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000001,
+        "nin": 0,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=0.015*sin(314.1592653589793*t+0)+0.015*sin(471.23889803846896*t+0.18479956785822313)+0.015*sin(628.3185307179587*t+0.5543987035746694)+0.015*sin(785.3981633974482*t+1.1087974071493387)+0.015*sin(942.4777960769379*t+1.8479956785822313)+0.015*sin(1099.5574287564275*t+2.7719935178733466)+0.015*sin(1256.6370614359173*t+3.8807909250226857)+0.015*sin(1413.7166941154069*t+5.174387900030247)+0.015*sin(1570.7963267948965*t+6.652784442896032)+0.015*sin(1727.8759594743863*t+8.31598055362004)+0.015*sin(1822.12373908208*t+10.163976232202273)+0.015*sin(1884.9555921538758*t+12.196771478642725)+0.015*sin(1916.371518689774*t+14.414366292941404)+0.015*sin(1947.7874452256717*t+16.81676067509831)+0.015*sin(1979.2033717615698*t+19.40395462511343)+0.015*sin(2010.6192982974676*t+22.175948142986773)+0.015*sin(2073.4511513692632*t+25.132741228718345)+0.015*sin(2136.2830044410593*t+28.274333882308138)+0.015*sin(2167.6989309769574*t+31.600726103756156)+0.015*sin(2199.114857512855*t+35.1119178930624)+0.015*sin(2230.530784048753*t+38.80790925022686)+0.015*sin(2261.946710584651*t+42.688700175249544)+0.015*sin(2293.362637120549*t+46.754290668130444)+0.015*sin(2324.7785636564467*t+51.00468072886958)+0.015*sin(2356.194490192345*t+55.43987035746694)+0.015*sin(2450.4422698000385*t+60.05985955392252)+0.015*sin(2513.2741228718346*t+64.86464831823632)+0.015*sin(2670.353755551324*t+69.85423665040832)+0.015*sin(2827.4333882308138*t+75.0286245504386)+0.015*sin(3141.592653589793*t+80.38781201832705)+0.015*sin(3455.7519189487725*t+85.93179905407375)+0.015*sin(3769.9111843077517*t+91.66058565767867)+0.015*sin(4398.22971502571*t+97.57417182914182)+0.015*sin(5026.548245743669*t+103.67255756846318);"
+    },
+    {
+      "id": "CUT_SENSE",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 455,
+      "y": 560,
+      "rotate": 0,
+      "params": {
+        "tau": 0.0002,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CUT_PI",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 300,
+      "y": 690,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000001,
+        "nin": 2,
+        "nout": 2
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=state[0]-0.0002045176817486955*(in[0]+state[1]);\nstate[1]=in[0];\nout[1]=state[0]-1.574566237979204*in[0];\nout[0]=in[1]+out[1];"
+    },
+    {
+      "id": "INJECTED_PORT",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 470,
+      "y": 689,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "CUT_RETURN",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 470,
+      "y": 790,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "CUT_MOD",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 300,
+      "y": 500,
+      "rotate": 0,
+      "params": {
+        "tau": 0.0001,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CUTDUTY",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 400,
+      "y": 166,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000001,
+        "nin": 1,
+        "nout": 2
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=clamp(.5+in[0]/80,0,1);\nout[1]=fabs(in[0])>40?1:0;"
+    },
+    {
+      "id": "CUTBRIDGE",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 400,
+      "y": 303,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CUTLIMIT",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 504,
+      "y": 171,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "1"
+    },
+    {
+      "id": "CUTV",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 510,
+      "y": 420,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "EMU_SENSE",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 785,
+      "y": 560,
+      "rotate": 0,
+      "params": {
+        "tau": 0.00005,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "EMU_PI",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 820,
+      "y": 690,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000001,
+        "nin": 2,
+        "nout": 2
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[2]=0.99974025720269*state[2]+0.0013964666522043175*state[3];\nstate[3]=in[1];\nstate[4]=state[2]-in[0];\nstate[0]=state[0]+0.00011938052083641212*(state[4]+state[1]);\nstate[1]=state[4];\nout[0]=in[1]-state[0]-9.506459369762714*state[4];\nout[1]=state[4];"
+    },
+    {
+      "id": "INNER_ERROR",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1000,
+      "y": 690,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "INNER_RETURN",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1000,
+      "y": 790,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "EMU_MOD",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 1070,
+      "y": 500,
+      "rotate": 0,
+      "params": {
+        "tau": 0.000025,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "EMUDUTY",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 1175,
+      "y": 166,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000001,
+        "nin": 1,
+        "nout": 2
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=clamp(.5+in[0]/80,0,1);\nout[1]=fabs(in[0])>40?1:0;"
+    },
+    {
+      "id": "EMUBRIDGE",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 1175,
+      "y": 303,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "EMULIMIT",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1279,
+      "y": 171,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "1"
+    },
+    {
+      "id": "EMUV",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 1285,
+      "y": 420,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    }
+  ],
+  "wires": [
+    {
+      "a": "MEAS.y",
+      "b": "FILTER.u",
+      "via": []
+    },
+    {
+      "a": "FILTER.y",
+      "b": "CUT_SENSE.u",
+      "via": []
+    },
+    {
+      "a": "CUT_SENSE.y",
+      "b": "CUT_PI.u0",
+      "via": []
+    },
+    {
+      "a": "EXCITE.y0",
+      "b": "CUT_PI.u1",
+      "via": []
+    },
+    {
+      "a": "CUT_PI.y0",
+      "b": "INJECTED_PORT.u",
+      "via": []
+    },
+    {
+      "a": "CUT_PI.y1",
+      "b": "CUT_RETURN.u",
+      "via": []
+    },
+    {
+      "a": "CUT_PI.y0",
+      "b": "CUT_MOD.u",
+      "via": []
+    },
+    {
+      "a": "CUT_MOD.y",
+      "b": "CUTDUTY.u0",
+      "via": []
+    },
+    {
+      "a": "CUTDUTY.y0",
+      "b": "CUTBRIDGE.g",
+      "via": []
+    },
+    {
+      "a": "CUTDUTY.y1",
+      "b": "CUTLIMIT.u",
+      "via": []
+    },
+    {
+      "a": "FILTER.y",
+      "b": "EMU_SENSE.u",
+      "via": []
+    },
+    {
+      "a": "EMU_SENSE.y",
+      "b": "EMU_PI.u0",
+      "via": []
+    },
+    {
+      "a": "CUT_PI.y0",
+      "b": "EMU_PI.u1",
+      "via": []
+    },
+    {
+      "a": "EMU_PI.y1",
+      "b": "INNER_ERROR.u",
+      "via": []
+    },
+    {
+      "a": "EMU_SENSE.y",
+      "b": "INNER_RETURN.u",
+      "via": []
+    },
+    {
+      "a": "EMU_PI.y0",
+      "b": "EMU_MOD.u",
+      "via": []
+    },
+    {
+      "a": "EMU_MOD.y",
+      "b": "EMUDUTY.u0",
+      "via": []
+    },
+    {
+      "a": "EMUDUTY.y0",
+      "b": "EMUBRIDGE.g",
+      "via": []
+    },
+    {
+      "a": "EMUDUTY.y1",
+      "b": "EMULIMIT.u",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "P.n",
+      "via": []
+    },
+    {
+      "a": "P.n",
+      "b": "N.p",
+      "via": []
+    },
+    {
+      "a": "N.p",
+      "b": "CUTV.n",
+      "via": []
+    },
+    {
+      "a": "CUTV.n",
+      "b": "EMUV.n",
+      "via": []
+    },
+    {
+      "a": "P.p",
+      "b": "CUTBRIDGE.p",
+      "via": []
+    },
+    {
+      "a": "CUTBRIDGE.p",
+      "b": "EMUBRIDGE.p",
+      "via": []
+    },
+    {
+      "a": "N.n",
+      "b": "CUTBRIDGE.n",
+      "via": []
+    },
+    {
+      "a": "CUTBRIDGE.n",
+      "b": "CUTBRIDGE.b",
+      "via": []
+    },
+    {
+      "a": "CUTBRIDGE.n",
+      "b": "EMUBRIDGE.n",
+      "via": []
+    },
+    {
+      "a": "EMUBRIDGE.n",
+      "b": "EMUBRIDGE.b",
+      "via": []
+    },
+    {
+      "a": "MEAS.p",
+      "b": "CUTV.p",
+      "via": []
+    },
+    {
+      "a": "MEAS.p",
+      "b": "CUTBRIDGE.a",
+      "via": []
+    },
+    {
+      "a": "MEAS.n",
+      "b": "BRANCH.p",
+      "via": []
+    },
+    {
+      "a": "BRANCH.n",
+      "b": "EMUBRIDGE.a",
+      "via": []
+    },
+    {
+      "a": "EMUBRIDGE.a",
+      "b": "EMUV.p",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 0.000001,
+    "stop": 0.32,
+    "stride": 10,
+    "method": "trap",
+    "align": false
+  },
+  "paper": null
+}
