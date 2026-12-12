@@ -1,0 +1,173 @@
+{
+  "id": "2021_phil_optimal_interface",
+  "doi": "10.1109/TIE.2020.3032918",
+  "table": {
+    "sample_s": 0.00005,
+    "plant_pa_delay_s": 0.00005,
+    "pa_cutoff_hz": 1950,
+    "pa_r_ohm": 0.026,
+    "pa_l_h": 0.0000532,
+    "hut_c_f": 0.00004666666666666667,
+    "voltage_sensor_delay_s": 0.00002,
+    "voltage_sensor_cutoff_hz": 15000,
+    "current_sensor_delay_s": 0.000001,
+    "current_sensor_cutoff_hz": 100000,
+    "voltage_ratio": 0.03636363636363636,
+    "min_scale_mva": 1,
+    "max_scale_mva": 5.5,
+    "hardware_mva": 0.1,
+    "r_l_grid": [
+      [
+        0.0533,
+        0.0001503
+      ],
+      [
+        0.1634,
+        0.0005654
+      ]
+    ]
+  },
+  "source": {
+    "fb_cutoff_hz": 800,
+    "base_frequency_hz": 60,
+    "comp_band_upper_hz": 900,
+    "measured_delay_s": 0.000052875,
+    "opt_fb": [
+      0.48,
+      45900,
+      4836,
+      17800,
+      107000000
+    ],
+    "cvi_pr": [
+      0.1,
+      200,
+      1
+    ],
+    "kff_cvi": 0.7,
+    "weight_wp": [
+      12,
+      0.6,
+      3000,
+      0.01,
+      2000
+    ],
+    "weight_wu": [
+      0.01,
+      0.1,
+      6
+    ]
+  },
+  "cases": [
+    {
+      "key": "resonance",
+      "mode": "passive"
+    },
+    {
+      "key": "nvc-near",
+      "mode": "nvc",
+      "grid": [
+        0.0533,
+        0.0001503
+      ],
+      "scale": 1
+    },
+    {
+      "key": "cvi-near",
+      "mode": "cvi",
+      "grid": [
+        0.0533,
+        0.0001503
+      ],
+      "scale": 1
+    },
+    {
+      "key": "bypass-near",
+      "mode": "bypass",
+      "grid": [
+        0.0533,
+        0.0001503
+      ],
+      "scale": 1
+    },
+    {
+      "key": "nvc-remote",
+      "mode": "nvc",
+      "grid": [
+        0.1634,
+        0.0005654
+      ],
+      "scale": 5.5
+    },
+    {
+      "key": "cvi-remote",
+      "mode": "cvi",
+      "grid": [
+        0.1634,
+        0.0005654
+      ],
+      "scale": 5.5
+    },
+    {
+      "key": "bypass-remote",
+      "mode": "bypass",
+      "grid": [
+        0.1634,
+        0.0005654
+      ],
+      "scale": 5.5
+    },
+    {
+      "key": "cvi-remote-literal-current-gain",
+      "mode": "cvi",
+      "grid": [
+        0.1634,
+        0.0005654
+      ],
+      "scale": 1
+    }
+  ],
+  "tones": [
+    60,
+    120,
+    180,
+    240,
+    300,
+    360,
+    420,
+    480,
+    540,
+    600,
+    660,
+    720,
+    780,
+    840,
+    900
+  ],
+  "solverStep": 5e-7,
+  "clock": 0.000001,
+  "traceStep": 0.000005,
+  "rail": 25,
+  "original_comparison": {
+    "location": "Section IV-C2 / Fig. 5 discussion, passive power-amplifier/HUT resonance",
+    "original_rad_s": 20100,
+    "tolerance_relative": 0.02
+  },
+  "internal": {
+    "passive_frequency_rad_s": 60,
+    "max_voltage_transfer_error": 0.08,
+    "max_current_phase_error_deg": 1.2,
+    "max_paired_resonance_rad_s": 25,
+    "max_paired_voltage_error": 0.015
+  },
+  "windows": {
+    "passive_event_s": 0.005,
+    "passive_stop_s": 0.025,
+    "closed_start_s": 0.2,
+    "closed_end_s": 0.3,
+    "perturbation_start_s": 0.002,
+    "perturbation_stop_s": 0.0022,
+    "instability_stop_s": 0.02
+  },
+  "scope": "Small-signal, single-phase average-voltage circuit with the disclosed CVI/NVC comparison controllers. The physical branch uses the Table IV amplifier resistance, inductance and HUT capacitance. The 1 µs block clock approximates the source continuous transfer functions and keeps the published 50 µs signal delays explicitly. Rail voltage is assigned solely for perturbation headroom. The hardware inverter, switched amplifier and optimal voltage controller are outside this scope."
+}

@@ -1,0 +1,494 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "PHIL · Table IV · bypass-near",
+  "parts": [
+    {
+      "id": "SETPOINT",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 125,
+      "y": 733,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000001,
+        "nin": 0,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=t>=0.002&&t<0.0022?.0002:0;"
+    },
+    {
+      "id": "REQUEST",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 285,
+      "y": 758,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "I_SENSE",
+      "kind": "lpf",
+      "model": "lpf@1.0.0",
+      "x": 1030,
+      "y": 620,
+      "rotate": 0,
+      "params": {
+        "w": 628318.5307179586,
+        "initial": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "I_ADC",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 805,
+      "y": 621,
+      "rotate": 0,
+      "params": {
+        "tau": 0.000051,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "I_FCF",
+      "kind": "lpf",
+      "model": "lpf@1.0.0",
+      "x": 615,
+      "y": 621,
+      "rotate": 0,
+      "params": {
+        "w": 5026.548245743669,
+        "initial": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "ICOMP",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 455,
+      "y": 604,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "V_SENSE",
+      "kind": "lpf",
+      "model": "lpf@1.0.0",
+      "x": 1284,
+      "y": 582,
+      "rotate": 0,
+      "params": {
+        "w": 94247.7796076938,
+        "initial": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "V_ADC",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 1284,
+      "y": 685,
+      "rotate": 0,
+      "params": {
+        "tau": 0.00007000000000000001,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "GRID_DROP",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 395,
+      "y": 724,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000001,
+        "nin": 3,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=in[0]-0.013223140495867767*(0.0533*in[1]+0.7554902013352734*(in[2]-in[1]));"
+    },
+    {
+      "id": "REFERENCE",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 570,
+      "y": 806,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "VOLTAGE_CONTROL",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 782,
+      "y": 784,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000001,
+        "nin": 2,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=in[0];"
+    },
+    {
+      "id": "D_A_AND_PA",
+      "kind": "transport",
+      "model": "transport@1.0.0",
+      "x": 952,
+      "y": 819,
+      "rotate": 0,
+      "params": {
+        "tau": 0.0001,
+        "initial": 0,
+        "analog": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "PA_POLE",
+      "kind": "lpf",
+      "model": "lpf@1.0.0",
+      "x": 1096,
+      "y": 819,
+      "rotate": 0,
+      "params": {
+        "w": 12252.211349000194,
+        "initial": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BRIDGE_COMMAND",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 854,
+      "y": 154,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000001,
+        "nin": 1,
+        "nout": 2
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=clamp(.5+in[0]/50,0,1);\nout[1]=fabs(in[0])>25?1:0;"
+    },
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 74,
+      "y": 140,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "PLUS",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 123,
+      "y": 320,
+      "rotate": 90,
+      "params": {
+        "v": 25
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "MINUS",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 276,
+      "y": 320,
+      "rotate": 90,
+      "params": {
+        "v": 25
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "PA",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 790,
+      "y": 327,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "PA_CURRENT",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 912,
+      "y": 325,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "PA_OUTPUT",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1049,
+      "y": 326,
+      "rotate": 0,
+      "params": {
+        "l": 0.0000532,
+        "r": 0.026,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "HUT_FILTER",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 1273,
+      "y": 394,
+      "rotate": 90,
+      "params": {
+        "c": 0.00004666666666666667,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "BRIDGE_VOLTAGE",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 834,
+      "y": 480,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "PCC",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 1200,
+      "y": 480,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "LIMIT",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1100,
+      "y": 147,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "1"
+    }
+  ],
+  "wires": [
+    {
+      "a": "SETPOINT.y0",
+      "b": "REQUEST.u",
+      "via": []
+    },
+    {
+      "a": "PA_CURRENT.y",
+      "b": "I_SENSE.u",
+      "via": []
+    },
+    {
+      "a": "I_SENSE.y",
+      "b": "I_ADC.u",
+      "via": []
+    },
+    {
+      "a": "I_ADC.y",
+      "b": "I_FCF.u",
+      "via": []
+    },
+    {
+      "a": "I_FCF.y",
+      "b": "ICOMP.u",
+      "via": []
+    },
+    {
+      "a": "PCC.y",
+      "b": "V_SENSE.u",
+      "via": []
+    },
+    {
+      "a": "V_SENSE.y",
+      "b": "V_ADC.u",
+      "via": []
+    },
+    {
+      "a": "SETPOINT.y0",
+      "b": "GRID_DROP.u0",
+      "via": []
+    },
+    {
+      "a": "I_FCF.y",
+      "b": "GRID_DROP.u1",
+      "via": []
+    },
+    {
+      "a": "I_ADC.y",
+      "b": "GRID_DROP.u2",
+      "via": []
+    },
+    {
+      "a": "GRID_DROP.y0",
+      "b": "REFERENCE.u",
+      "via": []
+    },
+    {
+      "a": "GRID_DROP.y0",
+      "b": "VOLTAGE_CONTROL.u0",
+      "via": []
+    },
+    {
+      "a": "V_ADC.y",
+      "b": "VOLTAGE_CONTROL.u1",
+      "via": []
+    },
+    {
+      "a": "VOLTAGE_CONTROL.y0",
+      "b": "D_A_AND_PA.u",
+      "via": []
+    },
+    {
+      "a": "D_A_AND_PA.y",
+      "b": "PA_POLE.u",
+      "via": []
+    },
+    {
+      "a": "PA_POLE.y",
+      "b": "BRIDGE_COMMAND.u0",
+      "via": []
+    },
+    {
+      "a": "BRIDGE_COMMAND.y0",
+      "b": "PA.g",
+      "via": []
+    },
+    {
+      "a": "BRIDGE_COMMAND.y1",
+      "b": "LIMIT.u",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "PLUS.n",
+      "via": []
+    },
+    {
+      "a": "PLUS.n",
+      "b": "MINUS.p",
+      "via": []
+    },
+    {
+      "a": "MINUS.p",
+      "b": "BRIDGE_VOLTAGE.n",
+      "via": []
+    },
+    {
+      "a": "BRIDGE_VOLTAGE.n",
+      "b": "PCC.n",
+      "via": []
+    },
+    {
+      "a": "PCC.n",
+      "b": "HUT_FILTER.n",
+      "via": []
+    },
+    {
+      "a": "PLUS.p",
+      "b": "PA.p",
+      "via": []
+    },
+    {
+      "a": "MINUS.n",
+      "b": "PA.n",
+      "via": []
+    },
+    {
+      "a": "PA.n",
+      "b": "PA.b",
+      "via": []
+    },
+    {
+      "a": "PA.a",
+      "b": "PA_CURRENT.p",
+      "via": []
+    },
+    {
+      "a": "PA.a",
+      "b": "BRIDGE_VOLTAGE.p",
+      "via": []
+    },
+    {
+      "a": "PA_CURRENT.n",
+      "b": "PA_OUTPUT.p",
+      "via": []
+    },
+    {
+      "a": "PA_OUTPUT.n",
+      "b": "HUT_FILTER.p",
+      "via": []
+    },
+    {
+      "a": "PA_OUTPUT.n",
+      "b": "PCC.p",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 5e-7,
+    "stop": 0.02,
+    "stride": 10,
+    "method": "trap",
+    "align": false
+  },
+  "paper": null
+}

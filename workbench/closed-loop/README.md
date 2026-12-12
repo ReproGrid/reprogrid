@@ -410,6 +410,14 @@ A feedback amplifier and resistive load reproduce all three Fig. 5 stability cla
 
 [Paper](https://doi.org/10.1109/tie.2020.2972454) · [Results and limitations](2021_phil_clock_quantization_and_stability/README.md) · [Editable circuit and results](2021_phil_clock_quantization_and_stability/native-projects.zip)
 
+## 2021 phil optimal interface
+
+The editable Table IV circuit reproduces the amplifier inductance, series resistance and HUT capacitor. Ring-down gives 20,069.53 rad/s against the 20,100 rad/s resonance described in the Fig. 5 discussion and the registered ±2% tolerance. Separate circuits measure CVI voltage and current feedback from 60 to 900 Hz and test two NVC wiring interpretations.
+
+用工作台重建表 IV 的放大器电感、串联电阻和 HUT 电容。原文图 5 讨论给出共振约 20,100 rad/s，工作台从振铃得到 20,069.53 rad/s，符合原登记 ±2%。另在可编辑回路中复跑 CVI 的 60–900 Hz 电压和电流反馈响应，并比较 NVC 的两种接线解释。
+
+[Paper](https://doi.org/10.1109/TIE.2020.3032918) · [Results and limitations](2021_phil_optimal_interface/README.md) · [Editable circuit and results](2021_phil_optimal_interface/native-projects.zip)
+
 ## 2021 two bus line droop stability
 
 The three-phase R–L line and measured-power droop circuits replay Appendix B. Native current decay gives 31.831 ms against the original 30 ms approximation and registered ±3 ms. Additional runs check the 0.5–2 Hz power coefficient and stability with the 5 Hz filter.
