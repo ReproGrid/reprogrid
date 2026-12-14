@@ -458,6 +458,14 @@ Four registered checks pass in the Fig. 4 analytical example. Native terminal-cu
 
 [Paper](https://doi.org/10.1109/TPWRS.2021.3110803) · [Results and limitations](2022_topology_invariant_dc_sector/README.md) · [Editable circuit and results](2022_topology_invariant_dc_sector/native-projects.zip)
 
+## 2022 vsg virtual resistance
+
+The VSG loop couples a three-phase R–L grid and average bridge to measured PCC power. Fig. 10 cases 1 and 4 give first-swing angles of 1.601 and 1.460 rad and peak speed deviations of 1.892 and 1.763 rad/s, all inside the registered source tolerances. In the held 0.40 pu sag of Fig. 15, the 20 W/V case slips after about 1.431 s while the 50 W/V case stays synchronized.
+
+三相 R–L 电网、平均桥与实测 PCC 功率组成 VSG 闭环。图 10 工况 1 和 4 的首摆功角为 1.601、1.460 rad，峰值频偏为 1.892、1.763 rad/s，均在原容差内。图 15 的 0.40 pu 持续跌落中，20 W/V 约 1.431 s 后失步，50 W/V 保持同步。
+
+[Paper](https://doi.org/10.1109/TIE.2021.3082055) · [Results and limitations](2022_vsg_virtual_resistance/README.md) · [Editable circuit and results](2022_vsg_virtual_resistance/native-projects.zip)
+
 ## 2023 asymmetric sequence blackbox inverter model
 
 A three-wire bridge implements the paper’s decoupled current control and quarter-cycle sequence detector. The two published blackbox transfer functions independently observe the same port. Digitized Fig. 10 measured current steps are −0.653 A (negative d) and −2.011 A (negative q). The identified channels yield −0.657 and −1.986 A. Both physical current components show a sustained response, meeting the two registered qualitative comparisons.

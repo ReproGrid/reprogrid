@@ -1,0 +1,207 @@
+{
+  "doi": "10.1109/TIE.2021.3082055",
+  "table": {
+    "power_base_w": 2000,
+    "voltage_phase_peak_v": 100,
+    "omega_0_rad_s": 314,
+    "l_grid_h": 0.012,
+    "r_grid_ohm": 0.0225,
+    "l_grid_printed_pu": 0.5,
+    "r_grid_printed_pu": 0.003,
+    "p_ref_pu": 1,
+    "q_ref_pu": 0,
+    "v_ref_pu": 1,
+    "grid_prefault_pu": 1,
+    "j_coeff": 10,
+    "dp_coeff": 25,
+    "dq_pu": 0.1
+  },
+  "cases": [
+    {
+      "key": "fig10-1",
+      "grid_pu": 0.6,
+      "virtual_r_pu": 0.005,
+      "virtual_r_ohm": 0.0375,
+      "gain_w_per_v": 0,
+      "initial_angle_rad": 0.5406601085784088,
+      "initial_virtual_voltage_v": 97.80972230076537,
+      "initial_current_dq_a": [
+        13.28905183386745,
+        4.495304844852716
+      ],
+      "initial_current_abc_a": [
+        13.28905183386745,
+        -2.751477723536006,
+        -10.53757411033144
+      ],
+      "post_sag_phasor_equilibria_rad": [
+        1.2457782019602588,
+        1.71165875088972
+      ],
+      "prior_quasi_steady": {
+        "outcome": "settles",
+        "first_forward_turn_rad": 1.6032419843937762,
+        "peak_speed_deviation_rad_s": 1.8758990043183754,
+        "time_at_forward_slip_s": null
+      }
+    },
+    {
+      "key": "fig10-4",
+      "grid_pu": 0.6,
+      "virtual_r_pu": 0.015,
+      "virtual_r_ohm": 0.11249999999999999,
+      "gain_w_per_v": 5,
+      "initial_angle_rad": 0.5442605678859226,
+      "initial_virtual_voltage_v": 97.94750335460229,
+      "initial_current_dq_a": [
+        13.28846814585076,
+        4.776761203216673
+      ],
+      "initial_current_abc_a": [
+        13.28846814585076,
+        -2.5074375231278174,
+        -10.78103062272294
+      ],
+      "post_sag_phasor_equilibria_rad": [
+        1.166576311549744,
+        1.79233015871
+      ],
+      "prior_quasi_steady": {
+        "outcome": "settles",
+        "first_forward_turn_rad": 1.459583678045192,
+        "peak_speed_deviation_rad_s": 1.7567168390498702,
+        "time_at_forward_slip_s": null
+      }
+    },
+    {
+      "key": "fig15-k20",
+      "grid_pu": 0.4,
+      "virtual_r_pu": 0.015,
+      "virtual_r_ohm": 0.11249999999999999,
+      "gain_w_per_v": 20,
+      "initial_angle_rad": 0.5442605678859226,
+      "initial_virtual_voltage_v": 97.94750335460229,
+      "initial_current_dq_a": [
+        13.28846814585076,
+        4.776761203216673
+      ],
+      "initial_current_abc_a": [
+        13.28846814585076,
+        -2.5074375231278174,
+        -10.78103062272294
+      ],
+      "post_sag_phasor_equilibria_rad": [],
+      "prior_quasi_steady": {
+        "outcome": "forward_slip",
+        "first_forward_turn_rad": null,
+        "peak_speed_deviation_rad_s": 11.609895834283858,
+        "time_at_forward_slip_s": 1.4306308560405026
+      }
+    },
+    {
+      "key": "fig15-k50",
+      "grid_pu": 0.4,
+      "virtual_r_pu": 0.015,
+      "virtual_r_ohm": 0.11249999999999999,
+      "gain_w_per_v": 50,
+      "initial_angle_rad": 0.5442605678859226,
+      "initial_virtual_voltage_v": 97.94750335460229,
+      "initial_current_dq_a": [
+        13.28846814585076,
+        4.776761203216673
+      ],
+      "initial_current_abc_a": [
+        13.28846814585076,
+        -2.5074375231278174,
+        -10.78103062272294
+      ],
+      "post_sag_phasor_equilibria_rad": [
+        1.3204750503916558,
+        2.0325764843283847
+      ],
+      "prior_quasi_steady": {
+        "outcome": "settles",
+        "first_forward_turn_rad": 1.6127215728950075,
+        "peak_speed_deviation_rad_s": 1.7997756022173395,
+        "time_at_forward_slip_s": null
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "item": "图 10 工况 1（Rv=0.005 pu, K=0）稳定",
+      "paper": true,
+      "kind": "classification",
+      "tolerance": null
+    },
+    {
+      "item": "图 10 工况 4（Rv=0.015 pu, K=5）稳定",
+      "paper": true,
+      "kind": "classification",
+      "tolerance": null
+    },
+    {
+      "item": "图 10 工况 1 首摆最大功角 (rad，矢量读回)",
+      "paper": 1.6060865597003682,
+      "kind": "value",
+      "tolerance": 0.03
+    },
+    {
+      "item": "图 10 工况 1 最大频率偏差 (rad/s，矢量读回)",
+      "paper": 1.9936755233704706,
+      "kind": "value",
+      "tolerance": 0.15
+    },
+    {
+      "item": "图 10 工况 4 首摆最大功角 (rad，矢量读回)",
+      "paper": 1.4606107013665337,
+      "kind": "value",
+      "tolerance": 0.03
+    },
+    {
+      "item": "图 10 工况 4 最大频率偏差 (rad/s，矢量读回)",
+      "paper": 1.864022887531952,
+      "kind": "value",
+      "tolerance": 0.15
+    },
+    {
+      "item": "图 15(a)：0.4 pu 跌落、K=20失步",
+      "paper": false,
+      "kind": "classification",
+      "tolerance": null
+    },
+    {
+      "item": "图 15(b)：0.4 pu 跌落、K=50 稳定运行",
+      "paper": true,
+      "kind": "classification",
+      "tolerance": null
+    }
+  ],
+  "sample_s": 4e-06,
+  "dt_s": 2e-06,
+  "stride": 200,
+  "presag_s": 0.2,
+  "fault_observation_s": 10.0,
+  "model_voltage_rail_v": 190,
+  "criteria": {
+    "prefault_p_w": 4.0,
+    "prefault_angle_rad": 0.003,
+    "half_angle_rad": 0.005,
+    "half_speed_rad_s": 0.015,
+    "half_slip_s": 0.01,
+    "settle_angle_rad": 0.035,
+    "settle_speed_rad_s": 0.065
+  },
+  "continuous_rl_check": {
+    "angle_rad": 0.025,
+    "speed_rad_s": 0.075,
+    "slip_s": 0.08
+  },
+  "original_tolerances": {
+    "angle_rad": 0.03,
+    "speed_rad_s": 0.15,
+    "printed_gain_w_per_v": 0.05
+  },
+  "detector_pu": 0.95,
+  "scope": "Balanced average bridges and a physical series R–L grid. The outer controller uses sensed PCC abc voltage and current. The reduced source model omits electromagnetic line transients. No inferred inner-loop bandwidth, measurement filter, PWM timing, or hardware replay."
+}
