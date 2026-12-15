@@ -1,0 +1,113 @@
+{
+  "doi": "10.1109/TIE.2020.2998746",
+  "primary_url": "https://arxiv.org/abs/2006.04155v1",
+  "table_i_set2": {
+    "lr_h": 4.5e-06,
+    "lm_h": 2.16e-05,
+    "cr_f": 2.2e-08,
+    "co_f": 0.003,
+    "load_ohm": 0.144,
+    "ratio_primary_secondary": 33.0,
+    "input_v": 400.0,
+    "rated_output_v": 12.0,
+    "rated_power_w": 1000,
+    "listed_frequencies_hz": [
+      500000,
+      210000
+    ]
+  },
+  "condition": "Fig. 1, Table I set 2 and the two nominal-load regions of Fig. 10. A fixed 50% bridge PWM uses complementary diagonals and a 25 ns command clock.",
+  "cases": [
+    {
+      "id": "steady312",
+      "frequency_hz": 312500,
+      "checkpoints": [
+        {
+          "method": "dmm",
+          "step_s": 2.5000000000000002e-08,
+          "state": [
+            -14.900198193373836,
+            -14.900194795830293,
+            47.10404776593032,
+            18.45630932959131
+          ],
+          "warmup_s": 0.04999,
+          "trace_sha256": "96ce14c234382a5bbd6a65e7f1c44840848b75daaacbdf60358406da31c8b28f"
+        },
+        {
+          "method": "dmm",
+          "step_s": 1.2500000000000001e-08,
+          "state": [
+            -14.903650589488931,
+            -14.90364703458815,
+            67.81030309687549,
+            18.742503462155025
+          ],
+          "warmup_s": 0.04999,
+          "trace_sha256": "66bab24be53ad322d3214f5b478055d8da786ba303c1d8a2f3303ae967c64585"
+        },
+        {
+          "method": "be",
+          "step_s": 2.5000000000000002e-08,
+          "state": [
+            -14.9001981933665,
+            -14.900194795822937,
+            47.10404776847321,
+            18.45630933128671
+          ],
+          "warmup_s": 0.04999,
+          "trace_sha256": "d55da59a5c6a74fd4d6ee98f1dd9462b8e90f851e26b51f814709dce906e48c7"
+        }
+      ]
+    },
+    {
+      "id": "steady500",
+      "frequency_hz": 500000,
+      "checkpoints": [
+        {
+          "method": "dmm",
+          "step_s": 2.5000000000000002e-08,
+          "state": [
+            -8.597286010722138,
+            -8.602747229409939,
+            -74.42798001329908,
+            11.873287158253726
+          ],
+          "warmup_s": 0.04999,
+          "trace_sha256": "a8ecaf96e8a96f1991387441917baf0d3335d01eac8a57de40790858df03fa2d"
+        },
+        {
+          "method": "dmm",
+          "step_s": 1.2500000000000001e-08,
+          "state": [
+            -8.913183721178381,
+            -8.913187265749077,
+            -66.40559392923478,
+            11.930685620599172
+          ],
+          "warmup_s": 0.04999,
+          "trace_sha256": "94f74eabe37b94a23f5522bd45b49352dce1d83475cd802276e779310383df1c"
+        },
+        {
+          "method": "be",
+          "step_s": 2.5000000000000002e-08,
+          "state": [
+            -8.597286010917808,
+            -8.60274722939426,
+            -74.42798001817243,
+            11.87328715934331
+          ],
+          "warmup_s": 0.04999,
+          "trace_sha256": "dc8d199ffd1f43646acdb2b85d2ac48f58489be0dd0e776b033a800310994955"
+        }
+      ]
+    }
+  ],
+  "r_on_ohm": 0.001,
+  "r_off_ohm": 100000.0,
+  "solver_steps_ns": [
+    25,
+    12.5
+  ],
+  "validation": "Section III predicts numerical equivalence of mapped and iterative BE at an identical fixed step for the same resistance-switch model. The registered differences from zero are 2% resonant-current NRMSE and 0.5 V mean output-voltage error. Table IV is a separate FPGA comparison."
+}

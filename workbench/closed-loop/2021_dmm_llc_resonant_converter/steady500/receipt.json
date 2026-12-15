@@ -1,0 +1,50 @@
+{
+  "project": "steady500-02.peproj.json",
+  "sha256": "f42117a5221d171e8e874bf53974d3776f5f811a6f9200c9f4a18745f5df0329",
+  "trace_sha256": "801ce76a2250cf7aff014d1c30123614647ac639a8dd1b5c78ed0dc1bbb168e9",
+  "half_project": "steady500-half.peproj.json",
+  "half_project_sha256": "b60ca371ee462bc40cb74e2ff3df9a4f844e10549fadc049f5a9104153b5655f",
+  "half_trace_sha256": "ad6504c6255c8778b51c48c68e6c8cb36ec199290587a52bd74d246cabee4a44",
+  "kernel": "f83b74c5ec448d6bca511aeaf209222d09f10bb10d24d6a737c3e436c3f66e30",
+  "identical": true,
+  "samples": 801,
+  "observations": {
+    "vo_mean_v": 11.872834387571615,
+    "vo_ripple_v": 0.00832843206520728,
+    "ir_peak_a": 9.056257142183181,
+    "im_peak_a": 9.056254593889761,
+    "inside": true
+  },
+  "halfStep": {
+    "vo_mean_v": 11.92919909056307,
+    "vo_ripple_v": 0.008432388179469896,
+    "ir_peak_a": 9.159023659589359,
+    "im_peak_a": 8.974384948843717
+  },
+  "steady_same_grid": {
+    "current_nrmse_pct": 7.579404843666376e-08,
+    "mean_voltage_v": -5.690084552791946e-10,
+    "max_current_a": 9.971245606976709e-09,
+    "max_voltage_v": 1.428833300565202e-07
+  },
+  "original_comparisons": [
+    {
+      "source": "Sec. III DMM and iterative BE equivalence at the same step",
+      "metric": "current_nrmse_pct",
+      "original": 0.0,
+      "recomputed": 7.579404843666376e-08,
+      "tolerance": 2.0,
+      "pass_original": true
+    },
+    {
+      "source": "Sec. III DMM and iterative BE equivalence at the same step",
+      "metric": "mean_voltage_v",
+      "original": 0.0,
+      "recomputed": -5.690084552791946e-10,
+      "tolerance": 0.5,
+      "pass_original": true
+    }
+  ],
+  "independent_iterative_be_25_ns_trace_sha256": "e98137d7cd786858b5bd1cad54438b246464ffa81f760e02925b4047295d7801",
+  "next_evidence": "核对 FPGA 的定点系数、换频计数器与录波。对照短接电阻和回路寄生，采集图 11 定时和 Table IV 原始样本。"
+}

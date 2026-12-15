@@ -1,0 +1,351 @@
+{
+  "steady": {
+    "steady312": {
+      "frequency_hz": 312500,
+      "cases": {
+        "vo_mean_v": 18.445514640810913,
+        "vo_ripple_v": 0.032886403239796635,
+        "ir_peak_a": 19.11954866308734,
+        "im_peak_a": 19.11954753387078
+      },
+      "refine": {
+        "vo_mean_v": 18.729604565708655,
+        "vo_ripple_v": 0.03358383927542974,
+        "ir_peak_a": 19.485601844663467,
+        "im_peak_a": 19.485600574023817
+      },
+      "same_grid_metrics": {
+        "current_nrmse_pct": 4.1819484523288816e-08,
+        "mean_voltage_v": -1.413618572178336e-09,
+        "max_current_a": 1.1824536017002174e-08,
+        "max_voltage_v": 1.895448349387152e-07
+      },
+      "original_comparisons": [
+        {
+          "source": "Sec. III DMM and iterative BE equivalence at the same step",
+          "metric": "current_nrmse_pct",
+          "original": 0.0,
+          "recomputed": 4.1819484523288816e-08,
+          "tolerance": 2.0,
+          "pass_original": true
+        },
+        {
+          "source": "Sec. III DMM and iterative BE equivalence at the same step",
+          "metric": "mean_voltage_v",
+          "original": 0.0,
+          "recomputed": -1.413618572178336e-09,
+          "tolerance": 0.5,
+          "pass_original": true
+        }
+      ]
+    },
+    "steady500": {
+      "frequency_hz": 500000,
+      "cases": {
+        "vo_mean_v": 11.872834387571615,
+        "vo_ripple_v": 0.00832843206520728,
+        "ir_peak_a": 9.056257142183181,
+        "im_peak_a": 9.056254593889761
+      },
+      "refine": {
+        "vo_mean_v": 11.92919909056307,
+        "vo_ripple_v": 0.008432388179469896,
+        "ir_peak_a": 9.159023659589359,
+        "im_peak_a": 8.974384948843717
+      },
+      "same_grid_metrics": {
+        "current_nrmse_pct": 7.579404843666376e-08,
+        "mean_voltage_v": -5.690084552791946e-10,
+        "max_current_a": 9.971245606976709e-09,
+        "max_voltage_v": 1.428833300565202e-07
+      },
+      "original_comparisons": [
+        {
+          "source": "Sec. III DMM and iterative BE equivalence at the same step",
+          "metric": "current_nrmse_pct",
+          "original": 0.0,
+          "recomputed": 7.579404843666376e-08,
+          "tolerance": 2.0,
+          "pass_original": true
+        },
+        {
+          "source": "Sec. III DMM and iterative BE equivalence at the same step",
+          "metric": "mean_voltage_v",
+          "original": 0.0,
+          "recomputed": -5.690084552791946e-10,
+          "tolerance": 0.5,
+          "pass_original": true
+        }
+      ]
+    }
+  },
+  "sequence_sensitivity": {
+    "same_grid_full_sequence": {
+      "current_nrmse_pct": 8.907959328021117e-09,
+      "mean_voltage_v": -5.762001044106334e-11,
+      "max_current_a": 1.61589781555449e-08,
+      "max_voltage_v": 2.587751737337385e-07
+    },
+    "independent_nodal_steps": {
+      "samples": 64,
+      "max_current_a": 6.217248937900877e-12,
+      "max_voltage_v": 1.0942358130705543e-09
+    },
+    "fault_25ns": {
+      "fault_first_20us_peak_abs_ir_a": 66.43017915486143,
+      "prefault_v": 18.44029332316054,
+      "at_clearance_v": 0.07984240751203305,
+      "recovery_to_90_us": 90.36933576522799
+    },
+    "fault_12_5ns": {
+      "fault_first_20us_peak_abs_ir_a": 70.29372166354108,
+      "prefault_v": 18.726239307923848,
+      "at_clearance_v": 0.07979964672834491,
+      "recovery_to_90_us": 83.88526229649584
+    },
+    "continuous_phase_pdf_readback": {
+      "fig11a_vo": {
+        "paper_peak": 18.462790353,
+        "native_peak": 18.462788761364642,
+        "paper_min": 18.4298995847,
+        "native_min": 18.429902320502894,
+        "paper_mean": 18.445293497547947,
+        "native_mean": 18.445249750947575,
+        "nrmse_pct": 0.005785366418841413,
+        "samples": 401
+      },
+      "fig11b_ir": {
+        "paper_peak": 19.1212667086,
+        "native_peak": 19.119544426088087,
+        "paper_min": -19.1227991857,
+        "native_min": -19.11954442630762,
+        "paper_mean": -1.8475789803415918,
+        "native_mean": -1.7603652044042675,
+        "nrmse_pct": 5.6414901076121415,
+        "samples": 321
+      },
+      "fig11b_im": {
+        "paper_peak": 19.1212667086,
+        "native_peak": 19.11954329687359,
+        "paper_min": -19.1227991857,
+        "native_min": -19.119543297093067,
+        "paper_mean": -2.111240530893673,
+        "native_mean": -2.0850777756971968,
+        "nrmse_pct": 5.025341868147923,
+        "samples": 321
+      },
+      "fig11c_vo": {
+        "paper_peak": 18.4619397224,
+        "native_peak": 18.462788761161168,
+        "paper_min": -5.60380449417e-07,
+        "native_min": 0.034645970329769155,
+        "paper_mean": 9.2223671428597,
+        "native_mean": 9.529938687885508,
+        "nrmse_pct": 11.158093273355059,
+        "samples": 801
+      },
+      "fig11d_ir": {
+        "paper_peak": 40.8205123382,
+        "native_peak": 45.673207176490436,
+        "paper_min": -58.6211485606,
+        "native_min": -66.43017915486143,
+        "paper_mean": -0.3470153159321964,
+        "native_mean": -0.5437615785898163,
+        "nrmse_pct": 23.445939802631028,
+        "samples": 401
+      },
+      "fig11d_im": {
+        "paper_peak": 19.1293663531,
+        "native_peak": 19.119543296430923,
+        "paper_min": -19.1220531878,
+        "native_min": -19.119543296554948,
+        "paper_mean": -6.986411559925216,
+        "native_mean": -4.179943301514889,
+        "nrmse_pct": 31.35368813287797,
+        "samples": 401
+      },
+      "fig11e_vo": {
+        "paper_peak": 18.4928075115,
+        "native_peak": 17.99820548690143,
+        "paper_min": 17.5299262999,
+        "native_min": 17.52996510684706,
+        "paper_mean": 17.807417654232193,
+        "native_mean": 17.780409910657035,
+        "nrmse_pct": 0.5819669254150317,
+        "samples": 799
+      },
+      "fig11f_ir": {
+        "paper_peak": 47.9796777159,
+        "native_peak": 18.581072087074872,
+        "paper_min": -29.6180598059,
+        "native_min": -18.605908269123976,
+        "paper_mean": -0.437732090105871,
+        "native_mean": 0.13650871814728874,
+        "nrmse_pct": 131.15176246092798,
+        "samples": 800
+      },
+      "fig11f_im": {
+        "paper_peak": 18.5425160775,
+        "native_peak": 18.581070399566006,
+        "paper_min": -25.2923283957,
+        "native_min": -18.60590662338707,
+        "paper_mean": -1.6953068850287365,
+        "native_mean": 0.3569704686624531,
+        "nrmse_pct": 129.6521229007087,
+        "samples": 800
+      },
+      "fig11g_vo": {
+        "paper_peak": 11.8772528487,
+        "native_peak": 11.877255705658,
+        "paper_min": 11.8689265271,
+        "native_min": 11.868927266644532,
+        "paper_mean": 11.872833026237336,
+        "native_mean": 11.872833931685033,
+        "nrmse_pct": 0.02598364430601063,
+        "samples": 320
+      },
+      "fig11h_ir": {
+        "paper_peak": 9.05313841078,
+        "native_peak": 9.056256974741075,
+        "paper_min": -9.05723520217,
+        "native_min": -9.056256974755062,
+        "paper_mean": -0.0013510388951302706,
+        "native_mean": 1.5116228269107524e-10,
+        "nrmse_pct": 192.2882567665192,
+        "samples": 240
+      },
+      "fig11h_im": {
+        "paper_peak": 9.05313841078,
+        "native_peak": 9.056254426448255,
+        "paper_min": -9.05723520217,
+        "native_min": -9.056254426462257,
+        "paper_mean": -0.0013986399181439662,
+        "native_mean": 3.045978284414256e-12,
+        "nrmse_pct": 191.70601198049175,
+        "samples": 240
+      }
+    },
+    "reset_at_change_pdf_readback": {
+      "fig11a_vo": {
+        "paper_peak": 18.462790353,
+        "native_peak": 18.462788761364642,
+        "paper_min": 18.4298995847,
+        "native_min": 18.429902320502894,
+        "paper_mean": 18.445293497547947,
+        "native_mean": 18.445249750947575,
+        "nrmse_pct": 0.005785366418841413,
+        "samples": 401
+      },
+      "fig11b_ir": {
+        "paper_peak": 19.1212667086,
+        "native_peak": 19.119544426088087,
+        "paper_min": -19.1227991857,
+        "native_min": -19.11954442630762,
+        "paper_mean": -1.8475789803415918,
+        "native_mean": -1.7603652044042675,
+        "nrmse_pct": 5.6414901076121415,
+        "samples": 321
+      },
+      "fig11b_im": {
+        "paper_peak": 19.1212667086,
+        "native_peak": 19.11954329687359,
+        "paper_min": -19.1227991857,
+        "native_min": -19.119543297093067,
+        "paper_mean": -2.111240530893673,
+        "native_mean": -2.0850777756971968,
+        "nrmse_pct": 5.025341868147923,
+        "samples": 321
+      },
+      "fig11c_vo": {
+        "paper_peak": 18.4619397224,
+        "native_peak": 18.462788761161168,
+        "paper_min": -5.60380449417e-07,
+        "native_min": 0.034645970329769155,
+        "paper_mean": 9.2223671428597,
+        "native_mean": 9.529938687885508,
+        "nrmse_pct": 11.158093273355059,
+        "samples": 801
+      },
+      "fig11d_ir": {
+        "paper_peak": 40.8205123382,
+        "native_peak": 45.673207176490436,
+        "paper_min": -58.6211485606,
+        "native_min": -66.43017915486143,
+        "paper_mean": -0.3470153159321964,
+        "native_mean": -0.5437615785898163,
+        "nrmse_pct": 23.445939802631028,
+        "samples": 401
+      },
+      "fig11d_im": {
+        "paper_peak": 19.1293663531,
+        "native_peak": 19.119543296430923,
+        "paper_min": -19.1220531878,
+        "native_min": -19.119543296554948,
+        "paper_mean": -6.986411559925216,
+        "native_mean": -4.179943301514889,
+        "nrmse_pct": 31.35368813287797,
+        "samples": 401
+      },
+      "fig11e_vo": {
+        "paper_peak": 18.4928075115,
+        "native_peak": 18.486885292431527,
+        "paper_min": 17.5299262999,
+        "native_min": 17.52996511888117,
+        "paper_mean": 17.807417654232193,
+        "native_mean": 17.807255068709853,
+        "nrmse_pct": 0.07096420863298826,
+        "samples": 799
+      },
+      "fig11f_ir": {
+        "paper_peak": 47.9796777159,
+        "native_peak": 47.993484194977064,
+        "paper_min": -29.6180598059,
+        "native_min": -29.614781636998337,
+        "paper_mean": -0.437732090105871,
+        "native_mean": -0.42825474841868766,
+        "nrmse_pct": 13.383784515395863,
+        "samples": 800
+      },
+      "fig11f_im": {
+        "paper_peak": 18.5425160775,
+        "native_peak": 18.545646886452488,
+        "paper_min": -25.2923283957,
+        "native_min": -25.28267267803108,
+        "paper_mean": -1.6953068850287365,
+        "native_mean": -1.7242848119020926,
+        "nrmse_pct": 9.77715072111927,
+        "samples": 800
+      },
+      "fig11g_vo": {
+        "paper_peak": 11.8772528487,
+        "native_peak": 11.877255705661334,
+        "paper_min": 11.8689265271,
+        "native_min": 11.868927266651326,
+        "paper_mean": 11.872833026237336,
+        "native_mean": 11.872833931683658,
+        "nrmse_pct": 0.00790910899417161,
+        "samples": 320
+      },
+      "fig11h_ir": {
+        "paper_peak": 9.05313841078,
+        "native_peak": 9.056256974755739,
+        "paper_min": -9.05723520217,
+        "native_min": -9.056256974743922,
+        "paper_mean": -0.0013510388951302706,
+        "native_mean": -1.814103237999613e-10,
+        "nrmse_pct": 16.36679740549083,
+        "samples": 240
+      },
+      "fig11h_im": {
+        "paper_peak": 9.05313841078,
+        "native_peak": 9.056254426462925,
+        "paper_min": -9.05723520217,
+        "native_min": -9.056254426451124,
+        "paper_mean": -0.0013986399181439662,
+        "native_mean": -1.0915105856194411e-11,
+        "nrmse_pct": 17.105407375944324,
+        "samples": 240
+      }
+    }
+  }
+}

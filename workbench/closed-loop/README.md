@@ -354,6 +354,14 @@ Two complete Table II real modes matched on both grids: S7 = −30.0000 and S8 =
 
 [Paper](https://doi.org/10.1109/TSG.2021.3060074) · [Results and limitations](2021_dc_power_voltage_derivative_droop/README.md) · [Editable circuit and results](2021_dc_power_voltage_derivative_droop/native-projects.zip)
 
+## 2021 dmm llc resonant converter
+
+The editable Table I set 2 circuit includes the full bridge, LLC tank, 33:1 transformer and four rectifier diodes. At the original 25 ns step and the 312.5 and 500 kHz rated-load points, the mapped and separately solved backward-Euler traces agree within 0.000001% current NRMSE and 2 nV mean output error. Four registered software comparisons pass.
+
+采用表 I 第 2 组参数，在工作台中重建全桥、LLC 谐振槽、33∶1 变压器与四二极管整流。用 25 ns 原步长跑 312.5 kHz 和 500 kHz 额定负载。直接映射与独立后向欧拉的谐振电流 NRMSE 均低于 0.000001%，输出平均值差小于 2 nV，通过 4 项原登记软件对照。
+
+[Paper](https://doi.org/10.1109/TIE.2020.2998746) · [Results and limitations](2021_dmm_llc_resonant_converter/README.md) · [Editable circuit and results](2021_dmm_llc_resonant_converter/native-projects.zip)
+
 ## 2021 dq admittance event era
 
 An averaged three-phase bridge, DC-link capacitor, filter and weak grid close the voltage loops, dq current PIs and PLL. The 0.5% DC voltage reference step at 1 s excites a growing 5.230 Hz mode within the registered 5.0 ± 0.35 Hz tolerance. The original test grid also receives separate 0.001 pu d/q voltage steps. Four measured current responses at 2.5 kHz drive a tenth-order ERA fit.

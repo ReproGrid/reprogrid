@@ -1,0 +1,459 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "steady312-02",
+  "parts": [
+    {
+      "id": "VIN",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 60,
+      "y": 222,
+      "rotate": 90,
+      "params": {
+        "v": 400
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Q0",
+      "kind": "switch",
+      "model": "switch@1.0.0",
+      "x": 200,
+      "y": 140,
+      "rotate": 90,
+      "params": {
+        "ron": 0.001,
+        "roff": 100000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Q1",
+      "kind": "switch",
+      "model": "switch@1.0.0",
+      "x": 330,
+      "y": 140,
+      "rotate": 90,
+      "params": {
+        "ron": 0.001,
+        "roff": 100000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Q2",
+      "kind": "switch",
+      "model": "switch@1.0.0",
+      "x": 200,
+      "y": 300,
+      "rotate": 90,
+      "params": {
+        "ron": 0.001,
+        "roff": 100000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Q3",
+      "kind": "switch",
+      "model": "switch@1.0.0",
+      "x": 330,
+      "y": 300,
+      "rotate": 90,
+      "params": {
+        "ron": 0.001,
+        "roff": 100000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LR",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 450,
+      "y": 183,
+      "rotate": 0,
+      "params": {
+        "l": 0.0000045,
+        "r": 0,
+        "i0": -14.900198193373836
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "CR",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 565,
+      "y": 183,
+      "rotate": 0,
+      "params": {
+        "c": 2.2e-8,
+        "esr": 0,
+        "v0": 47.10404776593032
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "LM",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 650,
+      "y": 258,
+      "rotate": 90,
+      "params": {
+        "l": 0.0000216,
+        "r": 0,
+        "i0": -14.900194795830293
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "TX",
+      "kind": "idealTx",
+      "model": "idealTx@1.0.0",
+      "x": 775,
+      "y": 218,
+      "rotate": 0,
+      "params": {
+        "ratio": 33
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DH0",
+      "kind": "diode",
+      "model": "diode@1.0.0",
+      "x": 895,
+      "y": 154,
+      "rotate": 270,
+      "params": {
+        "ron": 0.001,
+        "roff": 100000,
+        "vf": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DL0",
+      "kind": "diode",
+      "model": "diode@1.0.0",
+      "x": 895,
+      "y": 288,
+      "rotate": 270,
+      "params": {
+        "ron": 0.001,
+        "roff": 100000,
+        "vf": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DH1",
+      "kind": "diode",
+      "model": "diode@1.0.0",
+      "x": 985,
+      "y": 154,
+      "rotate": 270,
+      "params": {
+        "ron": 0.001,
+        "roff": 100000,
+        "vf": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DL1",
+      "kind": "diode",
+      "model": "diode@1.0.0",
+      "x": 985,
+      "y": 288,
+      "rotate": 270,
+      "params": {
+        "ron": 0.001,
+        "roff": 100000,
+        "vf": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CO",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 1118,
+      "y": 225,
+      "rotate": 90,
+      "params": {
+        "c": 0.003,
+        "esr": 0,
+        "v0": 18.45630932959131
+      },
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "RL",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 1225,
+      "y": 225,
+      "rotate": 90,
+      "params": {
+        "r": 0.144
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "REF2",
+      "kind": "localReference",
+      "model": "localReference@1.0.0",
+      "x": 1120,
+      "y": 391,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 65,
+      "y": 389,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "TIMING",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 460,
+      "y": 435,
+      "rotate": 0,
+      "params": {
+        "ts": 2.5000000000000002e-8,
+        "nin": 0,
+        "nout": 4
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=1999600+floor((t+2.5000000000000002e-8)/2.5e-8+0.000002);\nstate[1]=0; state[2]=64; state[3]=0;\nstate[5]=(state[0]-state[1])/state[2]+state[3];\nstate[6]=floor(state[5]+0.00000002);\nout[0]=state[6]-2*floor(state[6]/2)<.5?1:0; out[1]=1-out[0];\nout[2]=0;\nout[3]=1/(2*2.5e-8*state[2]);"
+    },
+    {
+      "id": "GATE",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 740,
+      "y": 452,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "1"
+    },
+    {
+      "id": "FAULT",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 924,
+      "y": 452,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "1"
+    },
+    {
+      "id": "COMMAND",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1100,
+      "y": 452,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "Hz"
+    }
+  ],
+  "wires": [
+    {
+      "a": "VIN.p",
+      "b": "Q0.p",
+      "via": []
+    },
+    {
+      "a": "Q0.p",
+      "b": "Q1.p",
+      "via": []
+    },
+    {
+      "a": "VIN.n",
+      "b": "GND.g",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "Q2.n",
+      "via": []
+    },
+    {
+      "a": "Q2.n",
+      "b": "Q3.n",
+      "via": []
+    },
+    {
+      "a": "Q0.n",
+      "b": "Q2.p",
+      "via": []
+    },
+    {
+      "a": "Q0.n",
+      "b": "LR.p",
+      "via": []
+    },
+    {
+      "a": "Q1.n",
+      "b": "Q3.p",
+      "via": []
+    },
+    {
+      "a": "Q3.p",
+      "b": "LM.n",
+      "via": []
+    },
+    {
+      "a": "LM.n",
+      "b": "TX.n1",
+      "via": []
+    },
+    {
+      "a": "LR.n",
+      "b": "CR.p",
+      "via": []
+    },
+    {
+      "a": "CR.n",
+      "b": "LM.p",
+      "via": []
+    },
+    {
+      "a": "LM.p",
+      "b": "TX.p1",
+      "via": []
+    },
+    {
+      "a": "TX.p2",
+      "b": "DH0.p",
+      "via": []
+    },
+    {
+      "a": "DH0.p",
+      "b": "DL0.n",
+      "via": []
+    },
+    {
+      "a": "TX.n2",
+      "b": "DL1.n",
+      "via": []
+    },
+    {
+      "a": "DL1.n",
+      "b": "DH1.p",
+      "via": []
+    },
+    {
+      "a": "DH0.n",
+      "b": "DH1.n",
+      "via": []
+    },
+    {
+      "a": "DH1.n",
+      "b": "CO.p",
+      "via": []
+    },
+    {
+      "a": "CO.p",
+      "b": "RL.p",
+      "via": []
+    },
+    {
+      "a": "DL0.p",
+      "b": "DL1.p",
+      "via": []
+    },
+    {
+      "a": "DL1.p",
+      "b": "REF2.g",
+      "via": []
+    },
+    {
+      "a": "REF2.g",
+      "b": "CO.n",
+      "via": []
+    },
+    {
+      "a": "CO.n",
+      "b": "RL.n",
+      "via": []
+    },
+    {
+      "a": "TIMING.y0",
+      "b": "Q0.g",
+      "via": []
+    },
+    {
+      "a": "TIMING.y0",
+      "b": "Q3.g",
+      "via": []
+    },
+    {
+      "a": "TIMING.y1",
+      "b": "Q1.g",
+      "via": []
+    },
+    {
+      "a": "TIMING.y1",
+      "b": "Q2.g",
+      "via": []
+    },
+    {
+      "a": "TIMING.y0",
+      "b": "GATE.u",
+      "via": []
+    },
+    {
+      "a": "TIMING.y2",
+      "b": "FAULT.u",
+      "via": []
+    },
+    {
+      "a": "TIMING.y3",
+      "b": "COMMAND.u",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 2.5000000000000002e-8,
+    "stop": 0.00002,
+    "stride": 1,
+    "method": "dmm",
+    "align": false,
+    "dmmRule": "be"
+  },
+  "paper": null
+}
