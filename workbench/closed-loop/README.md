@@ -274,6 +274,14 @@ Three 20 kHz boost stages, independent inductors and capacitors, two higher-orde
 
 [Paper](https://doi.org/10.1109/TSG.2019.2923536) · [Results and limitations](2020_dc_cpl_hosm_decoupling/README.md) · [Editable circuit and results](2020_dc_cpl_hosm_decoupling/native-projects.zip)
 
+## 2020 dc frequency injection droop
+
+The editable model closes the frequency-injection and reactive-power outer loop with the Fig. 6 AC equivalent and physical resistive DC feeders. After the Table I Case I load step from 1.2 to 1.8 kW, the three stated coupling-filter trials and a constant-power DC sensitivity give approximately 49.1 Hz at 2.5 s. The resistor trials meet the registered 1:2 current-sharing tolerance.
+
+按图 6 交流等效与直流实际电阻馈线闭合论文频率注入及无功耦合外环。在表 I 案例 I 的 1.2→1.8 kW 负荷变化后，三个声明的滤波截止频率及恒功率直流负载对照在 2.5 s 的共频均约 49.1 Hz，电阻负载的电流比均满足原登记 1∶2 容差。
+
+[Paper](https://doi.org/10.1109/TSG.2019.2911213) · [Results and limitations](2020_dc_frequency_injection_droop/README.md) · [Editable circuit and results](2020_dc_frequency_injection_droop/native-projects.zip)
+
 ## 2020 dc quadratic modal roa
 
 Four original return/escape classifications are recovered in physical coordinates at two PV operating-point assumptions. The storage returns to 300 V after 295→300 V and 1→1.3 Ω. It loses admissible duty after 285→300 V and 1.3→1 Ω; with the Table I powers the terminal settles at 209.10 V and battery output power falls below 0.002 W. The two stable transitions settle at 34.35 and 19.10 kW. Physical event classifications are counted once each; no modal-coordinate reconstruction is claimed.

@@ -1,0 +1,179 @@
+{
+  "project": "low-phasor-resistor-100.peproj.json",
+  "sha256": "2d51f88ef05a8015d470ae1fa4cd6ae2ed2be757e3e993d1f7b0e2cec2347dad",
+  "kernel": "f83b74c5ec448d6bca511aeaf209222d09f10bb10d24d6a737c3e436c3f66e30",
+  "trace_sha256": "4e7bc61df44a7f5938c739318692f2c188dd73348076c2719ee32aaf57727b36",
+  "samples": 60001,
+  "signals": [
+    "PCC.y",
+    "IDC0.y",
+    "Ia0.y",
+    "Va0.y",
+    "Ib0.y",
+    "Vb0.y",
+    "F0.y",
+    "CP0.y",
+    "PHI0.y",
+    "IDC1.y",
+    "Ia1.y",
+    "Va1.y",
+    "Ib1.y",
+    "Vb1.y",
+    "F1.y",
+    "CP1.y",
+    "PHI1.y"
+  ],
+  "half_trace_sha256": "4e7bc61df44a7f5938c739318692f2c188dd73348076c2719ee32aaf57727b36",
+  "half_samples": 60001,
+  "identical": true,
+  "observations": {
+    "frequency_hz": [
+      49.10101156268767,
+      49.10101156160123
+    ],
+    "current_a": [
+      1.4983140620975925,
+      2.996628128085512
+    ],
+    "ratio": 2.0000000025964693,
+    "mean_frequency_hz": [
+      49.10101156124972,
+      49.10101156232021
+    ],
+    "mean_current_ratio": 1.9999999975568576,
+    "prefault_frequency_hz": [
+      49.40044972158539,
+      49.400449721586
+    ],
+    "bus_mean_v": 399.5504174046415,
+    "max_abs_bus_v": 399.70018555620254,
+    "inside": true
+  },
+  "halfStep": {
+    "frequency_hz": [
+      49.10101156268767,
+      49.10101156160123
+    ],
+    "current_a": [
+      1.4983140620975925,
+      2.996628128085512
+    ],
+    "ratio": 2.0000000025964693,
+    "mean_frequency_hz": [
+      49.10101156124972,
+      49.10101156232021
+    ],
+    "mean_current_ratio": 1.9999999975568576,
+    "prefault_frequency_hz": [
+      49.40044972158539,
+      49.400449721586
+    ],
+    "bus_mean_v": 399.5504174046415,
+    "max_abs_bus_v": 399.70018555620254
+  },
+  "reference": {
+    "angle": -0.0007876833926758742,
+    "f_hz": 49.101011560840846,
+    "current_a": [
+      1.4983140652651628,
+      2.9966281305306097
+    ],
+    "bus_v": 399.55041740408,
+    "eta": [
+      353.5615605335448,
+      -353.2967865241587
+    ],
+    "power_derivative": [
+      -7.609670679854922,
+      7.607750627468302
+    ],
+    "loop_per_s": -5378.280890077571,
+    "reduced_poles_per_s": [
+      [
+        -50.0,
+        731.6611845709441
+      ],
+      [
+        -50.0,
+        -731.6611845709441
+      ]
+    ]
+  },
+  "source_comparisons": [
+    {
+      "metric": "frequency at 2.5 s",
+      "source": "Fig. 8(c)",
+      "original": 49.1,
+      "recomputed": 49.10101156268767,
+      "tolerance": 0.015,
+      "passed": true
+    },
+    {
+      "metric": "frequency at 2.5 s",
+      "source": "Fig. 8(c)",
+      "original": 49.1,
+      "recomputed": 49.10101156160123,
+      "tolerance": 0.015,
+      "passed": true
+    },
+    {
+      "metric": "output current sharing I2/I1 at 2.5 s",
+      "source": "Fig. 8(b)",
+      "original": 2.0,
+      "recomputed": 2.0000000025964693,
+      "tolerance": 0.03,
+      "passed": true
+    }
+  ],
+  "half_comparisons": [
+    {
+      "metric": "frequency at 2.5 s",
+      "source": "Fig. 8(c)",
+      "original": 49.1,
+      "recomputed": 49.10101156268767,
+      "tolerance": 0.015,
+      "passed": true
+    },
+    {
+      "metric": "frequency at 2.5 s",
+      "source": "Fig. 8(c)",
+      "original": 49.1,
+      "recomputed": 49.10101156160123,
+      "tolerance": 0.015,
+      "passed": true
+    },
+    {
+      "metric": "output current sharing I2/I1 at 2.5 s",
+      "source": "Fig. 8(b)",
+      "original": 2.0,
+      "recomputed": 2.0000000025964693,
+      "tolerance": 0.03,
+      "passed": true
+    }
+  ],
+  "controller_half_clock": {
+    "frequency_hz": [
+      49.10101156197072,
+      49.10101156195971
+    ],
+    "current_a": [
+      1.4983140633802834,
+      2.996628126802821
+    ],
+    "ratio": 2.000000000028201,
+    "mean_frequency_hz": [
+      49.1010115619257,
+      49.10101156198222
+    ],
+    "mean_current_ratio": 1.9999999998714522,
+    "prefault_frequency_hz": [
+      49.40044972158538,
+      49.400449721586
+    ],
+    "bus_mean_v": 399.5504174046415,
+    "max_abs_bus_v": 399.70018555620254,
+    "registered_pass": true
+  },
+  "frozen_digest_match": true,
+  "next_evidence": "补查 Fig. 3(b.3) 注入有功的接线极性、G(s) 的截止频率、BPF/dq 滤波、原升压装置及实物波形。"
+}

@@ -1,0 +1,1140 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "Frequency injection · low-phasor-resistor-100",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 50,
+      "y": 100,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "RAIL",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 100,
+      "y": 160,
+      "rotate": 90,
+      "params": {
+        "v": 500
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "ACPLUS",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 240,
+      "y": 145,
+      "rotate": 90,
+      "params": {
+        "v": 5
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "ACMINUS",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 380,
+      "y": 145,
+      "rotate": 90,
+      "params": {
+        "v": 5
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "EVENT",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 1390,
+      "y": 85,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00005,
+        "nin": 0,
+        "nout": 1
+      },
+      "record": false,
+      "unit": "",
+      "code": "out[0]=t>=1.999995;"
+    },
+    {
+      "id": "PCC",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 1380,
+      "y": 310,
+      "rotate": 90,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "DCLOAD",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 1290,
+      "y": 215,
+      "rotate": 90,
+      "params": {
+        "r": 133.33333333333334
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DCEXTRA",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 1410,
+      "y": 215,
+      "rotate": 90,
+      "params": {
+        "r": 266.6666666666667
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DCSW",
+      "kind": "switch",
+      "model": "switch@1.0.0",
+      "x": 1410,
+      "y": 305,
+      "rotate": 90,
+      "params": {
+        "ron": 0.000001,
+        "roff": 1000000000000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LaLOAD",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 1280,
+      "y": 590,
+      "rotate": 90,
+      "params": {
+        "r": 133.33333333333334
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LaEXTRA",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 1400,
+      "y": 590,
+      "rotate": 90,
+      "params": {
+        "r": 266.6666666666667
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LaSW",
+      "kind": "switch",
+      "model": "switch@1.0.0",
+      "x": 1400,
+      "y": 680,
+      "rotate": 90,
+      "params": {
+        "ron": 0.000001,
+        "roff": 1000000000000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LbLOAD",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 1280,
+      "y": 815,
+      "rotate": 90,
+      "params": {
+        "r": 133.33333333333334
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LbEXTRA",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 1400,
+      "y": 815,
+      "rotate": 90,
+      "params": {
+        "r": 266.6666666666667
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LbSW",
+      "kind": "switch",
+      "model": "switch@1.0.0",
+      "x": 1400,
+      "y": 905,
+      "rotate": 90,
+      "params": {
+        "ron": 0.000001,
+        "roff": 1000000000000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DC0",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 180,
+      "y": 230,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "IDC0",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 330,
+      "y": 230,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "DR0",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 480,
+      "y": 230,
+      "rotate": 90,
+      "params": {
+        "r": 0.2
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "ACa0",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 180,
+      "y": 405,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Ia0",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 330,
+      "y": 405,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "Va0",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 260,
+      "y": 470,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "Ra0",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 480,
+      "y": 405,
+      "rotate": 90,
+      "params": {
+        "r": 0.20512
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CROSSa0",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 580,
+      "y": 470,
+      "rotate": 0,
+      "params": {
+        "gm": 0.7800312012480498
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "ACb0",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 180,
+      "y": 645,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Ib0",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 330,
+      "y": 645,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "Vb0",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 260,
+      "y": 710,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "Rb0",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 480,
+      "y": 645,
+      "rotate": 90,
+      "params": {
+        "r": 0.20512
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CROSSb0",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 580,
+      "y": 710,
+      "rotate": 0,
+      "params": {
+        "gm": -0.7800312012480498
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CTRL0",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 425,
+      "y": 900,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00005,
+        "nin": 5,
+        "nout": 6
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=t<Ts/2;\nstate[1]=1*.5*(in[2]*in[3]-in[1]*in[4]);\nstate[2]=state[0]?0.003998574039176986:state[2]+Ts*100*(state[1]-state[2]);\nstate[3]=50-0.6*(state[0]?0.9992504638905757:in[0]);\nstate[4]=state[0]?-0.00026255862739032256:state[4]+Ts*6.283185307179586*(state[3]-50);\nout[0]=clamp((400-25*state[2])/500,0,1);\nout[1]=.5+0.25*cos(state[4]); out[2]=.5+0.25*sin(state[4]);\nout[3]=state[3]; out[4]=state[2]; out[5]=state[4];"
+    },
+    {
+      "id": "F0",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 180,
+      "y": 1010,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "Hz"
+    },
+    {
+      "id": "CP0",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 310,
+      "y": 1010,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "VA"
+    },
+    {
+      "id": "PHI0",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 440,
+      "y": 1010,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "rad"
+    },
+    {
+      "id": "DC1",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 745,
+      "y": 230,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "IDC1",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 895,
+      "y": 230,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "DR1",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 1045,
+      "y": 230,
+      "rotate": 90,
+      "params": {
+        "r": 0.2
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "ACa1",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 745,
+      "y": 405,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Ia1",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 895,
+      "y": 405,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "Va1",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 825,
+      "y": 470,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "Ra1",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 1045,
+      "y": 405,
+      "rotate": 90,
+      "params": {
+        "r": 0.20512
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CROSSa1",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 1145,
+      "y": 470,
+      "rotate": 0,
+      "params": {
+        "gm": 0.7800312012480498
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "ACb1",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 745,
+      "y": 645,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Ib1",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 895,
+      "y": 645,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "Vb1",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 825,
+      "y": 710,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "Rb1",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 1045,
+      "y": 645,
+      "rotate": 90,
+      "params": {
+        "r": 0.20512
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CROSSb1",
+      "kind": "vccs",
+      "model": "vccs@1.0.0",
+      "x": 1145,
+      "y": 710,
+      "rotate": 0,
+      "params": {
+        "gm": -0.7800312012480498
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CTRL1",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 990,
+      "y": 900,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00005,
+        "nin": 5,
+        "nout": 6
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=t<Ts/2;\nstate[1]=1*.5*(in[2]*in[3]-in[1]*in[4]);\nstate[2]=state[0]?-0.003995429671949124:state[2]+Ts*100*(state[1]-state[2]);\nstate[3]=50-0.3*(state[0]?1.998500927781265:in[0]);\nstate[4]=state[0]?0.00026255862739032256:state[4]+Ts*6.283185307179586*(state[3]-50);\nout[0]=clamp((400-25*state[2])/500,0,1);\nout[1]=.5+0.25*cos(state[4]); out[2]=.5+0.25*sin(state[4]);\nout[3]=state[3]; out[4]=state[2]; out[5]=state[4];"
+    },
+    {
+      "id": "F1",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 745,
+      "y": 1010,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "Hz"
+    },
+    {
+      "id": "CP1",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 875,
+      "y": 1010,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "VA"
+    },
+    {
+      "id": "PHI1",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1005,
+      "y": 1010,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "rad"
+    }
+  ],
+  "wires": [
+    {
+      "a": "EVENT.y0",
+      "b": "DCSW.g",
+      "via": []
+    },
+    {
+      "a": "EVENT.y0",
+      "b": "LaSW.g",
+      "via": []
+    },
+    {
+      "a": "EVENT.y0",
+      "b": "LbSW.g",
+      "via": []
+    },
+    {
+      "a": "IDC0.y",
+      "b": "CTRL0.u0",
+      "via": []
+    },
+    {
+      "a": "Va0.y",
+      "b": "CTRL0.u1",
+      "via": []
+    },
+    {
+      "a": "Vb0.y",
+      "b": "CTRL0.u2",
+      "via": []
+    },
+    {
+      "a": "Ia0.y",
+      "b": "CTRL0.u3",
+      "via": []
+    },
+    {
+      "a": "Ib0.y",
+      "b": "CTRL0.u4",
+      "via": []
+    },
+    {
+      "a": "CTRL0.y0",
+      "b": "DC0.g",
+      "via": []
+    },
+    {
+      "a": "CTRL0.y1",
+      "b": "ACa0.g",
+      "via": []
+    },
+    {
+      "a": "CTRL0.y2",
+      "b": "ACb0.g",
+      "via": []
+    },
+    {
+      "a": "CTRL0.y3",
+      "b": "F0.u",
+      "via": []
+    },
+    {
+      "a": "CTRL0.y4",
+      "b": "CP0.u",
+      "via": []
+    },
+    {
+      "a": "CTRL0.y5",
+      "b": "PHI0.u",
+      "via": []
+    },
+    {
+      "a": "IDC1.y",
+      "b": "CTRL1.u0",
+      "via": []
+    },
+    {
+      "a": "Va1.y",
+      "b": "CTRL1.u1",
+      "via": []
+    },
+    {
+      "a": "Vb1.y",
+      "b": "CTRL1.u2",
+      "via": []
+    },
+    {
+      "a": "Ia1.y",
+      "b": "CTRL1.u3",
+      "via": []
+    },
+    {
+      "a": "Ib1.y",
+      "b": "CTRL1.u4",
+      "via": []
+    },
+    {
+      "a": "CTRL1.y0",
+      "b": "DC1.g",
+      "via": []
+    },
+    {
+      "a": "CTRL1.y1",
+      "b": "ACa1.g",
+      "via": []
+    },
+    {
+      "a": "CTRL1.y2",
+      "b": "ACb1.g",
+      "via": []
+    },
+    {
+      "a": "CTRL1.y3",
+      "b": "F1.u",
+      "via": []
+    },
+    {
+      "a": "CTRL1.y4",
+      "b": "CP1.u",
+      "via": []
+    },
+    {
+      "a": "CTRL1.y5",
+      "b": "PHI1.u",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "RAIL.n",
+      "via": []
+    },
+    {
+      "a": "RAIL.n",
+      "b": "DC0.b",
+      "via": []
+    },
+    {
+      "a": "DC0.b",
+      "b": "DC0.n",
+      "via": []
+    },
+    {
+      "a": "DC0.b",
+      "b": "ACPLUS.n",
+      "via": []
+    },
+    {
+      "a": "ACPLUS.n",
+      "b": "ACMINUS.p",
+      "via": []
+    },
+    {
+      "a": "DC0.n",
+      "b": "Va0.n",
+      "via": []
+    },
+    {
+      "a": "Va0.n",
+      "b": "Vb0.n",
+      "via": []
+    },
+    {
+      "a": "ACMINUS.p",
+      "b": "DC1.b",
+      "via": []
+    },
+    {
+      "a": "DC1.b",
+      "b": "DC1.n",
+      "via": []
+    },
+    {
+      "a": "DC1.n",
+      "b": "Va1.n",
+      "via": []
+    },
+    {
+      "a": "Va1.n",
+      "b": "Vb1.n",
+      "via": []
+    },
+    {
+      "a": "Vb1.n",
+      "b": "LaLOAD.n",
+      "via": []
+    },
+    {
+      "a": "LaLOAD.n",
+      "b": "LaSW.n",
+      "via": []
+    },
+    {
+      "a": "LaLOAD.n",
+      "b": "LbLOAD.n",
+      "via": []
+    },
+    {
+      "a": "LbLOAD.n",
+      "b": "LbSW.n",
+      "via": []
+    },
+    {
+      "a": "LaLOAD.n",
+      "b": "PCC.n",
+      "via": []
+    },
+    {
+      "a": "PCC.n",
+      "b": "DCSW.n",
+      "via": []
+    },
+    {
+      "a": "PCC.n",
+      "b": "DCLOAD.n",
+      "via": []
+    },
+    {
+      "a": "RAIL.p",
+      "b": "DC0.p",
+      "via": []
+    },
+    {
+      "a": "DC0.p",
+      "b": "DC1.p",
+      "via": []
+    },
+    {
+      "a": "ACPLUS.p",
+      "b": "ACa0.p",
+      "via": []
+    },
+    {
+      "a": "ACa0.p",
+      "b": "ACb0.p",
+      "via": []
+    },
+    {
+      "a": "ACa0.p",
+      "b": "ACa1.p",
+      "via": []
+    },
+    {
+      "a": "ACa1.p",
+      "b": "ACb1.p",
+      "via": []
+    },
+    {
+      "a": "ACMINUS.n",
+      "b": "ACa0.b",
+      "via": []
+    },
+    {
+      "a": "ACa0.b",
+      "b": "ACa0.n",
+      "via": []
+    },
+    {
+      "a": "ACa0.n",
+      "b": "ACb0.b",
+      "via": []
+    },
+    {
+      "a": "ACb0.b",
+      "b": "ACb0.n",
+      "via": []
+    },
+    {
+      "a": "ACa0.b",
+      "b": "ACa1.b",
+      "via": []
+    },
+    {
+      "a": "ACa1.b",
+      "b": "ACa1.n",
+      "via": []
+    },
+    {
+      "a": "ACa1.n",
+      "b": "ACb1.b",
+      "via": []
+    },
+    {
+      "a": "ACb1.b",
+      "b": "ACb1.n",
+      "via": []
+    },
+    {
+      "a": "PCC.p",
+      "b": "DCEXTRA.p",
+      "via": []
+    },
+    {
+      "a": "DCEXTRA.p",
+      "b": "DCLOAD.p",
+      "via": []
+    },
+    {
+      "a": "PCC.p",
+      "b": "DR1.n",
+      "via": []
+    },
+    {
+      "a": "DR1.n",
+      "b": "DR0.n",
+      "via": []
+    },
+    {
+      "a": "DCEXTRA.n",
+      "b": "DCSW.p",
+      "via": []
+    },
+    {
+      "a": "LaLOAD.p",
+      "b": "LaEXTRA.p",
+      "via": []
+    },
+    {
+      "a": "LaLOAD.p",
+      "b": "CROSSa1.n",
+      "via": []
+    },
+    {
+      "a": "CROSSa1.n",
+      "b": "Ra1.n",
+      "via": []
+    },
+    {
+      "a": "CROSSa1.n",
+      "b": "CROSSb1.cn",
+      "via": []
+    },
+    {
+      "a": "Ra1.n",
+      "b": "CROSSa0.n",
+      "via": []
+    },
+    {
+      "a": "CROSSa0.n",
+      "b": "Ra0.n",
+      "via": []
+    },
+    {
+      "a": "CROSSa0.n",
+      "b": "CROSSb0.cn",
+      "via": []
+    },
+    {
+      "a": "LaEXTRA.n",
+      "b": "LaSW.p",
+      "via": []
+    },
+    {
+      "a": "LbLOAD.p",
+      "b": "LbEXTRA.p",
+      "via": []
+    },
+    {
+      "a": "LbLOAD.p",
+      "b": "CROSSb1.n",
+      "via": []
+    },
+    {
+      "a": "CROSSb1.n",
+      "b": "Rb1.n",
+      "via": []
+    },
+    {
+      "a": "Rb1.n",
+      "b": "CROSSa1.cn",
+      "via": []
+    },
+    {
+      "a": "Rb1.n",
+      "b": "CROSSb0.n",
+      "via": []
+    },
+    {
+      "a": "CROSSb0.n",
+      "b": "Rb0.n",
+      "via": []
+    },
+    {
+      "a": "Rb0.n",
+      "b": "CROSSa0.cn",
+      "via": []
+    },
+    {
+      "a": "LbEXTRA.n",
+      "b": "LbSW.p",
+      "via": []
+    },
+    {
+      "a": "DC0.a",
+      "b": "IDC0.p",
+      "via": []
+    },
+    {
+      "a": "IDC0.n",
+      "b": "DR0.p",
+      "via": []
+    },
+    {
+      "a": "ACa0.a",
+      "b": "Va0.p",
+      "via": []
+    },
+    {
+      "a": "Va0.p",
+      "b": "Ia0.p",
+      "via": []
+    },
+    {
+      "a": "Ia0.n",
+      "b": "Ra0.p",
+      "via": []
+    },
+    {
+      "a": "Ra0.p",
+      "b": "CROSSa0.p",
+      "via": []
+    },
+    {
+      "a": "CROSSa0.p",
+      "b": "CROSSb0.cp",
+      "via": []
+    },
+    {
+      "a": "CROSSa0.cp",
+      "b": "Rb0.p",
+      "via": []
+    },
+    {
+      "a": "Rb0.p",
+      "b": "Ib0.n",
+      "via": []
+    },
+    {
+      "a": "Rb0.p",
+      "b": "CROSSb0.p",
+      "via": []
+    },
+    {
+      "a": "ACb0.a",
+      "b": "Vb0.p",
+      "via": []
+    },
+    {
+      "a": "Vb0.p",
+      "b": "Ib0.p",
+      "via": []
+    },
+    {
+      "a": "DC1.a",
+      "b": "IDC1.p",
+      "via": []
+    },
+    {
+      "a": "IDC1.n",
+      "b": "DR1.p",
+      "via": []
+    },
+    {
+      "a": "ACa1.a",
+      "b": "Va1.p",
+      "via": []
+    },
+    {
+      "a": "Va1.p",
+      "b": "Ia1.p",
+      "via": []
+    },
+    {
+      "a": "Ia1.n",
+      "b": "Ra1.p",
+      "via": []
+    },
+    {
+      "a": "Ra1.p",
+      "b": "CROSSa1.p",
+      "via": []
+    },
+    {
+      "a": "CROSSa1.p",
+      "b": "CROSSb1.cp",
+      "via": []
+    },
+    {
+      "a": "CROSSa1.cp",
+      "b": "Rb1.p",
+      "via": []
+    },
+    {
+      "a": "Rb1.p",
+      "b": "Ib1.n",
+      "via": []
+    },
+    {
+      "a": "Rb1.p",
+      "b": "CROSSb1.p",
+      "via": []
+    },
+    {
+      "a": "ACb1.a",
+      "b": "Vb1.p",
+      "via": []
+    },
+    {
+      "a": "Vb1.p",
+      "b": "Ib1.p",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 0.000005,
+    "stop": 3.0000000000000004,
+    "stride": 10,
+    "method": "trap",
+    "align": false
+  },
+  "paper": null
+}
