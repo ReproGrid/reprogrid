@@ -1,0 +1,575 @@
+{
+  "phasor": {
+    "classic-000us": {
+      "voltage_peak_pu": 1.0,
+      "angle_rad": 0.0,
+      "power_pu": [
+        0.0,
+        0.0
+      ]
+    },
+    "classic-050us": {
+      "voltage_peak_pu": 1.0419609264,
+      "angle_rad": -0.0003295676,
+      "power_pu": [
+        -0.0006696898,
+        0.0852658033
+      ]
+    },
+    "classic-100us": {
+      "voltage_peak_pu": 1.0875848668,
+      "angle_rad": -0.0013759083,
+      "power_pu": [
+        -0.0029183028,
+        0.1857696437
+      ]
+    },
+    "classic-200us": {
+      "voltage_peak_pu": 1.1918525815,
+      "angle_rad": -0.0060298181,
+      "power_pu": [
+        -0.0140152854,
+        0.4459736132
+      ]
+    },
+    "dq-200us": {
+      "voltage_peak_pu": 1.0,
+      "angle_rad": 0.0,
+      "power_pu": [
+        0.0,
+        0.0
+      ]
+    },
+    "classic-000us-undamped": {
+      "voltage_peak_pu": 1.0,
+      "angle_rad": 0.0,
+      "power_pu": [
+        0.0,
+        0.0
+      ]
+    },
+    "classic-200us-mu005": {
+      "voltage_peak_pu": 1.1397714169,
+      "angle_rad": -0.0057663262,
+      "power_pu": [
+        -0.0128171771,
+        0.3107174246
+      ]
+    },
+    "dq-200us-nonzero-reference": {
+      "voltage_peak_pu": 1.0416258541,
+      "angle_rad": 0.1233823064,
+      "power_pu": [
+        0.25,
+        0.1
+      ]
+    }
+  },
+  "zero_delay_spectral_abscissa_per_s": {
+    "bare": 102.59165672,
+    "damped": -27.26784275
+  },
+  "original_comparisons": [
+    {
+      "source": "Table II theoretical |ΔQ|, delay 0 µs",
+      "original": 0.0,
+      "native": 2.1582920031668356e-10,
+      "half_step": 2.1619500504211576e-10,
+      "tolerance": 0.035,
+      "pass_original": true,
+      "table_simulation_delta_q_pu": 0.001,
+      "table_simulation_delta_p_pu": 0.0,
+      "eq15_reference_minus_actual_pu": [
+        1.174615919212787e-10,
+        -2.1582920031668356e-10
+      ]
+    },
+    {
+      "source": "Table II theoretical |ΔQ|, delay 50 µs",
+      "original": 0.088,
+      "native": 0.08526766007786743,
+      "half_step": 0.08526760120104292,
+      "tolerance": 0.035,
+      "pass_original": true,
+      "table_simulation_delta_q_pu": 0.089,
+      "table_simulation_delta_p_pu": 0.0,
+      "eq15_reference_minus_actual_pu": [
+        0.00040181744602189054,
+        -0.08526766007786743
+      ]
+    },
+    {
+      "source": "Table II theoretical |ΔQ|, delay 100 µs",
+      "original": 0.191,
+      "native": 0.18577923819738928,
+      "half_step": 0.18577895138101824,
+      "tolerance": 0.035,
+      "pass_original": true,
+      "table_simulation_delta_q_pu": 0.192,
+      "table_simulation_delta_p_pu": -0.003,
+      "eq15_reference_minus_actual_pu": [
+        0.002334693710600449,
+        -0.18577923819738928
+      ]
+    },
+    {
+      "source": "Table II theoretical |ΔQ|, delay 200 µs",
+      "original": 0.457,
+      "native": 0.44603034482310155,
+      "half_step": 0.4460277279077428,
+      "tolerance": 0.035,
+      "pass_original": true,
+      "table_simulation_delta_q_pu": 0.457,
+      "table_simulation_delta_p_pu": -0.014,
+      "eq15_reference_minus_actual_pu": [
+        0.012614572607745957,
+        -0.44603034482310155
+      ]
+    }
+  ],
+  "internal_cases": {
+    "classic-000us": {
+      "native": {
+        "terminal_power_pu": [
+          -1.174615919212787e-10,
+          2.1582920031668356e-10
+        ],
+        "controller_terminal_power_pu": [
+          -1.1694612142376372e-10,
+          2.1618528225897878e-10
+        ],
+        "oscillator_power_pu": [
+          -1.1762470755354468e-10,
+          2.1581681852272735e-10
+        ],
+        "oscillator_voltage_pu": 1.0000003084021583,
+        "terminal_span_pu": [
+          6.52306215483351e-09,
+          6.539892628720157e-09
+        ],
+        "phase_current_peak_A": 0.14142769673447342,
+        "phase_voltage_peak_V": 57.43575000000001,
+        "independent_abs_error_pu": [
+          1.174615919212787e-10,
+          2.1582920031668356e-10
+        ],
+        "inside": true
+      },
+      "half_step": {
+        "terminal_power_pu": [
+          -9.966115737605037e-11,
+          2.1619500504211576e-10
+        ],
+        "controller_terminal_power_pu": [
+          -9.913995779401818e-11,
+          2.1650606891784456e-10
+        ],
+        "oscillator_power_pu": [
+          -9.981963968050536e-11,
+          2.161935432461915e-10
+        ],
+        "oscillator_voltage_pu": 1.0000000770874153,
+        "terminal_span_pu": [
+          6.45549381694375e-09,
+          6.290192621232482e-09
+        ],
+        "phase_current_peak_A": 0.1382822229953533,
+        "phase_voltage_peak_V": 57.43575000000001,
+        "independent_abs_error_pu": [
+          9.966115737605037e-11,
+          2.1619500504211576e-10
+        ],
+        "inside": true
+      },
+      "max_waveform_power_difference_pu": 0.0008792783102023333,
+      "same_growth_classification": null
+    },
+    "classic-050us": {
+      "native": {
+        "terminal_power_pu": [
+          -0.00040181744602189054,
+          0.08526766007786743
+        ],
+        "controller_terminal_power_pu": [
+          -0.00040181744582095644,
+          0.08526766007812314
+        ],
+        "oscillator_power_pu": [
+          -0.0006696912752218392,
+          0.08526597695223752
+        ],
+        "oscillator_voltage_pu": 1.0419619868502157,
+        "terminal_span_pu": [
+          2.869545706954413e-09,
+          3.4191519754367405e-09
+        ],
+        "phase_current_peak_A": 1.0978650663497052,
+        "phase_voltage_peak_V": 59.834322197711394,
+        "independent_abs_error_pu": [
+          0.000267872377156649,
+          1.8567711807804255e-06
+        ],
+        "inside": true
+      },
+      "half_step": {
+        "terminal_power_pu": [
+          -0.0004018171598837788,
+          0.08526760120104292
+        ],
+        "controller_terminal_power_pu": [
+          -0.0004018171596727275,
+          0.08526760120127697
+        ],
+        "oscillator_power_pu": [
+          -0.000669690803992405,
+          0.085265918076766
+        ],
+        "oscillator_voltage_pu": 1.0419616270998615,
+        "terminal_span_pu": [
+          2.882038531762908e-09,
+          3.291985878339787e-09
+        ],
+        "phase_current_peak_A": 1.0964666691135099,
+        "phase_voltage_peak_V": 59.834322197711394,
+        "independent_abs_error_pu": [
+          0.00026787266329476075,
+          1.7978943562674266e-06
+        ],
+        "inside": true
+      },
+      "max_waveform_power_difference_pu": 0.0009632285528111961,
+      "same_growth_classification": null
+    },
+    "classic-100us": {
+      "native": {
+        "terminal_power_pu": [
+          -0.002334693710600449,
+          0.18577923819738928
+        ],
+        "controller_terminal_power_pu": [
+          -0.0023346937105427914,
+          0.18577923819754463
+        ],
+        "oscillator_power_pu": [
+          -0.0029183239183734723,
+          0.1857709867670484
+        ],
+        "oscillator_voltage_pu": 1.0875887983061898,
+        "terminal_span_pu": [
+          1.4230573594509188e-09,
+          1.7466424417911242e-09
+        ],
+        "phase_current_peak_A": 2.1432115756360197,
+        "phase_voltage_peak_V": 62.438273783535635,
+        "independent_abs_error_pu": [
+          0.0005836090530601879,
+          9.594536135137943e-06
+        ],
+        "inside": true
+      },
+      "half_step": {
+        "terminal_power_pu": [
+          -0.002334690102486459,
+          0.18577895138101824
+        ],
+        "controller_terminal_power_pu": [
+          -0.0023346901024205793,
+          0.18577895138116438
+        ],
+        "oscillator_power_pu": [
+          -0.002918319409043595,
+          0.18577069996356602
+        ],
+        "oscillator_voltage_pu": 1.0875879587584316,
+        "terminal_span_pu": [
+          1.3714030501488228e-09,
+          1.6832600313598789e-09
+        ],
+        "phase_current_peak_A": 2.141946572323782,
+        "phase_voltage_peak_V": 62.438283555790214,
+        "independent_abs_error_pu": [
+          0.0005836126611741778,
+          9.307719764095612e-06
+        ],
+        "inside": true
+      },
+      "max_waveform_power_difference_pu": 0.001059376974065468,
+      "same_growth_classification": null
+    },
+    "classic-200us": {
+      "native": {
+        "terminal_power_pu": [
+          -0.012614572607745957,
+          0.44603034482310155
+        ],
+        "controller_terminal_power_pu": [
+          -0.012614572607756466,
+          0.4460303448231397
+        ],
+        "oscillator_power_pu": [
+          -0.014015753707458225,
+          0.44598851396858485
+        ],
+        "oscillator_voltage_pu": 1.1918724922429942,
+        "terminal_span_pu": [
+          3.3406301336302846e-10,
+          4.0091097108785334e-10
+        ],
+        "phase_current_peak_A": 4.533957614064061,
+        "phase_voltage_peak_V": 68.43173654962152,
+        "independent_abs_error_pu": [
+          0.001400712810261438,
+          5.6731582702473915e-05
+        ],
+        "inside": true
+      },
+      "half_step": {
+        "terminal_power_pu": [
+          -0.012614498596194342,
+          0.4460277279077428
+        ],
+        "controller_terminal_power_pu": [
+          -0.01261449859620214,
+          0.4460277279077808
+        ],
+        "oscillator_power_pu": [
+          -0.014015671474898763,
+          0.44598589729866844
+        ],
+        "oscillator_voltage_pu": 1.1918689958046627,
+        "terminal_span_pu": [
+          3.22580878675538e-10,
+          3.9332620493937043e-10
+        ],
+        "phase_current_peak_A": 4.532874698522017,
+        "phase_voltage_peak_V": 68.43171726454025,
+        "independent_abs_error_pu": [
+          0.0014007868218130527,
+          5.411466734372983e-05
+        ],
+        "inside": true
+      },
+      "max_waveform_power_difference_pu": 0.0012983360509337682,
+      "same_growth_classification": null
+    },
+    "dq-200us": {
+      "native": {
+        "terminal_power_pu": [
+          -1.1744808541230018e-10,
+          2.1583300028810772e-10
+        ],
+        "controller_terminal_power_pu": [
+          -1.169326009118253e-10,
+          2.1618904918949117e-10
+        ],
+        "oscillator_power_pu": [
+          -1.176111989424796e-10,
+          2.158206279105239e-10
+        ],
+        "oscillator_voltage_pu": 1.0000003084021616,
+        "terminal_span_pu": [
+          6.523159494383437e-09,
+          6.539827456466648e-09
+        ],
+        "phase_current_peak_A": 0.14142647986311854,
+        "phase_voltage_peak_V": 57.43575000000001,
+        "independent_abs_error_pu": [
+          1.1744808541230018e-10,
+          2.1583300028810772e-10
+        ],
+        "inside": true
+      },
+      "half_step": {
+        "terminal_power_pu": [
+          -9.964848241560445e-11,
+          2.1620126663787124e-10
+        ],
+        "controller_terminal_power_pu": [
+          -9.912726768289756e-11,
+          2.1651229895890572e-10
+        ],
+        "oscillator_power_pu": [
+          -9.980696920427722e-11,
+          2.1619981312361604e-10
+        ],
+        "oscillator_voltage_pu": 1.0000000770874196,
+        "terminal_span_pu": [
+          6.455516152145314e-09,
+          6.290058238733451e-09
+        ],
+        "phase_current_peak_A": 0.13828056415712622,
+        "phase_voltage_peak_V": 57.43575000000001,
+        "independent_abs_error_pu": [
+          9.964848241560445e-11,
+          2.1620126663787124e-10
+        ],
+        "inside": true
+      },
+      "max_waveform_power_difference_pu": 0.0008792846979676187,
+      "same_growth_classification": null
+    },
+    "classic-000us-undamped": {
+      "native": {
+        "terminal_power_pu": [
+          -0.04104267522743578,
+          0.01919498600212444
+        ],
+        "controller_terminal_power_pu": [
+          -0.04094014725090349,
+          0.01942514317809443
+        ],
+        "oscillator_power_pu": [
+          -0.04100097100626066,
+          0.019296430264660446
+        ],
+        "oscillator_voltage_pu": 0.9891513826399805,
+        "terminal_span_pu": [
+          1.3149454610324924,
+          1.7778765293876746
+        ],
+        "phase_current_peak_A": 15.376681787314473,
+        "phase_voltage_peak_V": 60.438594217179684,
+        "power_rms_growth_ratio": 48.57882658358947,
+        "inside": true
+      },
+      "half_step": {
+        "terminal_power_pu": [
+          -0.03874454803201256,
+          0.02335362930901126
+        ],
+        "controller_terminal_power_pu": [
+          -0.03862995015231543,
+          0.02356597110181483
+        ],
+        "oscillator_power_pu": [
+          -0.03870379408121524,
+          0.02344449544052572
+        ],
+        "oscillator_voltage_pu": 0.989488302009267,
+        "terminal_span_pu": [
+          1.3049759624407646,
+          1.6830245891160796
+        ],
+        "phase_current_peak_A": 14.771866901148751,
+        "phase_voltage_peak_V": 60.31212226285487,
+        "power_rms_growth_ratio": 48.57968318011404,
+        "inside": true
+      },
+      "max_waveform_power_difference_pu": 0.09052842410576367,
+      "same_growth_classification": true
+    },
+    "classic-200us-mu005": {
+      "native": {
+        "terminal_power_pu": [
+          -0.011841262318839427,
+          0.3107536721891867
+        ],
+        "controller_terminal_power_pu": [
+          -0.011841262318839911,
+          0.31075367218918815
+        ],
+        "oscillator_power_pu": [
+          -0.012817463732354614,
+          0.3107149383209945
+        ],
+        "oscillator_voltage_pu": 1.1397841592808922,
+        "terminal_span_pu": [
+          9.68985655602772e-12,
+          1.0655198945386246e-11
+        ],
+        "phase_current_peak_A": 3.319784381463647,
+        "phase_voltage_peak_V": 65.43990580694265,
+        "independent_abs_error_pu": [
+          0.0009759148482456261,
+          3.624763024645539e-05
+        ],
+        "inside": true
+      },
+      "half_step": {
+        "terminal_power_pu": [
+          -0.01184121019052801,
+          0.31075411229260513
+        ],
+        "controller_terminal_power_pu": [
+          -0.011841210190528402,
+          0.310754112292606
+        ],
+        "oscillator_power_pu": [
+          -0.012817412986921892,
+          0.3107153785860068
+        ],
+        "oscillator_voltage_pu": 1.1397819030278533,
+        "terminal_span_pu": [
+          9.260075345407515e-12,
+          1.0435097230754309e-11
+        ],
+        "phase_current_peak_A": 3.318306689910999,
+        "phase_voltage_peak_V": 65.439883744686,
+        "independent_abs_error_pu": [
+          0.0009759669765570436,
+          3.668773366488631e-05
+        ],
+        "inside": true
+      },
+      "max_waveform_power_difference_pu": 0.0011295964624570831,
+      "same_growth_classification": null
+    },
+    "dq-200us-nonzero-reference": {
+      "native": {
+        "terminal_power_pu": [
+          0.2503129251554647,
+          0.09921410889771165
+        ],
+        "controller_terminal_power_pu": [
+          0.250312925153619,
+          0.09921410889725459
+        ],
+        "oscillator_power_pu": [
+          0.25000000010794043,
+          0.09999999930176219
+        ],
+        "oscillator_voltage_pu": 1.0413312401906436,
+        "terminal_span_pu": [
+          2.142016064521357e-08,
+          2.0413748927361475e-08
+        ],
+        "phase_current_peak_A": 3.099385027069484,
+        "phase_voltage_peak_V": 63.65801387645407,
+        "independent_abs_error_pu": [
+          0.00031292515553291156,
+          0.00078589110220742
+        ],
+        "inside": true
+      },
+      "half_step": {
+        "terminal_power_pu": [
+          0.2503129251051096,
+          0.09921410891474677
+        ],
+        "controller_terminal_power_pu": [
+          0.25031292510329256,
+          0.09921410891442878
+        ],
+        "oscillator_power_pu": [
+          0.25000000005398176,
+          0.09999999931699138
+        ],
+        "oscillator_voltage_pu": 1.0413801825107052,
+        "terminal_span_pu": [
+          2.1020341522959285e-08,
+          1.9679212259759993e-08
+        ],
+        "phase_current_peak_A": 3.100508018385067,
+        "phase_voltage_peak_V": 63.65801387645407,
+        "independent_abs_error_pu": [
+          0.0003129251051778026,
+          0.0007858910851722967
+        ],
+        "inside": true
+      },
+      "max_waveform_power_difference_pu": 0.0009937113399377806,
+      "same_growth_classification": null
+    }
+  },
+  "original_comparison_scope": "The four prior registered reactive-error magnitudes only. Original signs and separate internal trials are recorded without counting as additional original comparisons."
+}

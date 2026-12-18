@@ -1,0 +1,37 @@
+{
+  "id": "2025_dq_dvoc_steady_dynamic_tracking",
+  "doi": "10.1109/TPEL.2025.3556325",
+  "physical_power_circuit": true,
+  "feedback_controller": true,
+  "full_paper": false,
+  "conditions": "Table III 200 V DC link, 57.15 V phase peak, 11.66 A phase current base, 50 Hz, 3 mH plus 5 mH. Eq. (11) harmonic oscillator history is delayed in the αβ frame; Eq. (8) dq reference divider uses delayed DC magnitude. 10 µs controller clock, 5 and 2.5 µs integration steps; 0.5% amplitude perturbation. Separate algebraic phasor polynomial and zero-delay modes can be reproduced using python3 analyze_release.py protocol.json --independent-only with NumPy. Original magnitude comparisons are four; remaining tests are internal.",
+  "scope_zh": "三相平均桥、3 mH 滤波和 5 mH 电网电感、实测相电流闭合经典 αβ 与 dq 振荡器。表 II 的 0、50、100、200 μs 四项无功误差幅值实测 0、0.085268、0.185779、0.446030 pu，均满足原登记 ±0.035 pu 容差。200 μs 的 dq 非零参考内部对照实测 P=0.250313、Q=0.099214 pu。",
+  "scope_en": "Three-phase average bridges and physical 3 mH filter and 5 mH grid inductors close the classic αβ and dq oscillator loops using measured phase currents. The four Table II reactive-error magnitudes at 0, 50, 100 and 200 µs are 0, 0.085268, 0.185779 and 0.446030 pu, within the previously registered ±0.035 pu tolerance. A separate nonzero-reference dq trial at 200 µs gives P=0.250313 and Q=0.099214 pu.",
+  "gaps_zh": "表 II 的参考值、η 和阻尼取值未明示；采用零参考、η=0.2 pu、§III-A1 中 μ=0，并增加 0.3 pu、10 Hz 高通虚拟电阻。式 (15) 定义的有符号误差与原表符号待核对。无阻尼工况仅验证增长分类，μ=0.05 为独立灵敏度。原内环、图 13–16 的 PAFF 参数、PWM 与台架录波待验。",
+  "gaps_en": "Table II leaves its references, η and damping unspecified. Zero references, η=0.2 pu, μ=0 from Sec. III-A1 and an inferred 0.3 pu, 10 Hz high-pass virtual resistance are used. The signed convention of Eq. (15) and the table requires confirmation. The undamped trial checks growth classification only; μ=0.05 is a separate sensitivity. Inner loops, PAFF parameters for Figs. 13–16, PWM and bench records remain open.",
+  "source": "10.1109/TPEL.2025.3556325",
+  "project_files": [
+    "classic-000us/classic-000us.peproj.json",
+    "classic-050us/classic-050us.peproj.json",
+    "classic-100us/classic-100us.peproj.json",
+    "classic-200us/classic-200us.peproj.json",
+    "dq-200us/dq-200us.peproj.json",
+    "classic-000us-undamped/classic-000us-undamped.peproj.json",
+    "classic-200us-mu005/classic-200us-mu005.peproj.json",
+    "dq-200us-nonzero-reference/dq-200us-nonzero-reference.peproj.json"
+  ],
+  "receipts": [
+    "classic-000us/receipt.json",
+    "classic-050us/receipt.json",
+    "classic-100us/receipt.json",
+    "classic-200us/receipt.json",
+    "dq-200us/receipt.json",
+    "classic-000us-undamped/receipt.json",
+    "classic-200us-mu005/receipt.json",
+    "dq-200us-nonzero-reference/receipt.json"
+  ],
+  "figure": "native.png",
+  "registered_pass": true,
+  "accepted_target": "Table II four previously registered absolute reactive-power-error magnitudes at the four printed delay rows, with inferred references, η and damping disclosed.",
+  "independent_evidence": "comparisons.json"
+}

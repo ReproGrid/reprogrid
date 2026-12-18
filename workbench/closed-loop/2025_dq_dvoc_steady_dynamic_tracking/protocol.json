@@ -1,0 +1,285 @@
+{
+  "doi": "10.1109/TPEL.2025.3556325",
+  "table": {
+    "E_peak_V": 57.15,
+    "I_peak_A": 11.66,
+    "rated_VA": 1000,
+    "Vdc_V": 200,
+    "grid_Hz": 50,
+    "Lg_H": 0.005,
+    "Lf_H": 0.003,
+    "eta_pu": [
+      0.1,
+      0.2,
+      0.3
+    ],
+    "nominal_eta_pu": 0.2,
+    "mu_pu": 0.05,
+    "delays_us": [
+      0,
+      50,
+      100,
+      200
+    ]
+  },
+  "cases": [
+    {
+      "key": "classic-000us",
+      "implementation": "classic",
+      "delay_us": 0,
+      "mu": 0.0,
+      "rv": 0.3,
+      "duration_s": 0.6,
+      "p_reference_pu": 0.0,
+      "q_reference_pu": 0.0,
+      "z_equilibrium": [
+        1.0,
+        0.0
+      ],
+      "i_local": [
+        0.0,
+        0.0
+      ],
+      "i_abc_a": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "independent_power_pu": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "key": "classic-050us",
+      "implementation": "classic",
+      "delay_us": 50,
+      "mu": 0.0,
+      "rv": 0.3,
+      "duration_s": 0.6,
+      "p_reference_pu": 0.0,
+      "q_reference_pu": 0.0,
+      "z_equilibrium": [
+        1.041960869836814,
+        -0.000343396508142458
+      ],
+      "i_local": [
+        -0.000642720668497195,
+        -0.08183205448922244
+      ],
+      "i_abc_a": [
+        -0.007808583338261771,
+        -0.8224218439762429,
+        0.8302304273145045
+      ],
+      "independent_power_pu": [
+        -0.0006696898231785396,
+        0.08526580330668665
+      ]
+    },
+    {
+      "key": "classic-100us",
+      "implementation": "classic",
+      "delay_us": 100,
+      "mu": 0.0,
+      "rv": 0.3,
+      "duration_s": 0.6,
+      "p_reference_pu": 0.0,
+      "q_reference_pu": 0.0,
+      "z_equilibrium": [
+        1.0875838373477296,
+        -0.001496416615661155
+      ],
+      "i_local": [
+        -0.00268328739458259,
+        -0.1708093311425549
+      ],
+      "i_abc_a": [
+        -0.034027410224283024,
+        -1.7077554462901212,
+        1.7417828565144042
+      ],
+      "independent_power_pu": [
+        -0.0029183027636606367,
+        0.18576964366125415
+      ]
+    },
+    {
+      "key": "classic-200us",
+      "implementation": "classic",
+      "delay_us": 200,
+      "mu": 0.0,
+      "rv": 0.3,
+      "duration_s": 0.6,
+      "p_reference_pu": 0.0,
+      "q_reference_pu": 0.0,
+      "z_equilibrium": [
+        1.1918309144655383,
+        -0.007186610736177419
+      ],
+      "i_local": [
+        -0.011759244083914185,
+        -0.3741852139765127
+      ],
+      "i_abc_a": [
+        -0.16341822797396624,
+        -3.695974686756233,
+        3.8593929147301984
+      ],
+      "independent_power_pu": [
+        -0.014015285418007395,
+        0.4459736132403991
+      ]
+    },
+    {
+      "key": "dq-200us",
+      "implementation": "dq",
+      "delay_us": 200,
+      "mu": 0.0,
+      "rv": 0.3,
+      "duration_s": 0.6,
+      "p_reference_pu": 0.0,
+      "q_reference_pu": 0.0,
+      "z_equilibrium": [
+        1.0,
+        0.0
+      ],
+      "i_local": [
+        0.0,
+        0.0
+      ],
+      "i_abc_a": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "independent_power_pu": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "key": "classic-000us-undamped",
+      "implementation": "classic",
+      "delay_us": 0,
+      "mu": 0.0,
+      "rv": 0.0,
+      "duration_s": 0.05,
+      "p_reference_pu": 0.0,
+      "q_reference_pu": 0.0,
+      "z_equilibrium": [
+        1.0,
+        0.0
+      ],
+      "i_local": [
+        0.0,
+        0.0
+      ],
+      "i_abc_a": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "independent_power_pu": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "key": "classic-200us-mu005",
+      "implementation": "classic",
+      "delay_us": 200,
+      "mu": 0.05,
+      "rv": 0.3,
+      "duration_s": 0.6,
+      "p_reference_pu": 0.0,
+      "q_reference_pu": 0.0,
+      "z_equilibrium": [
+        1.1397524680051967,
+        -0.006572257381081393
+      ],
+      "i_local": [
+        -0.011245392695852214,
+        -0.2726138065394139
+      ],
+      "i_abc_a": [
+        -0.14944828576821173,
+        -2.6773903219195248,
+        2.8268386076877365
+      ],
+      "independent_power_pu": [
+        -0.012817177167085053,
+        0.31071742455894025
+      ]
+    },
+    {
+      "key": "dq-200us-nonzero-reference",
+      "implementation": "dq",
+      "delay_us": 200,
+      "mu": 0.0,
+      "rv": 0.3,
+      "duration_s": 0.6,
+      "p_reference_pu": 0.25,
+      "q_reference_pu": 0.1,
+      "z_equilibrium": [
+        1.0337074709820147,
+        0.1281923721464462
+      ],
+      "i_local": [
+        0.24000940359357018,
+        -0.09600376143737656
+      ],
+      "i_abc_a": [
+        2.9149999999992047,
+        -2.1212937761360036,
+        -0.7937062238632003
+      ],
+      "independent_power_pu": [
+        0.2499999999999318,
+        0.09999999999991907
+      ]
+    }
+  ],
+  "sample_s": 1e-05,
+  "dt_s": 5e-06,
+  "stride": 20,
+  "hpf_hz": 10.0,
+  "voltage_perturbation_pu": 0.005,
+  "original": {
+    "delays_us": [
+      0,
+      50,
+      100,
+      200
+    ],
+    "theoretical_delta_q_pu": [
+      0.0,
+      0.088,
+      0.191,
+      0.457
+    ],
+    "simulation_delta_q_pu": [
+      0.001,
+      0.089,
+      0.192,
+      0.457
+    ],
+    "simulation_delta_p_pu": [
+      0.0,
+      0.0,
+      -0.003,
+      -0.014
+    ],
+    "prior_abs_tolerance_pu": 0.035
+  },
+  "criteria": {
+    "equilibrium_abs_pu": 0.003,
+    "original_magnitude_abs_pu": 0.035,
+    "half_step_abs_pu": 0.002,
+    "settled_span_pu": 0.003,
+    "dq_power_abs_pu": 0.003,
+    "undamped_growth_ratio_min": 2.0
+  },
+  "scope": "Table III three-phase average bridge and both inductors; Fig. 6 harmonic oscillator feedback delay implemented as sampled history. Table II comparison uses mu=0 from Sec. III-A1. Both power references are assumed zero and eta=0.2 pu is inferred as in the prior protocol. An added dq high-pass virtual resistance (0.3 pu, 10 Hz, selected from the prior sweep for stable plant modes) is not specified for Table II. Signed and magnitude results are reported separately. No switching or hardware equivalence.",
+  "source_note": "Primary published pp. 10976–10978, Figs. 2, 3, 6, Eqs. (8), (11)–(15), Tables II–III; the positive printed Table II delta Q conflicts in sign with Eq. (15b) for positive eta and time delay. The prior protocol mistakenly labeled the four rows as Q reference values. The comparison is to the actual delay rows."
+}

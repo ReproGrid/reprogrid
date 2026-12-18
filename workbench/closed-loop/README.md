@@ -610,6 +610,14 @@ The shaft-mounted PMSM runs the disturbance observer and constrained QP under al
 
 [Paper](https://doi.org/10.1109/tie.2024.3384527) · [Results and limitations](2024_pmsm_prescribed_performance_barrier_motion/README.md) · [Editable circuit and results](2024_pmsm_prescribed_performance_barrier_motion/native-projects.zip)
 
+## 2025 dq dvoc steady dynamic tracking
+
+Three-phase average bridges and physical 3 mH filter and 5 mH grid inductors close the classic αβ and dq oscillator loops using measured phase currents. The four Table II reactive-error magnitudes at 0, 50, 100 and 200 µs are 0, 0.085268, 0.185779 and 0.446030 pu, within the previously registered ±0.035 pu tolerance. A separate nonzero-reference dq trial at 200 µs gives P=0.250313 and Q=0.099214 pu.
+
+三相平均桥、3 mH 滤波和 5 mH 电网电感、实测相电流闭合经典 αβ 与 dq 振荡器。表 II 的 0、50、100、200 μs 四项无功误差幅值实测 0、0.085268、0.185779、0.446030 pu，均满足原登记 ±0.035 pu 容差。200 μs 的 dq 非零参考内部对照实测 P=0.250313、Q=0.099214 pu。
+
+[Paper](https://doi.org/10.1109/TPEL.2025.3556325) · [Results and limitations](2025_dq_dvoc_steady_dynamic_tracking/README.md) · [Editable circuit and results](2025_dq_dvoc_steady_dynamic_tracking/native-projects.zip)
+
 ## 2025 gfm active damping inertia preserved
 
 A physical three-phase LC filter, cable and two 115-ohm banks implement the Fig. 10 islanded switch. Three active-power controllers also undergo the Fig. 8/9 250 W reference and −0.05 Hz grid events. Four of six registered RoCoF ratios pass on both grids, including both 200 ms comparisons.
