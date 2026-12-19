@@ -386,6 +386,14 @@ Using a 48 V three-phase averaged bridge, the Table III machine and measured-cur
 
 [Paper](https://doi.org/10.1109/TIE.2020.3020029) · [Results and limitations](2021_ipmsm_mtpv_flux_weakening/README.md) · [Editable circuit and results](2021_ipmsm_mtpv_flux_weakening/native-projects.zip)
 
+## 2021 isochronous two inverter voltage droop
+
+Single-phase average H bridges, physical LC filters, line resistors and contactors close the Eq. (4) common-clock power droop with measured virtual resistance. On the Fig. 7–8 connection and load-change schedule, post-step active sharing ratios are 1.017930 and 1.027185, and reactive sharing ratios in both windows are near unity. Three of the four previously registered ratio targets meet ±0.03.
+
+单相平均 H 桥、物理 LC 滤波、线路与接触器接入式 (4) 同步时钟有功下垂和实测虚拟电阻闭环。按图 7–8 的三机接入和负荷时刻，阶跃后有功比为 1.017930、1.027185，两窗无功比均约 1，原登记四项比值中的三项满足 ±0.03。
+
+[Paper](https://doi.org/10.1109/TSG.2020.3037159) · [Results and limitations](2021_isochronous_two_inverter_voltage_droop/README.md) · [Editable circuit and results](2021_isochronous_two_inverter_voltage_droop/native-projects.zip)
+
 ## 2021 ladrc pll admittance weak grid
 
 The physical DC link, three bridge legs, damped LC filters, network and both PLLs reproduce all eight Table II cases on both integration grids. PI-PLL becomes unstable at SCR 1.2; LADRC-PLL still decays. Both 2×2 admittances are measured at 34 frequencies. Following a 5° phase drop at SCR 2, the rail enters a ±2 V band after 29.7 ms with LADRC and 214.2 ms with PI.

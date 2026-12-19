@@ -1,0 +1,1177 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "Isochronous VP-D · fig8-three-inverter-scaled-gain",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 55,
+      "y": 90,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "INV1DC",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 80,
+      "y": 210,
+      "rotate": 90,
+      "params": {
+        "v": 250
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "INV1A",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 240,
+      "y": 210,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "INV1B",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 240,
+      "y": 305,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "INV1LF",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 420,
+      "y": 210,
+      "rotate": 0,
+      "params": {
+        "l": 0.000063,
+        "r": 0.013986,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "INV1IL",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 540,
+      "y": 210,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "INV1CF",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 650,
+      "y": 310,
+      "rotate": 90,
+      "params": {
+        "c": 0.000001,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "INV1V",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 720,
+      "y": 275,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "INV1I",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 785,
+      "y": 210,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "INV1R",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 930,
+      "y": 210,
+      "rotate": 0,
+      "params": {
+        "r": 0.2
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "INV1SW",
+      "kind": "sampledSwitch",
+      "model": "sampledSwitch@1.0.0",
+      "x": 1080,
+      "y": 210,
+      "rotate": 0,
+      "params": {
+        "ron": 0.00001,
+        "roff": 100000000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "INV1JOIN",
+      "kind": "step",
+      "model": "step@1.0.0",
+      "x": 1080,
+      "y": 315,
+      "rotate": 0,
+      "params": {
+        "before": 0,
+        "after": 1,
+        "at": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "INV1CTRL",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 400,
+      "y": 395,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00001,
+        "nin": 3,
+        "nout": 5
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=t>=0;\nstate[1]=state[0]?state[1]+0.00006282987919226102*(in[0]*in[1]-state[1]):0;\nstate[2]=(120+0.00008*(1000-state[1]))*clamp((t-0)/0.05,0,1);\nstate[3]=sqrt(2)*state[2]*sin(376.99111843077515*t+0)-0.2*in[1];\nstate[4]=state[3]-in[0];\nstate[5]=state[0]?0.9999928938932473*state[6]-0.0037699022545064132*state[7]+0.00000999997631296627*state[4]:0;\nstate[7]=state[0]?0.0037699022545064132*state[6]+0.9999928938932473*state[7]+1.8849533597173048e-8*state[4]:0;state[6]=state[5];\nstate[8]=in[1]+0.005330654414611161*state[4]+14.212230337568673*state[6];\nstate[9]=state[3]+0.013986*in[2]-2*(in[2]-in[1])+1000*state[6];\nout[0]=state[0]?clamp(.5+state[9]/500,0,1):.5;out[1]=1-out[0];\nout[2]=state[1];out[3]=state[2];out[4]=state[9];"
+    },
+    {
+      "id": "INV1P",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 610,
+      "y": 395,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "W"
+    },
+    {
+      "id": "INV1E",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 745,
+      "y": 395,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "INV1VCMD",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 880,
+      "y": 395,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "INV2DC",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 80,
+      "y": 510,
+      "rotate": 90,
+      "params": {
+        "v": 250
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "INV2A",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 240,
+      "y": 510,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "INV2B",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 240,
+      "y": 605,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "INV2LF",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 420,
+      "y": 510,
+      "rotate": 0,
+      "params": {
+        "l": 0.000063,
+        "r": 0.013986,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "INV2IL",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 540,
+      "y": 510,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "INV2CF",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 650,
+      "y": 610,
+      "rotate": 90,
+      "params": {
+        "c": 0.000001,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "INV2V",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 720,
+      "y": 575,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "INV2I",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 785,
+      "y": 510,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "INV2R",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 930,
+      "y": 510,
+      "rotate": 0,
+      "params": {
+        "r": 0.2
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "INV2SW",
+      "kind": "sampledSwitch",
+      "model": "sampledSwitch@1.0.0",
+      "x": 1080,
+      "y": 510,
+      "rotate": 0,
+      "params": {
+        "ron": 0.00001,
+        "roff": 100000000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "INV2JOIN",
+      "kind": "step",
+      "model": "step@1.0.0",
+      "x": 1080,
+      "y": 615,
+      "rotate": 0,
+      "params": {
+        "before": 0,
+        "after": 1,
+        "at": 0.6000000000000001
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "INV2CTRL",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 400,
+      "y": 695,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00001,
+        "nin": 3,
+        "nout": 5
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=t>=0.5;\nstate[1]=state[0]?state[1]+0.00006282987919226102*(in[0]*in[1]-state[1]):0;\nstate[2]=(120+0.00008*(1000-state[1]))*clamp((t-0.5)/0.01,0,1);\nstate[3]=sqrt(2)*state[2]*sin(376.99111843077515*t+0)-0.2*in[1];\nstate[4]=state[3]-in[0];\nstate[5]=state[0]?0.9999928938932473*state[6]-0.0037699022545064132*state[7]+0.00000999997631296627*state[4]:0;\nstate[7]=state[0]?0.0037699022545064132*state[6]+0.9999928938932473*state[7]+1.8849533597173048e-8*state[4]:0;state[6]=state[5];\nstate[8]=in[1]+0.005330654414611161*state[4]+14.212230337568673*state[6];\nstate[9]=state[3]+0.013986*in[2]-2*(in[2]-in[1])+1000*state[6];\nout[0]=state[0]?clamp(.5+state[9]/500,0,1):.5;out[1]=1-out[0];\nout[2]=state[1];out[3]=state[2];out[4]=state[9];"
+    },
+    {
+      "id": "INV2P",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 610,
+      "y": 695,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "W"
+    },
+    {
+      "id": "INV2E",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 745,
+      "y": 695,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "INV2VCMD",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 880,
+      "y": 695,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "INV3DC",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 80,
+      "y": 810,
+      "rotate": 90,
+      "params": {
+        "v": 250
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "INV3A",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 240,
+      "y": 810,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "INV3B",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 240,
+      "y": 905,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "INV3LF",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 420,
+      "y": 810,
+      "rotate": 0,
+      "params": {
+        "l": 0.000063,
+        "r": 0.013986,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "INV3IL",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 540,
+      "y": 810,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "INV3CF",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 650,
+      "y": 910,
+      "rotate": 90,
+      "params": {
+        "c": 0.000001,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "INV3V",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 720,
+      "y": 875,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "INV3I",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 785,
+      "y": 810,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "INV3R",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 930,
+      "y": 810,
+      "rotate": 0,
+      "params": {
+        "r": 0.2
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "INV3SW",
+      "kind": "sampledSwitch",
+      "model": "sampledSwitch@1.0.0",
+      "x": 1080,
+      "y": 810,
+      "rotate": 0,
+      "params": {
+        "ron": 0.00001,
+        "roff": 100000000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "INV3JOIN",
+      "kind": "step",
+      "model": "step@1.0.0",
+      "x": 1080,
+      "y": 915,
+      "rotate": 0,
+      "params": {
+        "before": 0,
+        "after": 1,
+        "at": 0.7
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "INV3CTRL",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 400,
+      "y": 995,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00001,
+        "nin": 3,
+        "nout": 5
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=t>=0.65;\nstate[1]=state[0]?state[1]+0.00006282987919226102*(in[0]*in[1]-state[1]):0;\nstate[2]=(120+0.00008*(1000-state[1]))*clamp((t-0.65)/0.01,0,1);\nstate[3]=sqrt(2)*state[2]*sin(376.99111843077515*t+0)-0.2*in[1];\nstate[4]=state[3]-in[0];\nstate[5]=state[0]?0.9999928938932473*state[6]-0.0037699022545064132*state[7]+0.00000999997631296627*state[4]:0;\nstate[7]=state[0]?0.0037699022545064132*state[6]+0.9999928938932473*state[7]+1.8849533597173048e-8*state[4]:0;state[6]=state[5];\nstate[8]=in[1]+0.005330654414611161*state[4]+14.212230337568673*state[6];\nstate[9]=state[3]+0.013986*in[2]-2*(in[2]-in[1])+1000*state[6];\nout[0]=state[0]?clamp(.5+state[9]/500,0,1):.5;out[1]=1-out[0];\nout[2]=state[1];out[3]=state[2];out[4]=state[9];"
+    },
+    {
+      "id": "INV3P",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 610,
+      "y": 995,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "W"
+    },
+    {
+      "id": "INV3E",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 745,
+      "y": 995,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "INV3VCMD",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 880,
+      "y": 995,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "PCC",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 1350,
+      "y": 240,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "LOAD0SW",
+      "kind": "sampledSwitch",
+      "model": "sampledSwitch@1.0.0",
+      "x": 1500,
+      "y": 240,
+      "rotate": 0,
+      "params": {
+        "ron": 0.00001,
+        "roff": 100000000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LOAD0ON",
+      "kind": "step",
+      "model": "step@1.0.0",
+      "x": 1500,
+      "y": 410,
+      "rotate": 0,
+      "params": {
+        "before": 0,
+        "after": 1,
+        "at": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LOAD0R",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 1500,
+      "y": 315,
+      "rotate": 90,
+      "params": {
+        "r": 4.5163199999999994
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LOAD0L",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1500,
+      "y": 375,
+      "rotate": 90,
+      "params": {
+        "l": 0.0030024486832782,
+        "r": 0,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "LOAD1SW",
+      "kind": "sampledSwitch",
+      "model": "sampledSwitch@1.0.0",
+      "x": 1680,
+      "y": 240,
+      "rotate": 0,
+      "params": {
+        "ron": 0.00001,
+        "roff": 100000000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LOAD1ON",
+      "kind": "step",
+      "model": "step@1.0.0",
+      "x": 1680,
+      "y": 410,
+      "rotate": 0,
+      "params": {
+        "before": 0,
+        "after": 1,
+        "at": 0.8
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LOAD1R",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 1680,
+      "y": 315,
+      "rotate": 90,
+      "params": {
+        "r": 9.032639999999999
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LOAD1L",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1680,
+      "y": 375,
+      "rotate": 90,
+      "params": {
+        "l": 0.0060048973665564,
+        "r": 0,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    }
+  ],
+  "wires": [
+    {
+      "a": "INV1JOIN.y",
+      "b": "INV1SW.g",
+      "via": []
+    },
+    {
+      "a": "INV1V.y",
+      "b": "INV1CTRL.u0",
+      "via": []
+    },
+    {
+      "a": "INV1I.y",
+      "b": "INV1CTRL.u1",
+      "via": []
+    },
+    {
+      "a": "INV1IL.y",
+      "b": "INV1CTRL.u2",
+      "via": []
+    },
+    {
+      "a": "INV1CTRL.y0",
+      "b": "INV1A.g",
+      "via": []
+    },
+    {
+      "a": "INV1CTRL.y1",
+      "b": "INV1B.g",
+      "via": []
+    },
+    {
+      "a": "INV1CTRL.y2",
+      "b": "INV1P.u",
+      "via": []
+    },
+    {
+      "a": "INV1CTRL.y3",
+      "b": "INV1E.u",
+      "via": []
+    },
+    {
+      "a": "INV1CTRL.y4",
+      "b": "INV1VCMD.u",
+      "via": []
+    },
+    {
+      "a": "INV2JOIN.y",
+      "b": "INV2SW.g",
+      "via": []
+    },
+    {
+      "a": "INV2V.y",
+      "b": "INV2CTRL.u0",
+      "via": []
+    },
+    {
+      "a": "INV2I.y",
+      "b": "INV2CTRL.u1",
+      "via": []
+    },
+    {
+      "a": "INV2IL.y",
+      "b": "INV2CTRL.u2",
+      "via": []
+    },
+    {
+      "a": "INV2CTRL.y0",
+      "b": "INV2A.g",
+      "via": []
+    },
+    {
+      "a": "INV2CTRL.y1",
+      "b": "INV2B.g",
+      "via": []
+    },
+    {
+      "a": "INV2CTRL.y2",
+      "b": "INV2P.u",
+      "via": []
+    },
+    {
+      "a": "INV2CTRL.y3",
+      "b": "INV2E.u",
+      "via": []
+    },
+    {
+      "a": "INV2CTRL.y4",
+      "b": "INV2VCMD.u",
+      "via": []
+    },
+    {
+      "a": "INV3JOIN.y",
+      "b": "INV3SW.g",
+      "via": []
+    },
+    {
+      "a": "INV3V.y",
+      "b": "INV3CTRL.u0",
+      "via": []
+    },
+    {
+      "a": "INV3I.y",
+      "b": "INV3CTRL.u1",
+      "via": []
+    },
+    {
+      "a": "INV3IL.y",
+      "b": "INV3CTRL.u2",
+      "via": []
+    },
+    {
+      "a": "INV3CTRL.y0",
+      "b": "INV3A.g",
+      "via": []
+    },
+    {
+      "a": "INV3CTRL.y1",
+      "b": "INV3B.g",
+      "via": []
+    },
+    {
+      "a": "INV3CTRL.y2",
+      "b": "INV3P.u",
+      "via": []
+    },
+    {
+      "a": "INV3CTRL.y3",
+      "b": "INV3E.u",
+      "via": []
+    },
+    {
+      "a": "INV3CTRL.y4",
+      "b": "INV3VCMD.u",
+      "via": []
+    },
+    {
+      "a": "LOAD0ON.y",
+      "b": "LOAD0SW.g",
+      "via": []
+    },
+    {
+      "a": "LOAD1ON.y",
+      "b": "LOAD1SW.g",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "INV1DC.n",
+      "via": []
+    },
+    {
+      "a": "INV1DC.n",
+      "b": "INV1B.a",
+      "via": []
+    },
+    {
+      "a": "INV1B.a",
+      "b": "INV1B.n",
+      "via": []
+    },
+    {
+      "a": "INV1B.n",
+      "b": "INV1A.n",
+      "via": []
+    },
+    {
+      "a": "INV1B.n",
+      "b": "INV2A.n",
+      "via": []
+    },
+    {
+      "a": "INV2A.n",
+      "b": "INV2B.n",
+      "via": []
+    },
+    {
+      "a": "INV2B.n",
+      "b": "INV2B.a",
+      "via": []
+    },
+    {
+      "a": "INV2B.a",
+      "b": "INV2DC.n",
+      "via": []
+    },
+    {
+      "a": "INV2B.n",
+      "b": "INV3A.n",
+      "via": []
+    },
+    {
+      "a": "INV3A.n",
+      "b": "INV3B.n",
+      "via": []
+    },
+    {
+      "a": "INV3B.n",
+      "b": "INV3B.a",
+      "via": []
+    },
+    {
+      "a": "INV3B.a",
+      "b": "INV3DC.n",
+      "via": []
+    },
+    {
+      "a": "INV1B.n",
+      "b": "INV1CF.n",
+      "via": []
+    },
+    {
+      "a": "INV1CF.n",
+      "b": "INV1V.n",
+      "via": []
+    },
+    {
+      "a": "INV1CF.n",
+      "b": "INV2CF.n",
+      "via": []
+    },
+    {
+      "a": "INV2CF.n",
+      "b": "INV2V.n",
+      "via": []
+    },
+    {
+      "a": "INV2CF.n",
+      "b": "INV3CF.n",
+      "via": []
+    },
+    {
+      "a": "INV3CF.n",
+      "b": "INV3V.n",
+      "via": []
+    },
+    {
+      "a": "INV1V.n",
+      "b": "PCC.n",
+      "via": []
+    },
+    {
+      "a": "PCC.n",
+      "b": "LOAD0L.n",
+      "via": []
+    },
+    {
+      "a": "LOAD0L.n",
+      "b": "LOAD1L.n",
+      "via": []
+    },
+    {
+      "a": "INV1DC.p",
+      "b": "INV1A.p",
+      "via": []
+    },
+    {
+      "a": "INV1A.p",
+      "b": "INV1B.p",
+      "via": []
+    },
+    {
+      "a": "INV1A.a",
+      "b": "INV1LF.p",
+      "via": []
+    },
+    {
+      "a": "INV1A.b",
+      "b": "INV1B.b",
+      "via": []
+    },
+    {
+      "a": "INV1LF.n",
+      "b": "INV1IL.p",
+      "via": []
+    },
+    {
+      "a": "INV1IL.n",
+      "b": "INV1CF.p",
+      "via": []
+    },
+    {
+      "a": "INV1CF.p",
+      "b": "INV1V.p",
+      "via": []
+    },
+    {
+      "a": "INV1V.p",
+      "b": "INV1I.p",
+      "via": []
+    },
+    {
+      "a": "INV1I.n",
+      "b": "INV1R.p",
+      "via": []
+    },
+    {
+      "a": "INV1R.n",
+      "b": "INV1SW.p",
+      "via": []
+    },
+    {
+      "a": "INV1SW.n",
+      "b": "PCC.p",
+      "via": []
+    },
+    {
+      "a": "PCC.p",
+      "b": "LOAD0SW.p",
+      "via": []
+    },
+    {
+      "a": "LOAD0SW.p",
+      "b": "LOAD1SW.p",
+      "via": []
+    },
+    {
+      "a": "INV1SW.n",
+      "b": "INV2SW.n",
+      "via": []
+    },
+    {
+      "a": "INV2SW.n",
+      "b": "INV3SW.n",
+      "via": []
+    },
+    {
+      "a": "INV2DC.p",
+      "b": "INV2A.p",
+      "via": []
+    },
+    {
+      "a": "INV2A.p",
+      "b": "INV2B.p",
+      "via": []
+    },
+    {
+      "a": "INV2A.a",
+      "b": "INV2LF.p",
+      "via": []
+    },
+    {
+      "a": "INV2A.b",
+      "b": "INV2B.b",
+      "via": []
+    },
+    {
+      "a": "INV2LF.n",
+      "b": "INV2IL.p",
+      "via": []
+    },
+    {
+      "a": "INV2IL.n",
+      "b": "INV2CF.p",
+      "via": []
+    },
+    {
+      "a": "INV2CF.p",
+      "b": "INV2V.p",
+      "via": []
+    },
+    {
+      "a": "INV2V.p",
+      "b": "INV2I.p",
+      "via": []
+    },
+    {
+      "a": "INV2I.n",
+      "b": "INV2R.p",
+      "via": []
+    },
+    {
+      "a": "INV2R.n",
+      "b": "INV2SW.p",
+      "via": []
+    },
+    {
+      "a": "INV3DC.p",
+      "b": "INV3A.p",
+      "via": []
+    },
+    {
+      "a": "INV3A.p",
+      "b": "INV3B.p",
+      "via": []
+    },
+    {
+      "a": "INV3A.a",
+      "b": "INV3LF.p",
+      "via": []
+    },
+    {
+      "a": "INV3A.b",
+      "b": "INV3B.b",
+      "via": []
+    },
+    {
+      "a": "INV3LF.n",
+      "b": "INV3IL.p",
+      "via": []
+    },
+    {
+      "a": "INV3IL.n",
+      "b": "INV3CF.p",
+      "via": []
+    },
+    {
+      "a": "INV3CF.p",
+      "b": "INV3V.p",
+      "via": []
+    },
+    {
+      "a": "INV3V.p",
+      "b": "INV3I.p",
+      "via": []
+    },
+    {
+      "a": "INV3I.n",
+      "b": "INV3R.p",
+      "via": []
+    },
+    {
+      "a": "INV3R.n",
+      "b": "INV3SW.p",
+      "via": []
+    },
+    {
+      "a": "LOAD0SW.n",
+      "b": "LOAD0R.p",
+      "via": []
+    },
+    {
+      "a": "LOAD0R.n",
+      "b": "LOAD0L.p",
+      "via": []
+    },
+    {
+      "a": "LOAD1SW.n",
+      "b": "LOAD1R.p",
+      "via": []
+    },
+    {
+      "a": "LOAD1R.n",
+      "b": "LOAD1L.p",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 0.000005,
+    "stop": 0.9,
+    "stride": 20,
+    "method": "trap",
+    "align": false
+  },
+  "paper": null
+}

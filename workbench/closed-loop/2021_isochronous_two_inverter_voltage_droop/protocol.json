@@ -1,0 +1,432 @@
+{
+  "doi": "10.1109/TSG.2020.3037159",
+  "table": {
+    "V": 120.0,
+    "f": 60.0,
+    "R": 0.2,
+    "virtual_R": 0.2,
+    "cutoff_Hz": 1.0,
+    "Punit_VA": 600.0,
+    "filter_L": 6.3e-05,
+    "filter_C": 1e-06,
+    "DC": 250.0,
+    "cases": [
+      [
+        "simulated",
+        580.0,
+        580.0,
+        0.9,
+        0.01,
+        [
+          250.0,
+          250.0
+        ]
+      ],
+      [
+        "resistive",
+        870.0,
+        610.0,
+        1.0,
+        0.0002,
+        [
+          560.0,
+          310.0
+        ]
+      ],
+      [
+        "reactive",
+        600.0,
+        840.0,
+        0.8,
+        0.0002,
+        [
+          300.0,
+          180.0
+        ]
+      ]
+    ]
+  },
+  "cases": [
+    {
+      "key": "fig8-three-inverter",
+      "reference_w": [
+        1000.0,
+        1000.0,
+        1000.0
+      ],
+      "droop": 0.0002,
+      "rv": 0.2,
+      "branch_ohm": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "enable_s": [
+        0,
+        0.5,
+        0.65
+      ],
+      "connect_s": [
+        0,
+        0.6000000000000001,
+        0.7
+      ],
+      "ramp_s": [
+        0.05,
+        0.01,
+        0.01
+      ],
+      "clock_us": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "duration_s": 0.9,
+      "loads": [
+        {
+          "R": 4.5163199999999994,
+          "L": 0.0030024486832782,
+          "on_s": 0,
+          "off_s": null
+        },
+        {
+          "R": 9.032639999999999,
+          "L": 0.0060048973665564,
+          "on_s": 0.8,
+          "off_s": null
+        }
+      ],
+      "pre_roll_s": 0.4,
+      "windows_s": [
+        [
+          0.75,
+          0.8
+        ],
+        [
+          0.8500000000000001,
+          0.9
+        ]
+      ]
+    },
+    {
+      "key": "fig8-three-inverter-scaled-gain",
+      "reference_w": [
+        1000.0,
+        1000.0,
+        1000.0
+      ],
+      "droop": 8e-05,
+      "rv": 0.2,
+      "branch_ohm": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "enable_s": [
+        0,
+        0.5,
+        0.65
+      ],
+      "connect_s": [
+        0,
+        0.6000000000000001,
+        0.7
+      ],
+      "ramp_s": [
+        0.05,
+        0.01,
+        0.01
+      ],
+      "clock_us": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "duration_s": 0.9,
+      "loads": [
+        {
+          "R": 4.5163199999999994,
+          "L": 0.0030024486832782,
+          "on_s": 0,
+          "off_s": null
+        },
+        {
+          "R": 9.032639999999999,
+          "L": 0.0060048973665564,
+          "on_s": 0.8,
+          "off_s": null
+        }
+      ],
+      "pre_roll_s": 0.4,
+      "windows_s": [
+        [
+          0.75,
+          0.8
+        ],
+        [
+          0.8500000000000001,
+          0.9
+        ]
+      ]
+    },
+    {
+      "key": "two-simulated",
+      "reference_w": [
+        250.0,
+        250.0
+      ],
+      "droop": 0.01,
+      "rv": 0.2,
+      "branch_ohm": [
+        0.2,
+        0.2
+      ],
+      "enable_s": [
+        0,
+        0
+      ],
+      "connect_s": [
+        0,
+        0
+      ],
+      "ramp_s": [
+        0.05,
+        0.05
+      ],
+      "clock_us": [
+        0,
+        0
+      ],
+      "duration_s": 0.8,
+      "loads": [
+        {
+          "R": 22.344827586206897,
+          "L": 0.028706495722863667,
+          "on_s": 0,
+          "off_s": null
+        }
+      ],
+      "pre_roll_s": 0,
+      "windows_s": [
+        [
+          0.7,
+          0.8
+        ]
+      ]
+    },
+    {
+      "key": "two-resistive",
+      "reference_w": [
+        560.0,
+        310.0
+      ],
+      "droop": 0.0002,
+      "rv": 0.2,
+      "branch_ohm": [
+        0.2,
+        0.2
+      ],
+      "enable_s": [
+        0,
+        0
+      ],
+      "connect_s": [
+        0,
+        0
+      ],
+      "ramp_s": [
+        0.05,
+        0.05
+      ],
+      "clock_us": [
+        0,
+        0
+      ],
+      "duration_s": 1.6,
+      "loads": [
+        {
+          "R": 23.60655737704918,
+          "L": 0.0,
+          "on_s": 0,
+          "off_s": null
+        },
+        {
+          "R": 55.38461538461539,
+          "L": 0.0,
+          "on_s": 0,
+          "off_s": 0.8
+        }
+      ],
+      "pre_roll_s": 0,
+      "windows_s": [
+        [
+          0.7,
+          0.8
+        ],
+        [
+          1.5,
+          1.6
+        ]
+      ]
+    },
+    {
+      "key": "two-reactive",
+      "reference_w": [
+        300.0,
+        180.0
+      ],
+      "droop": 0.0002,
+      "rv": 0.2,
+      "branch_ohm": [
+        0.2,
+        0.2
+      ],
+      "enable_s": [
+        0,
+        0
+      ],
+      "connect_s": [
+        0,
+        0
+      ],
+      "ramp_s": [
+        0.05,
+        0.05
+      ],
+      "clock_us": [
+        0,
+        0
+      ],
+      "duration_s": 1.6,
+      "loads": [
+        {
+          "R": 19.200000000000003,
+          "L": 0.03819718634205488,
+          "on_s": 0,
+          "off_s": null
+        },
+        {
+          "R": 48.0,
+          "L": 0.0954929658551372,
+          "on_s": 0.8,
+          "off_s": null
+        }
+      ],
+      "pre_roll_s": 0,
+      "windows_s": [
+        [
+          0.7,
+          0.8
+        ],
+        [
+          1.5,
+          1.6
+        ]
+      ]
+    },
+    {
+      "key": "two-clock-100us",
+      "reference_w": [
+        250.0,
+        250.0
+      ],
+      "droop": 0.01,
+      "rv": 0.2,
+      "branch_ohm": [
+        0.2,
+        0.2
+      ],
+      "enable_s": [
+        0,
+        0
+      ],
+      "connect_s": [
+        0,
+        0
+      ],
+      "ramp_s": [
+        0.05,
+        0.05
+      ],
+      "clock_us": [
+        0,
+        100
+      ],
+      "duration_s": 0.8,
+      "loads": [
+        {
+          "R": 22.344827586206897,
+          "L": 0.028706495722863667,
+          "on_s": 0,
+          "off_s": null
+        }
+      ],
+      "pre_roll_s": 0,
+      "windows_s": [
+        [
+          0.7,
+          0.8
+        ]
+      ]
+    }
+  ],
+  "dt_s": 5e-06,
+  "sample_s": 1e-05,
+  "stride": 20,
+  "filter_r_ohm": 0.013986,
+  "voltage_bw_hz": 600,
+  "current_bw_hz": 980,
+  "zeta": 0.707,
+  "inner_mode": "damped_voltage",
+  "cap_current_damping_ohm": 2.0,
+  "voltage_resonant_gain_per_s": 1000.0,
+  "source_fig8": {
+    "prior_ratio_tolerance": 0.03,
+    "expected_ratio": 1.0,
+    "reactive_min": 0.95
+  },
+  "source_fig5": {
+    "P_ratio": 1.07,
+    "Q_ratio": 0.88
+  },
+  "source_fig11": {
+    "resistive_P_ratio": 1.8,
+    "relative_tolerance": 0.1,
+    "reactive_P_ratio": 1.67,
+    "reactive_Q_ratio": 1.2
+  },
+  "printed_inner_controllers": {
+    "voltage_zeros_rad_s": [
+      0,
+      -3139,
+      -1172
+    ],
+    "voltage_quadratic": [
+      1,
+      3328,
+      8895000.0
+    ],
+    "voltage_denominator_constants": [
+      1492.75,
+      5390,
+      1406
+    ],
+    "current_gain": 38403,
+    "current_zeros_rad_s": [
+      -1406,
+      -222
+    ],
+    "current_pole_rad_s": -6468,
+    "resonance_hz": 60,
+    "reported_switching_hz": 20000,
+    "scope": "Numerical factors read on PDF page 7. The source voltage transfer is improper by one order, and the sampled derivative, filters and digital discretization are unspecified."
+  },
+  "criteria": {
+    "half_ratio_abs": 0.003,
+    "half_fundamental_rms_abs_v": 0.1,
+    "independent_terminal_rms_abs_v": 0.5,
+    "independent_ratio_abs": 0.04
+  },
+  "assumptions": "Eq. (4) RMS outer droop with 1 Hz LPF and measured output power. Fig. 2 virtual impedance and LC network. Printed Sec. IV-B rational controllers are available, but their sampled derivative implementation is not specified; the initial independent cascaded PR/P test using the stated 600/980 Hz bandwidths showed slow differential current recovery. Use a separate average voltage-tracking realization with measured capacitor-current damping (2 ohms) and resonant voltage error gain 1000 per second, chosen by sampled small-signal poles for open, 4.8 ohm and 0.2 ohm ports rather than fitting source ratios; infer winding loss from the 222 rad/s cancellation zero. A physical average H bridge uses both output legs on the 250 V bus. For Fig. 8 the references and gains are not listed; use 1000 W references and 0.0002 V/W from the hardware case. A separate scaling sensitivity maintains the hardware normalized voltage droop n times 0.6 kVA at 1.5 kW per three-inverter unit. Equal branch values and virtual resistance follow Table II and the source mismatch study. A startup ramp is declared outside the original measurement clock.",
+  "comparison_scope": "Four previously registered unity sharing-ratio comparisons apply to the three-inverter scenario in Figs. 7–8, not the two-inverter 0.58 kVA case of Fig. 5. Two ratios for each of the two steady intervals after inverter 3 connects and after the load step are calculated as output 2 / output 1. Other pair ratios are logged. Fig. 5 and hardware ratios are separate diagnostic readbacks."
+}
