@@ -562,6 +562,14 @@ Native equilibria give 715.515 and 357.758 rad/s at 46 kW, and a critical capaci
 
 [Paper](https://doi.org/10.1109/TPEL.2023.3243138) · [Results and limitations](2023_virtual_inertia_dc_cpl_capacitance/README.md) · [Editable circuit and results](2023_virtual_inertia_dc_cpl_capacitance/native-projects.zip)
 
+## 2023 vsg energy virtual inductance
+
+Three-phase average bridges and physical filter and grid R–L branches close the VSG at the reported 10 kHz controller clock, with Eq. (23) virtual-inductance power feedback and an incremental-offset comparison. All three Fig. 3 stability classifications at Rg=0.8, 1.2 and 1.6 Ω agree. Fifteen editable circuits meet the independent numerical and solver-refinement checks.
+
+三相平均桥、物理滤波及电网 R–L 支路闭合 VSG，按原 10 kHz 时钟接入式 (23) 虚拟电感功率前馈和增量偏置对照。图 3 的 Rg=0.8、1.2、1.6 Ω 稳定性符号三项均与原文一致。15 个工程通过独立数值及步长检查。
+
+[Paper](https://doi.org/10.1109/TIE.2022.3148749) · [Results and limitations](2023_vsg_energy_virtual_inductance/README.md) · [Editable circuit and results](2023_vsg_energy_virtual_inductance/native-projects.zip)
+
 ## 2023 vsm harmonic sequence sink
 
 The editable ReproGrid circuits recreate three-phase average bridges, grid branches and virtual impedance ports. All 10 theoretical peak currents and 5 fifth-harmonic line-voltage values in Tables III and IV meet the registered ±0.1 A and ±0.2 V tolerances on both grids and in both runtimes. Eight additional circuits measure sensitivity to retaining the filter capacitor. Configuration C amplifies the injected fifth-harmonic PCC voltage by 1.40×, consistent with the paper’s prediction.

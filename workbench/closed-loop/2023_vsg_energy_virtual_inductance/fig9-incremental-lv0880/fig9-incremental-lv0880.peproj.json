@@ -1,0 +1,595 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "VSG energy-based virtual inductance · fig9-incremental-lv0880",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 55,
+      "y": 90,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DCplus",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 120,
+      "y": 125,
+      "rotate": 90,
+      "params": {
+        "v": 350
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "DCminus",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 270,
+      "y": 125,
+      "rotate": 90,
+      "params": {
+        "v": 350
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "VSG",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 440,
+      "y": 785,
+      "rotate": 0,
+      "params": {
+        "ts": 0.0001,
+        "nin": 6,
+        "nout": 8
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[23]=t<0.00005;\nstate[0]=state[23]?0.16199509294243233:state[0];state[1]=state[23]?0:state[1];state[2]=state[23]?321.4470089198748:state[2];\nstate[3]=state[23]?5000:state[3];state[4]=state[23]?1.7729211782914441e-12:state[4];state[5]=state[23]?0:state[5];state[6]=state[23]?0:state[6];\nstate[7]=state[23]?10.291946534688188:state[7];state[8]=state[23]?1.2681015178929524:state[8];state[9]=state[23]?6.40861357646369:state[9];state[10]=state[23]?0.030131879556475366:state[10];\nstate[13]=(2*in[0]-in[1]-in[2])/3;state[14]=(in[1]-in[2])/sqrt(3);\nstate[15]=(2*in[3]-in[4]-in[5])/3;state[16]=(in[4]-in[5])/sqrt(3);\nstate[17]=1.5*(state[15]*state[13]+state[16]*state[14]);state[18]=1.5*(state[16]*state[13]-state[15]*state[14]);\nstate[19]=310.2687007525359*cos(314*t);state[20]=310.2687007525359*sin(314*t);\nstate[7]=state[23]?state[7]:(t>0.00005?0.9901998526645185:0.9901998526645185)*state[7]+(t>0.00005?0.007538574873447317:0.007538574873447317)*state[11]-(t>0.00005?0.007537339194477187:0.007537339194477187)*state[19]+(t>0.00005?-0.00011815165977117814:-0.00011815165977117814)*state[20];\nstate[8]=state[23]?state[8]:(t>0.00005?0.9901998526645185:0.9901998526645185)*state[8]+(t>0.00005?0.007538574873447317:0.007538574873447317)*state[12]-(t>0.00005?-0.00011815165977117814:-0.00011815165977117814)*state[19]-(t>0.00005?0.007537339194477187:0.007537339194477187)*state[20];\nstate[9]=state[23]?state[9]:(t>0.00005?0.9941083334310314:(t>0.00005?0.9901998526645185:0.9941083334310314))*state[9]+(t>0.00005?0.004532051206898889:(t>0.00005?0.007538574873447317:0.004532051206898889))*state[11]-(t>0.00005?0.004531307606633919:(t>0.00005?0.007537339194477187:0.004531307606633919))*state[19]+(t>0.00005?-0.0000710772932315832:(t>0.00005?-0.00011815165977117814:-0.0000710772932315832))*state[20];\nstate[10]=state[23]?state[10]:(t>0.00005?0.9941083334310314:(t>0.00005?0.9901998526645185:0.9941083334310314))*state[10]+(t>0.00005?0.004532051206898889:(t>0.00005?0.007538574873447317:0.004532051206898889))*state[12]-(t>0.00005?-0.0000710772932315832:(t>0.00005?-0.00011815165977117814:-0.0000710772932315832))*state[19]-(t>0.00005?0.004531307606633919:(t>0.00005?0.007537339194477187:0.004531307606633919))*state[20];\nstate[3]=state[23]?state[3]:state[3]+0.030912139605498656*(state[17]-state[3]);state[4]=state[23]?state[4]:state[4]+0.030912139605498656*(state[18]-state[4]);\nstate[21]=1.5*(state[11]*(state[9]-state[7])+state[12]*(state[10]-state[8]))-(t>0.00005?-1931.3707430719155:0);\nstate[22]=1.5*(state[12]*(state[9]-state[7])-state[11]*(state[10]-state[8]))-(t>0.00005?363.4564179060976:0);\nstate[5]=state[23]?state[5]:state[5]+0.030912139605498656*(state[21]-state[5]);state[6]=state[23]?state[6]:state[6]+0.030912139605498656*(state[22]-state[6]);\nstate[24]=(5000-state[3]-state[5])/172.7;\nstate[0]=state[23]?state[0]:state[0]+0.0001*state[24]+0.00009972550347419872*(state[1]-state[24]);\nstate[1]=state[23]?state[1]:0.9945150973089191*state[1]+0.005484902691080928*state[24];\nstate[2]=state[23]?state[2]:state[2]+0.00002*(0-state[4]-state[6]);\nstate[25]=clamp(state[2]*cos(314*t+state[0]),-350,350);\nstate[26]=clamp(state[2]*cos(314*t+state[0]-2.0943951023931953),-350,350);\nstate[27]=clamp(state[2]*cos(314*t+state[0]+2.0943951023931953),-350,350);\nstate[11]=(2*state[25]-state[26]-state[27])/3;state[12]=(state[26]-state[27])/sqrt(3);\nout[0]=.5+state[25]/700;\nout[1]=.5+state[26]/700;\nout[2]=.5+state[27]/700;\nout[3]=state[1];out[4]=state[2];out[5]=state[3];out[6]=state[4];out[7]=state[5];"
+    },
+    {
+      "id": "INVa",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 300,
+      "y": 280,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "I_a",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 470,
+      "y": 280,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "V_a",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 520,
+      "y": 335,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "LF_a",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 660,
+      "y": 280,
+      "rotate": 0,
+      "params": {
+        "l": 0.0044,
+        "r": 0.1,
+        "i0": 10.291946534688188
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "LG_a",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 855,
+      "y": 280,
+      "rotate": 0,
+      "params": {
+        "l": 0.0088,
+        "r": 1.2,
+        "i0": 10.291946534688188
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "GRID_a",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 1220,
+      "y": 280,
+      "rotate": 0,
+      "params": {
+        "amp": 310.2687007525359,
+        "f": 49.97465213085514,
+        "phase": 90
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "INVb",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 300,
+      "y": 425,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "I_b",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 470,
+      "y": 425,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "V_b",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 520,
+      "y": 480,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "LF_b",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 660,
+      "y": 425,
+      "rotate": 0,
+      "params": {
+        "l": 0.0044,
+        "r": 0.1,
+        "i0": -4.047765138271188
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "LG_b",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 855,
+      "y": 425,
+      "rotate": 0,
+      "params": {
+        "l": 0.0088,
+        "r": 1.2,
+        "i0": -4.047765138271188
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "GRID_b",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 1220,
+      "y": 425,
+      "rotate": 0,
+      "params": {
+        "amp": 310.2687007525359,
+        "f": 49.97465213085514,
+        "phase": -29.999999999999986
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "INVc",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 300,
+      "y": 570,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "I_c",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 470,
+      "y": 570,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "V_c",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 520,
+      "y": 625,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "LF_c",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 660,
+      "y": 570,
+      "rotate": 0,
+      "params": {
+        "l": 0.0044,
+        "r": 0.1,
+        "i0": -6.244181396416996
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "LG_c",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 855,
+      "y": 570,
+      "rotate": 0,
+      "params": {
+        "l": 0.0088,
+        "r": 1.2,
+        "i0": -6.244181396416996
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "GRID_c",
+      "kind": "ac",
+      "model": "ac@1.0.0",
+      "x": 1220,
+      "y": 570,
+      "rotate": 0,
+      "params": {
+        "amp": 310.2687007525359,
+        "f": 49.97465213085514,
+        "phase": 210
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "SPEED",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 525,
+      "y": 940,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "rad/s"
+    },
+    {
+      "id": "VOLTAGE",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 665,
+      "y": 940,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "PM",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 805,
+      "y": 940,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "W"
+    },
+    {
+      "id": "QM",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 945,
+      "y": 940,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "var"
+    },
+    {
+      "id": "PVIR",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1085,
+      "y": 940,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "W"
+    }
+  ],
+  "wires": [
+    {
+      "a": "VSG.y0",
+      "b": "INVa.g",
+      "via": []
+    },
+    {
+      "a": "I_a.y",
+      "b": "VSG.u0",
+      "via": []
+    },
+    {
+      "a": "V_a.y",
+      "b": "VSG.u3",
+      "via": []
+    },
+    {
+      "a": "VSG.y1",
+      "b": "INVb.g",
+      "via": []
+    },
+    {
+      "a": "I_b.y",
+      "b": "VSG.u1",
+      "via": []
+    },
+    {
+      "a": "V_b.y",
+      "b": "VSG.u4",
+      "via": []
+    },
+    {
+      "a": "VSG.y2",
+      "b": "INVc.g",
+      "via": []
+    },
+    {
+      "a": "I_c.y",
+      "b": "VSG.u2",
+      "via": []
+    },
+    {
+      "a": "V_c.y",
+      "b": "VSG.u5",
+      "via": []
+    },
+    {
+      "a": "VSG.y3",
+      "b": "SPEED.u",
+      "via": []
+    },
+    {
+      "a": "VSG.y4",
+      "b": "VOLTAGE.u",
+      "via": []
+    },
+    {
+      "a": "VSG.y5",
+      "b": "PM.u",
+      "via": []
+    },
+    {
+      "a": "VSG.y6",
+      "b": "QM.u",
+      "via": []
+    },
+    {
+      "a": "VSG.y7",
+      "b": "PVIR.u",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "DCplus.n",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "DCminus.p",
+      "via": []
+    },
+    {
+      "a": "DCminus.p",
+      "b": "V_a.n",
+      "via": []
+    },
+    {
+      "a": "V_a.n",
+      "b": "V_b.n",
+      "via": []
+    },
+    {
+      "a": "V_b.n",
+      "b": "V_c.n",
+      "via": []
+    },
+    {
+      "a": "V_a.n",
+      "b": "GRID_a.n",
+      "via": []
+    },
+    {
+      "a": "GRID_a.n",
+      "b": "GRID_b.n",
+      "via": []
+    },
+    {
+      "a": "GRID_b.n",
+      "b": "GRID_c.n",
+      "via": []
+    },
+    {
+      "a": "DCplus.p",
+      "b": "INVa.p",
+      "via": []
+    },
+    {
+      "a": "INVa.p",
+      "b": "INVb.p",
+      "via": []
+    },
+    {
+      "a": "INVb.p",
+      "b": "INVc.p",
+      "via": []
+    },
+    {
+      "a": "DCminus.n",
+      "b": "INVa.b",
+      "via": []
+    },
+    {
+      "a": "INVa.b",
+      "b": "INVa.n",
+      "via": []
+    },
+    {
+      "a": "INVa.n",
+      "b": "INVb.b",
+      "via": []
+    },
+    {
+      "a": "INVb.b",
+      "b": "INVb.n",
+      "via": []
+    },
+    {
+      "a": "INVb.n",
+      "b": "INVc.b",
+      "via": []
+    },
+    {
+      "a": "INVc.b",
+      "b": "INVc.n",
+      "via": []
+    },
+    {
+      "a": "INVa.a",
+      "b": "I_a.p",
+      "via": []
+    },
+    {
+      "a": "I_a.p",
+      "b": "V_a.p",
+      "via": []
+    },
+    {
+      "a": "I_a.n",
+      "b": "LF_a.p",
+      "via": []
+    },
+    {
+      "a": "LF_a.n",
+      "b": "LG_a.p",
+      "via": []
+    },
+    {
+      "a": "LG_a.n",
+      "b": "GRID_a.p",
+      "via": []
+    },
+    {
+      "a": "INVb.a",
+      "b": "I_b.p",
+      "via": []
+    },
+    {
+      "a": "I_b.p",
+      "b": "V_b.p",
+      "via": []
+    },
+    {
+      "a": "I_b.n",
+      "b": "LF_b.p",
+      "via": []
+    },
+    {
+      "a": "LF_b.n",
+      "b": "LG_b.p",
+      "via": []
+    },
+    {
+      "a": "LG_b.n",
+      "b": "GRID_b.p",
+      "via": []
+    },
+    {
+      "a": "INVc.a",
+      "b": "I_c.p",
+      "via": []
+    },
+    {
+      "a": "I_c.p",
+      "b": "V_c.p",
+      "via": []
+    },
+    {
+      "a": "I_c.n",
+      "b": "LF_c.p",
+      "via": []
+    },
+    {
+      "a": "LF_c.n",
+      "b": "LG_c.p",
+      "via": []
+    },
+    {
+      "a": "LG_c.n",
+      "b": "GRID_c.p",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 0.0000025,
+    "stop": 1.1,
+    "stride": 40,
+    "method": "trap",
+    "align": false
+  },
+  "paper": null
+}
