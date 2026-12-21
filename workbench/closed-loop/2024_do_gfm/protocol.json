@@ -1,0 +1,8 @@
+{
+ "doi":"10.1109/tpel.2024.3433503",
+ "target":"Published Fig. 9 and Sec. VI frequency test. Reference is approximate experimental steady power. Independent physical model restricted to the registered ideal L-filter case.",
+ "paper":{"L_pu":0.15,"Lhat_pu":0.15,"kp":0.2,"kv":1,"alpha_o":1,"nominal_Hz":50,"end_Hz":49,"ramp_s":[0.2,0.7],"P_pu":0.5,"V_pu":1,"V_ll_rms":400,"I_rms":18,"Vdc":650,"fs":10000,"pwm_Hz":5000},
+ "comparison":{"metric":"Grid active power, positive into the grid","window_s":[1.2,1.3],"reference_pu":0.6,"original_tolerance_pu":0.03,"retained_tighter_tolerance_pu":0.025,"preregistered_case":"lossless","sampling":"mean of all time samples in the inclusive window, both grids must pass"},
+ "assumptions":"The registered ideal model uses per-unit L, zero R, measured currents, a disturbance observer and a 1.3 pu current reference limit. Initial current and observer state use the low-angle equilibrium. Forward Euler observer and center-of-interval modulation, no added computational latency. PWM, controller delay and signed resistance compensation are separate sensitivity checks. No replacement of the original target or tolerance.",
+ "internal":{"max_original_half_pu":0.001,"initial_error_pu":0.01,"nominal_vs_continuous_pu":0.008,"nominal_step_s":0.000025,"save_s":0.0001}
+}

@@ -578,6 +578,14 @@ The editable ReproGrid circuits recreate three-phase average bridges, grid branc
 
 [Paper](https://doi.org/10.1109/TIE.2022.3222642) · [Results and limitations](2023_vsm_harmonic_sequence_sink/README.md) · [Editable circuit and results](2023_vsm_harmonic_sequence_sink/native-projects.zip)
 
+## 2024 do gfm
+
+Fig. 9 ramps grid frequency from 50 to 49 Hz over 0.2–0.7 s. Three inductor currents feed the disturbance observer and bridge control in Eqs. (13) and (18). With a lossless 0.15 pu filter, grid power averaged over 1.2–1.3 s is 0.61072 and 0.61056 pu on the two grids. Both meet the retained ±0.025 pu tolerance around the reported approximate 0.60 pu. Independent continuous equilibrium gives 0.61327 pu.
+
+图 9 的电网频率从 0.2 s 到 0.7 s 由 50 降至 49 Hz。三相电感电流反馈至扰动观测器，控制器按式 (13)、(18) 驱动变流桥。按无损模型和 0.15 pu 电感测量 1.2–1.3 s 的电网有功，主步长与半步长分别为 0.61072 和 0.61056 pu，均在原文约 0.60 pu 的复现容差 ±0.025 pu 内。独立连续解为 0.61327 pu。
+
+[Paper](https://doi.org/10.1109/tpel.2024.3433503) · [Results and limitations](2024_do_gfm/README.md) · [Editable circuit and results](2024_do_gfm/native-projects.zip)
+
 ## 2024 dual pmsm five leg overmodulation
 
 At the original 64 V and 5 kHz, a selected sector-I command of 20 V at 30° produces 23.0940 V under the manuscript’s Eq. (9). Exact volt-seconds give 20 V and the switched workbench gives 20.0457 V on both grids. Shared-leg states also determine the two disputed Table I entries, and Table III motors run in current feedback.
