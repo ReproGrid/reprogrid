@@ -442,6 +442,14 @@ The editable Table IV circuit reproduces the amplifier inductance, series resist
 
 [Paper](https://doi.org/10.1109/TIE.2020.3032918) · [Results and limitations](2021_phil_optimal_interface/README.md) · [Editable circuit and results](2021_phil_optimal_interface/native-projects.zip)
 
+## 2021 pv weak grid reduced dc models
+
+Static transfer limit in Table II. Set reactive power to zero at the PCC using the converter current before the shunt capacitor in Fig. 1. At 0.935 pu active power and an assumed 1 pu grid source, six circuit measurements give critical reactances of 0.74472 and 0.74471 pu at 10 and 5 µs. Both meet the reproduction tolerance of ±0.005 pu around the reported 0.74 pu. Independent load flow gives 0.74468 pu.
+
+表 II 的静态输电极限。按图 1，在并联电容前以变流器支路电流计算并网点无功，令其为零。取有功 0.935 pu，电网等效电压假设为 1 pu。由六组电路实测功率估算临界电抗，10 与 5 µs 步长分别得到 0.74472、0.74471 pu，落在原文 0.74 pu 的复现容差 ±0.005 pu 内。独立潮流解为 0.74468 pu。
+
+[Paper](https://doi.org/10.1109/tste.2021.3061296) · [Results and limitations](2021_pv_weak_grid_reduced_dc_models/README.md) · [Editable circuit and results](2021_pv_weak_grid_reduced_dc_models/native-projects.zip)
+
 ## 2021 two bus line droop stability
 
 The three-phase R–L line and measured-power droop circuits replay Appendix B. Native current decay gives 31.831 ms against the original 30 ms approximation and registered ±3 ms. Additional runs check the 0.5–2 Hz power coefficient and stability with the 5 Hz filter.
@@ -449,6 +457,14 @@ The three-phase R–L line and measured-power droop circuits replay Appendix B. 
 附录 B 的三相 R–L 线路与实测功率下垂闭环已复跑。原文线路时标约 30 ms，原容差 ±3 ms，工作台自由衰减测到 31.831 ms。另核对 0.5–2 Hz 的低频功率系数和 5 Hz 滤波下的稳定性。
 
 [Paper](https://doi.org/10.1109/TPWRS.2021.3061434) · [Results and limitations](2021_two_bus_line_droop_stability/README.md) · [Editable circuit and results](2021_two_bus_line_droop_stability/native-projects.zip)
+
+## 2021 vsg transient damping
+
+First swing in Fig. 3(a). With 48 mΩ, 12 mH and 314 rad/s from Table I, phase voltage drops from 100 to 60 V peak. Measured voltage and current feed active power, reactive droop and high-pass damping back to the averaged bridge. For five gains over 0.56–1.65 rad, the worst angular speed RMSE against the source curves is 0.00756 rad/s. Both 2 and 1 µs steps meet the original 0.020 rad/s limit.
+
+图 3(a) 的首摆。表 I 的 48 mΩ、12 mH 和 314 rad/s 下，电网相电压峰值由 100 V 降至 60 V。三相平均桥反馈实测电压和电流，虚拟同步机按有功、无功及高通阻尼调节桥臂。五档增益在功角 0.56–1.65 rad 内对原图的最大转速偏差均方根误差为 0.00756 rad/s，2 与 1 µs 步长均满足原门槛 0.020 rad/s。
+
+[Paper](https://doi.org/10.1109/tpel.2021.3074027) · [Results and limitations](2021_vsg_transient_damping/README.md) · [Editable circuit and results](2021_vsg_transient_damping/native-projects.zip)
 
 ## 2022 dc cpl certified roa
 

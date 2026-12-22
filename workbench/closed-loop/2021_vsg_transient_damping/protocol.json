@@ -1,0 +1,13 @@
+{
+  "id":"2021_vsg_transient_damping",
+  "doi":"10.1109/tpel.2021.3074027",
+  "paper":"Aalborg accepted manuscript, pp. 2–4, Fig. 1, Eqs. (1)–(7), Figs. 3–4 and Table I",
+  "source_sha256":"8f4fd9d4ec04d3f59cf438867cf06aa7a9d52e5ac59b08949e56ad121c724b59",
+  "original_protocol_sha256":"dfcfb814f2bf0bb7f3fc479a42335beee26b6e6c80ffa6cd1ee889c1133ee2b3",
+  "paper_conditions":{"omega_rad_s":314,"grid_V_peak_phase":[100,60],"P_ref_W":2000,"Q_ref_var":0,"L_H":0.012,"table_R_ohm":0.048,"figure4_R_ohm":0,"Dp_pu":25,"J_pu":20,"Dq_pu":0.1,"Kh_pu":[0,10,20,50,60],"alpha_rad_s":3},
+  "figure3a_gate":{"field":"gates.fig3_first_swing_max_rmse_rad_s","delay_after_sag_s":0,"angle_band_rad":[0.56,1.65],"samples":201,"strict_max_rmse_rad_s":0.02,"comparison":"RMSE of first-increasing speed versus power angle. Use all five Table I gains on both grids. Compare saddle crossings separately."},
+  "figure4_gate":{"field":"gates.fig4_max_alpha_tolerance_rad_s","value_rad_s":3.3,"tolerance_rad_s":0.05,"scope":"Preserve the archived zero resistance comparison. A single gain test is not a new alpha sweep."},
+  "implementation":{"Pbase_W":2000,"Qbase_var":2000,"Vdc_V":400,"control_period_s":0.0001,"step_s":0.000002,"save_s":0.001,"sag_s":0.1,"duration_s":2.8,"V0_V":100,"nominal_phase_rad":0},
+  "assumptions":"Pmax and Qmax bases are inferred. Assume an averaged three-phase bridge with ideal inner tracking, a stiff floating DC bus, measured phase voltage/current and no over-current trip. Passive line dynamics are retained. All tested digital settings are ours.",
+  "internal":{"max_presag_P_error_W":10,"max_presag_V_error_V":0.4,"max_first_swing_paired_speed_rmse_rad_s":0.003}
+}

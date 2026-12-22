@@ -1,0 +1,10 @@
+{
+  "doi": "10.1109/tste.2021.3061296",
+  "target": "Table II, Fig. 1. Static reactive-control limit at P_PCC = 0.935 pu. Q = 0 on the converter branch at the PCC, after L1 but before the shunt C1. Alternative line-side convention is diagnostic only.",
+  "original": {"P_pu":0.935,"Xg_pu":0.74,"abs_tol_pu":0.005,"basis":"Archived protocol review_2026_11_23.table_ii_rounding_tolerance_pu, row 217-01"},
+  "paper": {"S_W":400000,"Vac_ll_V":260,"Vdc_V":500,"frequency_Hz":60,"R1_pu":0.003,"X1_pu":0.15,"B1_pu":0.25,"Rg_over_Xg":0.1,"Cdc_F":0.0543,"Cdc_table_F":0.054,"Rpv_ohm":0.42,"Lpv_H":0.003,"PLL":[60,1400],"DC_PI":[1,100],"Q_PI":[1,100],"inner_PI":[0.3,5],"Tff_s":0.001},
+  "assumptions":"Fig. 7(b) voltage behind R-L. Source voltage and initial conditions set by each requested trial load flow, losses included. Grid 1 pu at the 260 V base. The 0.25 pu capacitor is nominal susceptance. Nominal-frequency decoupling. Reactive controller acts on measured Q at the PCC on the converter branch. The paper does not specify the zero-Q meter side unambiguously. The terminal wording in the earlier protocol refers to the filtered converter contribution at the PCC, not the bridge poles.",
+  "trial":{"X":[0.74,0.75],"phase_deg":[45,47,49],"nominal_X":0.74,"reference_window_s":[0.04,0.09],"windows":"Main and half grids independently. For each X fit a quadratic to three measured power vs. phase samples. Interpolate the two measured peak powers to the requested 0.935 pu. Require internal peaks and a bracket. Compare to an independent double-root solution. Nominal high-voltage operating point at X=0.74 is a separate circuit check.","step_s":0.00001,"control_s":0.00002,"save_s":0.0001,"stop_s":0.10},
+  "internal":{"X_grids_pu":0.0002,"X_vs_independent_pu":0.0002,"P_operating_pu":0.0003,"Q_operating_pu":0.0003,"dc_error_V":0.2,"grid_kcl_pu":0.0005},
+  "scope":"One static target. No dynamic stability threshold, switching loss, complete array, boost/MPPT or hardware validation."
+}
