@@ -1,0 +1,313 @@
+{
+  "paper": {
+    "doi": "10.1109/TPWRS.2022.3151851",
+    "author_commit": "8f73752332d6c2144570ac101e556f1859c06930",
+    "base_frequency_hz": 50.0,
+    "filter_l_pu": 0.05,
+    "filter_c_pu": 0.02,
+    "gfm": {
+      "current_index_hz": 500.0,
+      "voltage_index_hz": 250.0,
+      "droop_lpf_hz": 15.0,
+      "droop_pu": 0.05,
+      "voltage_ki_multiplier": 20.0,
+      "grid_x_pu": 0.3,
+      "filter_r_analytic_pu": 0.01,
+      "filter_r_simulation_pu": 0.005
+    },
+    "acceptance": {
+      "gfm_cross_path_max_rad_s": 2e-06,
+      "polynomial_matrix_normalized_residual": 1e-07,
+      "plot_real_hz": 0.1,
+      "plot_imag_hz": 0.35,
+      "time_amplitude_assessment_only": true
+    }
+  },
+  "archived_protocol_sha256": "c2059d46c9b66a1062bc22b6e7c31b5c19a75d43dbef01c4b80d4accee0b3f7f",
+  "source_hashes": {
+    "Case2_GFM_Z.png": "6f34a7733c8a041f59f98fe89fc00e6daface920173b1a524ce56a7b1d913a35",
+    "CalcSwingDroop.m": "c19b9737bf7b82471f3ea8c6c3c6c5944a9b8ac00d45c9d3d488dd819d1fe6e8",
+    "MainDuality_v2.m": "9c930c2d4aab1d620cd0dcd029b72e7f97c9d87333b0bebe4303fa4421e4394c",
+    "Case2_GFM_w_v.png": "a173454faae47801427eba9063430be6e514ac9f7e057990037be46fb7010add",
+    "Case2_GFM_m.png": "a342777627f877768656262121a69496f2253d319c77b30342c10d9bf95600cc",
+    "arxiv_2105_13094v3.pdf": "549961530cfe7e51ac0a3fc3444ba549b8f3cb6c05aa7b4b24d213d5bdd2f605"
+  },
+  "scope": "GFM panels 8a, 9a and 10a only. Calibrated upper pole markers of the author plots. Real and imaginary axes in Hz. Both coordinates must pass the original strict bounds separately on each grid. Shared starting point counted once per panel and once overall for unique circuits. No pass threshold on event amplitudes.",
+  "bench": {
+    "dt_s": 4e-06,
+    "control_s": 4e-06,
+    "duration_s": 0.24,
+    "readout_s": 0.0002,
+    "start_fit_s": 0.04,
+    "delta_rad": 1e-05,
+    "analysis": "Rank-four shift invariance of the measured angle Hankel matrix, 1 ms decimation. Largest real part among positive-frequency roots. No model roots or marker values used as fit inputs.",
+    "sensitivity": "Repeat at 2 us with a fixed 4 us controller. Check stability sign against independent continuous modes, bridge headroom and unchanged wires."
+  },
+  "projects": {
+    "base": {
+      "grid_x_pu": 0.3,
+      "droop_pu": 0.05,
+      "voltage_index_hz": 250.0
+    },
+    "GFM_Z_1": {
+      "grid_x_pu": 0.26666666666666666,
+      "droop_pu": 0.05,
+      "voltage_index_hz": 250.0
+    },
+    "GFM_Z_2": {
+      "grid_x_pu": 0.23333333333333334,
+      "droop_pu": 0.05,
+      "voltage_index_hz": 250.0
+    },
+    "GFM_Z_3": {
+      "grid_x_pu": 0.19999999999999998,
+      "droop_pu": 0.05,
+      "voltage_index_hz": 250.0
+    },
+    "GFM_Z_4": {
+      "grid_x_pu": 0.16666666666666666,
+      "droop_pu": 0.05,
+      "voltage_index_hz": 250.0
+    },
+    "GFM_Z_5": {
+      "grid_x_pu": 0.13333333333333333,
+      "droop_pu": 0.05,
+      "voltage_index_hz": 250.0
+    },
+    "GFM_Z_6": {
+      "grid_x_pu": 0.1,
+      "droop_pu": 0.05,
+      "voltage_index_hz": 250.0
+    },
+    "GFM_m_1": {
+      "grid_x_pu": 0.3,
+      "droop_pu": 0.07500000000000001,
+      "voltage_index_hz": 250.0
+    },
+    "GFM_m_2": {
+      "grid_x_pu": 0.3,
+      "droop_pu": 0.1,
+      "voltage_index_hz": 250.0
+    },
+    "GFM_m_3": {
+      "grid_x_pu": 0.3,
+      "droop_pu": 0.125,
+      "voltage_index_hz": 250.0
+    },
+    "GFM_m_4": {
+      "grid_x_pu": 0.3,
+      "droop_pu": 0.15000000000000002,
+      "voltage_index_hz": 250.0
+    },
+    "GFM_m_5": {
+      "grid_x_pu": 0.3,
+      "droop_pu": 0.17500000000000004,
+      "voltage_index_hz": 250.0
+    },
+    "GFM_m_6": {
+      "grid_x_pu": 0.3,
+      "droop_pu": 0.2,
+      "voltage_index_hz": 250.0
+    },
+    "GFM_w_v_1": {
+      "grid_x_pu": 0.3,
+      "droop_pu": 0.05,
+      "voltage_index_hz": 233.33333333333334
+    },
+    "GFM_w_v_2": {
+      "grid_x_pu": 0.3,
+      "droop_pu": 0.05,
+      "voltage_index_hz": 216.66666666666666
+    },
+    "GFM_w_v_3": {
+      "grid_x_pu": 0.3,
+      "droop_pu": 0.05,
+      "voltage_index_hz": 200.0
+    },
+    "GFM_w_v_4": {
+      "grid_x_pu": 0.3,
+      "droop_pu": 0.05,
+      "voltage_index_hz": 183.33333333333331
+    },
+    "GFM_w_v_5": {
+      "grid_x_pu": 0.3,
+      "droop_pu": 0.05,
+      "voltage_index_hz": 166.66666666666666
+    },
+    "GFM_w_v_6": {
+      "grid_x_pu": 0.3,
+      "droop_pu": 0.05,
+      "voltage_index_hz": 150.0
+    }
+  },
+  "references": [
+    {
+      "case": "base",
+      "panel": "8(a)",
+      "file": "Case2_GFM_Z.png",
+      "index": 0,
+      "real_hz": -2.405063291139239,
+      "imag_hz": 17.8343949044586
+    },
+    {
+      "case": "GFM_Z_1",
+      "panel": "8(a)",
+      "file": "Case2_GFM_Z.png",
+      "index": 1,
+      "real_hz": -1.2025316455696213,
+      "imag_hz": 16.305732484076433
+    },
+    {
+      "case": "GFM_Z_2",
+      "panel": "8(a)",
+      "file": "Case2_GFM_Z.png",
+      "index": 2,
+      "real_hz": 0.12658227848101333,
+      "imag_hz": 15.03184713375796
+    },
+    {
+      "case": "GFM_Z_3",
+      "panel": "8(a)",
+      "file": "Case2_GFM_Z.png",
+      "index": 3,
+      "real_hz": 1.39139509830326,
+      "imag_hz": 14.01477164927499
+    },
+    {
+      "case": "GFM_Z_4",
+      "panel": "8(a)",
+      "file": "Case2_GFM_Z.png",
+      "index": 4,
+      "real_hz": 2.527835687233562,
+      "imag_hz": 13.020512441028899
+    },
+    {
+      "case": "GFM_Z_5",
+      "panel": "8(a)",
+      "file": "Case2_GFM_Z.png",
+      "index": 5,
+      "real_hz": 3.4813764283445785,
+      "imag_hz": 12.21990013730305
+    },
+    {
+      "case": "GFM_Z_6",
+      "panel": "8(a)",
+      "file": "Case2_GFM_Z.png",
+      "index": 6,
+      "real_hz": 4.240506329113924,
+      "imag_hz": 10.939703898499022
+    },
+    {
+      "case": "base",
+      "panel": "9(a)",
+      "file": "Case2_GFM_m.png",
+      "index": 0,
+      "real_hz": -2.405063291139239,
+      "imag_hz": 17.8343949044586
+    },
+    {
+      "case": "GFM_m_1",
+      "panel": "9(a)",
+      "file": "Case2_GFM_m.png",
+      "index": 1,
+      "real_hz": -0.2848101265822791,
+      "imag_hz": 17.070063694267517
+    },
+    {
+      "case": "GFM_m_2",
+      "panel": "9(a)",
+      "file": "Case2_GFM_m.png",
+      "index": 2,
+      "real_hz": 1.423505463771722,
+      "imag_hz": 17.32314768554611
+    },
+    {
+      "case": "GFM_m_3",
+      "panel": "9(a)",
+      "file": "Case2_GFM_m.png",
+      "index": 3,
+      "real_hz": 2.6554612875669825,
+      "imag_hz": 17.557344378883208
+    },
+    {
+      "case": "GFM_m_4",
+      "panel": "9(a)",
+      "file": "Case2_GFM_m.png",
+      "index": 4,
+      "real_hz": 3.639240506329113,
+      "imag_hz": 18.089171974522294
+    },
+    {
+      "case": "GFM_m_5",
+      "panel": "9(a)",
+      "file": "Case2_GFM_m.png",
+      "index": 5,
+      "real_hz": 4.462025316455698,
+      "imag_hz": 18.343949044585987
+    },
+    {
+      "case": "GFM_m_6",
+      "panel": "9(a)",
+      "file": "Case2_GFM_m.png",
+      "index": 6,
+      "real_hz": 5.158227848101266,
+      "imag_hz": 18.853503184713375
+    },
+    {
+      "case": "base",
+      "panel": "10(a)",
+      "file": "Case2_GFM_w_v.png",
+      "index": 0,
+      "real_hz": -2.406826977344192,
+      "imag_hz": 17.848594263458963
+    },
+    {
+      "case": "GFM_w_v_1",
+      "panel": "10(a)",
+      "file": "Case2_GFM_w_v.png",
+      "index": 1,
+      "real_hz": -1.613179089530906,
+      "imag_hz": 16.307647166827454
+    },
+    {
+      "case": "GFM_w_v_2",
+      "panel": "10(a)",
+      "file": "Case2_GFM_w_v.png",
+      "index": 2,
+      "real_hz": -0.8227848101265813,
+      "imag_hz": 14.777070063694268
+    },
+    {
+      "case": "GFM_w_v_3",
+      "panel": "10(a)",
+      "file": "Case2_GFM_w_v.png",
+      "index": 3,
+      "real_hz": -0.12632854935212023,
+      "imag_hz": 13.497854505406504
+    },
+    {
+      "case": "GFM_w_v_4",
+      "panel": "10(a)",
+      "file": "Case2_GFM_w_v.png",
+      "index": 4,
+      "real_hz": 0.45725709887102184,
+      "imag_hz": 12.11482182819761
+    },
+    {
+      "case": "GFM_w_v_5",
+      "panel": "10(a)",
+      "file": "Case2_GFM_w_v.png",
+      "index": 5,
+      "real_hz": 0.9022517845973326,
+      "imag_hz": 10.556687249140968
+    },
+    {
+      "case": "GFM_w_v_6",
+      "panel": "10(a)",
+      "file": "Case2_GFM_w_v.png",
+      "index": 6,
+      "real_hz": 1.2974683544303787,
+      "imag_hz": 9.681528662420384
+    }
+  ]
+}

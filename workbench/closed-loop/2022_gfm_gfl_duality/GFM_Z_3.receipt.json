@@ -1,0 +1,93 @@
+{
+  "project": "GFM_Z_3.peproj.json",
+  "sha256": "104da9b301d86e3e87cfef8acc3a62dbfc8702f70facdfba1faa460279a6d4ed",
+  "kernel": "f83b74c5ec448d6bca511aeaf209222d09f10bb10d24d6a737c3e436c3f66e30",
+  "solver": "bf80692a2193fc71e32f5ab125ad66aec32f20cab1ee41f624a248cc96bc6d37",
+  "operating_point": {
+    "grid_x_pu": 0.19999999999999998,
+    "droop_pu": 0.05,
+    "voltage_index_hz": 250
+  },
+  "trace_sha256": "1aa6233e9070f0c3306833b6c7c78e59254c93dbeb147fe914c70e9642a6eb67",
+  "samples": 1201,
+  "identical": true,
+  "half_trace_sha256": "31b5e28f7c1503cb64fc5e11a4f3bd0bff6827f50278c91a59075705f406380f",
+  "half_samples": 1201,
+  "metrics": {
+    "continuous_hz": [
+      1.3874880803517409,
+      14.023679846790266
+    ],
+    "crosscheck": {
+      "mode_set_error_rad_s": 4.35753022948467e-11,
+      "max_normalized_residual": 5.617612218986043e-16
+    },
+    "grids": [
+      {
+        "step_us": 4.0,
+        "measured_hz": [
+          1.3897143839639783,
+          14.02390902844816
+        ],
+        "minus_continuous_hz": [
+          0.0022263036122374125,
+          0.0002291816578932071
+        ],
+        "max_abs_abc_sum": 6.80726498390391e-16,
+        "peak_drive_pu": 5.6669053540739146e-05,
+        "peak_delta_rad": 4.548409589266815e-05
+      },
+      {
+        "step_us": 2.0,
+        "measured_hz": [
+          1.3896013634596236,
+          14.023067709076331
+        ],
+        "minus_continuous_hz": [
+          0.002113283107882724,
+          -0.0006121377139347572
+        ],
+        "max_abs_abc_sum": 5.468444707473763e-16,
+        "peak_drive_pu": 5.6652006872417416e-05,
+        "peak_delta_rad": 4.548724767671899e-05
+      }
+    ]
+  },
+  "source_comparisons": [
+    {
+      "panel": "8(a)",
+      "case": "GFM_Z_3",
+      "marker_hz": [
+        1.39139509830326,
+        14.01477164927499
+      ],
+      "circuit_hz": [
+        [
+          1.3897143839639783,
+          14.02390902844816
+        ],
+        [
+          1.3896013634596236,
+          14.023067709076331
+        ]
+      ],
+      "errors_hz": [
+        [
+          -0.0016807143392816304,
+          0.00913737917316837
+        ],
+        [
+          -0.0017937348436363187,
+          0.008296059801340405
+        ]
+      ],
+      "strict_bounds_hz": [
+        0.1,
+        0.35
+      ],
+      "both_grids_pass": true
+    }
+  ],
+  "interpretation": "[real, imaginary] in Hz. Rows within a pair use 4 and 2 microsecond steps.",
+  "assumptions": "Incremental per-unit circuit, 1 V / 1 A bases, stiff bipolar rails and averaged legs. Balanced three-phase feedback, Euler PI and LPF clock at 4 us. Initial angle 10 microradians for mode identification, not a switching transient."
+}

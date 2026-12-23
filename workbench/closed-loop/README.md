@@ -474,6 +474,14 @@ The 300 W one-bus command is 64.774 V against 64.8±0.15 V. Both native integrat
 
 [Paper](https://doi.org/10.1109/tpwrs.2022.3167315) · [Results and limitations](2022_dc_cpl_certified_roa/README.md) · [Editable circuit and results](2022_dc_cpl_certified_roa/native-projects.zip)
 
+## 2022 gfm gfl duality
+
+At zero grid current, the grid-forming inverter in Figs. 8(a), 9(a) and 10(a) varies line reactance, droop gain and voltage-loop bandwidth separately. Measured currents and capacitor voltages close the three loops around an averaged three-phase bridge. Three sweeps share the starting point, giving 21 dominant pole markers at 19 settings. At 4 and 2 µs, real and imaginary coordinate errors stay below 0.0341 and 0.3005 Hz, within the archived limits of 0.10 and 0.35 Hz.
+
+图 8(a)、9(a)、10(a) 的构网逆变器在零网侧电流下，分别改变线路电抗、下垂增益和电压环带宽。三相平均桥用实测电流和电容电压闭合电流环、电压环与下垂环。三组扫描共用起点，19 个不同工况对应作者图中 21 个主导极点标记。4 和 2 µs 两种步长下，实部与虚部的最大偏差约为 0.03404 和 0.30049 Hz，均低于原协议的 0.10 和 0.35 Hz。
+
+[Paper](https://doi.org/10.1109/tpwrs.2022.3151851) · [Results and limitations](2022_gfm_gfl_duality/README.md) · [Editable circuit and results](2022_gfm_gfl_duality/native-projects.zip)
+
 ## 2022 optimal inverter voltage unbalance attenuation
 
 An averaged three-phase bridge injects current through physical filter and grid inductors. Following the 2 s sag, the controller measures the negative sequence at the PCC and closes the current loop. Case B gives 0.14988 pu with a 500 Hz loop and 0.14978 pu at half time step against the original 0.150 ± 0.006 pu. The 250 and 1,000 Hz cases also meet that tolerance.
