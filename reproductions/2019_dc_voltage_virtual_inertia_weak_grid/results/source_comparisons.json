@@ -1,38 +1,80 @@
 [
   {
-    "metric": "增益裕度",
+    "metric": "gain_dB",
     "source": {
       "pdf_page": 9,
-      "location": "弱网原工况裕度",
-      "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+      "location": "Fig. 14"
     },
     "source_value": 4.35,
-    "recalculated": 4.345176953917607,
     "unit": "dB",
-    "signed_error": -0.004823046082393034,
-    "relative_error_percent": 0.11087462258374792,
-    "tolerance_abs": 0.08,
-    "tolerance_basis": "依据原图刻度、报告有效位和比较窗口",
-    "within_tolerance": true,
-    "mode": "原文方程或参数",
-    "comment": null
+    "original_strict_abs_error": 0.2,
+    "retrospective_abs_error": 0.08,
+    "status": "unresolved_current_coefficient",
+    "within_tolerance": null,
+    "assumptions": [
+      {
+        "case": "lossless_no_load",
+        "Icd_A": 0,
+        "recalculated": 4.346306121671805,
+        "signed_error": -0.0036938783281943444
+      },
+      {
+        "case": "positive_rated",
+        "Icd_A": 4.301075268817204,
+        "recalculated": 3.628224919494687,
+        "signed_error": -0.7217750805053127
+      },
+      {
+        "case": "negative_rated",
+        "Icd_A": -4.301075268817204,
+        "recalculated": 5.022830392508738,
+        "signed_error": 0.6728303925087387
+      },
+      {
+        "case": "old_code_equivalent",
+        "Icd_A": 0.007,
+        "recalculated": 4.3451726430701285,
+        "signed_error": -0.004827356929871129
+      }
+    ]
   },
   {
-    "metric": "相位裕度",
+    "metric": "phase_deg",
     "source": {
       "pdf_page": 9,
-      "location": "弱网原工况裕度",
-      "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+      "location": "Fig. 14"
     },
     "source_value": 34.1,
-    "recalculated": 34.0466107623119,
-    "unit": "°",
-    "signed_error": -0.05338923768810133,
-    "relative_error_percent": 0.1565666794372473,
-    "tolerance_abs": 0.2,
-    "tolerance_basis": "依据原图刻度、报告有效位和比较窗口",
-    "within_tolerance": true,
-    "mode": "原文方程或参数",
-    "comment": null
+    "unit": "degrees",
+    "original_strict_abs_error": 1.0,
+    "retrospective_abs_error": 0.2,
+    "status": "unresolved_current_coefficient",
+    "within_tolerance": null,
+    "assumptions": [
+      {
+        "case": "lossless_no_load",
+        "Icd_A": 0,
+        "recalculated": 34.05611184753306,
+        "signed_error": -0.04388815246694122
+      },
+      {
+        "case": "positive_rated",
+        "Icd_A": 4.301075268817204,
+        "recalculated": 28.00942091368878,
+        "signed_error": -6.090579086311223
+      },
+      {
+        "case": "negative_rated",
+        "Icd_A": -4.301075268817204,
+        "recalculated": 39.6980115264933,
+        "signed_error": 5.598011526493302
+      },
+      {
+        "case": "old_code_equivalent",
+        "Icd_A": 0.007,
+        "recalculated": 34.04658594519533,
+        "signed_error": -0.05341405480466932
+      }
+    ]
   }
 ]

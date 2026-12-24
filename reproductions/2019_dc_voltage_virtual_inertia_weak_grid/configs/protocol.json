@@ -47,7 +47,10 @@
   },
   "assumptions": {
     "frequencies": "Use 50 Hz fundamental, physical seconds and explicit Table I gains. Use the exact first-order delay approximation Eq. (9). Frequency sweeps are 1 millihertz to 1 MHz to isolate physical open-loop crossings, figure range narrowed to 10 Hz–10 kHz. Gain limits and delay sensitivities use no digitized fitting.",
-    "topology": "Physical converter and grid sides have 2/5 mH. Use the paper's unity-PF small-signal coupling and the DC power-balance approximation, with steady grid voltage perturbation held zero for loop quantities. Empirical switching/PWM data are outside the SISO reproduction."
+    "topology": "Physical converter and grid sides have 2/5 mH. Use the paper's unity-PF small-signal coupling and the DC power-balance approximation, with steady grid voltage perturbation held zero for loop quantities. Empirical switching/PWM data are outside the SISO reproduction.",
+    "main_current_coefficient_A": 0,
+    "current_scope": "Eq. (13) takes a d-axis current coefficient in A. The text following Eq. (10) calls it rated. Zero is a separate lossless no-load hypothesis from Fig. 2. Sweep both signs of the inferred rated peak. No branch establishes the source condition.",
+    "figure14_test": "Archived joint limits are strictly below 0.20 dB and 1 degree. Secondary comparison limits of 0.08 dB and 0.20 degrees have no independently confirmed registration date."
   },
   "figures": [
     {

@@ -1,6 +1,7 @@
 import numpy as np
 
 from model import InertiaLoop
+from current_check import evaluate
 
 
 def phase(z):
@@ -25,7 +26,8 @@ def crossings(f,amp,p):
 
 def calculate(cfg,source):
     p,k=cfg['table_I'],cfg['figure_conditions']
-    model=InertiaLoop(p)
+    current=cfg["assumptions"]["main_current_coefficient_A"]
+    model=InertiaLoop(p,current_A=current)
     f=np.geomspace(.001,1e6,7000)
     z=2j*np.pi*f
     label=[('no',False,0),('conventional',True,0),('improved',True,p['kp_pll'])]
@@ -51,7 +53,7 @@ def calculate(cfg,source):
     lgrid=np.linspace(0,.015,73)
     sweep=[]
     for l in lgrid:
-        optional=InertiaLoop(p,lg=l)
+        optional=InertiaLoop(p,current_A=current,lg=l)
         r=[]
         for km in [0,p['kp_pll']]:
             r.append(max(optional.poles(km).real))
@@ -59,7 +61,7 @@ def calculate(cfg,source):
     variants=[]
     for l in k['lg_grid_h']:
         for d in [1.,p['delay_samples'],2.]:
-            scan=InertiaLoop(p,lg=l,delay=d)
+            scan=InertiaLoop(p,current_A=current,lg=l,delay=d)
             for km in k['km_to_kp']:
                 pp=scan.poles(km*p['kp_pll'])
                 variants.append([l,d,km,max(pp.real)])
@@ -68,7 +70,8 @@ def calculate(cfg,source):
     gm_value=gm[-1][1]
     p_margin=pm[-1][1]
     crs=source['source_readback']
-    return {'cases':metrics,'independent_block_vs_polynomial_loop_max_error':base_error,
+    audit,graphics['current_sweep']=evaluate(cfg)
+    return {'current_check':audit,'current_coefficient_A':current,'verified_paper_conditions':False,'cases':metrics,'independent_block_vs_polynomial_loop_max_error':base_error,
             'gain_margin_recovered_db':gm_value,'phase_margin_recovered_deg':p_margin,
             'gain_margin_abs_error_db':abs(gm_value-crs['published_margin_gain']),
             'phase_margin_abs_error_deg':abs(p_margin-crs['published_margin_phase']),
@@ -78,8 +81,8 @@ def calculate(cfg,source):
             'checks':{'source_exact_lc_lg_and_delay':p['lc_h']==crs['virtual_lc_h'] and p['lg_h']==crs['virtual_lg_h'] and p['delay_samples']==crs['virtual_delay_samples'],
                       'rebuilt_cascade_matches_independent_rational':base_error<1e-9,
                       'published_rhp_pair_and_recovered_stability':metrics['conventional']['rhp']==2 and metrics['improved']['rhp']==0 and metrics['no']['rhp']==0,
-                      'published_new_gain_phase_margin':abs(gm_value-crs['published_margin_gain'])<.2 and abs(p_margin-crs['published_margin_phase'])<1,
-                      'strong_grid_coupling_term_zero':np.max(abs(InertiaLoop(p,lg=0).response(z,0)-InertiaLoop(p,lg=0).response(z,0,False)))<1e-10,
+                      'no_load_joint_numeric_check_only':abs(gm_value-crs['published_margin_gain'])<.2 and abs(p_margin-crs['published_margin_phase'])<1,
+                      'strong_grid_coupling_term_zero':np.max(abs(InertiaLoop(p,current_A=current,lg=0).response(z,0)-InertiaLoop(p,current_A=current,lg=0).response(z,0,False)))<1e-10,
                       'matched_2p5s_inertia':abs(p['cdc_f']*p['vdc_v']*p['inertia_gain_v_per_rad_s']*2*np.pi*p['f_nom_hz']/(2*p['nominal_va'])-p['published_inertia_s'])<.06}},{
                         **graphics,'bode':np.column_stack((f,*gains)),'phase':np.column_stack((f,*phases)),
                         'l_sweep':np.array(sweep)}

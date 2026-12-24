@@ -1,4 +1,4 @@
-"""Exact published d-axis loop and separate polynomial determinant."""
+"""Conditional d-axis cascade and separate polynomial determinant."""
 
 import numpy as np
 from numpy.polynomial import Polynomial
@@ -8,7 +8,8 @@ s=Polynomial([0.,1.])
 
 
 class InertiaLoop:
-    def __init__(self,p,lg=None,delay=None):
+    def __init__(self,p,lg=None,delay=None,*,current_A):
+        self.id0=float(current_A)
         self.p=p
         self.lg=p['lg_h'] if lg is None else lg
         self.lt=self.lg+p['lc_h']
@@ -22,7 +23,7 @@ class InertiaLoop:
         self.delay=1+s*self.tau
         self.dcl=self.lt*s*s*self.delay+self.inner
         self.qcl=(self.lt*self.delay*self.plld*s*s
-                  -self.lg*self.plln*(self.lt*self.inner+p['vd_v']*s)*s
+                  -self.lg*self.plln*(self.id0*self.inner+p['vd_v']*s)*s
                   +self.inner*self.plld)
 
     def branch(self,data,km):
@@ -33,7 +34,7 @@ class InertiaLoop:
         gp=1/(self.lt*z)
         pll=self.plln(z)/self.plld(z)
         direct=gi/d*gp/(1+gi/d*gp)
-        q=self.lt*gi/d*gp/(self.lt-self.lg/d*pll*(self.lt*gi+p['vd_v'])+self.lt*gi/d*gp)
+        q=self.lt*gi/d*gp/(self.lt-self.lg/d*pll*(self.id0*gi+p['vd_v'])+self.lt*gi/d*gp)
         theta=self.w*self.lg*q*pll
         correction=((p['kp_pll']-km)*z+p['ki_pll'])/(p['kp_pll']*z+p['ki_pll'])
         transfer=-self.outer(z)/z*direct*(-self.dcgain/z-p['inertia_gain_v_per_rad_s']*z*theta*correction)
