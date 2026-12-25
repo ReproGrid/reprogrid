@@ -1,0 +1,60 @@
+{
+  "project": "slow80.peproj.json",
+  "sha256": "6b56bc72b6f64b54db4e9db20ea59787d92679b0718a70706eb1a5fef6662e2a",
+  "kernel": "f83b74c5ec448d6bca511aeaf209222d09f10bb10d24d6a737c3e436c3f66e30",
+  "solver": "bc9bcc654455654a4f359c1f81f516d05bfc14bf3f0f55172f40aadc497fa6ef",
+  "variant": {
+    "ms": 80,
+    "pwm": false,
+    "dt_us": 5,
+    "sample_us": 10,
+    "current_loop_Hz": 250
+  },
+  "samples": 25801,
+  "trace_sha256": "996267356eb8b4346f6308c37917d92e43a6460c2b105c97cfdb08880315a346",
+  "half_samples": 25801,
+  "half_trace_sha256": "852ec5c1fa7be7b5712c142890104f5a9dea4486b03773797d6bb3888e4f74c9",
+  "identical": true,
+  "metrics": {
+    "coarse": {
+      "prefault": {
+        "delta_mean_rad": 0.5235985507231194,
+        "id_mean_pu": 1.000000015816687,
+        "iq_mean_pu": 7.908338928791763e-08,
+        "freq_peak_offset_rad_s": 1.4233282467788593e-08
+      },
+      "delta_rad": 1.3467327553579915,
+      "integral_rad_s": 5.810114731162358,
+      "V": 0.30182536931647513,
+      "below_level": true,
+      "one_turn_after_clear_ms": null,
+      "last_angle_rad": 0.523598553423708,
+      "last_integral_rad_s": -1.774043981073422e-07,
+      "peak_abc_current_pu": 1.0008811423011943,
+      "returned": true
+    },
+    "fine": {
+      "prefault": {
+        "delta_mean_rad": 0.523598550723119,
+        "id_mean_pu": 1.000000015816685,
+        "iq_mean_pu": 7.90833899921243e-08,
+        "freq_peak_offset_rad_s": 1.4233350669076955e-08
+      },
+      "delta_rad": 1.3467327553579975,
+      "integral_rad_s": 5.810114731162391,
+      "V": 0.30182536931647874,
+      "below_level": true,
+      "one_turn_after_clear_ms": null,
+      "last_angle_rad": 0.5235985534237085,
+      "last_integral_rad_s": -1.77404382906592e-07,
+      "peak_abc_current_pu": 1.0008811423011925,
+      "returned": true
+    },
+    "V_step_change": 3.608224830031759e-15,
+    "fine_minus_continuous_V": 3.0305501178273797e-05,
+    "same_slip_flag": true
+  },
+  "source_comparisons": [],
+  "interpretation": "Sensitivity or separate switching diagnostic only",
+  "assumptions": "50 Hz inferred from h. Lossless inductors, unit peak voltage and current bases. Split stiff DC rails. Filter, inner controller and sampling rates are independent realizations. The reduced model uses a fast tracking loop to approach ideal current. The separate digital model uses the 200 us actuation delay with an assumed carrier and measured voltage mean. Neither identifies the original switching implementation."
+}

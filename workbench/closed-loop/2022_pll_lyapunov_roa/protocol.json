@@ -1,0 +1,310 @@
+{
+  "id": "2022_pll_lyapunov_roa",
+  "doi": "10.1109/TPWRS.2021.3089025",
+  "source": "Accepted manuscript, Fig. 1, Eqs. (1)-(5), (8)-(16), Table I, Figs. 4-6. Printed pages 1-4.",
+  "sha256": {
+    "sources/accepted.pdf": "1ee461bce95e2f267eadd633a1ef63a962e82bed835ebedd323923bfd6c29262",
+    "configs/protocol.json": "4c35188c45d607c385c886f03c39bbf7e2478078e71323ce23200227f2b8e78c",
+    "src/study.py": "a5fd5b9a5cc7e2849ddb0f654941887d0017a0ab700a4612abdc2537ec8c9b5c"
+  },
+  "paper": {
+    "grid_reactance_pu": 0.5,
+    "active_current_pu": 1.0,
+    "reactive_current_pu": 0.0,
+    "kp_normalized_per_s": 20.0,
+    "ki_normalized_per_s2": 200.0,
+    "prefault_grid_voltage_pu": 1.0,
+    "fault_grid_voltage_pu": 0.2,
+    "durations_ms": [
+      80,
+      110,
+      130,
+      140
+    ],
+    "original_switching_model_delay_us": 200
+  },
+  "reported_table": [
+    {
+      "row_id": "102-01",
+      "metric": "80 ms 的 Lyapunov 值",
+      "source": {
+        "pdf_page": 4,
+        "location": "故障清除比较表",
+        "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+      },
+      "mode": "原文方程或参数",
+      "source_value": 0.2974,
+      "unit": "",
+      "tolerance_abs": 0.01,
+      "criterion_origin": "archived_threshold",
+      "protocol_key": null,
+      "tolerance_basis": "依据原图刻度、报告有效位和比较窗口"
+    },
+    {
+      "row_id": "102-02",
+      "metric": "80 ms 时保持同步",
+      "source": {
+        "pdf_page": 4,
+        "location": "故障清除比较表",
+        "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+      },
+      "mode": "原文方程或参数",
+      "source_value": true,
+      "unit": "",
+      "tolerance_abs": null,
+      "criterion_origin": "categorical",
+      "protocol_key": null,
+      "tolerance_basis": "依据原图刻度、报告有效位和比较窗口"
+    },
+    {
+      "row_id": "102-03",
+      "metric": "110 ms 的 Lyapunov 值",
+      "source": {
+        "pdf_page": 4,
+        "location": "故障清除比较表",
+        "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+      },
+      "mode": "原文方程或参数",
+      "source_value": 0.5496,
+      "unit": "",
+      "tolerance_abs": 0.01,
+      "criterion_origin": "archived_threshold",
+      "protocol_key": null,
+      "tolerance_basis": "依据原图刻度、报告有效位和比较窗口"
+    },
+    {
+      "row_id": "102-04",
+      "metric": "110 ms 时保持同步",
+      "source": {
+        "pdf_page": 4,
+        "location": "故障清除比较表",
+        "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+      },
+      "mode": "原文方程或参数",
+      "source_value": true,
+      "unit": "",
+      "tolerance_abs": null,
+      "criterion_origin": "categorical",
+      "protocol_key": null,
+      "tolerance_basis": "依据原图刻度、报告有效位和比较窗口"
+    },
+    {
+      "row_id": "102-05",
+      "metric": "130 ms 的 Lyapunov 值",
+      "source": {
+        "pdf_page": 4,
+        "location": "故障清除比较表",
+        "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+      },
+      "mode": "原文方程或参数",
+      "source_value": 0.7318,
+      "unit": "",
+      "tolerance_abs": 0.01,
+      "criterion_origin": "archived_threshold",
+      "protocol_key": null,
+      "tolerance_basis": "依据原图刻度、报告有效位和比较窗口"
+    },
+    {
+      "row_id": "102-06",
+      "metric": "130 ms 时保持同步",
+      "source": {
+        "pdf_page": 4,
+        "location": "故障清除比较表",
+        "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+      },
+      "mode": "原文方程或参数",
+      "source_value": true,
+      "unit": "",
+      "tolerance_abs": null,
+      "criterion_origin": "categorical",
+      "protocol_key": null,
+      "tolerance_basis": "依据原图刻度、报告有效位和比较窗口"
+    },
+    {
+      "row_id": "102-07",
+      "metric": "140 ms 的 Lyapunov 值",
+      "source": {
+        "pdf_page": 4,
+        "location": "故障清除比较表",
+        "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+      },
+      "mode": "原文方程或参数",
+      "source_value": 0.8199,
+      "unit": "",
+      "tolerance_abs": 0.01,
+      "criterion_origin": "archived_threshold",
+      "protocol_key": null,
+      "tolerance_basis": "依据原图刻度、报告有效位和比较窗口"
+    },
+    {
+      "row_id": "102-08",
+      "metric": "140 ms 时保持同步",
+      "source": {
+        "pdf_page": 4,
+        "location": "故障清除比较表",
+        "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+      },
+      "mode": "原文方程或参数",
+      "source_value": false,
+      "unit": "",
+      "tolerance_abs": null,
+      "criterion_origin": "categorical",
+      "protocol_key": null,
+      "tolerance_basis": "依据原图刻度、报告有效位和比较窗口"
+    }
+  ],
+  "criteria": {
+    "trajectory": "Match all four original Real ROA categories on both time steps. No slip and convergence to the original branch required for recovery.",
+    "certificate": "Match the four Table I LF calls with Vcr from Eq. (14). Outside does not imply loss of synchronism.",
+    "table_V": "Absolute error at most 0.01 per older archived comparisons, not a tolerance from the paper. No change to threshold.",
+    "Vcr": 0.6624,
+    "Vcr_strict_absolute_error": 0.0001,
+    "local_diagnostics": "Check the original 2 s recovery horizon on the average model. A first 2 pi winding is unambiguous slip. Use final |delta - delta_s| < 0.001 rad and |x_int| < 0.01 rad/s to identify return, otherwise mark indeterminate. The PWM branch has the paper plot horizon 1.2 s and is only a diagnostic."
+  },
+  "implementation": {
+    "grid_Hz": 50,
+    "grid_R_pu": 0,
+    "filter_X_pu": 0.1,
+    "dc_link_pu": 4,
+    "start_s": 0.5,
+    "assumed": "50 Hz inferred from h. Lossless inductors, unit peak voltage and current bases. Split stiff DC rails. Filter, inner controller and sampling rates are independent realizations. The reduced model uses a fast tracking loop to approach ideal current. The separate digital model uses the 200 us actuation delay with an assumed carrier and measured voltage mean. Neither identifies the original switching implementation."
+  },
+  "cases": {
+    "fast80": {
+      "ms": 80,
+      "pwm": false,
+      "dt_us": 5,
+      "sample_us": 10,
+      "current_loop_Hz": 1000
+    },
+    "fast110": {
+      "ms": 110,
+      "pwm": false,
+      "dt_us": 5,
+      "sample_us": 10,
+      "current_loop_Hz": 1000
+    },
+    "fast130": {
+      "ms": 130,
+      "pwm": false,
+      "dt_us": 5,
+      "sample_us": 10,
+      "current_loop_Hz": 1000
+    },
+    "fast140": {
+      "ms": 140,
+      "pwm": false,
+      "dt_us": 5,
+      "sample_us": 10,
+      "current_loop_Hz": 1000
+    },
+    "pwm80": {
+      "ms": 80,
+      "pwm": true,
+      "dt_us": 1,
+      "sample_us": 200,
+      "current_loop_Hz": 250
+    },
+    "pwm110": {
+      "ms": 110,
+      "pwm": true,
+      "dt_us": 1,
+      "sample_us": 200,
+      "current_loop_Hz": 250
+    },
+    "pwm130": {
+      "ms": 130,
+      "pwm": true,
+      "dt_us": 1,
+      "sample_us": 200,
+      "current_loop_Hz": 250
+    },
+    "pwm140": {
+      "ms": 140,
+      "pwm": true,
+      "dt_us": 1,
+      "sample_us": 200,
+      "current_loop_Hz": 250
+    },
+    "slow80": {
+      "ms": 80,
+      "pwm": false,
+      "dt_us": 5,
+      "sample_us": 10,
+      "current_loop_Hz": 250
+    },
+    "slow110": {
+      "ms": 110,
+      "pwm": false,
+      "dt_us": 5,
+      "sample_us": 10,
+      "current_loop_Hz": 250
+    },
+    "slow130": {
+      "ms": 130,
+      "pwm": false,
+      "dt_us": 5,
+      "sample_us": 10,
+      "current_loop_Hz": 250
+    },
+    "slow140": {
+      "ms": 140,
+      "pwm": false,
+      "dt_us": 5,
+      "sample_us": 10,
+      "current_loop_Hz": 250
+    },
+    "stress19": {
+      "ms": 140,
+      "pwm": false,
+      "dt_us": 5,
+      "sample_us": 10,
+      "current_loop_Hz": 1000,
+      "residual": 0.19
+    },
+    "stress21": {
+      "ms": 140,
+      "pwm": false,
+      "dt_us": 5,
+      "sample_us": 10,
+      "current_loop_Hz": 1000,
+      "residual": 0.21
+    },
+    "stress22": {
+      "ms": 140,
+      "pwm": false,
+      "dt_us": 5,
+      "sample_us": 10,
+      "current_loop_Hz": 1000,
+      "residual": 0.22
+    },
+    "clock80": {
+      "ms": 80,
+      "pwm": false,
+      "dt_us": 5,
+      "sample_us": 5,
+      "current_loop_Hz": 1000
+    },
+    "clock110": {
+      "ms": 110,
+      "pwm": false,
+      "dt_us": 5,
+      "sample_us": 5,
+      "current_loop_Hz": 1000
+    },
+    "clock130": {
+      "ms": 130,
+      "pwm": false,
+      "dt_us": 5,
+      "sample_us": 5,
+      "current_loop_Hz": 1000
+    },
+    "clock140": {
+      "ms": 140,
+      "pwm": false,
+      "dt_us": 5,
+      "sample_us": 5,
+      "current_loop_Hz": 1000
+    }
+  }
+}

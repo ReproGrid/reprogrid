@@ -490,6 +490,14 @@ An averaged three-phase bridge injects current through physical filter and grid 
 
 [Paper](https://doi.org/10.1109/tste.2022.3163074) · [Results and limitations](2022_optimal_inverter_voltage_unbalance_attenuation/README.md) · [Editable circuit and results](2022_optimal_inverter_voltage_unbalance_attenuation/native-projects.zip)
 
+## 2022 pll lyapunov roa
+
+With grid voltage at 0.20 pu, the PLL recovers after faults lasting 80, 110 and 130 ms. It slips at 140 ms, matching Table I. The averaged three-phase bridge closes the current loop around measured currents and drives the PLL from terminal voltage. The four Lyapunov values are 0.3017, 0.5495, 0.7291 and 0.8144 versus 0.2974, 0.5496, 0.7318 and 0.8199 in the paper. The largest absolute error is below 0.0056 at both steps, inside the archived ±0.01 tolerance.
+
+电网电压跌至 0.20 pu 后，分别在 80、110、130 和 140 ms 切除故障。三相平均桥用并网点电压驱动锁相环，实测电流反馈到桥臂。前 3 组恢复同步，140 ms 发生滑极，与表 I 一致。表中四个能量值为 0.2974、0.5496、0.7318、0.8199，工作台得到 0.3017、0.5495、0.7291、0.8144。两个步长的最大绝对偏差均小于 0.0056，符合归档容差 ±0.01。
+
+[Paper](https://doi.org/10.1109/tpwrs.2021.3089025) · [Results and limitations](2022_pll_lyapunov_roa/README.md) · [Editable circuit and results](2022_pll_lyapunov_roa/native-projects.zip)
+
 ## 2022 teg ftsmc boost mppt
 
 For the allowable choice p=5, q=3 and any finite positive β, the printed spatial-derivative surface in Eq. (26) is nonzero at the maximum of the paper’s own linear TEG power curve. A rational certificate proves this without numerical integration. At 80 °C and β=8, ideal regulation of the printed surface gives 0.94481 A and 11.05242 W, while the source maximum is 1.55556 A and 13.06667 W. Two independent operating-point circuits and a continuous power sweep corroborate the separation.
