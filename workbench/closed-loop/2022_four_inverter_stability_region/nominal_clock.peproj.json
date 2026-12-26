@@ -1,0 +1,1237 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "Four droop inverters | nominal_clock",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 72,
+      "y": 100,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "P1",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 128,
+      "y": 152,
+      "rotate": 90,
+      "params": {
+        "v": 400
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "N1",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 392,
+      "y": 152,
+      "rotate": 90,
+      "params": {
+        "v": 400
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "VA1",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 260,
+      "y": 320,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LA1",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 523,
+      "y": 320,
+      "rotate": 0,
+      "params": {
+        "l": 0.003030946736242055,
+        "r": 1.2378600000000002,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "VB1",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 260,
+      "y": 498,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LB1",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 523,
+      "y": 498,
+      "rotate": 0,
+      "params": {
+        "l": 0.003030946736242055,
+        "r": 1.2378600000000002,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "VC1",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 260,
+      "y": 676,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LC1",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 523,
+      "y": 676,
+      "rotate": 0,
+      "params": {
+        "l": 0.003030946736242055,
+        "r": 1.2378600000000002,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "GFM1",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 260,
+      "y": 872,
+      "rotate": 0,
+      "params": {
+        "ts": 0.0000049999999999999996,
+        "nin": 2,
+        "nout": 8
+      },
+      "record": false,
+      "unit": "",
+      "code": "// Balanced abc. Current injected by this bus equals the sum of the outgoing currents.\nstate[0]=(0+in[0])/14.492753623188406;state[1]=(state[0]+2*(0+in[1])/14.492753623188406)/sqrt(3);\nstate[2]=cos(314.1592653589793*t);state[3]=sin(314.1592653589793*t);\nstate[4]=state[0]*state[2]+state[1]*state[3];state[5]=state[1]*state[2]-state[0]*state[3];\n// Center the voltage command. The frequency and voltage filters use both endpoint currents.\nstate[6]=state[7];state[7]=(0.9999214601836602*state[6]-0.0002467401100272339*(state[8]+state[4]))/1.0000785398163397;state[8]=state[4];\nstate[9]=t==0?(0.001):state[9]+0.0000024999999999999998*(state[6]+state[7]);\nstate[10]=(0.9999214601836602*state[10]+7.853981633974483e-7*(state[11]+state[5]))/1.0000785398163397;state[11]=state[5];\nstate[12]=state[9]+0.0000024999999999999998*state[7];state[13]=state[10]+0.00007853981633974483*(0.01*state[5]-state[10]);\nout[0]=clamp(0.5+0.2875*(state[13]*cos(314.1592653589793*(t+0.0000024999999999999998)+(0))-state[12]*sin(314.1592653589793*(t+0.0000024999999999999998)+(0))),0,1);\nout[1]=clamp(0.5+0.2875*(state[13]*cos(314.1592653589793*(t+0.0000024999999999999998)+(-2.0943951023931953))-state[12]*sin(314.1592653589793*(t+0.0000024999999999999998)+(-2.0943951023931953))),0,1);\nout[2]=clamp(0.5+0.2875*(state[13]*cos(314.1592653589793*(t+0.0000024999999999999998)+(2.0943951023931953))-state[12]*sin(314.1592653589793*(t+0.0000024999999999999998)+(2.0943951023931953))),0,1);\nout[3]=state[9];out[4]=state[7];out[5]=state[10];out[6]=state[4];out[7]=state[5];"
+    },
+    {
+      "id": "Angle1",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 80,
+      "y": 1060,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "rad"
+    },
+    {
+      "id": "Speed1",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 170,
+      "y": 1060,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "rad/s"
+    },
+    {
+      "id": "Volt1",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 260,
+      "y": 1060,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "Id1",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 350,
+      "y": 1060,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "Iq1",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 440,
+      "y": 1060,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "P2",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 656,
+      "y": 152,
+      "rotate": 90,
+      "params": {
+        "v": 400
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "N2",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 920,
+      "y": 152,
+      "rotate": 90,
+      "params": {
+        "v": 400
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "VA2",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 788,
+      "y": 320,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LA2",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1051,
+      "y": 320,
+      "rotate": 0,
+      "params": {
+        "l": 0.050515778937367584,
+        "r": 20.631,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "VB2",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 788,
+      "y": 498,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LB2",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1051,
+      "y": 498,
+      "rotate": 0,
+      "params": {
+        "l": 0.050515778937367584,
+        "r": 20.631,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "VC2",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 788,
+      "y": 676,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LC2",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1051,
+      "y": 676,
+      "rotate": 0,
+      "params": {
+        "l": 0.050515778937367584,
+        "r": 20.631,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "GFM2",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 788,
+      "y": 872,
+      "rotate": 0,
+      "params": {
+        "ts": 0.0000049999999999999996,
+        "nin": 4,
+        "nout": 8
+      },
+      "record": false,
+      "unit": "",
+      "code": "// Balanced abc. Current injected by this bus equals the sum of the outgoing currents.\nstate[0]=(0-in[0]+in[1])/14.492753623188406;state[1]=(state[0]+2*(0-in[2]+in[3])/14.492753623188406)/sqrt(3);\nstate[2]=cos(314.1592653589793*t);state[3]=sin(314.1592653589793*t);\nstate[4]=state[0]*state[2]+state[1]*state[3];state[5]=state[1]*state[2]-state[0]*state[3];\n// Center the voltage command. The frequency and voltage filters use both endpoint currents.\nstate[6]=state[7];state[7]=(0.9999214601836602*state[6]-0.0002467401100272339*(state[8]+state[4]))/1.0000785398163397;state[8]=state[4];\nstate[9]=t==0?(0):state[9]+0.0000024999999999999998*(state[6]+state[7]);\nstate[10]=(0.9999214601836602*state[10]+7.853981633974483e-7*(state[11]+state[5]))/1.0000785398163397;state[11]=state[5];\nstate[12]=state[9]+0.0000024999999999999998*state[7];state[13]=state[10]+0.00007853981633974483*(0.01*state[5]-state[10]);\nout[0]=clamp(0.5+0.2875*(state[13]*cos(314.1592653589793*(t+0.0000024999999999999998)+(0))-state[12]*sin(314.1592653589793*(t+0.0000024999999999999998)+(0))),0,1);\nout[1]=clamp(0.5+0.2875*(state[13]*cos(314.1592653589793*(t+0.0000024999999999999998)+(-2.0943951023931953))-state[12]*sin(314.1592653589793*(t+0.0000024999999999999998)+(-2.0943951023931953))),0,1);\nout[2]=clamp(0.5+0.2875*(state[13]*cos(314.1592653589793*(t+0.0000024999999999999998)+(2.0943951023931953))-state[12]*sin(314.1592653589793*(t+0.0000024999999999999998)+(2.0943951023931953))),0,1);\nout[3]=state[9];out[4]=state[7];out[5]=state[10];out[6]=state[4];out[7]=state[5];"
+    },
+    {
+      "id": "Angle2",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 608,
+      "y": 1060,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "rad"
+    },
+    {
+      "id": "Speed2",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 698,
+      "y": 1060,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "rad/s"
+    },
+    {
+      "id": "Volt2",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 788,
+      "y": 1060,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "Id2",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 878,
+      "y": 1060,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "Iq2",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 968,
+      "y": 1060,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "P3",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 1184,
+      "y": 152,
+      "rotate": 90,
+      "params": {
+        "v": 400
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "N3",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 1448,
+      "y": 152,
+      "rotate": 90,
+      "params": {
+        "v": 400
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "VA3",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 1316,
+      "y": 320,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LA3",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1579,
+      "y": 320,
+      "rotate": 0,
+      "params": {
+        "l": 0.0015154733681210274,
+        "r": 0.6189300000000001,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "VB3",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 1316,
+      "y": 498,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LB3",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1579,
+      "y": 498,
+      "rotate": 0,
+      "params": {
+        "l": 0.0015154733681210274,
+        "r": 0.6189300000000001,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "VC3",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 1316,
+      "y": 676,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LC3",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1579,
+      "y": 676,
+      "rotate": 0,
+      "params": {
+        "l": 0.0015154733681210274,
+        "r": 0.6189300000000001,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "GFM3",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 1316,
+      "y": 872,
+      "rotate": 0,
+      "params": {
+        "ts": 0.0000049999999999999996,
+        "nin": 4,
+        "nout": 8
+      },
+      "record": false,
+      "unit": "",
+      "code": "// Balanced abc. Current injected by this bus equals the sum of the outgoing currents.\nstate[0]=(0-in[0]+in[1])/14.492753623188406;state[1]=(state[0]+2*(0-in[2]+in[3])/14.492753623188406)/sqrt(3);\nstate[2]=cos(314.1592653589793*t);state[3]=sin(314.1592653589793*t);\nstate[4]=state[0]*state[2]+state[1]*state[3];state[5]=state[1]*state[2]-state[0]*state[3];\n// Center the voltage command. The frequency and voltage filters use both endpoint currents.\nstate[6]=state[7];state[7]=(0.9999214601836602*state[6]-0.0002467401100272339*(state[8]+state[4]))/1.0000785398163397;state[8]=state[4];\nstate[9]=t==0?(0):state[9]+0.0000024999999999999998*(state[6]+state[7]);\nstate[10]=(0.9999214601836602*state[10]+7.853981633974483e-7*(state[11]+state[5]))/1.0000785398163397;state[11]=state[5];\nstate[12]=state[9]+0.0000024999999999999998*state[7];state[13]=state[10]+0.00007853981633974483*(0.01*state[5]-state[10]);\nout[0]=clamp(0.5+0.2875*(state[13]*cos(314.1592653589793*(t+0.0000024999999999999998)+(0))-state[12]*sin(314.1592653589793*(t+0.0000024999999999999998)+(0))),0,1);\nout[1]=clamp(0.5+0.2875*(state[13]*cos(314.1592653589793*(t+0.0000024999999999999998)+(-2.0943951023931953))-state[12]*sin(314.1592653589793*(t+0.0000024999999999999998)+(-2.0943951023931953))),0,1);\nout[2]=clamp(0.5+0.2875*(state[13]*cos(314.1592653589793*(t+0.0000024999999999999998)+(2.0943951023931953))-state[12]*sin(314.1592653589793*(t+0.0000024999999999999998)+(2.0943951023931953))),0,1);\nout[3]=state[9];out[4]=state[7];out[5]=state[10];out[6]=state[4];out[7]=state[5];"
+    },
+    {
+      "id": "Angle3",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1136,
+      "y": 1060,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "rad"
+    },
+    {
+      "id": "Speed3",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1226,
+      "y": 1060,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "rad/s"
+    },
+    {
+      "id": "Volt3",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1316,
+      "y": 1060,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "Id3",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1406,
+      "y": 1060,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "Iq3",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1496,
+      "y": 1060,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "P4",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 1712,
+      "y": 152,
+      "rotate": 90,
+      "params": {
+        "v": 400
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "N4",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 1976,
+      "y": 152,
+      "rotate": 90,
+      "params": {
+        "v": 400
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "VA4",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 1844,
+      "y": 320,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "VB4",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 1844,
+      "y": 498,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "VC4",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 1844,
+      "y": 676,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "GFM4",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 1844,
+      "y": 872,
+      "rotate": 0,
+      "params": {
+        "ts": 0.0000049999999999999996,
+        "nin": 2,
+        "nout": 8
+      },
+      "record": false,
+      "unit": "",
+      "code": "// Balanced abc. Current injected by this bus equals the sum of the outgoing currents.\nstate[0]=(0-in[0])/14.492753623188406;state[1]=(state[0]+2*(0-in[1])/14.492753623188406)/sqrt(3);\nstate[2]=cos(314.1592653589793*t);state[3]=sin(314.1592653589793*t);\nstate[4]=state[0]*state[2]+state[1]*state[3];state[5]=state[1]*state[2]-state[0]*state[3];\n// Center the voltage command. The frequency and voltage filters use both endpoint currents.\nstate[6]=state[7];state[7]=(0.9999214601836602*state[6]-0.0002467401100272339*(state[8]+state[4]))/1.0000785398163397;state[8]=state[4];\nstate[9]=t==0?(-0.0007):state[9]+0.0000024999999999999998*(state[6]+state[7]);\nstate[10]=(0.9999214601836602*state[10]+7.853981633974483e-7*(state[11]+state[5]))/1.0000785398163397;state[11]=state[5];\nstate[12]=state[9]+0.0000024999999999999998*state[7];state[13]=state[10]+0.00007853981633974483*(0.01*state[5]-state[10]);\nout[0]=clamp(0.5+0.2875*(state[13]*cos(314.1592653589793*(t+0.0000024999999999999998)+(0))-state[12]*sin(314.1592653589793*(t+0.0000024999999999999998)+(0))),0,1);\nout[1]=clamp(0.5+0.2875*(state[13]*cos(314.1592653589793*(t+0.0000024999999999999998)+(-2.0943951023931953))-state[12]*sin(314.1592653589793*(t+0.0000024999999999999998)+(-2.0943951023931953))),0,1);\nout[2]=clamp(0.5+0.2875*(state[13]*cos(314.1592653589793*(t+0.0000024999999999999998)+(2.0943951023931953))-state[12]*sin(314.1592653589793*(t+0.0000024999999999999998)+(2.0943951023931953))),0,1);\nout[3]=state[9];out[4]=state[7];out[5]=state[10];out[6]=state[4];out[7]=state[5];"
+    },
+    {
+      "id": "Angle4",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1664,
+      "y": 1060,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "rad"
+    },
+    {
+      "id": "Speed4",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1754,
+      "y": 1060,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "rad/s"
+    },
+    {
+      "id": "Volt4",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1844,
+      "y": 1060,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "Id4",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1934,
+      "y": 1060,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "Iq4",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 2024,
+      "y": 1060,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    }
+  ],
+  "wires": [
+    {
+      "a": "LA1.y",
+      "b": "GFM1.u0",
+      "via": []
+    },
+    {
+      "a": "LB1.y",
+      "b": "GFM1.u1",
+      "via": []
+    },
+    {
+      "a": "GFM1.y0",
+      "b": "VA1.g",
+      "via": []
+    },
+    {
+      "a": "GFM1.y1",
+      "b": "VB1.g",
+      "via": []
+    },
+    {
+      "a": "GFM1.y2",
+      "b": "VC1.g",
+      "via": []
+    },
+    {
+      "a": "GFM1.y3",
+      "b": "Angle1.u",
+      "via": []
+    },
+    {
+      "a": "GFM1.y4",
+      "b": "Speed1.u",
+      "via": []
+    },
+    {
+      "a": "GFM1.y5",
+      "b": "Volt1.u",
+      "via": []
+    },
+    {
+      "a": "GFM1.y6",
+      "b": "Id1.u",
+      "via": []
+    },
+    {
+      "a": "GFM1.y7",
+      "b": "Iq1.u",
+      "via": []
+    },
+    {
+      "a": "LA1.y",
+      "b": "GFM2.u0",
+      "via": []
+    },
+    {
+      "a": "LA2.y",
+      "b": "GFM2.u1",
+      "via": []
+    },
+    {
+      "a": "LB1.y",
+      "b": "GFM2.u2",
+      "via": []
+    },
+    {
+      "a": "LB2.y",
+      "b": "GFM2.u3",
+      "via": []
+    },
+    {
+      "a": "GFM2.y0",
+      "b": "VA2.g",
+      "via": []
+    },
+    {
+      "a": "GFM2.y1",
+      "b": "VB2.g",
+      "via": []
+    },
+    {
+      "a": "GFM2.y2",
+      "b": "VC2.g",
+      "via": []
+    },
+    {
+      "a": "GFM2.y3",
+      "b": "Angle2.u",
+      "via": []
+    },
+    {
+      "a": "GFM2.y4",
+      "b": "Speed2.u",
+      "via": []
+    },
+    {
+      "a": "GFM2.y5",
+      "b": "Volt2.u",
+      "via": []
+    },
+    {
+      "a": "GFM2.y6",
+      "b": "Id2.u",
+      "via": []
+    },
+    {
+      "a": "GFM2.y7",
+      "b": "Iq2.u",
+      "via": []
+    },
+    {
+      "a": "LA2.y",
+      "b": "GFM3.u0",
+      "via": []
+    },
+    {
+      "a": "LA3.y",
+      "b": "GFM3.u1",
+      "via": []
+    },
+    {
+      "a": "LB2.y",
+      "b": "GFM3.u2",
+      "via": []
+    },
+    {
+      "a": "LB3.y",
+      "b": "GFM3.u3",
+      "via": []
+    },
+    {
+      "a": "GFM3.y0",
+      "b": "VA3.g",
+      "via": []
+    },
+    {
+      "a": "GFM3.y1",
+      "b": "VB3.g",
+      "via": []
+    },
+    {
+      "a": "GFM3.y2",
+      "b": "VC3.g",
+      "via": []
+    },
+    {
+      "a": "GFM3.y3",
+      "b": "Angle3.u",
+      "via": []
+    },
+    {
+      "a": "GFM3.y4",
+      "b": "Speed3.u",
+      "via": []
+    },
+    {
+      "a": "GFM3.y5",
+      "b": "Volt3.u",
+      "via": []
+    },
+    {
+      "a": "GFM3.y6",
+      "b": "Id3.u",
+      "via": []
+    },
+    {
+      "a": "GFM3.y7",
+      "b": "Iq3.u",
+      "via": []
+    },
+    {
+      "a": "LA3.y",
+      "b": "GFM4.u0",
+      "via": []
+    },
+    {
+      "a": "LB3.y",
+      "b": "GFM4.u1",
+      "via": []
+    },
+    {
+      "a": "GFM4.y0",
+      "b": "VA4.g",
+      "via": []
+    },
+    {
+      "a": "GFM4.y1",
+      "b": "VB4.g",
+      "via": []
+    },
+    {
+      "a": "GFM4.y2",
+      "b": "VC4.g",
+      "via": []
+    },
+    {
+      "a": "GFM4.y3",
+      "b": "Angle4.u",
+      "via": []
+    },
+    {
+      "a": "GFM4.y4",
+      "b": "Speed4.u",
+      "via": []
+    },
+    {
+      "a": "GFM4.y5",
+      "b": "Volt4.u",
+      "via": []
+    },
+    {
+      "a": "GFM4.y6",
+      "b": "Id4.u",
+      "via": []
+    },
+    {
+      "a": "GFM4.y7",
+      "b": "Iq4.u",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "P1.n",
+      "via": []
+    },
+    {
+      "a": "P1.n",
+      "b": "N1.p",
+      "via": []
+    },
+    {
+      "a": "N1.p",
+      "b": "P2.n",
+      "via": []
+    },
+    {
+      "a": "P2.n",
+      "b": "N2.p",
+      "via": []
+    },
+    {
+      "a": "N2.p",
+      "b": "P3.n",
+      "via": []
+    },
+    {
+      "a": "P3.n",
+      "b": "N3.p",
+      "via": []
+    },
+    {
+      "a": "N3.p",
+      "b": "P4.n",
+      "via": []
+    },
+    {
+      "a": "P4.n",
+      "b": "N4.p",
+      "via": []
+    },
+    {
+      "a": "P1.p",
+      "b": "VA1.p",
+      "via": []
+    },
+    {
+      "a": "VA1.p",
+      "b": "VB1.p",
+      "via": []
+    },
+    {
+      "a": "VB1.p",
+      "b": "VC1.p",
+      "via": []
+    },
+    {
+      "a": "N1.n",
+      "b": "VA1.b",
+      "via": []
+    },
+    {
+      "a": "VA1.b",
+      "b": "VA1.n",
+      "via": []
+    },
+    {
+      "a": "VA1.n",
+      "b": "VB1.b",
+      "via": []
+    },
+    {
+      "a": "VB1.b",
+      "b": "VB1.n",
+      "via": []
+    },
+    {
+      "a": "VB1.n",
+      "b": "VC1.b",
+      "via": []
+    },
+    {
+      "a": "VC1.b",
+      "b": "VC1.n",
+      "via": []
+    },
+    {
+      "a": "VA1.a",
+      "b": "LA1.p",
+      "via": []
+    },
+    {
+      "a": "LA1.n",
+      "b": "VA2.a",
+      "via": []
+    },
+    {
+      "a": "VA2.a",
+      "b": "LA2.p",
+      "via": []
+    },
+    {
+      "a": "VB1.a",
+      "b": "LB1.p",
+      "via": []
+    },
+    {
+      "a": "LB1.n",
+      "b": "VB2.a",
+      "via": []
+    },
+    {
+      "a": "VB2.a",
+      "b": "LB2.p",
+      "via": []
+    },
+    {
+      "a": "VC1.a",
+      "b": "LC1.p",
+      "via": []
+    },
+    {
+      "a": "LC1.n",
+      "b": "VC2.a",
+      "via": []
+    },
+    {
+      "a": "VC2.a",
+      "b": "LC2.p",
+      "via": []
+    },
+    {
+      "a": "P2.p",
+      "b": "VA2.p",
+      "via": []
+    },
+    {
+      "a": "VA2.p",
+      "b": "VB2.p",
+      "via": []
+    },
+    {
+      "a": "VB2.p",
+      "b": "VC2.p",
+      "via": []
+    },
+    {
+      "a": "N2.n",
+      "b": "VA2.b",
+      "via": []
+    },
+    {
+      "a": "VA2.b",
+      "b": "VA2.n",
+      "via": []
+    },
+    {
+      "a": "VA2.n",
+      "b": "VB2.b",
+      "via": []
+    },
+    {
+      "a": "VB2.b",
+      "b": "VB2.n",
+      "via": []
+    },
+    {
+      "a": "VB2.n",
+      "b": "VC2.b",
+      "via": []
+    },
+    {
+      "a": "VC2.b",
+      "b": "VC2.n",
+      "via": []
+    },
+    {
+      "a": "LA2.n",
+      "b": "VA3.a",
+      "via": []
+    },
+    {
+      "a": "VA3.a",
+      "b": "LA3.p",
+      "via": []
+    },
+    {
+      "a": "LB2.n",
+      "b": "VB3.a",
+      "via": []
+    },
+    {
+      "a": "VB3.a",
+      "b": "LB3.p",
+      "via": []
+    },
+    {
+      "a": "LC2.n",
+      "b": "VC3.a",
+      "via": []
+    },
+    {
+      "a": "VC3.a",
+      "b": "LC3.p",
+      "via": []
+    },
+    {
+      "a": "P3.p",
+      "b": "VA3.p",
+      "via": []
+    },
+    {
+      "a": "VA3.p",
+      "b": "VB3.p",
+      "via": []
+    },
+    {
+      "a": "VB3.p",
+      "b": "VC3.p",
+      "via": []
+    },
+    {
+      "a": "N3.n",
+      "b": "VA3.b",
+      "via": []
+    },
+    {
+      "a": "VA3.b",
+      "b": "VA3.n",
+      "via": []
+    },
+    {
+      "a": "VA3.n",
+      "b": "VB3.b",
+      "via": []
+    },
+    {
+      "a": "VB3.b",
+      "b": "VB3.n",
+      "via": []
+    },
+    {
+      "a": "VB3.n",
+      "b": "VC3.b",
+      "via": []
+    },
+    {
+      "a": "VC3.b",
+      "b": "VC3.n",
+      "via": []
+    },
+    {
+      "a": "LA3.n",
+      "b": "VA4.a",
+      "via": []
+    },
+    {
+      "a": "LB3.n",
+      "b": "VB4.a",
+      "via": []
+    },
+    {
+      "a": "LC3.n",
+      "b": "VC4.a",
+      "via": []
+    },
+    {
+      "a": "P4.p",
+      "b": "VA4.p",
+      "via": []
+    },
+    {
+      "a": "VA4.p",
+      "b": "VB4.p",
+      "via": []
+    },
+    {
+      "a": "VB4.p",
+      "b": "VC4.p",
+      "via": []
+    },
+    {
+      "a": "N4.n",
+      "b": "VA4.b",
+      "via": []
+    },
+    {
+      "a": "VA4.b",
+      "b": "VA4.n",
+      "via": []
+    },
+    {
+      "a": "VA4.n",
+      "b": "VB4.b",
+      "via": []
+    },
+    {
+      "a": "VB4.b",
+      "b": "VB4.n",
+      "via": []
+    },
+    {
+      "a": "VB4.n",
+      "b": "VC4.b",
+      "via": []
+    },
+    {
+      "a": "VC4.b",
+      "b": "VC4.n",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 0.0000024999999999999998,
+    "stop": 0.39999999999999997,
+    "stride": 80,
+    "method": "trap",
+    "align": true
+  },
+  "paper": null
+}

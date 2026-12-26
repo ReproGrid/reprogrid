@@ -1,0 +1,303 @@
+{
+  "doi": "10.1109/TPWRS.2021.3098393",
+  "table_iii": {
+    "base_voltage_kv": 110,
+    "voltage_kv": 120,
+    "base_mva": 9,
+    "frequency_hz": 50,
+    "zf_ohm": 0.01,
+    "grid_z_pu": [
+      0.04,
+      0.2
+    ],
+    "l1_z_pu": [
+      0.02,
+      0.05
+    ],
+    "l2_z_pu": [
+      0.06,
+      0.3
+    ],
+    "t1": [
+      0.002,
+      0.06
+    ],
+    "t2": [
+      0.005333333333333333,
+      0.16
+    ],
+    "choke": [
+      0.003,
+      0.15
+    ],
+    "k_pll": [
+      100,
+      2000
+    ],
+    "sampling_s": 0.0001,
+    "k_sogi": 1.414,
+    "pr": [
+      10,
+      200,
+      10
+    ],
+    "fsw_hz": 4000
+  },
+  "table_iv": {
+    "faults": [
+      "SLG",
+      "DLG",
+      "LL"
+    ],
+    "ip_angle_types_deg": [
+      -30,
+      90
+    ],
+    "held_negative_a": [
+      0.2,
+      0.5,
+      0.5
+    ],
+    "held_positive_a": 0.5,
+    "held_positive_angle_deg": -90,
+    "held_negative_angle_deg": 90,
+    "limit_max_pu": 2.5,
+    "initial_scan_step_pu": 0.02,
+    "theoretical_current_limits_pu": [
+      [
+        1.42,
+        1.1,
+        0.54,
+        0.41
+      ],
+      [
+        0.76,
+        0.59,
+        0.92,
+        0.71
+      ],
+      [
+        0.94,
+        0.72,
+        1.13,
+        0.87
+      ]
+    ]
+  },
+  "assumptions": {
+    "grid_z_scale": [
+      0.8,
+      1,
+      1.2
+    ],
+    "fault_z_scale": [
+      0,
+      1,
+      10
+    ],
+    "note": "Express the on-fault equation in a common fault-bus angle basis, with transformer phase shifts absorbed in the local PLL deviations. Negative-sequence current angles follow Eq. (17), which uses positive-frequency symmetrical components."
+  },
+  "sources": {
+    "sources/accepted.pdf": "78a62dfc5e860673e88bb0333cca85af04274ba08a91d8fc390dc3468bf2c518",
+    "configs/protocol.json": "7d04ce2140b01d5a61f093c4a41aadd0521f2b00e458f5044e3423cdb9c657db",
+    "reports/comparison_scope.json": "f585b8126ab8123f2e252996ce9f2ba98aeafb0d763700bc72af13e1235a5a61"
+  },
+  "id": "2022_dual_sequence_pll_equilibria",
+  "source_locator": "Accepted manuscript PDF p. 2 Fig. 1, p. 3 Figs. 5 and 6 and Table I, pp. 4–6 Eqs. (3)–(19), p. 7 Table III, p. 8 Fig. 13 and p. 9 Table IV. The legacy row reference to page 2 is incorrect.",
+  "thresholds": [
+    {
+      "row_id": "094-01",
+      "source_value": 1.42,
+      "criterion_origin": "archived_threshold",
+      "tolerance_abs": 0.01,
+      "unit": "pu"
+    },
+    {
+      "row_id": "094-02",
+      "source_value": 1.1,
+      "criterion_origin": "archived_threshold",
+      "tolerance_abs": 0.01,
+      "unit": "pu"
+    },
+    {
+      "row_id": "094-03",
+      "source_value": 0.54,
+      "criterion_origin": "archived_threshold",
+      "tolerance_abs": 0.01,
+      "unit": "pu"
+    },
+    {
+      "row_id": "094-04",
+      "source_value": 0.41,
+      "criterion_origin": "archived_threshold",
+      "tolerance_abs": 0.01,
+      "unit": "pu"
+    },
+    {
+      "row_id": "094-05",
+      "source_value": 0.76,
+      "criterion_origin": "archived_threshold",
+      "tolerance_abs": 0.01,
+      "unit": "pu"
+    },
+    {
+      "row_id": "094-06",
+      "source_value": 0.59,
+      "criterion_origin": "archived_threshold",
+      "tolerance_abs": 0.01,
+      "unit": "pu"
+    },
+    {
+      "row_id": "094-07",
+      "source_value": 0.92,
+      "criterion_origin": "archived_threshold",
+      "tolerance_abs": 0.01,
+      "unit": "pu"
+    },
+    {
+      "row_id": "094-08",
+      "source_value": 0.71,
+      "criterion_origin": "archived_threshold",
+      "tolerance_abs": 0.01,
+      "unit": "pu"
+    },
+    {
+      "row_id": "094-09",
+      "source_value": 0.94,
+      "criterion_origin": "archived_threshold",
+      "tolerance_abs": 0.01,
+      "unit": "pu"
+    },
+    {
+      "row_id": "094-10",
+      "source_value": 0.72,
+      "criterion_origin": "archived_threshold",
+      "tolerance_abs": 0.01,
+      "unit": "pu"
+    },
+    {
+      "row_id": "094-11",
+      "source_value": 1.13,
+      "criterion_origin": "archived_threshold",
+      "tolerance_abs": 0.01,
+      "unit": "pu"
+    },
+    {
+      "row_id": "094-12",
+      "source_value": 0.87,
+      "criterion_origin": "archived_threshold",
+      "tolerance_abs": 0.01,
+      "unit": "pu"
+    }
+  ],
+  "implementation": {
+    "dc": 6,
+    "dt_s": 2e-05,
+    "stop_s": 0.6,
+    "window_s": 0.1,
+    "ref_ramp_start_s": 0.02,
+    "ref_ramp_end_s": 0.1,
+    "method": "trap",
+    "angle_basis": "Three-wire converter, normalized unit phase-peak voltage and current. Both transformer shifts absorbed in the respective local angle references. Frequency input to the CCF from the positive PLL.",
+    "objective": "Use realized fundamental sequence currents and voltages to estimate the affine terminal map. Apply Eqs. (17)–(19) to its first connected boundary. Only equilibrium analysis column of Table IV, all twelve entries. Other operating points and transients only test conditioning and sensitivity.",
+    "scope": "Phase-domain averaged converter, fixed fault already connected at start. Independent split of PR bandwidth, initial phase guesses, reference ramp and dc rails. No HIL, SVPWM switching or claim of dynamic stability at the equilibrium limits."
+  },
+  "cases": {
+    "SLG_base": {
+      "fault": "SLG",
+      "ip": 0.2,
+      "ineg": 0.1,
+      "angp": -90,
+      "angn": 90,
+      "fit": true
+    },
+    "SLG_pos": {
+      "fault": "SLG",
+      "ip": 0.5,
+      "ineg": 0.1,
+      "angp": -90,
+      "angn": 90,
+      "fit": true
+    },
+    "SLG_neg": {
+      "fault": "SLG",
+      "ip": 0.2,
+      "ineg": 0.25,
+      "angp": -90,
+      "angn": 90,
+      "fit": true
+    },
+    "SLG_check": {
+      "fault": "SLG",
+      "ip": 0.5,
+      "ineg": 0.25,
+      "angp": -90,
+      "angn": 90,
+      "fit": false
+    },
+    "DLG_base": {
+      "fault": "DLG",
+      "ip": 0.2,
+      "ineg": 0.1,
+      "angp": -90,
+      "angn": 90,
+      "fit": true
+    },
+    "DLG_pos": {
+      "fault": "DLG",
+      "ip": 0.5,
+      "ineg": 0.1,
+      "angp": -90,
+      "angn": 90,
+      "fit": true
+    },
+    "DLG_neg": {
+      "fault": "DLG",
+      "ip": 0.2,
+      "ineg": 0.25,
+      "angp": -90,
+      "angn": 90,
+      "fit": true
+    },
+    "DLG_check": {
+      "fault": "DLG",
+      "ip": 0.5,
+      "ineg": 0.25,
+      "angp": -90,
+      "angn": 90,
+      "fit": false
+    },
+    "LL_base": {
+      "fault": "LL",
+      "ip": 0.2,
+      "ineg": 0.1,
+      "angp": -90,
+      "angn": 90,
+      "fit": true
+    },
+    "LL_pos": {
+      "fault": "LL",
+      "ip": 0.5,
+      "ineg": 0.1,
+      "angp": -90,
+      "angn": 90,
+      "fit": true
+    },
+    "LL_neg": {
+      "fault": "LL",
+      "ip": 0.2,
+      "ineg": 0.25,
+      "angp": -90,
+      "angn": 90,
+      "fit": true
+    },
+    "LL_check": {
+      "fault": "LL",
+      "ip": 0.5,
+      "ineg": 0.25,
+      "angp": -90,
+      "angn": 90,
+      "fit": false
+    }
+  }
+}

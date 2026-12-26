@@ -1,0 +1,96 @@
+{
+  "project": "DLG_pos.peproj.json",
+  "sha256": "9ff415fb8c384a38f96ebf02ec1d909809ef0dec3a8140957e329a7978701982",
+  "kernel": "f83b74c5ec448d6bca511aeaf209222d09f10bb10d24d6a737c3e436c3f66e30",
+  "solver": "bc9bcc654455654a4f359c1f81f516d05bfc14bf3f0f55172f40aadc497fa6ef",
+  "variant": {
+    "fault": "DLG",
+    "ip": 0.5,
+    "ineg": 0.1,
+    "angp": -90,
+    "angn": 90,
+    "fit": true
+  },
+  "samples": 30001,
+  "trace_sha256": "9733afb5db4fa4342fe5a4ad3217d5167776cad306517fec69ca7add89103dde",
+  "half_project": "DLG_pos.half.peproj.json",
+  "half_project_sha256": "f2944915efdbf61e950b1c4840a4faa2c67d6f2158980c6cdad3621e9e7b7309",
+  "half_samples": 60001,
+  "half_trace_sha256": "970177943737cd0fb04d458932205cc613ebae85607f1770c673fd6e14d41182",
+  "identical": true,
+  "metrics": [
+    {
+      "I": [
+        [
+          -0.061127360638647016,
+          -0.49627399687164475
+        ],
+        [
+          -0.0017410711849657847,
+          0.09999294812462763
+        ]
+      ],
+      "V": [
+        [
+          0.7403945272642881,
+          -0.08861152723289036
+        ],
+        [
+          0.4057076521117236,
+          -0.0026872414919645684
+        ]
+      ],
+      "current_abs": [
+        0.500024433592604,
+        0.100008104689198
+      ],
+      "voltage_abs": [
+        0.7456782541830317,
+        0.405716551608193
+      ],
+      "peak_offset_rad_s": [
+        0.00396640284573934,
+        0.003944654881703514
+      ],
+      "peak_voltage_command_pu": 1.2113386876864514
+    },
+    {
+      "I": [
+        [
+          -0.06235645973620725,
+          -0.496100057120648
+        ],
+        [
+          -0.001609963418606299,
+          0.10000333589348005
+        ]
+      ],
+      "V": [
+        [
+          0.740155529875231,
+          -0.08938100287378603
+        ],
+        [
+          0.4056815094257991,
+          -0.002695767853540522
+        ]
+      ],
+      "current_abs": [
+        0.5000035947330214,
+        0.10001629453260825
+      ],
+      "voltage_abs": [
+        0.7455328108672399,
+        0.40569046606287773
+      ],
+      "peak_offset_rad_s": [
+        0.4805526245044667,
+        0.4910524431553558
+      ],
+      "peak_voltage_command_pu": 1.2116739918369794
+    }
+  ],
+  "role": "Identification of one row of the probe matrix",
+  "interpretation": "Each fault uses three probes to identify a single affine port. Four Table IV boundaries per fault are recorded in comparisons.json, not per probe.",
+  "assumptions": "Phase-domain averaged converter, fixed fault already connected at start. Independent split of PR bandwidth, initial phase guesses, reference ramp and dc rails. No HIL, SVPWM switching or claim of dynamic stability at the equilibrium limits."
+}

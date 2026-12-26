@@ -1,0 +1,110 @@
+{
+  "project": "low.peproj.json",
+  "sha256": "6937bb93ffca0395397439ee009d241d4b672a9ab2cc602925444a29d576a00f",
+  "kernel": "f83b74c5ec448d6bca511aeaf209222d09f10bb10d24d6a737c3e436c3f66e30",
+  "solver": "bc9bcc654455654a4f359c1f81f516d05bfc14bf3f0f55172f40aadc497fa6ef",
+  "variant": {
+    "m_pu": 0.011461412195076978,
+    "k": 0.3,
+    "rho": [
+      1.3,
+      1.3,
+      1.3
+    ],
+    "initial_rad": [
+      0.001,
+      0,
+      0,
+      -0.0007
+    ],
+    "clock_us": 10,
+    "stop_s": 0.4,
+    "load_scale": null
+  },
+  "samples": 2001,
+  "trace_sha256": "514c98269aecb9386e3cbc1cdb71b4e23032c03007184a94a5b96783d4226ea9",
+  "half_samples": 2001,
+  "half_trace_sha256": "41fd6890768af23d9b34cd1c2ad558a8f589aba1be788e8ccd5756b5c6a2e7e0",
+  "identical": true,
+  "metrics": [
+    {
+      "max_voltage_pu": 0.00015445322210515714,
+      "max_angle_rad": 0.001,
+      "peak_current_pu": 0.015180303350013736,
+      "peak_speed_rad_s": 0.020021640261007733,
+      "fitted_inverse_X_pu": [
+        16.667299481701647,
+        0.9999990060149881,
+        33.333460627508494
+      ],
+      "mu": [
+        0.011203013539723168,
+        0.3878755171873538,
+        0.7700029142357724
+      ],
+      "branch_balance_relative_error": [
+        0.0007436089505274868,
+        0.0007756743490032826,
+        0.0007086877835244274
+      ],
+      "dominant": [
+        {
+          "real_per_s": -1.4104238104844282,
+          "imag_rad_s": 0.0,
+          "fit_residual": 3.293584143821779e-07
+        },
+        {
+          "real_per_s": -7.499074158388491,
+          "imag_rad_s": 41.332966865206195,
+          "fit_residual": 1.5200106909391642e-07
+        },
+        {
+          "real_per_s": -0.9041131554860551,
+          "imag_rad_s": 62.59921090331451,
+          "fit_residual": 1.0392580291836254e-08
+        }
+      ]
+    },
+    {
+      "max_voltage_pu": 0.0001545554521995414,
+      "max_angle_rad": 0.001,
+      "peak_current_pu": 0.015180670302666333,
+      "peak_speed_rad_s": 0.020022288706816282,
+      "fitted_inverse_X_pu": [
+        16.666985939635662,
+        0.9999996754642223,
+        33.33340226877024
+      ],
+      "mu": [
+        0.011203017440781147,
+        0.38786833848699753,
+        0.7700015793639119
+      ],
+      "branch_balance_relative_error": [
+        0.0003721483610312613,
+        0.00038820244863008776,
+        0.00035467177954041413
+      ],
+      "dominant": [
+        {
+          "real_per_s": -1.4097055874567483,
+          "imag_rad_s": 0.0,
+          "fit_residual": 1.6471872712693307e-07
+        },
+        {
+          "real_per_s": -7.495669822017504,
+          "imag_rad_s": 41.328445851498834,
+          "fit_residual": 7.598078145779227e-08
+        },
+        {
+          "real_per_s": -0.8986068001264181,
+          "imag_rad_s": 62.59515100470477,
+          "fit_residual": 5.179780881686795e-09
+        }
+      ]
+    }
+  ],
+  "source_comparisons": [],
+  "scope": "Independent sensitivity or control",
+  "assumptions": "Three-phase incremental averaged bridges with split 800 V rails, no PWM. Balanced currents, third phase solved explicitly. The droop controller updates on an independent fixed clock."
+}

@@ -1,0 +1,76 @@
+{
+  "project": "spread.peproj.json",
+  "sha256": "f9d88c3ef70c7bf1f728c53edc335adbbe1b10190be0662d893c35a4a8e0d397",
+  "kernel": "f83b74c5ec448d6bca511aeaf209222d09f10bb10d24d6a737c3e436c3f66e30",
+  "solver": "bc9bcc654455654a4f359c1f81f516d05bfc14bf3f0f55172f40aadc497fa6ef",
+  "variant": {
+    "m_pu": 0.012309854396530727,
+    "k": 0.3,
+    "rho": [
+      0.4,
+      1.3,
+      2.5
+    ],
+    "initial_rad": [
+      0.001,
+      0,
+      0,
+      -0.0007
+    ],
+    "clock_us": 10,
+    "stop_s": 0.4,
+    "load_scale": null
+  },
+  "samples": 2001,
+  "trace_sha256": "20efe3ea582e994f94dbab32bc5c354bdf6460fa2350a1bc06df1adca4407f06",
+  "half_samples": 2001,
+  "half_trace_sha256": "46712ba39c9724a9d4cc6453ab87c8f4b97030724a6e66c128bdd009365e9ba3",
+  "identical": true,
+  "metrics": [
+    {
+      "max_voltage_pu": 0.0001403293587204865,
+      "max_angle_rad": 0.001,
+      "peak_current_pu": 0.021321116815694055,
+      "peak_speed_rad_s": 0.024304268206601663,
+      "fitted_inverse_X_pu": [
+        16.667603263955012,
+        0.9999982380289005,
+        33.33376927697734
+      ],
+      "mu": [
+        0.012032322753019234,
+        0.4165958509869878,
+        0.827010722884973
+      ],
+      "branch_balance_relative_error": [
+        0.0007824545304560319,
+        0.0007785442621093027,
+        0.0007231667598355012
+      ]
+    },
+    {
+      "max_voltage_pu": 0.0001403831615721141,
+      "max_angle_rad": 0.001,
+      "peak_current_pu": 0.021321729271434903,
+      "peak_speed_rad_s": 0.024304284400892173,
+      "fitted_inverse_X_pu": [
+        16.667138591653817,
+        0.9999992898182092,
+        33.33355634063174
+      ],
+      "mu": [
+        0.012032329319376252,
+        0.4165844241648452,
+        0.8270054865079451
+      ],
+      "branch_balance_relative_error": [
+        0.00039128944352212984,
+        0.00038964247025196616,
+        0.0003622772270079814
+      ]
+    }
+  ],
+  "source_comparisons": [],
+  "scope": "Independent sensitivity or control",
+  "assumptions": "Three-phase incremental averaged bridges with split 800 V rails, no PWM. Balanced currents, third phase solved explicitly. The droop controller updates on an independent fixed clock."
+}

@@ -474,6 +474,22 @@ The 300 W one-bus command is 64.774 V against 64.8±0.15 V. Both native integrat
 
 [Paper](https://doi.org/10.1109/tpwrs.2022.3167315) · [Results and limitations](2022_dc_cpl_certified_roa/README.md) · [Editable circuit and results](2022_dc_cpl_certified_roa/native-projects.zip)
 
+## 2022 dual sequence pll equilibria
+
+Measured voltage and current close two sequence PLLs and the proportional-resonant regulator of a three-phase averaged bridge. Three runs identify each faulted network and a fourth checks it. Applying Eqs. (17)–(19) gives all 12 equilibrium limits in Table IV within the archived ±0.01 pu band at 20 and 10 µs. For the largest difference, a line-to-line fault at a positive-sequence angle of +90°, the fine grid gives 0.728972 pu against 0.72 pu.
+
+三相平均桥用端电压和电流闭合双序锁相环与比例谐振电流环。每种故障用三组实跑数据辨识正负序端口，第四组检验。把端口代入式 (17)–(19)，表 IV 的 12 个理论电流边界在 20 和 10 µs 步长下均符合归档容差 ±0.01 pu。最大偏差约 0.008972 pu，来自两相短路、正序电流角 +90°，表值 0.72 pu，细步长复算 0.728972 pu。
+
+[Paper](https://doi.org/10.1109/tpwrs.2021.3098393) · [Results and limitations](2022_dual_sequence_pll_equilibria/README.md) · [Editable circuit and results](2022_dual_sequence_pll_equilibria/native-projects.zip)
+
+## 2022 four inverter stability region
+
+Three-phase RL lines of 6, 100 and 3 km connect four droop-controlled inverters. Terminal-current measurements and voltage perturbations yield 0.00977, 0.33841 and 0.67183 for the three nonzero modes in Fig. 2, compared with 0.01, 0.34 and 0.67. At R/X = 1.3 and k = 0.3, Fig. 3 gives a critical value of 0.826. Growth rates at 5 and 2.5 µs steps give 0.82642 and 0.82606. Both grids meet the archived ±0.008 mode and ±0.001 threshold limits.
+
+在四台下垂控制逆变器之间接入 6、100、3 km 三相 RL 线路。由实测节点电流和电压扰动辨识图 2 的三个非零模态，得到 0.00977、0.33841、0.67183，原图为 0.01、0.34、0.67。图 3 在 R/X = 1.3、k = 0.3 时给出临界值 0.826。按 5 和 2.5 µs 电气步长从振荡增长率反推，分别为 0.82642 和 0.82606。两步长均符合模态 ±0.008、临界值 ±0.001 的归档容差。
+
+[Paper](https://doi.org/10.1109/tpwrs.2021.3121629) · [Results and limitations](2022_four_inverter_stability_region/README.md) · [Editable circuit and results](2022_four_inverter_stability_region/native-projects.zip)
+
 ## 2022 gfm gfl duality
 
 At zero grid current, the grid-forming inverter in Figs. 8(a), 9(a) and 10(a) varies line reactance, droop gain and voltage-loop bandwidth separately. Measured currents and capacitor voltages close the three loops around an averaged three-phase bridge. Three sweeps share the starting point, giving 21 dominant pole markers at 19 settings. At 4 and 2 µs, real and imaginary coordinate errors stay below 0.0341 and 0.3005 Hz, within the archived limits of 0.10 and 0.35 Hz.
