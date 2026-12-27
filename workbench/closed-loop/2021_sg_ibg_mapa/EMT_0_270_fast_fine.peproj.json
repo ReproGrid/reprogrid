@@ -1,0 +1,907 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "Independent three-phase RL and averaged IBG | EMT_0_270_fast_fine",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 52,
+      "y": 45,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "VDCp",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 150,
+      "y": 80,
+      "rotate": 90,
+      "params": {
+        "v": 3
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "VDCn",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 342,
+      "y": 80,
+      "rotate": 90,
+      "params": {
+        "v": 3
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "SGA",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 193,
+      "y": 215,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "GRIDA",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 1305,
+      "y": 215,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "IBGA",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 192,
+      "y": 345,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "XsgA",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 519,
+      "y": 215,
+      "rotate": 0,
+      "params": {
+        "l": 0.0008276057040778557,
+        "r": 0,
+        "i0": 1.0532742570886209
+      },
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "XibgA",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 601,
+      "y": 345,
+      "rotate": 0,
+      "params": {
+        "l": 0.0009549296585513719,
+        "r": 0,
+        "i0": 0.45081060295474085
+      },
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "XgridA",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1014,
+      "y": 215,
+      "rotate": 0,
+      "params": {
+        "l": 0.0006366197723675814,
+        "r": 0,
+        "i0": 1.5040848600433616
+      },
+      "record": false,
+      "unit": "pu"
+    },
+    {
+      "id": "EgA",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 358,
+      "y": 215,
+      "rotate": 90,
+      "params": {},
+      "record": false,
+      "unit": "pu"
+    },
+    {
+      "id": "U0A",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 1164,
+      "y": 215,
+      "rotate": 90,
+      "params": {},
+      "record": false,
+      "unit": "pu"
+    },
+    {
+      "id": "VpA",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 350,
+      "y": 346,
+      "rotate": 90,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "SGB",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 193,
+      "y": 489,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "GRIDB",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 1305,
+      "y": 489,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "IBGB",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 192,
+      "y": 619,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "XsgB",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 519,
+      "y": 489,
+      "rotate": 0,
+      "params": {
+        "l": 0.0008276057040778557,
+        "r": 0,
+        "i0": -0.600763844806537
+      },
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "XibgB",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 601,
+      "y": 619,
+      "rotate": 0,
+      "params": {
+        "l": 0.0009549296585513719,
+        "r": 0,
+        "i0": -0.038115819130690565
+      },
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "XgridB",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1014,
+      "y": 489,
+      "rotate": 0,
+      "params": {
+        "l": 0.0006366197723675814,
+        "r": 0,
+        "i0": -0.6388796639372275
+      },
+      "record": false,
+      "unit": "pu"
+    },
+    {
+      "id": "EgB",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 358,
+      "y": 489,
+      "rotate": 90,
+      "params": {},
+      "record": false,
+      "unit": "pu"
+    },
+    {
+      "id": "U0B",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 1164,
+      "y": 489,
+      "rotate": 90,
+      "params": {},
+      "record": false,
+      "unit": "pu"
+    },
+    {
+      "id": "VpB",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 350,
+      "y": 620,
+      "rotate": 90,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "SGC",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 193,
+      "y": 763,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "GRIDC",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 1305,
+      "y": 763,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "IBGC",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 192,
+      "y": 893,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "XsgC",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 519,
+      "y": 763,
+      "rotate": 0,
+      "params": {
+        "l": 0.0008276057040778557,
+        "r": 0,
+        "i0": -0.4525104122820835
+      },
+      "record": false,
+      "unit": "pu"
+    },
+    {
+      "id": "XibgC",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 601,
+      "y": 893,
+      "rotate": 0,
+      "params": {
+        "l": 0.0009549296585513719,
+        "r": 0,
+        "i0": -0.41269478382405006
+      },
+      "record": false,
+      "unit": "pu"
+    },
+    {
+      "id": "XgridC",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1014,
+      "y": 763,
+      "rotate": 0,
+      "params": {
+        "l": 0.0006366197723675814,
+        "r": 0,
+        "i0": -0.8652051961061334
+      },
+      "record": false,
+      "unit": "pu"
+    },
+    {
+      "id": "Swing",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 290,
+      "y": 1112,
+      "rotate": 0,
+      "params": {
+        "ts": 0.0000125,
+        "nin": 2,
+        "nout": 6
+      },
+      "record": false,
+      "unit": "",
+      "code": "// Clarke transform of measured outgoing SG currents, electrical power in per unit.\nstate[0]=in[0];state[1]=(in[0]+2*in[1])/sqrt(3);\nstate[2]=t==0?0.5232657305782009:state[2];state[3]=314.1592653589793*t+state[2];\nstate[4]=1.15*(state[0]*cos(state[3])+state[1]*sin(state[3]));\nstate[5]=t==0?0:state[5]+Ts*(1-state[4]-10*state[5])/6;\nout[3]=state[2];out[4]=state[5];out[5]=state[4];\nstate[6]=state[3]+0.5*Ts*314.1592653589793*(1+state[5]);state[2]=state[2]+Ts*314.1592653589793*state[5];\nout[0]=0.5+0.19166666666666665*cos(state[6]+(0));\nout[1]=0.5+0.19166666666666665*cos(state[6]+(-2.0943951023931953));\nout[2]=0.5+0.19166666666666665*cos(state[6]+(2.0943951023931953));"
+    },
+    {
+      "id": "PLL",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 707,
+      "y": 1112,
+      "rotate": 0,
+      "params": {
+        "ts": 0.0000125,
+        "nin": 8,
+        "nout": 7
+      },
+      "record": false,
+      "unit": "",
+      "code": "// Finite-bandwidth SRF PLL uses measured voltage at the converter terminal.\nstate[0]=in[2];state[1]=(in[2]+2*in[3])/sqrt(3);\nstate[2]=t==0?0.4472931099073023:state[2]+Ts*state[4];\nstate[3]=state[2]+314.1592653589793*t;state[5]=-state[0]*sin(state[3])+state[1]*cos(state[3]);\nstate[6]=t==0?0:state[6]+Ts*10000*state[5];state[4]=t==0?0:state[6]+180*state[5];\nstate[7]=t>=0.499996875&&t<0.769996875?1:0;\nstate[8]=state[3]-state[7]*1.5707963267948966;\nstate[9]=in[0];state[10]=(in[0]+2*in[1])/sqrt(3);\n// Feed forward the measured external voltages, compensate jX and close the inductor current loop.\nstate[11]=0.43478260869565216*in[4]+0.5652173913043479*in[6];\nstate[12]=(0.43478260869565216*(in[4]+2*in[5])+0.5652173913043479*(in[6]+2*in[7]))/sqrt(3);\nstate[13]=state[11]-0.41304347826086957*state[10]+0*state[9]+4.130434782608695*(0.5*cos(state[8])-state[9]);\nstate[14]=state[12]+0.41304347826086957*state[9]+0*state[10]+4.130434782608695*(0.5*sin(state[8])-state[10]);\nout[3]=state[2];out[4]=sqrt(state[9]*state[9]+state[10]*state[10]);out[5]=state[4];out[6]=sqrt(state[13]*state[13]+state[14]*state[14]);\nout[0]=clamp(0.5+(state[13]*(1)-state[14]*(0))/6,0,1);\nout[1]=clamp(0.5+(state[13]*(-0.4999999999999998)-state[14]*(-0.8660254037844387))/6,0,1);\nout[2]=clamp(0.5+(state[13]*(-0.4999999999999998)-state[14]*(0.8660254037844387))/6,0,1);"
+    },
+    {
+      "id": "Event",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 1138,
+      "y": 1112,
+      "rotate": 0,
+      "params": {
+        "ts": 0.0000125,
+        "nin": 0,
+        "nout": 3
+      },
+      "record": false,
+      "unit": "",
+      "code": "state[0]=t>=0.499996875&&t<0.769996875?0.1:1;state[1]=314.1592653589793*(t+0.5*Ts);\nout[0]=0.5+state[0]*cos(state[1]+(0))/6;\nout[1]=0.5+state[0]*cos(state[1]+(-2.0943951023931953))/6;\nout[2]=0.5+state[0]*cos(state[1]+(2.0943951023931953))/6;"
+    },
+    {
+      "id": "Delta",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 119,
+      "y": 1320,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "rad"
+    },
+    {
+      "id": "Slip",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 310,
+      "y": 1320,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "Power",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 501,
+      "y": 1320,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "Phi",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 692,
+      "y": 1320,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "rad"
+    },
+    {
+      "id": "Imag",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 883,
+      "y": 1320,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "PLLdw",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1074,
+      "y": 1320,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "rad/s"
+    },
+    {
+      "id": "Cmd",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1265,
+      "y": 1320,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    }
+  ],
+  "wires": [
+    {
+      "a": "XsgA.y",
+      "b": "Swing.u0",
+      "via": []
+    },
+    {
+      "a": "Swing.y0",
+      "b": "SGA.g",
+      "via": []
+    },
+    {
+      "a": "PLL.y0",
+      "b": "IBGA.g",
+      "via": []
+    },
+    {
+      "a": "Event.y0",
+      "b": "GRIDA.g",
+      "via": []
+    },
+    {
+      "a": "XsgB.y",
+      "b": "Swing.u1",
+      "via": []
+    },
+    {
+      "a": "Swing.y1",
+      "b": "SGB.g",
+      "via": []
+    },
+    {
+      "a": "PLL.y1",
+      "b": "IBGB.g",
+      "via": []
+    },
+    {
+      "a": "Event.y1",
+      "b": "GRIDB.g",
+      "via": []
+    },
+    {
+      "a": "Swing.y2",
+      "b": "SGC.g",
+      "via": []
+    },
+    {
+      "a": "PLL.y2",
+      "b": "IBGC.g",
+      "via": []
+    },
+    {
+      "a": "Event.y2",
+      "b": "GRIDC.g",
+      "via": []
+    },
+    {
+      "a": "XibgA.y",
+      "b": "PLL.u0",
+      "via": []
+    },
+    {
+      "a": "XibgB.y",
+      "b": "PLL.u1",
+      "via": []
+    },
+    {
+      "a": "VpA.y",
+      "b": "PLL.u2",
+      "via": []
+    },
+    {
+      "a": "VpB.y",
+      "b": "PLL.u3",
+      "via": []
+    },
+    {
+      "a": "EgA.y",
+      "b": "PLL.u4",
+      "via": []
+    },
+    {
+      "a": "EgB.y",
+      "b": "PLL.u5",
+      "via": []
+    },
+    {
+      "a": "U0A.y",
+      "b": "PLL.u6",
+      "via": []
+    },
+    {
+      "a": "U0B.y",
+      "b": "PLL.u7",
+      "via": []
+    },
+    {
+      "a": "Swing.y3",
+      "b": "Delta.u",
+      "via": []
+    },
+    {
+      "a": "Swing.y4",
+      "b": "Slip.u",
+      "via": []
+    },
+    {
+      "a": "Swing.y5",
+      "b": "Power.u",
+      "via": []
+    },
+    {
+      "a": "PLL.y3",
+      "b": "Phi.u",
+      "via": []
+    },
+    {
+      "a": "PLL.y4",
+      "b": "Imag.u",
+      "via": []
+    },
+    {
+      "a": "PLL.y5",
+      "b": "PLLdw.u",
+      "via": []
+    },
+    {
+      "a": "PLL.y6",
+      "b": "Cmd.u",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "VDCp.n",
+      "via": []
+    },
+    {
+      "a": "VDCp.n",
+      "b": "VDCn.p",
+      "via": []
+    },
+    {
+      "a": "VDCn.p",
+      "b": "EgA.n",
+      "via": []
+    },
+    {
+      "a": "EgA.n",
+      "b": "VpA.n",
+      "via": []
+    },
+    {
+      "a": "VpA.n",
+      "b": "EgB.n",
+      "via": []
+    },
+    {
+      "a": "EgB.n",
+      "b": "VpB.n",
+      "via": []
+    },
+    {
+      "a": "EgA.n",
+      "b": "U0A.n",
+      "via": []
+    },
+    {
+      "a": "U0A.n",
+      "b": "U0B.n",
+      "via": []
+    },
+    {
+      "a": "VDCp.p",
+      "b": "SGA.p",
+      "via": []
+    },
+    {
+      "a": "SGA.p",
+      "b": "IBGA.p",
+      "via": []
+    },
+    {
+      "a": "IBGA.p",
+      "b": "SGB.p",
+      "via": []
+    },
+    {
+      "a": "SGB.p",
+      "b": "IBGB.p",
+      "via": []
+    },
+    {
+      "a": "IBGB.p",
+      "b": "SGC.p",
+      "via": []
+    },
+    {
+      "a": "SGC.p",
+      "b": "IBGC.p",
+      "via": []
+    },
+    {
+      "a": "SGA.p",
+      "b": "GRIDA.p",
+      "via": []
+    },
+    {
+      "a": "GRIDA.p",
+      "b": "GRIDB.p",
+      "via": []
+    },
+    {
+      "a": "GRIDB.p",
+      "b": "GRIDC.p",
+      "via": []
+    },
+    {
+      "a": "VDCn.n",
+      "b": "SGA.b",
+      "via": []
+    },
+    {
+      "a": "SGA.b",
+      "b": "SGA.n",
+      "via": []
+    },
+    {
+      "a": "SGA.n",
+      "b": "IBGA.b",
+      "via": []
+    },
+    {
+      "a": "IBGA.b",
+      "b": "IBGA.n",
+      "via": []
+    },
+    {
+      "a": "IBGA.n",
+      "b": "SGB.b",
+      "via": []
+    },
+    {
+      "a": "SGB.b",
+      "b": "SGB.n",
+      "via": []
+    },
+    {
+      "a": "SGB.n",
+      "b": "IBGB.b",
+      "via": []
+    },
+    {
+      "a": "IBGB.b",
+      "b": "IBGB.n",
+      "via": []
+    },
+    {
+      "a": "IBGB.n",
+      "b": "SGC.b",
+      "via": []
+    },
+    {
+      "a": "SGC.b",
+      "b": "SGC.n",
+      "via": []
+    },
+    {
+      "a": "SGC.n",
+      "b": "IBGC.b",
+      "via": []
+    },
+    {
+      "a": "IBGC.b",
+      "b": "IBGC.n",
+      "via": []
+    },
+    {
+      "a": "VDCn.n",
+      "b": "GRIDA.b",
+      "via": []
+    },
+    {
+      "a": "GRIDA.b",
+      "b": "GRIDA.n",
+      "via": []
+    },
+    {
+      "a": "GRIDA.n",
+      "b": "GRIDB.b",
+      "via": []
+    },
+    {
+      "a": "GRIDB.b",
+      "b": "GRIDB.n",
+      "via": []
+    },
+    {
+      "a": "GRIDB.n",
+      "b": "GRIDC.b",
+      "via": []
+    },
+    {
+      "a": "GRIDC.b",
+      "b": "GRIDC.n",
+      "via": []
+    },
+    {
+      "a": "SGA.a",
+      "b": "EgA.p",
+      "via": []
+    },
+    {
+      "a": "EgA.p",
+      "b": "XsgA.p",
+      "via": []
+    },
+    {
+      "a": "GRIDA.a",
+      "b": "U0A.p",
+      "via": []
+    },
+    {
+      "a": "U0A.p",
+      "b": "XgridA.n",
+      "via": []
+    },
+    {
+      "a": "IBGA.a",
+      "b": "VpA.p",
+      "via": []
+    },
+    {
+      "a": "VpA.p",
+      "b": "XibgA.p",
+      "via": []
+    },
+    {
+      "a": "XsgA.n",
+      "b": "XibgA.n",
+      "via": []
+    },
+    {
+      "a": "XsgA.n",
+      "b": "XgridA.p",
+      "via": []
+    },
+    {
+      "a": "SGB.a",
+      "b": "EgB.p",
+      "via": []
+    },
+    {
+      "a": "EgB.p",
+      "b": "XsgB.p",
+      "via": []
+    },
+    {
+      "a": "GRIDB.a",
+      "b": "U0B.p",
+      "via": []
+    },
+    {
+      "a": "U0B.p",
+      "b": "XgridB.n",
+      "via": []
+    },
+    {
+      "a": "IBGB.a",
+      "b": "VpB.p",
+      "via": []
+    },
+    {
+      "a": "VpB.p",
+      "b": "XibgB.p",
+      "via": []
+    },
+    {
+      "a": "XsgB.n",
+      "b": "XibgB.n",
+      "via": []
+    },
+    {
+      "a": "XsgB.n",
+      "b": "XgridB.p",
+      "via": []
+    },
+    {
+      "a": "SGC.a",
+      "b": "XsgC.p",
+      "via": []
+    },
+    {
+      "a": "GRIDC.a",
+      "b": "XgridC.n",
+      "via": []
+    },
+    {
+      "a": "IBGC.a",
+      "b": "XibgC.p",
+      "via": []
+    },
+    {
+      "a": "XsgC.n",
+      "b": "XibgC.n",
+      "via": []
+    },
+    {
+      "a": "XsgC.n",
+      "b": "XgridC.p",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 0.00000625,
+    "stop": 1.6,
+    "stride": 16,
+    "method": "trap",
+    "align": true
+  },
+  "paper": null
+}

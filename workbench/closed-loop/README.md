@@ -450,6 +450,14 @@ Static transfer limit in Table II. Set reactive power to zero at the PCC using t
 
 [Paper](https://doi.org/10.1109/tste.2021.3061296) · [Results and limitations](2021_pv_weak_grid_reduced_dc_models/README.md) · [Editable circuit and results](2021_pv_weak_grid_reduced_dc_models/native-projects.zip)
 
+## 2021 sg ibg mapa
+
+The grid drops from 1 to 0.1 pu. Measured generator currents and converter voltage close the swing and algebraic PLL loops in the positive-sequence circuit of Fig. 1(b). Figure 2 reports critical clearing times of 264, 328 and 241 ms for A, B and C. Both grids bracket the limits at 264.2–264.3, 328.2–328.3 and 241.1–241.2 ms. Both ends of each interval meet the archived ±1.2 ms tolerance. An unstable equilibrium limits A. The maximum angle permitted by the PLL limits B and C.
+
+电网电压从 1 降至 0.1 pu。用图 1(b) 的正序电路测量同步机电流与变换器端压，闭合转子摆动和代数锁相环。图 2 的 A、B、C 临界切除时间为 264、328、241 ms。两个步长都将边界夹在 264.2–264.3、328.2–328.3、241.1–241.2 ms，各区间两端均落在归档容差 ±1.2 ms 内。A 受不稳定平衡点限制，B、C 受锁相环最大允许功角限制。
+
+[Paper](https://doi.org/10.1109/tpwrs.2020.3033468) · [Results and limitations](2021_sg_ibg_mapa/README.md) · [Editable circuit and results](2021_sg_ibg_mapa/native-projects.zip)
+
 ## 2021 two bus line droop stability
 
 The three-phase R–L line and measured-power droop circuits replay Appendix B. Native current decay gives 31.831 ms against the original 30 ms approximation and registered ±3 ms. Additional runs check the 0.5–2 Hz power coefficient and stability with the 5 Hz filter.
@@ -497,6 +505,14 @@ At zero grid current, the grid-forming inverter in Figs. 8(a), 9(a) and 10(a) va
 图 8(a)、9(a)、10(a) 的构网逆变器在零网侧电流下，分别改变线路电抗、下垂增益和电压环带宽。三相平均桥用实测电流和电容电压闭合电流环、电压环与下垂环。三组扫描共用起点，19 个不同工况对应作者图中 21 个主导极点标记。4 和 2 µs 两种步长下，实部与虚部的最大偏差约为 0.03404 和 0.30049 Hz，均低于原协议的 0.10 和 0.35 Hz。
 
 [Paper](https://doi.org/10.1109/tpwrs.2022.3151851) · [Results and limitations](2022_gfm_gfl_duality/README.md) · [Editable circuit and results](2022_gfm_gfl_duality/native-projects.zip)
+
+## 2022 godvs positive sequence dynamic voltage support
+
+The 250 kW PV inverter selects S1, S2 and S3 in the three sags. Positive-sequence voltages extracted from the three terminal phases are 0.55010, 0.51572 and 0.15582 pu at 12.5 µs and 0.55015, 0.51575 and 0.15584 pu at 6.25 µs. All meet the archived ±0.002 pu tolerance against 0.55, 0.5157 and 0.1557 pu in Section V.
+
+250 kW 光伏逆变器在三种跌落下分别进入 S1、S2、S3。工作台从三相端电压提取正序分量。12.5 µs 步长读数为 0.55010、0.51572、0.15582 pu，6.25 µs 为 0.55015、0.51575、0.15584 pu。第 V 节理论值分别为 0.55、0.5157、0.1557 pu，均在归档容差 ±0.002 pu 内。
+
+[Paper](https://doi.org/10.1109/tpwrs.2021.3133715) · [Results and limitations](2022_godvs_positive_sequence_dynamic_voltage_support/README.md) · [Editable circuit and results](2022_godvs_positive_sequence_dynamic_voltage_support/native-projects.zip)
 
 ## 2022 optimal inverter voltage unbalance attenuation
 
@@ -697,6 +713,14 @@ A physical three-phase LC filter, cable and two 115-ohm banks implement the Fig.
 用实接三相 LC、电缆和双 115 Ω 负荷完成图 10 投切，并在图 8/9 的 250 W 指令与 −0.05 Hz 电网阶跃下比较传统、HPF、BPF 三种功率控制器。两种步长下，六个原登记惯性比值通过四个；200 ms 的 HPF、BPF 比值均在原容差内。
 
 [Paper](https://doi.org/10.1109/tie.2024.3481992) · [Results and limitations](2025_gfm_active_damping_inertia_preserved/README.md) · [Editable circuit and results](2025_gfm_active_damping_inertia_preserved/native-projects.zip)
+
+## 2026 esc ultraweak transfer limits
+
+Fig. 3 holds PCC voltage at 1 pu with SCR = 2, line R/X = 1 and a 1 pu current cap. Measured voltage and current close two PI loops around an averaged three-phase bridge, a 100 µH choke and the grid. At 25 and 12.5 µs, discharge reaches 0.86118 and 0.86117 pu. Charge reaches −0.50781 and −0.50779 pu. Both pairs meet the archived ±0.01 pu tolerance for 0.86 and −0.51 pu.
+
+图 3 的静态试验固定并网点电压为 1 pu，短路比为 2，线路 R/X 为 1，电流上限为 1 pu。三相平均桥接入 100 µH 电感和电网，电压与电流双环根据实测信号调制。按 25 和 12.5 µs 步长，放电功率为 0.86118 和 0.86117 pu，充电功率为 −0.50781 和 −0.50779 pu。两组都在原图 0.86 和 −0.51 pu 的归档容差 ±0.01 pu 内。
+
+[Paper](https://doi.org/10.1109/tpel.2026.3665555) · [Results and limitations](2026_esc_ultraweak_transfer_limits/README.md) · [Editable circuit and results](2026_esc_ultraweak_transfer_limits/native-projects.zip)
 
 ## 2026 ipmsm pwm material loss factors
 

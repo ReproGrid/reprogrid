@@ -1,0 +1,81 @@
+{
+  "project": "reverse.peproj.json",
+  "sha256": "d8a81c808622e32af562ad4001ac422a095ae6765ef63804bf63217b9212e713",
+  "kernel": "f83b74c5ec448d6bca511aeaf209222d09f10bb10d24d6a737c3e436c3f66e30",
+  "solver": "bc9bcc654455654a4f359c1f81f516d05bfc14bf3f0f55172f40aadc497fa6ef",
+  "variant": {
+    "test": "dynamic",
+    "rx": 0.1,
+    "scr": 1,
+    "pref": 1,
+    "kg": -0.12,
+    "vi": 0,
+    "stop": 3
+  },
+  "samples": 24001,
+  "trace_sha256": "bb9d5ddd54c5c3f55c1004a8334f64482e08838d9029665bb95b9b8e1c95d440",
+  "half_project": "reverse.half.peproj.json",
+  "half_project_sha256": "d516b1e7213f471cc70ad8aaa5ef5e895509aa1c40c1bfcf6aa22b857180319c",
+  "half_samples": 48001,
+  "half_trace_sha256": "29217941617a491c968ae48dc2e8859158b7da2a386ad3bc8bd24c4d11bcf67a",
+  "identical": true,
+  "metrics": [
+    {
+      "terminal_fundamental": {
+        "P": 0.9936004732017475,
+        "Q": 0.5367877547045917,
+        "V": 1.020788762176779,
+        "I": 1.1063293413339845,
+        "angle_rad": 1.1585301411551048
+      },
+      "terminal_time_avg_P": 0.9936004733003568,
+      "terminal_P_by_sample_phase": [
+        1.0000006149037681,
+        0.9871406902374349,
+        0.9914870113182898,
+        0.9957735767419345
+      ],
+      "terminal_instantaneous_I_max": 1.1063484982076932,
+      "peak_I": 1.1303022296589538,
+      "peak_V": 1.0959830255135048,
+      "peak_duty_span": 0.7720432263648646,
+      "peak_requested_I_over_cap": 0.7535419825753545,
+      "latch_flag_first_s": 1.41375,
+      "current_reference_limited_first_s": null,
+      "measured_I_above_1p5_first_s": null,
+      "record_interval_s": 0.000125
+    },
+    {
+      "terminal_fundamental": {
+        "P": 0.9925743076968334,
+        "Q": 0.535023256792531,
+        "V": 1.0206158489075678,
+        "I": 1.104810916752584,
+        "angle_rad": 1.156843969563909
+      },
+      "terminal_time_avg_P": 0.9925743078261342,
+      "terminal_P_by_sample_phase": [
+        0.9999993039342907,
+        0.9850450398780402,
+        0.9872261256749039,
+        0.9893922308292837,
+        0.9915434127318757,
+        0.9936796853024117,
+        0.9958010621976559,
+        0.9979076020606108
+      ],
+      "terminal_instantaneous_I_max": 1.1048407121497923,
+      "peak_I": 1.129601926079914,
+      "peak_V": 1.0959830255085579,
+      "peak_duty_span": 0.7719341517808477,
+      "peak_requested_I_over_cap": 0.7530775251286725,
+      "latch_flag_first_s": 1.4158125000000001,
+      "current_reference_limited_first_s": null,
+      "measured_I_above_1p5_first_s": null,
+      "record_interval_s": 6.25e-05
+    }
+  ],
+  "source_comparisons": [],
+  "scope": "Sensitivity or dynamic diagnostic only",
+  "assumptions": "Measured three-phase currents and terminal voltages, average bridge and PI loops. Test angle servo for static cases, swing and voltage loops for dynamic runs. See protocol and conditions."
+}

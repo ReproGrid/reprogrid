@@ -1,0 +1,60 @@
+{
+  "project": "A_balanced.peproj.json",
+  "sha256": "d4ee593e8b9d496e1b3b9684cf23802086ea3247bcebe1155b0d77ebcebc6be5",
+  "kernel": "f83b74c5ec448d6bca511aeaf209222d09f10bb10d24d6a737c3e436c3f66e30",
+  "solver": "bc9bcc654455654a4f359c1f81f516d05bfc14bf3f0f55172f40aadc497fa6ef",
+  "variant": {
+    "label": "A",
+    "vg": 0.4,
+    "neg": 0,
+    "neg_deg": 50,
+    "p_kw": 241.4,
+    "scr": 10,
+    "rx": 2,
+    "limit": 1.5,
+    "cap_F": 0.03,
+    "angle_ms": 5,
+    "clock_us": 25,
+    "assumed_rx": 2
+  },
+  "samples": 10001,
+  "trace_sha256": "07dfc7bb1ad14e9e67c7c0eed79a7a12a015d2498bb1694fd17859648d9b71c5",
+  "half_samples": 10001,
+  "half_trace_sha256": "86aa23591906a0a347e16440aea8ac4a4043a96d0c38e36eb40802dc6de1f87e",
+  "identical": true,
+  "metrics": [
+    {
+      "voltage": 0.5501030997077597,
+      "angle_deg": -0.05775730595661768,
+      "current": 1.4999999999975266,
+      "vminus": 5.013406855388372e-15,
+      "iminus": 1.704897976013704e-14,
+      "p_pu": 0.7380407553467172,
+      "dc_V": 543.8771250153585,
+      "network_residual": 0.00041624448894726003,
+      "mode": 1,
+      "vgrid_est": 0.40000008106801105,
+      "stationary_spread": 1.2786438574607928e-12,
+      "previous_window": 0.5501030997077633,
+      "instantaneous_current_max": 1.5289607078861895
+    },
+    {
+      "voltage": 0.5501535820070635,
+      "angle_deg": -0.086654009243012,
+      "current": 1.4999999999975493,
+      "vminus": 2.2544069741361805e-14,
+      "iminus": 1.3460599260969366e-14,
+      "p_pu": 0.7381084844584594,
+      "dc_V": 543.8795598210768,
+      "network_residual": 0.0006242622880797541,
+      "mode": 1,
+      "vgrid_est": 0.3999995807923129,
+      "stationary_spread": 4.267475262054177e-12,
+      "previous_window": 0.5501535820070217,
+      "instantaneous_current_max": 1.5288461755123377
+    }
+  ],
+  "source_comparisons": [],
+  "scope": "Implementation sensitivity only. A non-settled final window is not a steady state.",
+  "assumptions": "Post-fault Thevenin grid referred to LV. Start at the support trigger, delay three cycles with zero current reference. Initial grid phase chosen as the time origin. Power available before the fault is supplied as a parameter. Independent PV tangent, clipping knee, lossless filter and averaged bridge, DC PI, notch filters and synchronous PI tracking. No claim for the actual array, pre-fault transition, hardware or switching transients."
+}

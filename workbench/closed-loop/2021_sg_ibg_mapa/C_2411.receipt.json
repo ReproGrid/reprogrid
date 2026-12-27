@@ -1,0 +1,99 @@
+{
+  "project": "C_2411.peproj.json",
+  "kernel": "f83b74c5ec448d6bca511aeaf209222d09f10bb10d24d6a737c3e436c3f66e30",
+  "solver": "bc9bcc654455654a4f359c1f81f516d05bfc14bf3f0f55172f40aadc497fa6ef",
+  "variant": {
+    "case": "C",
+    "I": 1,
+    "pm": 1,
+    "sg": 1,
+    "Eg": 1.15,
+    "Tj": 6,
+    "D": 10,
+    "sag": 0.1,
+    "x1": 0.2,
+    "x2": 0.26,
+    "x3": 0.3,
+    "xd": 0.16,
+    "theta0": 0.6427182094251275,
+    "limit": 2.3541866772773368,
+    "mechanism": "MAPA",
+    "mapa": 2.3541866772773368,
+    "series": "C",
+    "duration_s": 0.2411
+  },
+  "sha256": "1bf85323ee38e3cefe30797175dc9436eab1e7f84c292f24ca70865e198d5c21",
+  "trace_sha256": "c911bbbd0525e2de20c0dd391c45c71334e050126866ed2c45d58866a2d9bdba",
+  "samples": 21001,
+  "crossed": false,
+  "half_project": "C_2411.half.peproj.json",
+  "half_project_sha256": "d2fa73226a1f1c718bc19f3de64fa5c523e6f73c9d1a0a4ff93b0b647ffa7a3b",
+  "half_trace_sha256": "4b108d31069c6cdbe95c08e76ea0726010a8b29a866df15ebf17325c40657c27",
+  "half_samples": 42001,
+  "half_crossed": false,
+  "identical": true,
+  "metrics": [
+    {
+      "crossed": false,
+      "event": "turn",
+      "event_time_s": 0.9762000000000001,
+      "duration_s": 0.2411,
+      "last_or_turn_angle_rad": 2.353396371582874,
+      "last_or_turn_slip": -4.618769470729067e-06,
+      "clock_us": 100.0,
+      "checks": {
+        "max_abs_current_error": 5.551115123125783e-15,
+        "terminal_kvl": 2.1503246244164943e-15,
+        "pll_q": 3.925574453775774e-15,
+        "initial_balance": 2.19824158875781e-14
+      }
+    },
+    {
+      "crossed": false,
+      "event": "turn",
+      "event_time_s": 0.9761500000000001,
+      "duration_s": 0.2411,
+      "last_or_turn_angle_rad": 2.353396279886214,
+      "last_or_turn_slip": -2.2627156811187646e-06,
+      "clock_us": 50.0,
+      "checks": {
+        "max_abs_current_error": 5.662137425588298e-15,
+        "terminal_kvl": 2.3135566778103808e-15,
+        "pll_q": 4.362464299049884e-15,
+        "initial_balance": 2.19824158875781e-14
+      }
+    }
+  ],
+  "source_comparisons": [
+    {
+      "source_value": 0.241,
+      "tolerance_abs": 0.0012,
+      "criterion_origin": "archived_threshold",
+      "row_id": "172-03",
+      "unit": "s",
+      "source": "Fig. 2, p. 3",
+      "case": "C",
+      "independent_s": 0.24112502979762604,
+      "bounds_s": [
+        [
+          0.2411,
+          0.2412
+        ],
+        [
+          0.2411,
+          0.2412
+        ]
+      ],
+      "absolute_error_bound_s": [
+        0.00020000000000000573,
+        0.00020000000000000573
+      ],
+      "passed": [
+        true,
+        true
+      ]
+    }
+  ],
+  "scope": "One side of a paired critical-time bracket. Compare both endpoints.",
+  "assumptions": "Fig. 1b positive-sequence admittance circuit in per unit with sampled swing and algebraic PLL feedback. No electromagnetic transients."
+}

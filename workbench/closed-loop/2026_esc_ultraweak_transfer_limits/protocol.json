@@ -1,0 +1,250 @@
+{
+  "id": "2026_esc_ultraweak_transfer_limits",
+  "doi": "10.1109/TPEL.2026.3665555",
+  "table_I": {
+    "nominal_peak_v": 563,
+    "nominal_va": 200000,
+    "listed_peak_a": 236,
+    "f_hz": 50,
+    "vdc": 1300,
+    "lf_h": 0.0001,
+    "j": 2546,
+    "dp": 31831,
+    "kv_var_per_v": 4437,
+    "kq_v_per_var_s": 0.01,
+    "listed_kq_pu": 4,
+    "virtual_r_to_x": 0.1,
+    "current_limit_pu": 1.5,
+    "kp_v": 0.04,
+    "ki_v": 347,
+    "kp_i": 1.26,
+    "ki_i": 420
+  },
+  "archived": [
+    {
+      "row_id": "145-01",
+      "source_value": 0.86,
+      "tolerance_abs": 0.01,
+      "unit": "pu",
+      "criterion_origin": "archived_threshold"
+    },
+    {
+      "row_id": "145-02",
+      "source_value": -0.51,
+      "tolerance_abs": 0.01,
+      "unit": "pu",
+      "criterion_origin": "archived_threshold"
+    }
+  ],
+  "source": "Accepted manuscript PDF p. 6, Fig. 3(a-c), Vp=1, SCR=2, a=1, R/X=1. The historical page pointer p. 9 does not locate the figure.",
+  "sources": {
+    "sources/accepted.pdf": "3d418a37810166214cf7072f11829c26e43e3f7ed482e343eea07fc19868716b",
+    "configs/protocol.json": "5fe73388c8767550697bb6b49a8ea269d10fb844fc9f59e1e65f2fb9ffa40868",
+    "reports/comparison_scope.json": "25b6d59fc6d275639966b91ca07872e0a74391629fd6f3b4054cff1dc6e0ede4"
+  },
+  "implementation": {
+    "grid": "Balanced positive sequence, phase A cosine at t=0",
+    "control_s": 0.0001,
+    "dt_s": 2.5e-05,
+    "log_stride": 5,
+    "method": "trap",
+    "terminal_window_s": 0.1,
+    "static_angle_gain": 9,
+    "static_ramp_s": 0.25,
+    "step_time_s": 1,
+    "latch_threshold": 0.97
+  },
+  "cases": {
+    "discharge": {
+      "test": "static",
+      "direction": 1,
+      "rx": 1,
+      "scr": 2,
+      "v": 1,
+      "overload": 1,
+      "stop": 1
+    },
+    "discharge_halfR": {
+      "test": "static",
+      "direction": 1,
+      "rx": 0.5,
+      "scr": 2,
+      "v": 1,
+      "overload": 1,
+      "stop": 1
+    },
+    "discharge_lowerV": {
+      "test": "static",
+      "direction": 1,
+      "rx": 1,
+      "scr": 2,
+      "v": 0.95,
+      "overload": 1,
+      "stop": 1
+    },
+    "discharge_upperV": {
+      "test": "static",
+      "direction": 1,
+      "rx": 1,
+      "scr": 2,
+      "v": 1.05,
+      "overload": 1,
+      "stop": 1
+    },
+    "discharge_smallR": {
+      "test": "static",
+      "direction": 1,
+      "rx": 0.1,
+      "scr": 2,
+      "v": 1,
+      "overload": 1,
+      "stop": 1
+    },
+    "charge": {
+      "test": "static",
+      "direction": -1,
+      "rx": 1,
+      "scr": 2,
+      "v": 1,
+      "overload": 1,
+      "stop": 1
+    },
+    "charge_halfR": {
+      "test": "static",
+      "direction": -1,
+      "rx": 0.5,
+      "scr": 2,
+      "v": 1,
+      "overload": 1,
+      "stop": 1
+    },
+    "charge_lowerV": {
+      "test": "static",
+      "direction": -1,
+      "rx": 1,
+      "scr": 2,
+      "v": 0.95,
+      "overload": 1,
+      "stop": 1
+    },
+    "charge_upperV": {
+      "test": "static",
+      "direction": -1,
+      "rx": 1,
+      "scr": 2,
+      "v": 1.05,
+      "overload": 1,
+      "stop": 1
+    },
+    "charge_smallR": {
+      "test": "static",
+      "direction": -1,
+      "rx": 0.1,
+      "scr": 2,
+      "v": 1,
+      "overload": 1,
+      "stop": 1
+    },
+    "bare": {
+      "test": "dynamic",
+      "rx": 0.1,
+      "scr": 1,
+      "pref": -1,
+      "kg": 0,
+      "vi": 0,
+      "stop": 3
+    },
+    "proposed": {
+      "test": "dynamic",
+      "rx": 0.1,
+      "scr": 1,
+      "pref": -1,
+      "kg": -0.12,
+      "vi": 0,
+      "stop": 3
+    },
+    "stronger": {
+      "test": "dynamic",
+      "rx": 0.1,
+      "scr": 2,
+      "pref": -1,
+      "kg": -0.12,
+      "vi": 0,
+      "stop": 3
+    },
+    "less_charge": {
+      "test": "dynamic",
+      "rx": 0.1,
+      "scr": 1,
+      "pref": -0.9,
+      "kg": -0.12,
+      "vi": 0,
+      "stop": 3
+    },
+    "more_gain": {
+      "test": "dynamic",
+      "rx": 0.1,
+      "scr": 1,
+      "pref": -1,
+      "kg": -0.2,
+      "vi": 0,
+      "stop": 3
+    },
+    "virtual": {
+      "test": "dynamic",
+      "rx": 0.1,
+      "scr": 1,
+      "pref": -1,
+      "kg": -0.12,
+      "vi": 0.1,
+      "stop": 3
+    },
+    "reverse": {
+      "test": "dynamic",
+      "rx": 0.1,
+      "scr": 1,
+      "pref": 1,
+      "kg": -0.12,
+      "vi": 0,
+      "stop": 3
+    },
+    "listed_pu": {
+      "test": "dynamic",
+      "rx": 0.1,
+      "scr": 1,
+      "pref": -1,
+      "kg": -0.12,
+      "vi": 0,
+      "stop": 3,
+      "listed_pu": true
+    },
+    "gain18": {
+      "test": "dynamic",
+      "rx": 0.1,
+      "scr": 1,
+      "pref": -1,
+      "kg": -0.18,
+      "vi": 0,
+      "stop": 3
+    },
+    "grid11": {
+      "test": "dynamic",
+      "rx": 0.1,
+      "scr": 1.1,
+      "pref": -1,
+      "kg": -0.12,
+      "vi": 0,
+      "stop": 3
+    },
+    "clock50": {
+      "test": "dynamic",
+      "rx": 0.1,
+      "scr": 1,
+      "pref": -1,
+      "kg": -0.12,
+      "vi": 0,
+      "stop": 3,
+      "fast": true
+    }
+  }
+}

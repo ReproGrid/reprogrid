@@ -1,0 +1,610 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "Global voltage support | B_cap",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 1450,
+      "y": 690,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "SUN",
+      "kind": "current",
+      "model": "current@1.0.0",
+      "x": 94,
+      "y": 192,
+      "rotate": 90,
+      "params": {
+        "i": 397.5
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "SLOPE",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 222,
+      "y": 192,
+      "rotate": 90,
+      "params": {
+        "r": 2.4150943396226414
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "KNEE",
+      "kind": "diode",
+      "model": "diode@1.0.0",
+      "x": 345,
+      "y": 192,
+      "rotate": 90,
+      "params": {
+        "ron": 0.04,
+        "roff": 10000000000,
+        "vf": 540
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CAP",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 179,
+      "y": 432,
+      "rotate": 90,
+      "params": {
+        "c": 0.045,
+        "esr": 0,
+        "v0": 480
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "VDC",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 300,
+      "y": 432,
+      "rotate": 90,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "FLOAT",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 194,
+      "y": 646,
+      "rotate": 90,
+      "params": {
+        "r": 10000000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "EG",
+      "kind": "sequenceSource",
+      "model": "sequenceSource@1.0.0",
+      "x": 1390,
+      "y": 398,
+      "rotate": 0,
+      "params": {
+        "f": 60,
+        "pos": 81.64965809277261,
+        "neg": 61.237243569579455,
+        "zero": 0,
+        "pp": 90,
+        "np": 140,
+        "zp": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "ODVS",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 702,
+      "y": 915,
+      "rotate": 0,
+      "params": {
+        "ts": 0.000024999999999999998,
+        "nin": 7,
+        "nout": 8
+      },
+      "record": false,
+      "unit": "",
+      "code": "// Clarke transform on measured line currents and PCC voltages\nstate[0]=(2*in[0]-in[1]-in[2])/2449.489742783178; state[1]=(in[1]-in[2])/1414.2135623730949;\nstate[2]=(2*in[3]-in[4]-in[5])/612.3724356957946; state[3]=(in[4]-in[5])/353.5533905932738;\nstate[4]=cos(376.99111843077515*t);state[5]=sin(376.99111843077515*t);\nstate[6]=state[2]*state[4]+state[3]*state[5];state[7]=state[3]*state[4]-state[2]*state[5];\nstate[8]=state[0]*state[2]+state[1]*state[3];state[9]=in[6]/480-1;\n// Prewarped 120 Hz notch filters: Vd,Vq,P,Vdc\nstate[26]=0.9868902373888011*((state[6]+state[11])*1.0000888316999654-1.999822336600069*state[10]+1.999822336600069*state[12]-0.9868937518619207*state[13]);\nstate[11]=state[10];state[10]=state[6];state[13]=state[12];state[12]=state[26];\nstate[26]=0.9868902373888011*((state[7]+state[15])*1.0000888316999654-1.999822336600069*state[14]+1.999822336600069*state[16]-0.9868937518619207*state[17]);\nstate[15]=state[14];state[14]=state[7];state[17]=state[16];state[16]=state[26];\nstate[26]=0.9868902373888011*((state[8]+state[19])*1.0000888316999654-1.999822336600069*state[18]+1.999822336600069*state[20]-0.9868937518619207*state[21]);\nstate[19]=state[18];state[18]=state[8];state[21]=state[20];state[20]=state[26];\nstate[26]=0.9868902373888011*((state[9]+state[23])*1.0000888316999654-1.999822336600069*state[22]+1.999822336600069*state[24]-0.9868937518619207*state[25]);\nstate[23]=state[22];state[22]=state[9];state[25]=state[24];state[24]=state[26];\n// Local three-cycle no-current estimate, Fig. 5 stage decision\nstate[27]=sqrt(state[12]*state[12]+state[16]*state[16]+1e-12);\nstate[28]=t<0.05?state[27]:state[28];state[29]=clamp(state[28],0.03,1.5);\nstate[30]=sqrt(state[29]*state[29]+0.13652536643422716);state[31]=(state[30]-state[29])/0.2;\nstate[32]=(state[30]+state[29])*2.5;\nstate[33]=t<0.05?0:(0.3816>=1.3416407864998738*(state[29]+0.15000000000000002)?1:(state[31]*state[31]+state[32]*state[32]<2.25?3:2));\n// Fig. 6: bounded DC regulator, current circle, measured power feedback\nstate[34]=0.3816/state[29]+2.5*state[24]+state[35];\nstate[36]=clamp(state[34],0,1.5);state[35]=state[33]>1?state[35]+0.000024999999999999998*(75*state[24]+70*(state[36]-state[34])):0;\nstate[37]=state[33]<1?0:(state[33]<2?1.3416407864998738:state[36]);\nstate[38]=state[33]>2?-2.5*(state[29]+sqrt(clamp(state[29]*state[29]+0.35777087639996635*state[20],0,20))):-sqrt(clamp(2.25-state[37]*state[37],0,20));\nstate[38]=state[33]<1?0:clamp(state[38],-sqrt(clamp(2.25-state[37]*state[37],0,10)),0);\n// Positive-sequence voltage frame to grid frame\n// Smooth the voltage angle before rotation. Direct instantaneous rotation is a diagnostic only.\nstate[49]=state[49]+0.004975124378109453*(state[12]-state[49]);state[50]=state[50]+0.004975124378109453*(state[16]-state[50]);\nstate[51]=1/sqrt(state[49]*state[49]+state[50]*state[50]+1e-12);\nstate[51]=state[51]*clamp((t-0.05)/0.02,0,1);\nstate[39]=(state[37]*state[49]-state[38]*state[50])*state[51];state[40]=(state[38]*state[49]+state[37]*state[50])*state[51];\nstate[41]=state[0]*state[4]+state[1]*state[5];state[42]=state[1]*state[4]-state[0]*state[5];\nstate[43]=state[39]-state[41];state[44]=state[40]-state[42];\nstate[45]=state[45]+0.0065*state[43];state[46]=state[46]+0.0065*state[44];\nstate[47]=state[6]-0.12*state[42]+0.65*state[43]+state[45];\nstate[48]=state[7]+0.12*state[41]+0.65*state[44]+state[46];\nout[3]=state[33];out[4]=state[27];out[5]=state[28];out[6]=state[37];out[7]=state[38];\nout[0]=clamp(0.5+204.12414523193152*(state[47]*cos(376.99111843077515*t+(0))-state[48]*sin(376.99111843077515*t+(0)))/clamp(in[6],100,1400),0,1);\nout[1]=clamp(0.5+204.12414523193152*(state[47]*cos(376.99111843077515*t+(-2.0943951023931953))-state[48]*sin(376.99111843077515*t+(-2.0943951023931953)))/clamp(in[6],100,1400),0,1);\nout[2]=clamp(0.5+204.12414523193152*(state[47]*cos(376.99111843077515*t+(2.0943951023931953))-state[48]*sin(376.99111843077515*t+(2.0943951023931953)))/clamp(in[6],100,1400),0,1);"
+    },
+    {
+      "id": "BRA",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 502,
+      "y": 161,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LFA",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 714,
+      "y": 161,
+      "rotate": 0,
+      "params": {
+        "l": 0.00007957747154594769,
+        "r": 0,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "VPA",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 890,
+      "y": 248,
+      "rotate": 90,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "LGA",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1080,
+      "y": 161,
+      "rotate": 0,
+      "params": {
+        "l": 0.000029656772642382385,
+        "r": 0.0223606797749979,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "BRB",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 502,
+      "y": 394,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LFB",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 714,
+      "y": 394,
+      "rotate": 0,
+      "params": {
+        "l": 0.00007957747154594769,
+        "r": 0,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "VPB",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 890,
+      "y": 481,
+      "rotate": 90,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "LGB",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1080,
+      "y": 394,
+      "rotate": 0,
+      "params": {
+        "l": 0.000029656772642382385,
+        "r": 0.0223606797749979,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "BRC",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 502,
+      "y": 627,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "LFC",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 714,
+      "y": 627,
+      "rotate": 0,
+      "params": {
+        "l": 0.00007957747154594769,
+        "r": 0,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "VPC",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 890,
+      "y": 714,
+      "rotate": 90,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "LGC",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1080,
+      "y": 627,
+      "rotate": 0,
+      "params": {
+        "l": 0.000029656772642382385,
+        "r": 0.0223606797749979,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "MODE",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 240,
+      "y": 1110,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "POS",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 445,
+      "y": 1110,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "EST",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 650,
+      "y": 1110,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "ID",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 855,
+      "y": 1110,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "IQ",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1060,
+      "y": 1110,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    }
+  ],
+  "wires": [
+    {
+      "a": "VDC.y",
+      "b": "ODVS.u6",
+      "via": []
+    },
+    {
+      "a": "LFA.y",
+      "b": "ODVS.u0",
+      "via": []
+    },
+    {
+      "a": "VPA.y",
+      "b": "ODVS.u3",
+      "via": []
+    },
+    {
+      "a": "ODVS.y0",
+      "b": "BRA.g",
+      "via": []
+    },
+    {
+      "a": "LFB.y",
+      "b": "ODVS.u1",
+      "via": []
+    },
+    {
+      "a": "VPB.y",
+      "b": "ODVS.u4",
+      "via": []
+    },
+    {
+      "a": "ODVS.y1",
+      "b": "BRB.g",
+      "via": []
+    },
+    {
+      "a": "LFC.y",
+      "b": "ODVS.u2",
+      "via": []
+    },
+    {
+      "a": "VPC.y",
+      "b": "ODVS.u5",
+      "via": []
+    },
+    {
+      "a": "ODVS.y2",
+      "b": "BRC.g",
+      "via": []
+    },
+    {
+      "a": "ODVS.y3",
+      "b": "MODE.u",
+      "via": []
+    },
+    {
+      "a": "ODVS.y4",
+      "b": "POS.u",
+      "via": []
+    },
+    {
+      "a": "ODVS.y5",
+      "b": "EST.u",
+      "via": []
+    },
+    {
+      "a": "ODVS.y6",
+      "b": "ID.u",
+      "via": []
+    },
+    {
+      "a": "ODVS.y7",
+      "b": "IQ.u",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "EG.n",
+      "via": []
+    },
+    {
+      "a": "EG.n",
+      "b": "VPA.n",
+      "via": []
+    },
+    {
+      "a": "VPA.n",
+      "b": "VPB.n",
+      "via": []
+    },
+    {
+      "a": "VPB.n",
+      "b": "VPC.n",
+      "via": []
+    },
+    {
+      "a": "VPC.n",
+      "b": "FLOAT.n",
+      "via": []
+    },
+    {
+      "a": "SUN.p",
+      "b": "SLOPE.n",
+      "via": []
+    },
+    {
+      "a": "SLOPE.n",
+      "b": "KNEE.n",
+      "via": []
+    },
+    {
+      "a": "KNEE.n",
+      "b": "BRA.n",
+      "via": []
+    },
+    {
+      "a": "BRA.n",
+      "b": "BRA.b",
+      "via": []
+    },
+    {
+      "a": "BRA.n",
+      "b": "BRB.b",
+      "via": []
+    },
+    {
+      "a": "BRB.b",
+      "b": "BRB.n",
+      "via": []
+    },
+    {
+      "a": "BRB.n",
+      "b": "BRC.b",
+      "via": []
+    },
+    {
+      "a": "BRC.b",
+      "b": "BRC.n",
+      "via": []
+    },
+    {
+      "a": "SLOPE.n",
+      "b": "CAP.n",
+      "via": []
+    },
+    {
+      "a": "CAP.n",
+      "b": "VDC.n",
+      "via": []
+    },
+    {
+      "a": "CAP.n",
+      "b": "FLOAT.p",
+      "via": []
+    },
+    {
+      "a": "SUN.n",
+      "b": "SLOPE.p",
+      "via": []
+    },
+    {
+      "a": "SLOPE.p",
+      "b": "KNEE.p",
+      "via": []
+    },
+    {
+      "a": "KNEE.p",
+      "b": "BRA.p",
+      "via": []
+    },
+    {
+      "a": "BRA.p",
+      "b": "BRB.p",
+      "via": []
+    },
+    {
+      "a": "BRB.p",
+      "b": "VDC.p",
+      "via": []
+    },
+    {
+      "a": "VDC.p",
+      "b": "CAP.p",
+      "via": []
+    },
+    {
+      "a": "BRB.p",
+      "b": "BRC.p",
+      "via": []
+    },
+    {
+      "a": "EG.a",
+      "b": "LGA.n",
+      "via": []
+    },
+    {
+      "a": "EG.b",
+      "b": "LGB.n",
+      "via": []
+    },
+    {
+      "a": "EG.c",
+      "b": "LGC.n",
+      "via": []
+    },
+    {
+      "a": "BRA.a",
+      "b": "LFA.p",
+      "via": []
+    },
+    {
+      "a": "LFA.n",
+      "b": "VPA.p",
+      "via": []
+    },
+    {
+      "a": "VPA.p",
+      "b": "LGA.p",
+      "via": []
+    },
+    {
+      "a": "BRB.a",
+      "b": "LFB.p",
+      "via": []
+    },
+    {
+      "a": "LFB.n",
+      "b": "VPB.p",
+      "via": []
+    },
+    {
+      "a": "VPB.p",
+      "b": "LGB.p",
+      "via": []
+    },
+    {
+      "a": "BRC.a",
+      "b": "LFC.p",
+      "via": []
+    },
+    {
+      "a": "LFC.n",
+      "b": "VPC.p",
+      "via": []
+    },
+    {
+      "a": "VPC.p",
+      "b": "LGC.p",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 0.000012499999999999999,
+    "stop": 0.9999999999999999,
+    "stride": 8,
+    "method": "trap",
+    "align": true
+  },
+  "paper": null
+}

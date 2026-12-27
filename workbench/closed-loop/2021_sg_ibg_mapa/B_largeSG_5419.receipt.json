@@ -1,0 +1,70 @@
+{
+  "project": "B_largeSG_5419.peproj.json",
+  "kernel": "f83b74c5ec448d6bca511aeaf209222d09f10bb10d24d6a737c3e436c3f66e30",
+  "solver": "bc9bcc654455654a4f359c1f81f516d05bfc14bf3f0f55172f40aadc497fa6ef",
+  "variant": {
+    "case": "B",
+    "I": 1,
+    "pm": 0.5,
+    "sg": 1,
+    "Eg": 1.15,
+    "Tj": 6,
+    "D": 10,
+    "sag": 0.1,
+    "x1": 0.2,
+    "x2": 0.26,
+    "x3": 0.3,
+    "xd": 0.16,
+    "theta0": 0.407567215055188,
+    "limit": 2.3541866772773368,
+    "mechanism": "MAPA",
+    "mapa": 2.3541866772773368,
+    "series": "B_largeSG",
+    "duration_s": 0.5419
+  },
+  "sha256": "cca06742e682ffd94efd4e386c10c33fcc6b4bacec9ef51c681c380a2e680fa8",
+  "trace_sha256": "13360017f304702c57d7628e940820362ee7646a46ffa5ed83b33ee48ac583c1",
+  "samples": 21001,
+  "crossed": true,
+  "half_project": "B_largeSG_5419.half.peproj.json",
+  "half_project_sha256": "53a5891bf77cf0b3dfab59b79a45ff0aca9c8e75312455d03137f1996a8a66ad",
+  "half_trace_sha256": "25cc1ee5f8bde9ea7fe5670e94ca02951260bfada23d2807a4e690d5350bc78c",
+  "half_samples": 42001,
+  "half_crossed": true,
+  "identical": true,
+  "metrics": [
+    {
+      "crossed": true,
+      "event": "boundary",
+      "event_time_s": 1.1319000000000001,
+      "duration_s": 0.5419,
+      "last_or_turn_angle_rad": 2.3541556477355976,
+      "last_or_turn_slip": 0.0006731974069973596,
+      "clock_us": 100.0,
+      "checks": {
+        "max_abs_current_error": 4.551914400963142e-15,
+        "terminal_kvl": 1.9389211565826713e-15,
+        "pll_q": 2.756697299732265e-15,
+        "initial_balance": 1.1102230246251565e-16
+      }
+    },
+    {
+      "crossed": true,
+      "event": "boundary",
+      "event_time_s": 1.13195,
+      "duration_s": 0.5419,
+      "last_or_turn_angle_rad": 2.3541765344917924,
+      "last_or_turn_slip": 0.0006599888342779016,
+      "clock_us": 50.0,
+      "checks": {
+        "max_abs_current_error": 4.9960036108132044e-15,
+        "terminal_kvl": 2.018550355724188e-15,
+        "pll_q": 3.329063931609072e-15,
+        "initial_balance": 1.1102230246251565e-16
+      }
+    }
+  ],
+  "source_comparisons": [],
+  "scope": "Internal sensitivity or positive control, not an additional paper comparison.",
+  "assumptions": "Fig. 1b positive-sequence admittance circuit in per unit with sampled swing and algebraic PLL feedback. No electromagnetic transients."
+}
