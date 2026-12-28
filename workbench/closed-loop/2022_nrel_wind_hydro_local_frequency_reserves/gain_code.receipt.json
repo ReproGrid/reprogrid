@@ -1,0 +1,54 @@
+{
+  "project": "gain_code.peproj.json",
+  "sha256": "5faefba547bdce8e28710ad1b77410e67dc35bc3d2a5001e0ba95d50b6c9e689",
+  "kernel": "f83b74c5ec448d6bca511aeaf209222d09f10bb10d24d6a737c3e436c3f66e30",
+  "solver": "bc9bcc654455654a4f359c1f81f516d05bfc14bf3f0f55172f40aadc497fa6ef",
+  "variant": {
+    "v": 8,
+    "k": 1.08,
+    "rho": 1.2231,
+    "step": 0.2,
+    "hz": 1200,
+    "feedback_scale": 1,
+    "actuator_s": 0,
+    "mode": "bound"
+  },
+  "samples": 10001,
+  "trace_sha256": "ed57e79bb04b685800d3e3e5841ec7f7d57f4684841562ee497bc073390e5f3c",
+  "half_samples": 10001,
+  "half_trace_sha256": "ae9c8d018ce16e9af1c61057b8a2f7edde04b56351b439b360510c5c024bc232",
+  "identical": true,
+  "metrics": [
+    {
+      "pre_power_MW": 1.799999999999998,
+      "wind_peak_MW": 2.3328529298860925,
+      "wind_final_MW": 1.6200607264597755,
+      "wind_half_duty_span": 0.38501595291168456,
+      "power_sensor_delta_pu": 1.975786171115601e-05,
+      "p": 0.09571384772989168,
+      "z": 0.047875205565614115,
+      "dc_ratio": -0.5000000000058697,
+      "z_unit_feedthrough": 0.047856923865507654,
+      "transition_residual": 7.812708813226266e-12,
+      "alt_p": 0.09571384772930726,
+      "sign_reversal_s": 11.48
+    },
+    {
+      "pre_power_MW": 1.800000000000002,
+      "wind_peak_MW": 2.2999498871755044,
+      "wind_final_MW": 1.6200607087025813,
+      "wind_half_duty_span": 0.3825115749118415,
+      "power_sensor_delta_pu": 1.975945705123827e-05,
+      "p": 0.09571745517403155,
+      "z": 0.04787656981252165,
+      "dc_ratio": -0.5000000000056318,
+      "z_unit_feedthrough": 0.047858727587554835,
+      "transition_residual": 9.472020390255409e-12,
+      "alt_p": 0.09571745517345459,
+      "sign_reversal_s": 11.48
+    }
+  ],
+  "source_comparisons": [],
+  "scope": "Sensitivity or separate local realization. No new source comparison.",
+  "assumptions": "Measured three-phase electrical power, sampled current controller, average bridge on an ideal 60 Hz bus. Small-signal speed-bound coefficients."
+}

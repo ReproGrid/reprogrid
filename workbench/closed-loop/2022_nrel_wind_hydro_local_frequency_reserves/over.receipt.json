@@ -1,0 +1,54 @@
+{
+  "project": "over.peproj.json",
+  "sha256": "612a8c753c08f8be9574f6f4636c925f17d70ae77fa2eda516457ad6d0ddef8b",
+  "kernel": "f83b74c5ec448d6bca511aeaf209222d09f10bb10d24d6a737c3e436c3f66e30",
+  "solver": "bc9bcc654455654a4f359c1f81f516d05bfc14bf3f0f55172f40aadc497fa6ef",
+  "variant": {
+    "v": 8,
+    "k": 0.72,
+    "rho": 1.225,
+    "step": 0.2,
+    "hz": 1200,
+    "feedback_scale": 1.2100000000000002,
+    "actuator_s": 0,
+    "mode": "bound"
+  },
+  "samples": 10001,
+  "trace_sha256": "1cf3ec2d87bbe8e67a36913228fffa2fd7bc45e4590bebd6014e6c9f13249d49",
+  "half_samples": 10001,
+  "half_trace_sha256": "54864ab44b24ba158d7b1b4409314cf99e70cb34ef01b90a260e28e4f11ddcbe",
+  "identical": true,
+  "metrics": [
+    {
+      "pre_power_MW": 1.799999999999998,
+      "wind_peak_MW": 2.332923386805586,
+      "wind_final_MW": 1.5474330318137794,
+      "wind_half_duty_span": 0.38502056501010257,
+      "power_sensor_delta_pu": 1.6871130102735776e-05,
+      "p": 0.0680636656124616,
+      "z": 0.04794694842316998,
+      "dc_ratio": -0.7042253521195367,
+      "z_unit_feedthrough": 0.04793215888248218,
+      "transition_residual": 8.107639559717938e-12,
+      "alt_p": 0.06806366561217306,
+      "sign_reversal_s": 12.990000000000002
+    },
+    {
+      "pre_power_MW": 1.800000000000002,
+      "wind_peak_MW": 2.3000198592179886,
+      "wind_final_MW": 1.5474328780734599,
+      "wind_half_duty_span": 0.3825157630438544,
+      "power_sensor_delta_pu": 1.687217687873499e-05,
+      "p": 0.06806573799934276,
+      "z": 0.04794805218380218,
+      "dc_ratio": -0.7042253521191725,
+      "z_unit_feedthrough": 0.04793361830983849,
+      "transition_residual": 9.755654617471521e-12,
+      "alt_p": 0.06806573799906696,
+      "sign_reversal_s": 12.990000000000002
+    }
+  ],
+  "source_comparisons": [],
+  "scope": "Sensitivity or separate local realization. No new source comparison.",
+  "assumptions": "Measured three-phase electrical power, sampled current controller, average bridge on an ideal 60 Hz bus. Small-signal speed-bound coefficients."
+}

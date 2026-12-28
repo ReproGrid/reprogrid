@@ -1,0 +1,77 @@
+{
+  "project": "strong.peproj.json",
+  "sha256": "69751a8091610f7a8ace934afd264869d581a9c41d07bf6cd05ad926bbe3e372",
+  "kernel": "f83b74c5ec448d6bca511aeaf209222d09f10bb10d24d6a737c3e436c3f66e30",
+  "solver": "bc9bcc654455654a4f359c1f81f516d05bfc14bf3f0f55172f40aadc497fa6ef",
+  "variant": {
+    "v": 8,
+    "k": 1.08,
+    "rho": 1.225,
+    "step": 0.2,
+    "hz": 1200,
+    "feedback_scale": 1,
+    "actuator_s": 0,
+    "mode": "bound"
+  },
+  "samples": 10001,
+  "trace_sha256": "3b2b1f41b09cdf3a3fbabd8a1c044a589f00cafa7fd72ca25f9571f9616705f4",
+  "half_samples": 10001,
+  "half_trace_sha256": "1e87c82f0bdb09548034b4a09c346e20e7a09de6a9b1a1eb88772b9c8d0d7a9d",
+  "identical": true,
+  "metrics": [
+    {
+      "pre_power_MW": 1.799999999999998,
+      "wind_peak_MW": 2.332852360029192,
+      "wind_final_MW": 1.6200598748120025,
+      "wind_half_duty_span": 0.3850159156084206,
+      "power_sensor_delta_pu": 1.9782664851808462e-05,
+      "p": 0.09586251505071341,
+      "z": 0.047949596096172636,
+      "dc_ratio": -0.5000000000058589,
+      "z_unit_feedthrough": 0.047931257525918355,
+      "transition_residual": 7.81388842518993e-12,
+      "alt_p": 0.09586251505012788,
+      "sign_reversal_s": 11.46
+    },
+    {
+      "pre_power_MW": 1.800000000000002,
+      "wind_peak_MW": 2.29994932123924,
+      "wind_final_MW": 1.620059857244725,
+      "wind_half_duty_span": 0.3825115410375809,
+      "power_sensor_delta_pu": 1.9784264455813272e-05,
+      "p": 0.09586613371217856,
+      "z": 0.04795096458638305,
+      "dc_ratio": -0.5000000000056284,
+      "z_unit_feedthrough": 0.04793306685662885,
+      "transition_residual": 9.469397488359732e-12,
+      "alt_p": 0.09586613371159908,
+      "sign_reversal_s": 11.46
+    }
+  ],
+  "source_comparisons": [
+    {
+      "row_id": "260-03",
+      "case": "strong",
+      "k": 1.08,
+      "quantity": "stable pole magnitude",
+      "source": "Table III, PDF p. 6, v = 8 m/s",
+      "reported": 0.096,
+      "estimated": [
+        0.09586251505071341,
+        0.09586613371217856
+      ],
+      "independent": 0.095873725324621,
+      "tolerance_abs": 0.001,
+      "errors": [
+        -0.00013748494928658705,
+        -0.0001338662878214436
+      ],
+      "passed": [
+        true,
+        true
+      ]
+    }
+  ],
+  "scope": "Table III, 8 m/s, gain 1.08",
+  "assumptions": "Measured three-phase electrical power, sampled current controller, average bridge on an ideal 60 Hz bus. Small-signal speed-bound coefficients."
+}

@@ -1,0 +1,45 @@
+{
+  "project": "rotor_small10.peproj.json",
+  "sha256": "0a17c62dc88594c3c348b028f7f80f83fd6f313ca4ab88db9d0406bf591a61b1",
+  "kernel": "f83b74c5ec448d6bca511aeaf209222d09f10bb10d24d6a737c3e436c3f66e30",
+  "solver": "bc9bcc654455654a4f359c1f81f516d05bfc14bf3f0f55172f40aadc497fa6ef",
+  "variant": {
+    "v": 10,
+    "k": 0.72,
+    "rho": 1.225,
+    "step": 0.2,
+    "hz": 1200,
+    "feedback_scale": 1,
+    "actuator_s": 0,
+    "mode": "rotor",
+    "guard": true
+  },
+  "samples": 10001,
+  "trace_sha256": "97e8c337ec06dfa2ee9c853e2a665253aabfa349b7165bdc2d324fc67a6787a9",
+  "half_samples": 10001,
+  "half_trace_sha256": "e4afa31763126e980430ef05a1b4e94944b49bf1a8a00224c8aee5e180458511",
+  "identical": true,
+  "metrics": [
+    {
+      "pre_power_MW": 3.4973599592731976,
+      "wind_peak_MW": 4.162334286541932,
+      "wind_final_MW": 3.3328640915479286,
+      "wind_half_duty_span": 0.3810886775962621,
+      "power_sensor_delta_pu": 1.4521859246219293e-05,
+      "min_speed_pu": 0.842880979569399,
+      "min_power_MW": 3.3328640915479286
+    },
+    {
+      "pre_power_MW": 3.4973599592732065,
+      "wind_peak_MW": 4.1623498545124455,
+      "wind_final_MW": 3.3328639598671477,
+      "wind_half_duty_span": 0.37888757530333533,
+      "power_sensor_delta_pu": 1.4522866677690871e-05,
+      "min_speed_pu": 0.8428809530648141,
+      "min_power_MW": 3.3328639598671477
+    }
+  ],
+  "source_comparisons": [],
+  "scope": "Sensitivity or separate local realization. No new source comparison.",
+  "assumptions": "Measured three-phase electrical power, sampled current controller, average bridge on an ideal 60 Hz bus. Independent fifth-order aerodynamic fit, single rigid shaft. No ice, pitch or turbulence."
+}

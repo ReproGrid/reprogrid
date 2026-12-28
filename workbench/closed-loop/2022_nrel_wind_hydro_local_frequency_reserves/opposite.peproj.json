@@ -1,0 +1,451 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "Wind reserve | opposite",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 1110,
+      "y": 885,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BUS",
+      "kind": "sequenceSource",
+      "model": "sequenceSource@1.0.0",
+      "x": 1084,
+      "y": 415,
+      "rotate": 0,
+      "params": {
+        "f": 60,
+        "pos": 563.382640840131,
+        "neg": 0,
+        "zero": 0,
+        "pp": 90,
+        "np": 0,
+        "zp": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "WDC",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 129,
+      "y": 318,
+      "rotate": 90,
+      "params": {
+        "v": 1600
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "WFLOAT",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 129,
+      "y": 506,
+      "rotate": 90,
+      "params": {
+        "r": 10000000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "WCTRL",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 491,
+      "y": 894,
+      "rotate": 0,
+      "params": {
+        "ts": 0.0008333333333333334,
+        "nin": 6,
+        "nout": 8
+      },
+      "record": false,
+      "unit": "",
+      "code": "// Terminal samples, Clarke, then Park rotation and electrical power\nstate[0]=(2*in[0]-in[1]-in[2])/6389.973242043074;state[1]=(in[1]-in[2])/3689.252771408074;\nstate[2]=(2*in[3]-in[4]-in[5])/1690.147922520393;state[3]=(in[4]-in[5])/975.8073580374356;\nstate[4]=cos(376.99111843077515*t);state[5]=sin(376.99111843077515*t);\nstate[6]=state[0]*state[4]+state[1]*state[5];state[7]=state[1]*state[4]-state[0]*state[5];\nstate[8]=state[0]*state[2]+state[1]*state[3];\nstate[10]=t<4.999791666666667?0:-0.05;\n// Incremental rotor energy balance about the speed-bound coefficients. Input is grid power.\nstate[11]=t<3?0:state[11]+2.837780726770997e-11*(1407698.1063078833*state[11]-1800000*(state[8]-1));\nstate[12]=state[10]+1.564109007008759*state[11];\nstate[13]=state[13]+1*(state[12]-state[13]);\n// Independent synchronous current regulation of the three-phase averaged bridge\nstate[14]=clamp(t*5,0,1)*1+state[13];\nstate[15]=state[14]-state[6];state[16]=-state[7];\nstate[17]=state[17]+0.037500000000000006*state[15];state[18]=state[18]+0.037500000000000006*state[16];\nstate[19]=1+0.17*state[15]+state[17]-0.3*state[7];\nstate[20]=0.17*state[16]+state[18]+0.3*state[6];\nout[3]=state[8];out[4]=state[11];out[5]=state[10];out[6]=state[14];out[7]=sqrt(state[19]*state[19]+state[20]*state[20])*0.3521141505250819;\nout[0]=clamp(0.5+0.3521141505250819*(state[19]*cos(376.99111843077515*t+(0.15707963267948966))-state[20]*sin(376.99111843077515*t+(0.15707963267948966))),0,1);\nout[1]=clamp(0.5+0.3521141505250819*(state[19]*cos(376.99111843077515*t+(-1.9373154697137056))-state[20]*sin(376.99111843077515*t+(-1.9373154697137056))),0,1);\nout[2]=clamp(0.5+0.3521141505250819*(state[19]*cos(376.99111843077515*t+(2.251474735072685))-state[20]*sin(376.99111843077515*t+(2.251474735072685))),0,1);"
+    },
+    {
+      "id": "WBRA",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 324,
+      "y": 166,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "WLFA",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 576,
+      "y": 166,
+      "rotate": 0,
+      "params": {
+        "l": 0.00021048241223903163,
+        "r": 0.003174,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "WVPA",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 834,
+      "y": 242,
+      "rotate": 90,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "WBRB",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 324,
+      "y": 381,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "WLFB",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 576,
+      "y": 381,
+      "rotate": 0,
+      "params": {
+        "l": 0.00021048241223903163,
+        "r": 0.003174,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "WVPB",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 834,
+      "y": 457,
+      "rotate": 90,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "WBRC",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 324,
+      "y": 596,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "WLFC",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 576,
+      "y": 596,
+      "rotate": 0,
+      "params": {
+        "l": 0.00021048241223903163,
+        "r": 0.003174,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "WVPC",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 834,
+      "y": 672,
+      "rotate": 90,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "WPOWER",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 158,
+      "y": 1084,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "WDX",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 341,
+      "y": 1084,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "WREF",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 524,
+      "y": 1084,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "WID",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 707,
+      "y": 1084,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "WDUTY",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 890,
+      "y": 1084,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    }
+  ],
+  "wires": [
+    {
+      "a": "WLFA.y",
+      "b": "WCTRL.u0",
+      "via": []
+    },
+    {
+      "a": "WVPA.y",
+      "b": "WCTRL.u3",
+      "via": []
+    },
+    {
+      "a": "WCTRL.y0",
+      "b": "WBRA.g",
+      "via": []
+    },
+    {
+      "a": "WLFB.y",
+      "b": "WCTRL.u1",
+      "via": []
+    },
+    {
+      "a": "WVPB.y",
+      "b": "WCTRL.u4",
+      "via": []
+    },
+    {
+      "a": "WCTRL.y1",
+      "b": "WBRB.g",
+      "via": []
+    },
+    {
+      "a": "WLFC.y",
+      "b": "WCTRL.u2",
+      "via": []
+    },
+    {
+      "a": "WVPC.y",
+      "b": "WCTRL.u5",
+      "via": []
+    },
+    {
+      "a": "WCTRL.y2",
+      "b": "WBRC.g",
+      "via": []
+    },
+    {
+      "a": "WCTRL.y3",
+      "b": "WPOWER.u",
+      "via": []
+    },
+    {
+      "a": "WCTRL.y4",
+      "b": "WDX.u",
+      "via": []
+    },
+    {
+      "a": "WCTRL.y5",
+      "b": "WREF.u",
+      "via": []
+    },
+    {
+      "a": "WCTRL.y6",
+      "b": "WID.u",
+      "via": []
+    },
+    {
+      "a": "WCTRL.y7",
+      "b": "WDUTY.u",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "WVPC.n",
+      "via": []
+    },
+    {
+      "a": "WVPC.n",
+      "b": "WVPB.n",
+      "via": []
+    },
+    {
+      "a": "WVPB.n",
+      "b": "WVPA.n",
+      "via": []
+    },
+    {
+      "a": "WVPB.n",
+      "b": "BUS.n",
+      "via": []
+    },
+    {
+      "a": "WVPB.n",
+      "b": "WFLOAT.n",
+      "via": []
+    },
+    {
+      "a": "BUS.a",
+      "b": "WVPA.p",
+      "via": []
+    },
+    {
+      "a": "WVPA.p",
+      "b": "WLFA.n",
+      "via": []
+    },
+    {
+      "a": "BUS.b",
+      "b": "WVPB.p",
+      "via": []
+    },
+    {
+      "a": "WVPB.p",
+      "b": "WLFB.n",
+      "via": []
+    },
+    {
+      "a": "BUS.c",
+      "b": "WVPC.p",
+      "via": []
+    },
+    {
+      "a": "WVPC.p",
+      "b": "WLFC.n",
+      "via": []
+    },
+    {
+      "a": "WDC.p",
+      "b": "WBRA.p",
+      "via": []
+    },
+    {
+      "a": "WBRA.p",
+      "b": "WBRB.p",
+      "via": []
+    },
+    {
+      "a": "WBRB.p",
+      "b": "WBRC.p",
+      "via": []
+    },
+    {
+      "a": "WDC.n",
+      "b": "WFLOAT.p",
+      "via": []
+    },
+    {
+      "a": "WDC.n",
+      "b": "WBRB.b",
+      "via": []
+    },
+    {
+      "a": "WBRB.b",
+      "b": "WBRB.n",
+      "via": []
+    },
+    {
+      "a": "WBRB.b",
+      "b": "WBRA.n",
+      "via": []
+    },
+    {
+      "a": "WBRA.n",
+      "b": "WBRA.b",
+      "via": []
+    },
+    {
+      "a": "WBRB.n",
+      "b": "WBRC.b",
+      "via": []
+    },
+    {
+      "a": "WBRC.b",
+      "b": "WBRC.n",
+      "via": []
+    },
+    {
+      "a": "WBRA.a",
+      "b": "WLFA.p",
+      "via": []
+    },
+    {
+      "a": "WBRB.a",
+      "b": "WLFB.p",
+      "via": []
+    },
+    {
+      "a": "WBRC.a",
+      "b": "WLFC.p",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 0.0004166666666666667,
+    "stop": 100,
+    "stride": 24,
+    "method": "trap",
+    "align": true
+  },
+  "paper": null
+}

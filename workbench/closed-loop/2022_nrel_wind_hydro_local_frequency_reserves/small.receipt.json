@@ -1,0 +1,54 @@
+{
+  "project": "small.peproj.json",
+  "sha256": "72b2d037c7737e99638fb180b6e4e5e285297d4ffe54f4bdb5f5a66b8a96197b",
+  "kernel": "f83b74c5ec448d6bca511aeaf209222d09f10bb10d24d6a737c3e436c3f66e30",
+  "solver": "bc9bcc654455654a4f359c1f81f516d05bfc14bf3f0f55172f40aadc497fa6ef",
+  "variant": {
+    "v": 8,
+    "k": 0.72,
+    "rho": 1.225,
+    "step": 0.02,
+    "hz": 1200,
+    "feedback_scale": 1,
+    "actuator_s": 0,
+    "mode": "bound"
+  },
+  "samples": 10001,
+  "trace_sha256": "447f1b9dbcad46f75c591b838ebbf544d1f18d9c8254edd535ac44f266233c6d",
+  "half_samples": 10001,
+  "half_trace_sha256": "0d555eb7c34d9e3caa79c0e93945338a028ef021a68e48734865f5aa276bc26b",
+  "identical": true,
+  "metrics": [
+    {
+      "pre_power_MW": 1.799999999999998,
+      "wind_peak_MW": 1.8532974822826078,
+      "wind_final_MW": 1.7647580427126264,
+      "wind_half_duty_span": 0.38109676765212563,
+      "power_sensor_delta_pu": 1.451637910321324e-06,
+      "p": 0.0479328107461477,
+      "z": 0.047945031370603394,
+      "dc_ratio": -1.00000000008305,
+      "z_unit_feedthrough": 0.04793281075012852,
+      "transition_residual": 8.011755148196187e-11,
+      "alt_p": 0.04793281074496063,
+      "sign_reversal_s": 14.46
+    },
+    {
+      "pre_power_MW": 1.800000000000002,
+      "wind_peak_MW": 1.8500070941571136,
+      "wind_final_MW": 1.7647579749365998,
+      "wind_half_duty_span": 0.37325451326470366,
+      "power_sensor_delta_pu": 1.4517075053177564e-06,
+      "p": 0.04793401682522092,
+      "z": 0.04794594347685943,
+      "dc_ratio": -1.0000000000753142,
+      "z_unit_feedthrough": 0.047934016828831034,
+      "transition_residual": 9.7105101737327e-11,
+      "alt_p": 0.04793401682410176,
+      "sign_reversal_s": 14.46
+    }
+  ],
+  "source_comparisons": [],
+  "scope": "Sensitivity or separate local realization. No new source comparison.",
+  "assumptions": "Measured three-phase electrical power, sampled current controller, average bridge on an ideal 60 Hz bus. Small-signal speed-bound coefficients."
+}

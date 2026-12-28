@@ -1,0 +1,52 @@
+{
+  "project": "hydro.peproj.json",
+  "sha256": "5b6f940aa425b6524dfe0a9eaf378bf1593eece654e9723f7f6c971b8d8e8aeb",
+  "kernel": "f83b74c5ec448d6bca511aeaf209222d09f10bb10d24d6a737c3e436c3f66e30",
+  "solver": "bc9bcc654455654a4f359c1f81f516d05bfc14bf3f0f55172f40aadc497fa6ef",
+  "variant": {
+    "v": 8,
+    "k": 0.72,
+    "rho": 1.225,
+    "step": 0.5,
+    "hz": 1200,
+    "feedback_scale": 1,
+    "actuator_s": 0,
+    "mode": "hydro"
+  },
+  "samples": 10001,
+  "trace_sha256": "0c9ec4f2ae81f5105bcacc5b78bb68dd4b2de6d0f17b94e460f997fe4567214f",
+  "half_samples": 10001,
+  "half_trace_sha256": "3bc6bf18fa1756468d8aa0633034af65df700d1256e7c95df222a24718c6e317",
+  "identical": true,
+  "metrics": [
+    {
+      "pre_power_MW": 7.1999999999999895,
+      "wind_peak_MW": 10.152884364086361,
+      "wind_final_MW": 7.152253027087248,
+      "wind_half_duty_span": 0.38912973930587674,
+      "power_sensor_delta_pu": 7.430997627611013e-05,
+      "net_final_MW": 9.973588766300537,
+      "wind_increment_peak_MW": 2.952884364086361,
+      "wind_increment_min_MW": -1.1885691775077625,
+      "peak_target_residual_MW": 0.002059302902588156,
+      "rms_target_residual_MW": 0.0007524749773961957,
+      "hydro_half_duty_span": 0.38048393092211463
+    },
+    {
+      "pre_power_MW": 7.20000000000001,
+      "wind_peak_MW": 10.152951990074389,
+      "wind_final_MW": 7.152255705790868,
+      "wind_half_duty_span": 0.38813300655038757,
+      "power_sensor_delta_pu": 7.431201949836819e-05,
+      "net_final_MW": 9.973591711394207,
+      "wind_increment_peak_MW": 2.9529519900743884,
+      "wind_increment_min_MW": -1.1885969263317158,
+      "peak_target_residual_MW": 0.002396726277399619,
+      "rms_target_residual_MW": 0.0007161139838172504,
+      "hydro_half_duty_span": 0.3687047579669053
+    }
+  ],
+  "source_comparisons": [],
+  "scope": "Sensitivity or separate local realization. No new source comparison.",
+  "assumptions": "Measured three-phase electrical power, sampled current controller, average bridge on an ideal 60 Hz bus. Aggregated hydraulic and wind response. Only local model matching."
+}

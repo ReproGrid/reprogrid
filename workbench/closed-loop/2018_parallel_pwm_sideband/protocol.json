@@ -1,0 +1,168 @@
+{
+  "id": "2018_parallel_pwm_sideband",
+  "doi": "10.1109/TPEL.2017.2731313",
+  "published": {
+    "dc_v": 600,
+    "phase_v_rms": 110,
+    "fundamental_hz": 50,
+    "carrier_hz": 6000,
+    "sample_hz": 12000,
+    "l1_h": 0.0015,
+    "l2_h": 0.0015,
+    "c_f": 5e-06,
+    "lg_h": 0.0015
+  },
+  "archived": [
+    {
+      "row_id": "014-01",
+      "metric": "负序 -3.4 kHz 扰动的对应边带",
+      "source": {
+        "pdf_page": 4,
+        "location": "Fig. 3(c) / Eq. (4)",
+        "readout": "原文给出 ωp+ω0+ωc；从开关边缘谱核对"
+      },
+      "mode": "原文参数",
+      "source_value": 2650.0,
+      "unit": "Hz",
+      "tolerance_abs": 0.0,
+      "criterion_origin": "archived_threshold",
+      "protocol_key": null,
+      "tolerance_basis": "输入扰动频率固定，边带索引为整频"
+    },
+    {
+      "row_id": "014-03",
+      "metric": "负序 -2.7 kHz 扰动的对应边带",
+      "source": {
+        "pdf_page": 4,
+        "location": "Fig. 3(c) / Eq. (4)",
+        "readout": "原文给出 ωp+ω0+ωc；从开关边缘谱核对"
+      },
+      "mode": "原文参数",
+      "source_value": 3350.0,
+      "unit": "Hz",
+      "tolerance_abs": 0.0,
+      "criterion_origin": "archived_threshold",
+      "protocol_key": null,
+      "tolerance_basis": "输入扰动频率固定，边带索引为整频"
+    }
+  ],
+  "sources": {
+    "configs/protocol.json": "7470ca4ed1940e0d0d9db58596d92bb89753f637eef77ba3ba3b55928099e205",
+    "sources/accepted.pdf": "e4824a948a5a21340cca0b4c4e0953b366225473cc7f39e836ae510fae27f57e",
+    "reports/comparison_scope.json": "7acb840dc6b009f35270e0dc6a55a30e3e0fdbdc5f36769d6efff41a7f7ba2b5",
+    "src/model.py": "082dbb93dda5ff2a1d610fb7b88f8d3ae163a94cbd1ded23dedeae58bdc85804"
+  },
+  "settings": {
+    "steps_per_update": 24,
+    "settle_s": 0.08,
+    "observation_s": 0.2,
+    "scope": "Frequency indices only. Eq. (4) and Fig. 3(c) on PDF p. 4, Table I on p. 6. The earlier archive chooses the two approximate negative crossings from the discussion of Fig. 10(b) as exact probes. It assigns zero tolerance to the integer sideband frequencies. Its registration date is unknown. Neither crossings nor stability are accepted here.",
+    "implementation": "Two switched bridges with separate DC sources and floating capacitor stars. Independent stationary current feedback and capacitor feedforward, known grid angle, one-update command delay, carrier-peak and valley sampling. No claim for the original Gi, Gv or anti-alias filter. Perturb the modulation command, not the measured signals."
+  },
+  "cases": {
+    "anti3400": {
+      "hz": -3400,
+      "phase": 180,
+      "probe": 0.01,
+      "kp": 3,
+      "gv": 0.5,
+      "r": 0
+    },
+    "anti2700": {
+      "hz": -2700,
+      "phase": 180,
+      "probe": 0.01,
+      "kp": 3,
+      "gv": 0.5,
+      "r": 0
+    },
+    "anti0": {
+      "hz": 0,
+      "phase": 180,
+      "probe": 0,
+      "kp": 3,
+      "gv": 0.5,
+      "r": 0
+    },
+    "same3400": {
+      "hz": -3400,
+      "phase": 0,
+      "probe": 0.01,
+      "kp": 3,
+      "gv": 0.5,
+      "r": 0
+    },
+    "same2700": {
+      "hz": -2700,
+      "phase": 0,
+      "probe": 0.01,
+      "kp": 3,
+      "gv": 0.5,
+      "r": 0
+    },
+    "same0": {
+      "hz": 0,
+      "phase": 0,
+      "probe": 0,
+      "kp": 3,
+      "gv": 0.5,
+      "r": 0
+    },
+    "offset3400": {
+      "hz": -3390,
+      "phase": 180,
+      "probe": 0.01,
+      "kp": 3,
+      "gv": 0.5,
+      "r": 0
+    },
+    "weak3400": {
+      "hz": -3400,
+      "phase": 180,
+      "probe": 0.005,
+      "kp": 3,
+      "gv": 0.5,
+      "r": 0
+    },
+    "damping3400": {
+      "hz": -3400,
+      "phase": 180,
+      "probe": 0.01,
+      "kp": 2,
+      "gv": 0.35,
+      "r": 0.03
+    },
+    "offset2700": {
+      "hz": -2710,
+      "phase": 180,
+      "probe": 0.01,
+      "kp": 3,
+      "gv": 0.5,
+      "r": 0
+    },
+    "weak2700": {
+      "hz": -2700,
+      "phase": 180,
+      "probe": 0.005,
+      "kp": 3,
+      "gv": 0.5,
+      "r": 0
+    },
+    "damping2700": {
+      "hz": -2700,
+      "phase": 180,
+      "probe": 0.01,
+      "kp": 2,
+      "gv": 0.35,
+      "r": 0.03
+    },
+    "damping0": {
+      "hz": 0,
+      "phase": 180,
+      "probe": 0,
+      "kp": 2,
+      "gv": 0.35,
+      "r": 0.03
+    }
+  }
+}

@@ -1,0 +1,1148 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "Parallel LCL | damping2700",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 1517,
+      "y": 1006,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "EG",
+      "kind": "sequenceSource",
+      "model": "sequenceSource@1.0.0",
+      "x": 1680,
+      "y": 698,
+      "rotate": 0,
+      "params": {
+        "f": 50,
+        "pos": 155.56349186104046,
+        "neg": 0,
+        "zero": 0,
+        "pp": 90,
+        "np": 0,
+        "zp": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "GRIDA",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1460,
+      "y": 468,
+      "rotate": 0,
+      "params": {
+        "l": 0.0015,
+        "r": 0,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "GRIDB",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1460,
+      "y": 670,
+      "rotate": 0,
+      "params": {
+        "l": 0.0015,
+        "r": 0,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "GRIDC",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1460,
+      "y": 872,
+      "rotate": 0,
+      "params": {
+        "l": 0.0015,
+        "r": 0,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "DC1",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 102,
+      "y": 242,
+      "rotate": 90,
+      "params": {
+        "v": 600
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "FLT1",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 102,
+      "y": 386,
+      "rotate": 90,
+      "params": {
+        "r": 100000000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CTRL1",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 215,
+      "y": 625,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00008333333333333333,
+        "nin": 6,
+        "nout": 3
+      },
+      "record": false,
+      "unit": "",
+      "code": "// Balanced stationary-frame current error and capacitor feedforward.\nstate[0]=(in[0]+in[1]+in[2])/3;state[1]=(in[3]+in[4]+in[5])/3;\nstate[2]=314.1592653589793*t+(0);\nstate[3]=155.56349186104046*cos(state[2]);state[4]=-0.24435856159871017*sin(state[2]);\nstate[5]=state[3]+2*(state[4]-in[0]+state[0])+0.35*(in[3]-state[1]-state[3]);\n// Use the previous command, then update the register for the next half-carrier.\nout[0]=clamp(0.5+(t==0?state[3]/600:state[6]),0,1);\nstate[6]=state[5]/600+0.005*cos((-16964.600329384884)*t+(0));\nstate[2]=314.1592653589793*t+(-2.0943951023931953);\nstate[3]=155.56349186104046*cos(state[2]);state[4]=-0.24435856159871017*sin(state[2]);\nstate[5]=state[3]+2*(state[4]-in[1]+state[0])+0.35*(in[4]-state[1]-state[3]);\n// Use the previous command, then update the register for the next half-carrier.\nout[1]=clamp(0.5+(t==0?state[3]/600:state[7]),0,1);\nstate[7]=state[5]/600+0.005*cos((-16964.600329384884)*t+(-2.0943951023931953));\nstate[2]=314.1592653589793*t+(2.0943951023931953);\nstate[3]=155.56349186104046*cos(state[2]);state[4]=-0.24435856159871017*sin(state[2]);\nstate[5]=state[3]+2*(state[4]-in[2]+state[0])+0.35*(in[5]-state[1]-state[3]);\n// Use the previous command, then update the register for the next half-carrier.\nout[2]=clamp(0.5+(t==0?state[3]/600:state[8]),0,1);\nstate[8]=state[5]/600+0.005*cos((-16964.600329384884)*t+(2.0943951023931953));"
+    },
+    {
+      "id": "BR1A",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 556,
+      "y": 162,
+      "rotate": 0,
+      "params": {
+        "average": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "MOD1A",
+      "kind": "triPwm",
+      "model": "triPwm@1.0.0",
+      "x": 377,
+      "y": 96,
+      "rotate": 0,
+      "params": {
+        "f": 6000,
+        "phase": 0,
+        "sampling": 2,
+        "dead": 0,
+        "low": 0,
+        "startup": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "L1A",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 752,
+      "y": 162,
+      "rotate": 0,
+      "params": {
+        "l": 0.0015,
+        "r": 0.03,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "C1A",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 950,
+      "y": 238,
+      "rotate": 90,
+      "params": {
+        "c": 0.000005,
+        "esr": 0,
+        "v0": 155.56349186104046
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "OUT1A",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1155,
+      "y": 162,
+      "rotate": 0,
+      "params": {
+        "l": 0.0015,
+        "r": 0.03,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "SW1A",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 655,
+      "y": 238,
+      "rotate": 90,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "BR1B",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 556,
+      "y": 374,
+      "rotate": 0,
+      "params": {
+        "average": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "MOD1B",
+      "kind": "triPwm",
+      "model": "triPwm@1.0.0",
+      "x": 377,
+      "y": 308,
+      "rotate": 0,
+      "params": {
+        "f": 6000,
+        "phase": 0,
+        "sampling": 2,
+        "dead": 0,
+        "low": 0,
+        "startup": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "L1B",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 752,
+      "y": 374,
+      "rotate": 0,
+      "params": {
+        "l": 0.0015,
+        "r": 0.03,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "C1B",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 950,
+      "y": 450,
+      "rotate": 90,
+      "params": {
+        "c": 0.000005,
+        "esr": 0,
+        "v0": -77.7817459305202
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "OUT1B",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1155,
+      "y": 374,
+      "rotate": 0,
+      "params": {
+        "l": 0.0015,
+        "r": 0.03,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "SW1B",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 655,
+      "y": 450,
+      "rotate": 90,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "BR1C",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 556,
+      "y": 586,
+      "rotate": 0,
+      "params": {
+        "average": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "MOD1C",
+      "kind": "triPwm",
+      "model": "triPwm@1.0.0",
+      "x": 377,
+      "y": 520,
+      "rotate": 0,
+      "params": {
+        "f": 6000,
+        "phase": 0,
+        "sampling": 2,
+        "dead": 0,
+        "low": 0,
+        "startup": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "L1C",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 752,
+      "y": 586,
+      "rotate": 0,
+      "params": {
+        "l": 0.0015,
+        "r": 0.03,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "C1C",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 950,
+      "y": 662,
+      "rotate": 90,
+      "params": {
+        "c": 0.000005,
+        "esr": 0,
+        "v0": -77.7817459305203
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "OUT1C",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1155,
+      "y": 586,
+      "rotate": 0,
+      "params": {
+        "l": 0.0015,
+        "r": 0.03,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "SW1C",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 655,
+      "y": 662,
+      "rotate": 90,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "DC2",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 102,
+      "y": 1059,
+      "rotate": 90,
+      "params": {
+        "v": 600
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "FLT2",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 102,
+      "y": 1203,
+      "rotate": 90,
+      "params": {
+        "r": 100000000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "CTRL2",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 215,
+      "y": 1442,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00008333333333333333,
+        "nin": 6,
+        "nout": 3
+      },
+      "record": false,
+      "unit": "",
+      "code": "// Balanced stationary-frame current error and capacitor feedforward.\nstate[0]=(in[0]+in[1]+in[2])/3;state[1]=(in[3]+in[4]+in[5])/3;\nstate[2]=314.1592653589793*t+(0);\nstate[3]=155.56349186104046*cos(state[2]);state[4]=-0.24435856159871017*sin(state[2]);\nstate[5]=state[3]+2*(state[4]-in[0]+state[0])+0.35*(in[3]-state[1]-state[3]);\n// Use the previous command, then update the register for the next half-carrier.\nout[0]=clamp(0.5+(t==0?state[3]/600:state[6]),0,1);\nstate[6]=state[5]/600+0.005*cos((-16964.600329384884)*t+(0));\nstate[2]=314.1592653589793*t+(-2.0943951023931953);\nstate[3]=155.56349186104046*cos(state[2]);state[4]=-0.24435856159871017*sin(state[2]);\nstate[5]=state[3]+2*(state[4]-in[1]+state[0])+0.35*(in[4]-state[1]-state[3]);\n// Use the previous command, then update the register for the next half-carrier.\nout[1]=clamp(0.5+(t==0?state[3]/600:state[7]),0,1);\nstate[7]=state[5]/600+0.005*cos((-16964.600329384884)*t+(-2.0943951023931953));\nstate[2]=314.1592653589793*t+(2.0943951023931953);\nstate[3]=155.56349186104046*cos(state[2]);state[4]=-0.24435856159871017*sin(state[2]);\nstate[5]=state[3]+2*(state[4]-in[2]+state[0])+0.35*(in[5]-state[1]-state[3]);\n// Use the previous command, then update the register for the next half-carrier.\nout[2]=clamp(0.5+(t==0?state[3]/600:state[8]),0,1);\nstate[8]=state[5]/600+0.005*cos((-16964.600329384884)*t+(2.0943951023931953));"
+    },
+    {
+      "id": "BR2A",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 556,
+      "y": 979,
+      "rotate": 0,
+      "params": {
+        "average": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "MOD2A",
+      "kind": "triPwm",
+      "model": "triPwm@1.0.0",
+      "x": 377,
+      "y": 913,
+      "rotate": 0,
+      "params": {
+        "f": 6000,
+        "phase": 180,
+        "sampling": 2,
+        "dead": 0,
+        "low": 0,
+        "startup": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "L2A",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 752,
+      "y": 979,
+      "rotate": 0,
+      "params": {
+        "l": 0.0015,
+        "r": 0.03,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "C2A",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 950,
+      "y": 1055,
+      "rotate": 90,
+      "params": {
+        "c": 0.000005,
+        "esr": 0,
+        "v0": 155.56349186104046
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "OUT2A",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1155,
+      "y": 979,
+      "rotate": 0,
+      "params": {
+        "l": 0.0015,
+        "r": 0.03,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "SW2A",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 655,
+      "y": 1055,
+      "rotate": 90,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "BR2B",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 556,
+      "y": 1191,
+      "rotate": 0,
+      "params": {
+        "average": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "MOD2B",
+      "kind": "triPwm",
+      "model": "triPwm@1.0.0",
+      "x": 377,
+      "y": 1125,
+      "rotate": 0,
+      "params": {
+        "f": 6000,
+        "phase": 180,
+        "sampling": 2,
+        "dead": 0,
+        "low": 0,
+        "startup": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "L2B",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 752,
+      "y": 1191,
+      "rotate": 0,
+      "params": {
+        "l": 0.0015,
+        "r": 0.03,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "C2B",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 950,
+      "y": 1267,
+      "rotate": 90,
+      "params": {
+        "c": 0.000005,
+        "esr": 0,
+        "v0": -77.7817459305202
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "OUT2B",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1155,
+      "y": 1191,
+      "rotate": 0,
+      "params": {
+        "l": 0.0015,
+        "r": 0.03,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "SW2B",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 655,
+      "y": 1267,
+      "rotate": 90,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "BR2C",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 556,
+      "y": 1403,
+      "rotate": 0,
+      "params": {
+        "average": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "MOD2C",
+      "kind": "triPwm",
+      "model": "triPwm@1.0.0",
+      "x": 377,
+      "y": 1337,
+      "rotate": 0,
+      "params": {
+        "f": 6000,
+        "phase": 180,
+        "sampling": 2,
+        "dead": 0,
+        "low": 0,
+        "startup": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "L2C",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 752,
+      "y": 1403,
+      "rotate": 0,
+      "params": {
+        "l": 0.0015,
+        "r": 0.03,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "C2C",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 950,
+      "y": 1479,
+      "rotate": 90,
+      "params": {
+        "c": 0.000005,
+        "esr": 0,
+        "v0": -77.7817459305203
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "OUT2C",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1155,
+      "y": 1403,
+      "rotate": 0,
+      "params": {
+        "l": 0.0015,
+        "r": 0.03,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "SW2C",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 655,
+      "y": 1479,
+      "rotate": 90,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    }
+  ],
+  "wires": [
+    {
+      "a": "L1A.y",
+      "b": "CTRL1.u0",
+      "via": []
+    },
+    {
+      "a": "C1A.y",
+      "b": "CTRL1.u3",
+      "via": []
+    },
+    {
+      "a": "CTRL1.y0",
+      "b": "MOD1A.d",
+      "via": []
+    },
+    {
+      "a": "MOD1A.y",
+      "b": "BR1A.g",
+      "via": []
+    },
+    {
+      "a": "L1B.y",
+      "b": "CTRL1.u1",
+      "via": []
+    },
+    {
+      "a": "C1B.y",
+      "b": "CTRL1.u4",
+      "via": []
+    },
+    {
+      "a": "CTRL1.y1",
+      "b": "MOD1B.d",
+      "via": []
+    },
+    {
+      "a": "MOD1B.y",
+      "b": "BR1B.g",
+      "via": []
+    },
+    {
+      "a": "L1C.y",
+      "b": "CTRL1.u2",
+      "via": []
+    },
+    {
+      "a": "C1C.y",
+      "b": "CTRL1.u5",
+      "via": []
+    },
+    {
+      "a": "CTRL1.y2",
+      "b": "MOD1C.d",
+      "via": []
+    },
+    {
+      "a": "MOD1C.y",
+      "b": "BR1C.g",
+      "via": []
+    },
+    {
+      "a": "L2A.y",
+      "b": "CTRL2.u0",
+      "via": []
+    },
+    {
+      "a": "C2A.y",
+      "b": "CTRL2.u3",
+      "via": []
+    },
+    {
+      "a": "CTRL2.y0",
+      "b": "MOD2A.d",
+      "via": []
+    },
+    {
+      "a": "MOD2A.y",
+      "b": "BR2A.g",
+      "via": []
+    },
+    {
+      "a": "L2B.y",
+      "b": "CTRL2.u1",
+      "via": []
+    },
+    {
+      "a": "C2B.y",
+      "b": "CTRL2.u4",
+      "via": []
+    },
+    {
+      "a": "CTRL2.y1",
+      "b": "MOD2B.d",
+      "via": []
+    },
+    {
+      "a": "MOD2B.y",
+      "b": "BR2B.g",
+      "via": []
+    },
+    {
+      "a": "L2C.y",
+      "b": "CTRL2.u2",
+      "via": []
+    },
+    {
+      "a": "C2C.y",
+      "b": "CTRL2.u5",
+      "via": []
+    },
+    {
+      "a": "CTRL2.y2",
+      "b": "MOD2C.d",
+      "via": []
+    },
+    {
+      "a": "MOD2C.y",
+      "b": "BR2C.g",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "EG.n",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "FLT2.n",
+      "via": []
+    },
+    {
+      "a": "FLT2.n",
+      "b": "FLT1.n",
+      "via": []
+    },
+    {
+      "a": "EG.a",
+      "b": "GRIDA.n",
+      "via": []
+    },
+    {
+      "a": "EG.b",
+      "b": "GRIDB.n",
+      "via": []
+    },
+    {
+      "a": "EG.c",
+      "b": "GRIDC.n",
+      "via": []
+    },
+    {
+      "a": "GRIDA.p",
+      "b": "OUT1A.n",
+      "via": []
+    },
+    {
+      "a": "GRIDA.p",
+      "b": "OUT2A.n",
+      "via": []
+    },
+    {
+      "a": "GRIDB.p",
+      "b": "OUT1B.n",
+      "via": []
+    },
+    {
+      "a": "GRIDB.p",
+      "b": "OUT2B.n",
+      "via": []
+    },
+    {
+      "a": "GRIDC.p",
+      "b": "OUT1C.n",
+      "via": []
+    },
+    {
+      "a": "GRIDC.p",
+      "b": "OUT2C.n",
+      "via": []
+    },
+    {
+      "a": "DC1.p",
+      "b": "BR1A.p",
+      "via": []
+    },
+    {
+      "a": "BR1A.p",
+      "b": "BR1B.p",
+      "via": []
+    },
+    {
+      "a": "BR1B.p",
+      "b": "BR1C.p",
+      "via": []
+    },
+    {
+      "a": "DC1.n",
+      "b": "FLT1.p",
+      "via": []
+    },
+    {
+      "a": "FLT1.p",
+      "b": "BR1B.b",
+      "via": []
+    },
+    {
+      "a": "BR1B.b",
+      "b": "BR1B.n",
+      "via": []
+    },
+    {
+      "a": "BR1B.b",
+      "b": "SW1A.n",
+      "via": []
+    },
+    {
+      "a": "BR1B.n",
+      "b": "SW1B.n",
+      "via": []
+    },
+    {
+      "a": "SW1B.n",
+      "b": "BR1C.b",
+      "via": []
+    },
+    {
+      "a": "BR1C.b",
+      "b": "BR1C.n",
+      "via": []
+    },
+    {
+      "a": "SW1A.n",
+      "b": "BR1A.n",
+      "via": []
+    },
+    {
+      "a": "BR1A.n",
+      "b": "BR1A.b",
+      "via": []
+    },
+    {
+      "a": "BR1C.n",
+      "b": "SW1C.n",
+      "via": []
+    },
+    {
+      "a": "BR1A.a",
+      "b": "SW1A.p",
+      "via": []
+    },
+    {
+      "a": "SW1A.p",
+      "b": "L1A.p",
+      "via": []
+    },
+    {
+      "a": "L1A.n",
+      "b": "C1A.p",
+      "via": []
+    },
+    {
+      "a": "C1A.p",
+      "b": "OUT1A.p",
+      "via": []
+    },
+    {
+      "a": "C1A.n",
+      "b": "C1B.n",
+      "via": []
+    },
+    {
+      "a": "C1B.n",
+      "b": "C1C.n",
+      "via": []
+    },
+    {
+      "a": "BR1B.a",
+      "b": "SW1B.p",
+      "via": []
+    },
+    {
+      "a": "SW1B.p",
+      "b": "L1B.p",
+      "via": []
+    },
+    {
+      "a": "L1B.n",
+      "b": "C1B.p",
+      "via": []
+    },
+    {
+      "a": "C1B.p",
+      "b": "OUT1B.p",
+      "via": []
+    },
+    {
+      "a": "BR1C.a",
+      "b": "SW1C.p",
+      "via": []
+    },
+    {
+      "a": "SW1C.p",
+      "b": "L1C.p",
+      "via": []
+    },
+    {
+      "a": "L1C.n",
+      "b": "C1C.p",
+      "via": []
+    },
+    {
+      "a": "C1C.p",
+      "b": "OUT1C.p",
+      "via": []
+    },
+    {
+      "a": "DC2.p",
+      "b": "BR2A.p",
+      "via": []
+    },
+    {
+      "a": "BR2A.p",
+      "b": "BR2B.p",
+      "via": []
+    },
+    {
+      "a": "BR2B.p",
+      "b": "BR2C.p",
+      "via": []
+    },
+    {
+      "a": "DC2.n",
+      "b": "FLT2.p",
+      "via": []
+    },
+    {
+      "a": "FLT2.p",
+      "b": "BR2B.b",
+      "via": []
+    },
+    {
+      "a": "BR2B.b",
+      "b": "BR2B.n",
+      "via": []
+    },
+    {
+      "a": "BR2B.b",
+      "b": "SW2A.n",
+      "via": []
+    },
+    {
+      "a": "BR2B.n",
+      "b": "SW2B.n",
+      "via": []
+    },
+    {
+      "a": "SW2B.n",
+      "b": "BR2C.b",
+      "via": []
+    },
+    {
+      "a": "BR2C.b",
+      "b": "BR2C.n",
+      "via": []
+    },
+    {
+      "a": "SW2A.n",
+      "b": "BR2A.n",
+      "via": []
+    },
+    {
+      "a": "BR2A.n",
+      "b": "BR2A.b",
+      "via": []
+    },
+    {
+      "a": "BR2C.n",
+      "b": "SW2C.n",
+      "via": []
+    },
+    {
+      "a": "BR2A.a",
+      "b": "SW2A.p",
+      "via": []
+    },
+    {
+      "a": "SW2A.p",
+      "b": "L2A.p",
+      "via": []
+    },
+    {
+      "a": "L2A.n",
+      "b": "C2A.p",
+      "via": []
+    },
+    {
+      "a": "C2A.p",
+      "b": "OUT2A.p",
+      "via": []
+    },
+    {
+      "a": "C2A.n",
+      "b": "C2B.n",
+      "via": []
+    },
+    {
+      "a": "C2B.n",
+      "b": "C2C.n",
+      "via": []
+    },
+    {
+      "a": "BR2B.a",
+      "b": "SW2B.p",
+      "via": []
+    },
+    {
+      "a": "SW2B.p",
+      "b": "L2B.p",
+      "via": []
+    },
+    {
+      "a": "L2B.n",
+      "b": "C2B.p",
+      "via": []
+    },
+    {
+      "a": "C2B.p",
+      "b": "OUT2B.p",
+      "via": []
+    },
+    {
+      "a": "BR2C.a",
+      "b": "SW2C.p",
+      "via": []
+    },
+    {
+      "a": "SW2C.p",
+      "b": "L2C.p",
+      "via": []
+    },
+    {
+      "a": "L2C.n",
+      "b": "C2C.p",
+      "via": []
+    },
+    {
+      "a": "C2C.p",
+      "b": "OUT2C.p",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 0.000003472222222222222,
+    "stop": 0.27999999999999997,
+    "stride": 2,
+    "method": "trap",
+    "align": true
+  },
+  "paper": null
+}

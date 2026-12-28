@@ -1,0 +1,407 @@
+{
+  "id": "2022_nrel_wind_hydro_local_frequency_reserves",
+  "doi": "10.1109/TPWRS.2021.3104905",
+  "source_hashes": {
+    "sources/accepted.pdf": "99cc8c70a985a666dba76e15d3871e210bb7a224bb28cf7169a031b381ddae2b",
+    "configs/protocol.json": "90ff8206b09c3ddfafa14e9bfdd8af9e9e1a1632159791b505cd04270a4c9b57",
+    "src/study.py": "075db897e82417d9cbf61800b6acabf1c6b9b0eaf3f9dde64003acd9af0cf573",
+    "reports/comparison_scope.json": "53a69cf1662d6d9fe8ad4fed2b34f4526ea5d2f66221db8062ef9a4d3223a631",
+    "sources/author_artifacts.json": "e06ec3a165ccb2d01d32c11cc0df1f9ddd68a9f469711a7db5e14ca29774f64b"
+  },
+  "author_revision": "df51fbf9d7f40d7f039ee82bbaab08c75985182b",
+  "model_sha256": "5d65d620645ff47c7032d5313032a4b2f041a4860c978b490e9d8a5da1d7969e",
+  "archived": [
+    {
+      "row_id": "260-01",
+      "metric": "1.00 倍控制增益时零点",
+      "source": {
+        "pdf_page": 6,
+        "location": "原 8 m/s 机组的极点与零点",
+        "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+      },
+      "mode": "原文方程或参数",
+      "source_value": 0.048,
+      "unit": "rad/s",
+      "tolerance_abs": 0.001,
+      "criterion_origin": "archived_threshold",
+      "protocol_key": null,
+      "tolerance_basis": "依据原图刻度、报告有效位和比较窗口"
+    },
+    {
+      "row_id": "260-02",
+      "metric": "1.00 倍控制增益时极点绝对值",
+      "source": {
+        "pdf_page": 6,
+        "location": "原 8 m/s 机组的极点与零点",
+        "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+      },
+      "mode": "原文方程或参数",
+      "source_value": 0.048,
+      "unit": "rad/s",
+      "tolerance_abs": 0.001,
+      "criterion_origin": "archived_threshold",
+      "protocol_key": null,
+      "tolerance_basis": "依据原图刻度、报告有效位和比较窗口"
+    },
+    {
+      "row_id": "260-03",
+      "metric": "1.08 倍时极点绝对值",
+      "source": {
+        "pdf_page": 6,
+        "location": "原 8 m/s 机组的极点与零点",
+        "readout": "原文报告读数；复算由独立状态、波形或物理约束得到"
+      },
+      "mode": "原文方程或参数",
+      "source_value": 0.096,
+      "unit": "rad/s",
+      "tolerance_abs": 0.001,
+      "criterion_origin": "archived_threshold",
+      "protocol_key": null,
+      "tolerance_basis": "依据原图刻度、报告有效位和比较窗口"
+    }
+  ],
+  "tables": {
+    "rotor_J": 35444067,
+    "generator_J": 534.116,
+    "N": 97,
+    "radius_m": 63,
+    "lambda_opt": 7.5,
+    "rho": 1.225,
+    "x0": 0.8,
+    "cp_slope": 0.36,
+    "grid_hz": 60,
+    "pbase_mw": {
+      "8": 1.8,
+      "10": 3.5
+    },
+    "event_s": 5,
+    "stop_s": 100
+  },
+  "implementation": {
+    "grid_V_LL": 690,
+    "dc_V": 1600,
+    "filter_x_pu": 0.3,
+    "filter_r_pu": 0.012,
+    "current_pi": [
+      0.17,
+      45
+    ],
+    "output_s": 0.01,
+    "notes": "Fig. 6 incremental power and speed feedback, x0=0.8 coefficient bound, generator G=1 with an independent current controller. Three-phase averaged AC interface. Electrical base, sampling and filter are implementation choices. k values are absolute. No raw MAT files or third-party lookup tables."
+  },
+  "rotor_fit": {
+    "cp0": 0.4851,
+    "degree2_through5": [
+      -0.8233415666079886,
+      1.1781624107118487,
+      5.260245175972987,
+      12.42356741760558
+    ],
+    "max_node_error": 0.004392098794209265,
+    "eta": 0.944,
+    "ramp": 15000,
+    "torque_s": 0.1,
+    "domain": [
+      0.6,
+      1.1
+    ]
+  },
+  "coordination": {
+    "wind": [
+      [
+        [
+          0.9991337418143145,
+          -0.00027339715735203763,
+          -2.5748951762867952e-05,
+          -7.349756083386733e-07
+        ],
+        [
+          0.0008329723561171634,
+          0.9999998860695547,
+          -1.0730236995724362e-08,
+          -3.0628406976229087e-10
+        ],
+        [
+          3.471219457305963e-07,
+          0.0008333333016839092,
+          0.9999999999970192,
+          -8.508505210397382e-14
+        ],
+        [
+          9.642972571783704e-11,
+          3.472222156283325e-07,
+          0.0008333333333327124,
+          1.0
+        ]
+      ],
+      [
+        [
+          0.0008329723561171633
+        ],
+        [
+          3.4712194573059627e-07
+        ],
+        [
+          9.642972571783702e-11
+        ],
+        [
+          2.0090396603094598e-14
+        ]
+      ],
+      [
+        [
+          7.647058823529412,
+          1.5435294117647058,
+          0.05647058823529411,
+          0.0
+        ]
+      ],
+      [
+        [
+          0.0
+        ]
+      ]
+    ],
+    "hydro": [
+      [
+        [
+          0.9991337418143145,
+          -0.00027339715735203763,
+          -2.5748951762867952e-05,
+          -7.349756083386733e-07
+        ],
+        [
+          0.0008329723561171634,
+          0.9999998860695547,
+          -1.0730236995724362e-08,
+          -3.0628406976229087e-10
+        ],
+        [
+          3.471219457305963e-07,
+          0.0008333333016839092,
+          0.9999999999970192,
+          -8.508505210397382e-14
+        ],
+        [
+          9.642972571783704e-11,
+          3.472222156283325e-07,
+          0.0008333333333327124,
+          1.0
+        ]
+      ],
+      [
+        [
+          0.0008329723561171633
+        ],
+        [
+          3.4712194573059627e-07
+        ],
+        [
+          9.642972571783702e-11
+        ],
+        [
+          2.0090396603094598e-14
+        ]
+      ],
+      [
+        [
+          -3.823529411764706,
+          1.617941176470588,
+          0.4541176470588235,
+          0.01764705882352941
+        ]
+      ],
+      [
+        [
+          0.0
+        ]
+      ]
+    ]
+  },
+  "cases": {
+    "base": {
+      "v": 8,
+      "k": 0.72,
+      "rho": 1.225,
+      "step": 0.2,
+      "hz": 1200,
+      "feedback_scale": 1,
+      "actuator_s": 0,
+      "mode": "bound"
+    },
+    "strong": {
+      "v": 8,
+      "k": 1.08,
+      "rho": 1.225,
+      "step": 0.2,
+      "hz": 1200,
+      "feedback_scale": 1,
+      "actuator_s": 0,
+      "mode": "bound"
+    },
+    "faster": {
+      "v": 10,
+      "k": 0.72,
+      "rho": 1.225,
+      "step": 0.2,
+      "hz": 1200,
+      "feedback_scale": 1,
+      "actuator_s": 0,
+      "mode": "bound"
+    },
+    "rho_code": {
+      "v": 8,
+      "k": 0.72,
+      "rho": 1.2231,
+      "step": 0.2,
+      "hz": 1200,
+      "feedback_scale": 1,
+      "actuator_s": 0,
+      "mode": "bound"
+    },
+    "gain_code": {
+      "v": 8,
+      "k": 1.08,
+      "rho": 1.2231,
+      "step": 0.2,
+      "hz": 1200,
+      "feedback_scale": 1,
+      "actuator_s": 0,
+      "mode": "bound"
+    },
+    "small": {
+      "v": 8,
+      "k": 0.72,
+      "rho": 1.225,
+      "step": 0.02,
+      "hz": 1200,
+      "feedback_scale": 1,
+      "actuator_s": 0,
+      "mode": "bound"
+    },
+    "clock": {
+      "v": 8,
+      "k": 0.72,
+      "rho": 1.225,
+      "step": 0.2,
+      "hz": 2400,
+      "feedback_scale": 1,
+      "actuator_s": 0,
+      "mode": "bound"
+    },
+    "opposite": {
+      "v": 8,
+      "k": 0.72,
+      "rho": 1.225,
+      "step": -0.05,
+      "hz": 1200,
+      "feedback_scale": 1,
+      "actuator_s": 0,
+      "mode": "bound"
+    },
+    "gain_label": {
+      "v": 8,
+      "k": 0.7776000000000001,
+      "rho": 1.225,
+      "step": 0.2,
+      "hz": 1200,
+      "feedback_scale": 1,
+      "actuator_s": 0,
+      "mode": "bound"
+    },
+    "power_lag": {
+      "v": 8,
+      "k": 0.72,
+      "rho": 1.225,
+      "step": 0.2,
+      "hz": 1200,
+      "feedback_scale": 1,
+      "actuator_s": 0.1,
+      "mode": "bound"
+    },
+    "under": {
+      "v": 8,
+      "k": 0.72,
+      "rho": 1.225,
+      "step": 0.2,
+      "hz": 1200,
+      "feedback_scale": 0.81,
+      "actuator_s": 0,
+      "mode": "bound"
+    },
+    "over": {
+      "v": 8,
+      "k": 0.72,
+      "rho": 1.225,
+      "step": 0.2,
+      "hz": 1200,
+      "feedback_scale": 1.2100000000000002,
+      "actuator_s": 0,
+      "mode": "bound"
+    },
+    "hydro": {
+      "v": 8,
+      "k": 0.72,
+      "rho": 1.225,
+      "step": 0.5,
+      "hz": 1200,
+      "feedback_scale": 1,
+      "actuator_s": 0,
+      "mode": "hydro"
+    },
+    "hydro_code": {
+      "v": 8,
+      "k": 0.72,
+      "rho": 1.2231,
+      "step": 0.5,
+      "hz": 1200,
+      "feedback_scale": 1,
+      "actuator_s": 0,
+      "mode": "hydro"
+    },
+    "rotor_small8": {
+      "v": 8,
+      "k": 0.72,
+      "rho": 1.225,
+      "step": 0.2,
+      "hz": 1200,
+      "feedback_scale": 1,
+      "actuator_s": 0,
+      "mode": "rotor",
+      "guard": true
+    },
+    "rotor_small10": {
+      "v": 10,
+      "k": 0.72,
+      "rho": 1.225,
+      "step": 0.2,
+      "hz": 1200,
+      "feedback_scale": 1,
+      "actuator_s": 0,
+      "mode": "rotor",
+      "guard": true
+    },
+    "rotor_guard": {
+      "v": 8,
+      "k": 0.72,
+      "rho": 1.225,
+      "step": 0.3,
+      "hz": 1200,
+      "feedback_scale": 1,
+      "actuator_s": 0,
+      "mode": "rotor",
+      "guard": true
+    },
+    "rotor_free": {
+      "v": 8,
+      "k": 0.72,
+      "rho": 1.225,
+      "step": 0.3,
+      "hz": 1200,
+      "feedback_scale": 1,
+      "actuator_s": 0,
+      "mode": "rotor",
+      "guard": false
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "project": "damping3400.peproj.json",
+  "sha256": "21cf72cba4d2e0742f9d8d5a5035d3fdacd50d6ea48c78ef8557ce22c5f40f48",
+  "kernel": "f83b74c5ec448d6bca511aeaf209222d09f10bb10d24d6a737c3e436c3f66e30",
+  "solver": "bc9bcc654455654a4f359c1f81f516d05bfc14bf3f0f55172f40aadc497fa6ef",
+  "variant": {
+    "hz": -3400,
+    "phase": 180,
+    "probe": 0.01,
+    "kp": 2,
+    "gv": 0.35,
+    "r": 0.03
+  },
+  "samples": 40321,
+  "trace_sha256": "4eb176c51e50622b8853800a043da234899329132eae0341e4ee63df3b922032",
+  "half_samples": 40321,
+  "half_trace_sha256": "f12cc5c6a2e248d86e8a21fd5d627b2b3205c8d557d55fabb3ab25d46af9fb17",
+  "identical": true,
+  "metrics": [
+    {
+      "i1_peak_A": 5.101441975475188,
+      "fundamental_A": 2.665133465145867,
+      "max_negative_differential_A": 0.08082629612731618,
+      "measured_probe_hz": -3400,
+      "sideband_index_hz": 2650,
+      "differential_signed_hz": -2650,
+      "bridge_difference_signed_hz": -2650,
+      "carrier_counts": [
+        [
+          1200,
+          1200,
+          1200
+        ],
+        [
+          1200,
+          1200,
+          1200
+        ]
+      ],
+      "injection_common_A": 0.016023770624772185,
+      "sideband_differential_A": 0.08082629612731619,
+      "sideband_common_A": 0.00011054301064529632,
+      "background_A": 5.066246762648701e-14,
+      "terminal_difference_V": 0.15252184020254378
+    },
+    {
+      "i1_peak_A": 5.102823265483934,
+      "fundamental_A": 2.664538307762677,
+      "max_negative_differential_A": 0.08151799370487574,
+      "measured_probe_hz": -3400,
+      "sideband_index_hz": 2650,
+      "differential_signed_hz": -2650,
+      "bridge_difference_signed_hz": -2650,
+      "carrier_counts": [
+        [
+          1200,
+          1200,
+          1200
+        ],
+        [
+          1200,
+          1200,
+          1200
+        ]
+      ],
+      "injection_common_A": 0.01603702603727927,
+      "sideband_differential_A": 0.08151799370487574,
+      "sideband_common_A": 8.945195592072327e-05,
+      "background_A": 1.5891880885995245e-13,
+      "terminal_difference_V": 0.15257299647233427
+    }
+  ],
+  "source_comparisons": [],
+  "scope": "Sensitivity or control",
+  "assumptions": "Two switched bridges with separate DC sources and floating capacitor stars. Independent stationary current feedback and capacitor feedforward, known grid angle, one-update command delay, carrier-peak and valley sampling. No claim for the original Gi, Gv or anti-alias filter. Perturb the modulation command, not the measured signals."
+}

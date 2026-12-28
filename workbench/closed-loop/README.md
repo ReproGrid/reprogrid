@@ -90,6 +90,14 @@ An editable three-phase switching bridge, LCL filter, grid branch and sampled cu
 
 [Paper](https://doi.org/10.1109/tpel.2017.2784685) · [Results and limitations](2018_lcl_zoh_robustness/README.md) · [Editable circuit and results](2018_lcl_zoh_robustness/native-projects.zip)
 
+## 2018 parallel pwm sideband
+
+Two switched three-phase bridges feed separate LCL filters with their carriers 180° apart. With −3400 and −2700 Hz probes, the differential grid current peaks at −2650 and −3350 Hz on both grids. The conjugate coordinates in Eq. (4) give 2650 and 3350 Hz. The archived 0 Hz criterion requires exact agreement of these derived indices. The 0.2 s window resolves 5 Hz bins.
+
+两台三相开关桥各接 LCL 滤波器，载波相差 180°。以 −3400 和 −2700 Hz 注入微扰，两套步长均从网侧差动电流检出 −2650 和 −3350 Hz。按式 (4) 的共轭坐标换算，分别为 2650、3350 Hz，与归档推导的两个频率索引完全相符。相干窗为 0.2 s，频格间隔 5 Hz。原容差 0 Hz 仅指索引必须相同。
+
+[Paper](https://doi.org/10.1109/tpel.2017.2731313) · [Results and limitations](2018_parallel_pwm_sideband/README.md) · [Editable circuit and results](2018_parallel_pwm_sideband/native-projects.zip)
+
 ## 2018 pmsm fixed period smc
 
 A switched three-phase bridge, shaft-coupled PMSM and predictive sliding-mode torque controller execute the Fig. 5 reversal from +8.1 to −8.1 N·m at 150 ms. Across 3,754 phase-A gate periods the mean is 79.888 µs (79.900 µs at half step), within the registered 80 ± 5 µs target. Mean torque before and after reversal is +8.103 and −8.099 N·m.
@@ -378,6 +386,14 @@ An averaged three-phase bridge, DC-link capacitor, filter and weak grid close th
 
 [Paper](https://doi.org/10.1109/tpwrs.2020.3040360) · [Results and limitations](2021_dq_admittance_event_era/README.md) · [Editable circuit and results](2021_dq_admittance_event_era/native-projects.zip)
 
+## 2021 four converter gfm placement
+
+Six pairs of converters switch to grid-forming control in a ten-bus circuit. Measured branch voltages and currents give the reactances. All six generalized short-circuit ratios in Table I differ by less than 0.000048 at both 12.5 and 6.25 µs, within the archived ±0.00006. Buses 3 and 4 rank first at 5.771114 against 5.7711. Buses 1 and 2 give 3.150388.
+
+在十节点电路中分别将六对变流器切换为构网控制，按实测支路电压、电流反求电抗。表 I 的六项广义短路比在 12.5 和 6.25 µs 步长下最大绝对偏差均小于 0.000048，归档容差为 ±0.00006。节点 3 和 4 最优，原值 5.7711，复算 5.771114。节点 1 和 2 为 3.150388。
+
+[Paper](https://doi.org/10.1109/tpwrs.2020.3042741) · [Results and limitations](2021_four_converter_gfm_placement/README.md) · [Editable circuit and results](2021_four_converter_gfm_placement/native-projects.zip)
+
 ## 2021 ipmsm mtpv flux weakening
 
 Using a 48 V three-phase averaged bridge, the Table III machine and measured-current feedback, two integration steps estimate the conventional current-circle cutoff as 4.1573 and 4.1577 pu. Fig. 8 gives 4.2 ± 0.1 pu. The study also records high-speed MTPV torque and the positive-current-magnitude check for the separate SPMSM branch.
@@ -513,6 +529,14 @@ The 250 kW PV inverter selects S1, S2 and S3 in the three sags. Positive-sequenc
 250 kW 光伏逆变器在三种跌落下分别进入 S1、S2、S3。工作台从三相端电压提取正序分量。12.5 µs 步长读数为 0.55010、0.51572、0.15582 pu，6.25 µs 为 0.55015、0.51575、0.15584 pu。第 V 节理论值分别为 0.55、0.5157、0.1557 pu，均在归档容差 ±0.002 pu 内。
 
 [Paper](https://doi.org/10.1109/tpwrs.2021.3133715) · [Results and limitations](2022_godvs_positive_sequence_dynamic_voltage_support/README.md) · [Editable circuit and results](2022_godvs_positive_sequence_dynamic_voltage_support/native-projects.zip)
+
+## 2022 nrel wind hydro local frequency reserves
+
+In the 8 m/s linear model with coefficients evaluated at a speed ratio of 0.8, measured three-phase output first rises and then falls. The Fig. 6 feedback loop gives a right-half-plane zero at +0.047946 and a stable pole at −0.047934 rad/s for k = 0.72. At k = 1.08 the pole moves to −0.095866 rad/s. The zero and two pole magnitudes meet the archived ±0.001 rad/s tolerance around 0.048, 0.048 and 0.096 in Table III on both grids.
+
+在 8 m/s、转速系数取 0.8 的线性模型中，实测三相并网功率先升后降。图 6 反馈增益 k = 0.72 时测得右半平面零点 +0.047946、稳定极点 −0.047934 rad/s。k = 1.08 时极点为 −0.095866 rad/s。表 III 的零点及两个极点绝对值为 0.048、0.048、0.096 rad/s，两步长均满足归档容差 ±0.001 rad/s。
+
+[Paper](https://doi.org/10.1109/tpwrs.2021.3104905) · [Results and limitations](2022_nrel_wind_hydro_local_frequency_reserves/README.md) · [Editable circuit and results](2022_nrel_wind_hydro_local_frequency_reserves/native-projects.zip)
 
 ## 2022 optimal inverter voltage unbalance attenuation
 

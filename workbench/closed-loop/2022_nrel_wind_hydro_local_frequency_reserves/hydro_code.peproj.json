@@ -1,0 +1,850 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "Wind reserve | hydro_code",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 1110,
+      "y": 885,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "BUS",
+      "kind": "sequenceSource",
+      "model": "sequenceSource@1.0.0",
+      "x": 1084,
+      "y": 415,
+      "rotate": 0,
+      "params": {
+        "f": 60,
+        "pos": 563.382640840131,
+        "neg": 0,
+        "zero": 0,
+        "pp": 90,
+        "np": 0,
+        "zp": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "WDC",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 129,
+      "y": 318,
+      "rotate": 90,
+      "params": {
+        "v": 1600
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "WFLOAT",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 129,
+      "y": 506,
+      "rotate": 90,
+      "params": {
+        "r": 10000000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "WCTRL",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 491,
+      "y": 894,
+      "rotate": 0,
+      "params": {
+        "ts": 0.0008333333333333334,
+        "nin": 6,
+        "nout": 8
+      },
+      "record": false,
+      "unit": "",
+      "code": "// Terminal samples, Clarke, then Park rotation and electrical power\nstate[0]=(2*in[0]-in[1]-in[2])/25559.892968172295;state[1]=(in[1]-in[2])/14757.011085632295;\nstate[2]=(2*in[3]-in[4]-in[5])/1690.147922520393;state[3]=(in[4]-in[5])/975.8073580374356;\nstate[4]=cos(376.99111843077515*t);state[5]=sin(376.99111843077515*t);\nstate[6]=state[0]*state[4]+state[1]*state[5];state[7]=state[1]*state[4]-state[0]*state[5];\nstate[8]=state[0]*state[2]+state[1]*state[3];\n// Frequency step to the coordinated reference. Wind: K2 times farm base. Hydro: K1 times H1.\nstate[40]=t<4.999791666666667?0:0.5;\nstate[10]=((7.647058823529412)*state[41]+(1.5435294117647058)*state[42]+(0.05647058823529411)*state[43]+(0)*state[44]+(0)*state[40])/7.2;\nstate[51]=(0.9991337418143145)*state[41]+(-0.00027339715735203763)*state[42]+(-0.000025748951762867952)*state[43]+(-7.349756083386733e-7)*state[44]+(0.0008329723561171633)*state[40];\nstate[52]=(0.0008329723561171634)*state[41]+(0.9999998860695547)*state[42]+(-1.0730236995724362e-8)*state[43]+(-3.0628406976229087e-10)*state[44]+(3.4712194573059627e-7)*state[40];\nstate[53]=(3.471219457305963e-7)*state[41]+(0.0008333333016839092)*state[42]+(0.9999999999970192)*state[43]+(-8.508505210397382e-14)*state[44]+(9.642972571783702e-11)*state[40];\nstate[54]=(9.642972571783704e-11)*state[41]+(3.472222156283325e-7)*state[42]+(0.0008333333333327124)*state[43]+(1)*state[44]+(2.0090396603094598e-14)*state[40];\nstate[41]=state[51];\nstate[42]=state[52];\nstate[43]=state[53];\nstate[44]=state[54];\n// Incremental rotor energy balance about the speed-bound coefficients. Input is grid power.\nstate[11]=t<3?0:state[11]+2.837780726770997e-11*(1405514.737816467*state[11]-1800000*(state[8]-1));\nstate[12]=state[10]+1.5616830420182966*state[11];\nstate[13]=state[13]+1*(state[12]-state[13]);\n// Independent synchronous current regulation of the three-phase averaged bridge\nstate[14]=clamp(t*5,0,1)*1+state[13];\nstate[15]=state[14]-state[6];state[16]=-state[7];\nstate[17]=state[17]+0.037500000000000006*state[15];state[18]=state[18]+0.037500000000000006*state[16];\nstate[19]=1+0.17*state[15]+state[17]-0.3*state[7];\nstate[20]=0.17*state[16]+state[18]+0.3*state[6];\nout[3]=state[8];out[4]=state[11];out[5]=state[10];out[6]=state[14];out[7]=sqrt(state[19]*state[19]+state[20]*state[20])*0.3521141505250819;\nout[0]=clamp(0.5+0.3521141505250819*(state[19]*cos(376.99111843077515*t+(0.15707963267948966))-state[20]*sin(376.99111843077515*t+(0.15707963267948966))),0,1);\nout[1]=clamp(0.5+0.3521141505250819*(state[19]*cos(376.99111843077515*t+(-1.9373154697137056))-state[20]*sin(376.99111843077515*t+(-1.9373154697137056))),0,1);\nout[2]=clamp(0.5+0.3521141505250819*(state[19]*cos(376.99111843077515*t+(2.251474735072685))-state[20]*sin(376.99111843077515*t+(2.251474735072685))),0,1);"
+    },
+    {
+      "id": "WBRA",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 324,
+      "y": 166,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "WLFA",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 576,
+      "y": 166,
+      "rotate": 0,
+      "params": {
+        "l": 0.00005262060305975791,
+        "r": 0.0007935,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "WVPA",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 834,
+      "y": 242,
+      "rotate": 90,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "WBRB",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 324,
+      "y": 381,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "WLFB",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 576,
+      "y": 381,
+      "rotate": 0,
+      "params": {
+        "l": 0.00005262060305975791,
+        "r": 0.0007935,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "WVPB",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 834,
+      "y": 457,
+      "rotate": 90,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "WBRC",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 324,
+      "y": 596,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "WLFC",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 576,
+      "y": 596,
+      "rotate": 0,
+      "params": {
+        "l": 0.00005262060305975791,
+        "r": 0.0007935,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "WVPC",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 834,
+      "y": 672,
+      "rotate": 90,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "WPOWER",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 158,
+      "y": 1084,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "WDX",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 341,
+      "y": 1084,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "WREF",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 524,
+      "y": 1084,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "WID",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 707,
+      "y": 1084,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "WDUTY",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 890,
+      "y": 1084,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "HDC",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 2045,
+      "y": 318,
+      "rotate": 90,
+      "params": {
+        "v": 1600
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "HFLOAT",
+      "kind": "resistor",
+      "model": "resistor@1.0.0",
+      "x": 2045,
+      "y": 506,
+      "rotate": 90,
+      "params": {
+        "r": 10000000
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "HCTRL",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 1683,
+      "y": 894,
+      "rotate": 0,
+      "params": {
+        "ts": 0.0008333333333333334,
+        "nin": 6,
+        "nout": 8
+      },
+      "record": false,
+      "unit": "",
+      "code": "// Terminal samples, Clarke, then Park rotation and electrical power\nstate[0]=(2*in[0]-in[1]-in[2])/354998.51344683743;state[1]=(in[1]-in[2])/204958.48730044856;\nstate[2]=(2*in[3]-in[4]-in[5])/1690.147922520393;state[3]=(in[4]-in[5])/975.8073580374356;\nstate[4]=cos(376.99111843077515*t);state[5]=sin(376.99111843077515*t);\nstate[6]=state[0]*state[4]+state[1]*state[5];state[7]=state[1]*state[4]-state[0]*state[5];\nstate[8]=state[0]*state[2]+state[1]*state[3];\n// Frequency step to the coordinated reference. Wind: K2 times farm base. Hydro: K1 times H1.\nstate[40]=t<4.999791666666667?0:0.5;\nstate[10]=((-3.823529411764706)*state[41]+(1.617941176470588)*state[42]+(0.4541176470588235)*state[43]+(0.01764705882352941)*state[44]+(0)*state[40])/100;\nstate[51]=(0.9991337418143145)*state[41]+(-0.00027339715735203763)*state[42]+(-0.000025748951762867952)*state[43]+(-7.349756083386733e-7)*state[44]+(0.0008329723561171633)*state[40];\nstate[52]=(0.0008329723561171634)*state[41]+(0.9999998860695547)*state[42]+(-1.0730236995724362e-8)*state[43]+(-3.0628406976229087e-10)*state[44]+(3.4712194573059627e-7)*state[40];\nstate[53]=(3.471219457305963e-7)*state[41]+(0.0008333333016839092)*state[42]+(0.9999999999970192)*state[43]+(-8.508505210397382e-14)*state[44]+(9.642972571783702e-11)*state[40];\nstate[54]=(9.642972571783704e-11)*state[41]+(3.472222156283325e-7)*state[42]+(0.0008333333333327124)*state[43]+(1)*state[44]+(2.0090396603094598e-14)*state[40];\nstate[41]=state[51];\nstate[42]=state[52];\nstate[43]=state[53];\nstate[44]=state[54];\nstate[13]=state[10];\n// Independent synchronous current regulation of the three-phase averaged bridge\nstate[14]=clamp(t*5,0,1)*0.8+state[13];\nstate[15]=state[14]-state[6];state[16]=-state[7];\nstate[17]=state[17]+0.037500000000000006*state[15];state[18]=state[18]+0.037500000000000006*state[16];\nstate[19]=1+0.17*state[15]+state[17]-0.3*state[7];\nstate[20]=0.17*state[16]+state[18]+0.3*state[6];\nout[3]=state[8];out[4]=state[11];out[5]=state[10];out[6]=state[14];out[7]=sqrt(state[19]*state[19]+state[20]*state[20])*0.3521141505250819;\nout[0]=clamp(0.5+0.3521141505250819*(state[19]*cos(376.99111843077515*t+(0.15707963267948966))-state[20]*sin(376.99111843077515*t+(0.15707963267948966))),0,1);\nout[1]=clamp(0.5+0.3521141505250819*(state[19]*cos(376.99111843077515*t+(-1.9373154697137056))-state[20]*sin(376.99111843077515*t+(-1.9373154697137056))),0,1);\nout[2]=clamp(0.5+0.3521141505250819*(state[19]*cos(376.99111843077515*t+(2.251474735072685))-state[20]*sin(376.99111843077515*t+(2.251474735072685))),0,1);"
+    },
+    {
+      "id": "HBRA",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 1850,
+      "y": 166,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "HLFA",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1598,
+      "y": 166,
+      "rotate": 0,
+      "params": {
+        "l": 0.0000037886834203025693,
+        "r": 0.00005713200000000001,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "HVPA",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 1340,
+      "y": 242,
+      "rotate": 90,
+      "params": {},
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "HBRB",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 1850,
+      "y": 381,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "HLFB",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1598,
+      "y": 381,
+      "rotate": 0,
+      "params": {
+        "l": 0.0000037886834203025693,
+        "r": 0.00005713200000000001,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "HVPB",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 1340,
+      "y": 457,
+      "rotate": 90,
+      "params": {},
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "HBRC",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 1850,
+      "y": 596,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "HLFC",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 1598,
+      "y": 596,
+      "rotate": 0,
+      "params": {
+        "l": 0.0000037886834203025693,
+        "r": 0.00005713200000000001,
+        "i0": 0
+      },
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "HVPC",
+      "kind": "voltage",
+      "model": "voltage@1.0.0",
+      "x": 1340,
+      "y": 672,
+      "rotate": 90,
+      "params": {},
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "HPOWER",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 2016,
+      "y": 1084,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "HDX",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1833,
+      "y": 1084,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "HREF",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1650,
+      "y": 1084,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "HID",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1467,
+      "y": 1084,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    },
+    {
+      "id": "HDUTY",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1284,
+      "y": 1084,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "pu"
+    }
+  ],
+  "wires": [
+    {
+      "a": "WLFA.y",
+      "b": "WCTRL.u0",
+      "via": []
+    },
+    {
+      "a": "WVPA.y",
+      "b": "WCTRL.u3",
+      "via": []
+    },
+    {
+      "a": "WCTRL.y0",
+      "b": "WBRA.g",
+      "via": []
+    },
+    {
+      "a": "WLFB.y",
+      "b": "WCTRL.u1",
+      "via": []
+    },
+    {
+      "a": "WVPB.y",
+      "b": "WCTRL.u4",
+      "via": []
+    },
+    {
+      "a": "WCTRL.y1",
+      "b": "WBRB.g",
+      "via": []
+    },
+    {
+      "a": "WLFC.y",
+      "b": "WCTRL.u2",
+      "via": []
+    },
+    {
+      "a": "WVPC.y",
+      "b": "WCTRL.u5",
+      "via": []
+    },
+    {
+      "a": "WCTRL.y2",
+      "b": "WBRC.g",
+      "via": []
+    },
+    {
+      "a": "WCTRL.y3",
+      "b": "WPOWER.u",
+      "via": []
+    },
+    {
+      "a": "WCTRL.y4",
+      "b": "WDX.u",
+      "via": []
+    },
+    {
+      "a": "WCTRL.y5",
+      "b": "WREF.u",
+      "via": []
+    },
+    {
+      "a": "WCTRL.y6",
+      "b": "WID.u",
+      "via": []
+    },
+    {
+      "a": "WCTRL.y7",
+      "b": "WDUTY.u",
+      "via": []
+    },
+    {
+      "a": "HLFA.y",
+      "b": "HCTRL.u0",
+      "via": []
+    },
+    {
+      "a": "HVPA.y",
+      "b": "HCTRL.u3",
+      "via": []
+    },
+    {
+      "a": "HCTRL.y0",
+      "b": "HBRA.g",
+      "via": []
+    },
+    {
+      "a": "HLFB.y",
+      "b": "HCTRL.u1",
+      "via": []
+    },
+    {
+      "a": "HVPB.y",
+      "b": "HCTRL.u4",
+      "via": []
+    },
+    {
+      "a": "HCTRL.y1",
+      "b": "HBRB.g",
+      "via": []
+    },
+    {
+      "a": "HLFC.y",
+      "b": "HCTRL.u2",
+      "via": []
+    },
+    {
+      "a": "HVPC.y",
+      "b": "HCTRL.u5",
+      "via": []
+    },
+    {
+      "a": "HCTRL.y2",
+      "b": "HBRC.g",
+      "via": []
+    },
+    {
+      "a": "HCTRL.y3",
+      "b": "HPOWER.u",
+      "via": []
+    },
+    {
+      "a": "HCTRL.y4",
+      "b": "HDX.u",
+      "via": []
+    },
+    {
+      "a": "HCTRL.y5",
+      "b": "HREF.u",
+      "via": []
+    },
+    {
+      "a": "HCTRL.y6",
+      "b": "HID.u",
+      "via": []
+    },
+    {
+      "a": "HCTRL.y7",
+      "b": "HDUTY.u",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "HVPC.n",
+      "via": []
+    },
+    {
+      "a": "HVPC.n",
+      "b": "HVPB.n",
+      "via": []
+    },
+    {
+      "a": "HVPB.n",
+      "b": "HVPA.n",
+      "via": []
+    },
+    {
+      "a": "HVPB.n",
+      "b": "BUS.n",
+      "via": []
+    },
+    {
+      "a": "BUS.n",
+      "b": "WVPB.n",
+      "via": []
+    },
+    {
+      "a": "WVPB.n",
+      "b": "WVPA.n",
+      "via": []
+    },
+    {
+      "a": "WVPB.n",
+      "b": "WVPC.n",
+      "via": []
+    },
+    {
+      "a": "HVPB.n",
+      "b": "HFLOAT.n",
+      "via": []
+    },
+    {
+      "a": "WVPB.n",
+      "b": "WFLOAT.n",
+      "via": []
+    },
+    {
+      "a": "BUS.a",
+      "b": "HVPA.p",
+      "via": []
+    },
+    {
+      "a": "HVPA.p",
+      "b": "HLFA.n",
+      "via": []
+    },
+    {
+      "a": "BUS.a",
+      "b": "WVPA.p",
+      "via": []
+    },
+    {
+      "a": "WVPA.p",
+      "b": "WLFA.n",
+      "via": []
+    },
+    {
+      "a": "BUS.b",
+      "b": "HVPB.p",
+      "via": []
+    },
+    {
+      "a": "BUS.b",
+      "b": "WVPB.p",
+      "via": []
+    },
+    {
+      "a": "WVPB.p",
+      "b": "WLFB.n",
+      "via": []
+    },
+    {
+      "a": "HVPB.p",
+      "b": "HLFB.n",
+      "via": []
+    },
+    {
+      "a": "BUS.c",
+      "b": "HVPC.p",
+      "via": []
+    },
+    {
+      "a": "HVPC.p",
+      "b": "HLFC.n",
+      "via": []
+    },
+    {
+      "a": "BUS.c",
+      "b": "WVPC.p",
+      "via": []
+    },
+    {
+      "a": "WVPC.p",
+      "b": "WLFC.n",
+      "via": []
+    },
+    {
+      "a": "WDC.p",
+      "b": "WBRA.p",
+      "via": []
+    },
+    {
+      "a": "WBRA.p",
+      "b": "WBRB.p",
+      "via": []
+    },
+    {
+      "a": "WBRB.p",
+      "b": "WBRC.p",
+      "via": []
+    },
+    {
+      "a": "WDC.n",
+      "b": "WFLOAT.p",
+      "via": []
+    },
+    {
+      "a": "WDC.n",
+      "b": "WBRB.b",
+      "via": []
+    },
+    {
+      "a": "WBRB.b",
+      "b": "WBRB.n",
+      "via": []
+    },
+    {
+      "a": "WBRB.b",
+      "b": "WBRA.n",
+      "via": []
+    },
+    {
+      "a": "WBRA.n",
+      "b": "WBRA.b",
+      "via": []
+    },
+    {
+      "a": "WBRB.n",
+      "b": "WBRC.b",
+      "via": []
+    },
+    {
+      "a": "WBRC.b",
+      "b": "WBRC.n",
+      "via": []
+    },
+    {
+      "a": "WBRA.a",
+      "b": "WLFA.p",
+      "via": []
+    },
+    {
+      "a": "WBRB.a",
+      "b": "WLFB.p",
+      "via": []
+    },
+    {
+      "a": "WBRC.a",
+      "b": "WLFC.p",
+      "via": []
+    },
+    {
+      "a": "HDC.p",
+      "b": "HBRA.p",
+      "via": []
+    },
+    {
+      "a": "HBRA.p",
+      "b": "HBRB.p",
+      "via": []
+    },
+    {
+      "a": "HBRB.p",
+      "b": "HBRC.p",
+      "via": []
+    },
+    {
+      "a": "HDC.n",
+      "b": "HFLOAT.p",
+      "via": []
+    },
+    {
+      "a": "HDC.n",
+      "b": "HBRB.b",
+      "via": []
+    },
+    {
+      "a": "HBRB.b",
+      "b": "HBRB.n",
+      "via": []
+    },
+    {
+      "a": "HBRB.b",
+      "b": "HBRA.n",
+      "via": []
+    },
+    {
+      "a": "HBRA.n",
+      "b": "HBRA.b",
+      "via": []
+    },
+    {
+      "a": "HBRB.n",
+      "b": "HBRC.b",
+      "via": []
+    },
+    {
+      "a": "HBRC.b",
+      "b": "HBRC.n",
+      "via": []
+    },
+    {
+      "a": "HBRA.a",
+      "b": "HLFA.p",
+      "via": []
+    },
+    {
+      "a": "HBRB.a",
+      "b": "HLFB.p",
+      "via": []
+    },
+    {
+      "a": "HBRC.a",
+      "b": "HLFC.p",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 0.0004166666666666667,
+    "stop": 100,
+    "stride": 24,
+    "method": "trap",
+    "align": true
+  },
+  "paper": null
+}
