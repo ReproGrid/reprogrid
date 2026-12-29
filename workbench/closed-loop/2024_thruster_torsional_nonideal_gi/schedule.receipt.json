@@ -1,0 +1,121 @@
+{
+  "project": "schedule.peproj.json",
+  "sha256": "6a390d9b1bdb435a6a06d04385fc42f0b8d216d851da2cc3302ae802c38aba9f",
+  "kernel": "f83b74c5ec448d6bca511aeaf209222d09f10bb10d24d6a737c3e436c3f66e30",
+  "solver": "bc9bcc654455654a4f359c1f81f516d05bfc14bf3f0f55172f40aadc497fa6ef",
+  "variant": {
+    "stiffness_factor": 1,
+    "mode": "low",
+    "pwm": false,
+    "div": 2,
+    "w0": 0,
+    "clock_us": 250,
+    "gain": 1,
+    "limit_pu": 1.55,
+    "bandwidth": 360,
+    "identification": false,
+    "full": true,
+    "event": 2.4,
+    "duration": 24,
+    "stride": 4
+  },
+  "dt_s": 0.000125,
+  "identical": true,
+  "samples": 48001,
+  "trace_sha256": "c3016a688de996a264f76e0009d5dab805612cea0c30fede182705c7f4fa8b8e",
+  "half_samples": 48001,
+  "half_trace_sha256": "9931a07a805a153cf7c1cde6a1bfc9bcee906fe5a47e36f12a0e2da0a8a09224",
+  "metrics": [
+    [
+      {
+        "event_s": 10,
+        "pre_rpm": 1198.2505594673353,
+        "pre_TE_Nm": 15890.130427122851,
+        "pre_phase_A_rms": 1790.0001998620992,
+        "pre_load_Nm": 15869.089353235873,
+        "peak_TE_Nm": 15897.127745151049,
+        "peak_request_Nm": 15915.494309189535,
+        "voltage_limit_fraction": 0.0,
+        "T2_min_Nm": -1705.893093154887,
+        "T2_max_Nm": 28164.456664836143,
+        "shaft2_relative_speed_RMS": 1.2838110597348218,
+        "peak_relative_speed": 4.662057869764624
+      },
+      {
+        "event_s": 15,
+        "pre_rpm": 1199.1004999551585,
+        "pre_TE_Nm": 15890.03199729192,
+        "pre_phase_A_rms": 1789.9999739476555,
+        "pre_load_Nm": 15891.647630895553,
+        "peak_TE_Nm": 29671.010127872418,
+        "peak_request_Nm": 81748.47037064742,
+        "voltage_limit_fraction": 0.2925,
+        "T2_min_Nm": 2761.4198087711598,
+        "T2_max_Nm": 16069.09145945455,
+        "shaft2_relative_speed_RMS": 2.087816342458425,
+        "peak_relative_speed": 3.6513087799197024
+      },
+      {
+        "event_s": 20,
+        "pre_rpm": 1197.7532530788646,
+        "pre_TE_Nm": 15887.629866165385,
+        "pre_phase_A_rms": 1789.7492592530334,
+        "pre_load_Nm": 15855.90074381018,
+        "peak_TE_Nm": 26764.623727171038,
+        "peak_request_Nm": 63649.375776826426,
+        "voltage_limit_fraction": 0.0,
+        "T2_min_Nm": 2589.8130482903684,
+        "T2_max_Nm": 15866.664701519194,
+        "shaft2_relative_speed_RMS": 0.07012532896392244,
+        "peak_relative_speed": 2.428027721433807
+      }
+    ],
+    [
+      {
+        "event_s": 10,
+        "pre_rpm": 1198.0567263113496,
+        "pre_TE_Nm": 15886.934649303988,
+        "pre_phase_A_rms": 1790.0001322164678,
+        "pre_load_Nm": 15863.955607383838,
+        "peak_TE_Nm": 15892.923932682435,
+        "peak_request_Nm": 15915.494309189535,
+        "voltage_limit_fraction": 0.0,
+        "T2_min_Nm": -1705.014474144887,
+        "T2_max_Nm": 28154.808855193496,
+        "shaft2_relative_speed_RMS": 1.2832499470958365,
+        "peak_relative_speed": 4.660265476220644
+      },
+      {
+        "event_s": 15,
+        "pre_rpm": 1198.9111725768673,
+        "pre_TE_Nm": 15886.853936908403,
+        "pre_phase_A_rms": 1789.9999827909596,
+        "pre_load_Nm": 15886.62981717622,
+        "peak_TE_Nm": 29433.466227184894,
+        "peak_request_Nm": 81432.15429984317,
+        "voltage_limit_fraction": 0.28,
+        "T2_min_Nm": 2764.8735136146975,
+        "T2_max_Nm": 16061.600168588793,
+        "shaft2_relative_speed_RMS": 2.0797251007574706,
+        "peak_relative_speed": 3.636086206962318
+      },
+      {
+        "event_s": 20,
+        "pre_rpm": 1197.5747500266007,
+        "pre_TE_Nm": 15884.444713575758,
+        "pre_phase_A_rms": 1789.7516103203197,
+        "pre_load_Nm": 15851.175622383425,
+        "peak_TE_Nm": 26682.9000823553,
+        "peak_request_Nm": 63629.59441929085,
+        "voltage_limit_fraction": 0.0,
+        "T2_min_Nm": 2592.4858546064097,
+        "T2_max_Nm": 15861.833256347623,
+        "shaft2_relative_speed_RMS": 0.06985409748388473,
+        "peak_relative_speed": 2.4270749173717263
+      }
+    ]
+  ],
+  "source_comparisons": [],
+  "scope": "Independent sensitivity and feedback test.",
+  "assumptions": "Mechanical constants and GI design from Table I and Sections III and IV. Use Eq. (1) with the propeller at mass 6. Rated speed read approximately from Fig. 17. Independent RFOC drive parameters, limits, start, flux observer and sampled realization. Only 224-01 through 224-03 use archived tolerances. The time of their registration is unknown."
+}

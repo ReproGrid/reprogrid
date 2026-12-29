@@ -1,0 +1,995 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "Six-mass thruster | limited",
+  "parts": [
+    {
+      "id": "BUS",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 85,
+      "y": 240,
+      "rotate": 90,
+      "params": {
+        "v": 1200
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 86,
+      "y": 400,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Ha",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 336,
+      "y": 94,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Ia",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 506,
+      "y": 94,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "Hb",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 336,
+      "y": 244,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Ib",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 506,
+      "y": 244,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "Hc",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 336,
+      "y": 394,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "Ic",
+      "kind": "ammeter",
+      "model": "ammeter@1.0.0",
+      "x": 506,
+      "y": 394,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "M",
+      "kind": "inductionMotor",
+      "model": "inductionMotor@1.0.0",
+      "x": 687,
+      "y": 215,
+      "rotate": 0,
+      "params": {
+        "rs": 0.0036,
+        "lls": 0.000035,
+        "lm": 0.00252585683491248,
+        "rr": 0.011,
+        "llr": 0.000035,
+        "pairs": 2,
+        "j": 125,
+        "b": 0,
+        "w0": 125.66370614359172,
+        "wound": 0,
+        "neutral": 0,
+        "angle": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "T1",
+      "kind": "torqueSensor",
+      "model": "torqueSensor@1.0.0",
+      "x": 818,
+      "y": 259,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": "Nm"
+    },
+    {
+      "id": "S1",
+      "kind": "elasticShaft",
+      "model": "elasticShaft@1.0.0",
+      "x": 922,
+      "y": 259,
+      "rotate": 0,
+      "params": {
+        "k": 9225310,
+        "d": 725,
+        "phi0": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "J2",
+      "kind": "inertia",
+      "model": "inertia@1.0.0",
+      "x": 973,
+      "y": 120,
+      "rotate": 0,
+      "params": {
+        "j": 28.16,
+        "w0": 125.66370614359172
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "W2",
+      "kind": "speedSensor",
+      "model": "speedSensor@1.0.0",
+      "x": 973,
+      "y": 399,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "rad/s"
+    },
+    {
+      "id": "T2",
+      "kind": "torqueSensor",
+      "model": "torqueSensor@1.0.0",
+      "x": 1029,
+      "y": 259,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "Nm"
+    },
+    {
+      "id": "S2",
+      "kind": "elasticShaft",
+      "model": "elasticShaft@1.0.0",
+      "x": 1133,
+      "y": 259,
+      "rotate": 0,
+      "params": {
+        "k": 178929,
+        "d": 725,
+        "phi0": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "J3",
+      "kind": "inertia",
+      "model": "inertia@1.0.0",
+      "x": 1184,
+      "y": 120,
+      "rotate": 0,
+      "params": {
+        "j": 24.49,
+        "w0": 125.66370614359172
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "W3",
+      "kind": "speedSensor",
+      "model": "speedSensor@1.0.0",
+      "x": 1184,
+      "y": 399,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "rad/s"
+    },
+    {
+      "id": "T3",
+      "kind": "torqueSensor",
+      "model": "torqueSensor@1.0.0",
+      "x": 1240,
+      "y": 259,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": "Nm"
+    },
+    {
+      "id": "S3",
+      "kind": "elasticShaft",
+      "model": "elasticShaft@1.0.0",
+      "x": 1344,
+      "y": 259,
+      "rotate": 0,
+      "params": {
+        "k": 28829095,
+        "d": 725,
+        "phi0": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "J4",
+      "kind": "inertia",
+      "model": "inertia@1.0.0",
+      "x": 1395,
+      "y": 120,
+      "rotate": 0,
+      "params": {
+        "j": 2.59,
+        "w0": 125.66370614359172
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "W4",
+      "kind": "speedSensor",
+      "model": "speedSensor@1.0.0",
+      "x": 1395,
+      "y": 399,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "rad/s"
+    },
+    {
+      "id": "T4",
+      "kind": "torqueSensor",
+      "model": "torqueSensor@1.0.0",
+      "x": 1451,
+      "y": 259,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": "Nm"
+    },
+    {
+      "id": "S4",
+      "kind": "elasticShaft",
+      "model": "elasticShaft@1.0.0",
+      "x": 1555,
+      "y": 259,
+      "rotate": 0,
+      "params": {
+        "k": 1426670,
+        "d": 725,
+        "phi0": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "J5",
+      "kind": "inertia",
+      "model": "inertia@1.0.0",
+      "x": 1606,
+      "y": 120,
+      "rotate": 0,
+      "params": {
+        "j": 4.74,
+        "w0": 125.66370614359172
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "W5",
+      "kind": "speedSensor",
+      "model": "speedSensor@1.0.0",
+      "x": 1606,
+      "y": 399,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "rad/s"
+    },
+    {
+      "id": "T5",
+      "kind": "torqueSensor",
+      "model": "torqueSensor@1.0.0",
+      "x": 1662,
+      "y": 259,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": "Nm"
+    },
+    {
+      "id": "S5",
+      "kind": "elasticShaft",
+      "model": "elasticShaft@1.0.0",
+      "x": 1766,
+      "y": 259,
+      "rotate": 0,
+      "params": {
+        "k": 3305736,
+        "d": 725,
+        "phi0": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "J6",
+      "kind": "inertia",
+      "model": "inertia@1.0.0",
+      "x": 1817,
+      "y": 120,
+      "rotate": 0,
+      "params": {
+        "j": 36.62,
+        "w0": 125.66370614359172
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "W6",
+      "kind": "speedSensor",
+      "model": "speedSensor@1.0.0",
+      "x": 1817,
+      "y": 399,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "rad/s"
+    },
+    {
+      "id": "LOAD",
+      "kind": "torqueSource",
+      "model": "torqueSource@1.0.0",
+      "x": 1905,
+      "y": 262,
+      "rotate": 0,
+      "params": {
+        "value": 0
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "FRAME",
+      "kind": "mechRef",
+      "model": "mechRef@1.0.0",
+      "x": 1908,
+      "y": 404,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "SEA",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 1710,
+      "y": 587,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00025,
+        "nin": 1,
+        "nout": 3
+      },
+      "record": false,
+      "unit": "",
+      "code": "// Propeller load opposes rotation. Linear release, dwell and re-entry each take 20 ms.\nstate[0]=1;\nstate[0]=fmin(state[0],clamp(fabs(t-2.4299999999999997)*50-.5,0,1));\nstate[1]=clamp((t-1.55)/.4,0,1);\nout[0]=-state[0]*state[1]*1.0078604510374842*in[0]*fabs(in[0]);\nout[1]=state[1]*15915.494309189535;out[2]=state[0];"
+    },
+    {
+      "id": "DAMP",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 1064,
+      "y": 600,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00025,
+        "nin": 3,
+        "nout": 4
+      },
+      "record": false,
+      "unit": "",
+      "code": "// Eq. 8 on relative angle equals this two-pole filter on measured relative speed.\nstate[0]=in[0]-in[1];\nstate[1]=0.0013130761719003306*(state[0]+2*state[2]+state[3])+1.944541426213373*state[4]-0.949793730900974*state[5];\nstate[3]=state[2];state[2]=state[0];state[5]=state[4];state[4]=state[1];\nstate[6]=state[1];\nstate[7]=in[2]-18131.7*state[6]*(t>=2.39999);\nout[0]=clamp(state[7]/15915.494309189535,-1.1,1.1)*2366.0515632589245;\nout[1]=state[7];out[2]=state[0];out[3]=state[1];"
+    },
+    {
+      "id": "RFOC",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 642,
+      "y": 603,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00025,
+        "nin": 5,
+        "nout": 6
+      },
+      "record": false,
+      "unit": "",
+      "code": "// Independent current-model field angle. Slip uses q current and rotor magnetization.\nstate[0]=(2*in[0]-in[1]-in[2])/3;state[1]=(in[1]-in[2])*0.5773502691896258;\nstate[2]=state[0]*cos(state[4])+state[1]*sin(state[4]);state[3]=state[1]*cos(state[4])-state[0]*sin(state[4]);\nstate[5]=state[5]+0.0010732829474686678*(state[2]-state[5]);\nstate[6]=2*in[3]+clamp(4.295437312244727*state[3]/fmax(150,state[5]),-50,50);\nstate[7]=clamp(t/.04,0,1)*900-state[2];state[8]=in[4]-state[3];\nstate[9]=clamp(state[9]+0.008256105493633977*state[7],-125,125);state[10]=clamp(state[10]+0.008256105493633977*state[8],-125,125);\nstate[11]=state[9]+0.157254255048542*state[7]+0.0036*state[2]+0.010701374134287114*(state[2]-state[5])-state[6]*0.00006952164448113639*state[3];\nstate[12]=state[10]+0.157254255048542*state[8]+0.0036*state[3]+state[6]*(0.00006952164448113639*state[2]+0.0024913351904313433*state[5]);\nstate[13]=fmin(1,692.820323027551/fmax(1,sqrt(state[11]*state[11]+state[12]*state[12])));\nout[0]=state[11]*state[13];out[1]=state[12]*state[13];out[2]=state[4]+Ts*state[6]*.5;\nout[3]=state[2];out[4]=state[3];out[5]=state[13];state[4]=state[4]+Ts*state[6];"
+    },
+    {
+      "id": "VEC",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 256,
+      "y": 603,
+      "rotate": 0,
+      "params": {
+        "ts": 0.00025,
+        "nin": 3,
+        "nout": 3
+      },
+      "record": false,
+      "unit": "",
+      "code": "// Inverse Park transform with centered common mode.\nstate[0]=in[0]*cos(in[2])-in[1]*sin(in[2]);state[1]=in[0]*sin(in[2])+in[1]*cos(in[2]);\nstate[2]=-.5*state[0]+.8660254037844386*state[1];state[3]=-.5*state[0]-.8660254037844386*state[1];\nstate[4]=.5*(fmax(state[0],fmax(state[2],state[3]))+fmin(state[0],fmin(state[2],state[3])));\nout[0]=clamp(.5+(state[0]-state[4])/1200,0,1);\nout[1]=clamp(.5+(state[2]-state[4])/1200,0,1);\nout[2]=clamp(.5+(state[3]-state[4])/1200,0,1);"
+    },
+    {
+      "id": "W1",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 170,
+      "y": 823,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "rad/s"
+    },
+    {
+      "id": "TE",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 458,
+      "y": 823,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "Nm"
+    },
+    {
+      "id": "TL",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 746,
+      "y": 823,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "Nm"
+    },
+    {
+      "id": "REF",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1034,
+      "y": 823,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "Nm"
+    },
+    {
+      "id": "ID",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1322,
+      "y": 823,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "IQ",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1610,
+      "y": 823,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "VM",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 170,
+      "y": 942,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "1"
+    },
+    {
+      "id": "REL",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 458,
+      "y": 942,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "rad/s"
+    },
+    {
+      "id": "FILTER",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 746,
+      "y": 942,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "rad/s"
+    },
+    {
+      "id": "IA",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1034,
+      "y": 942,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "IB",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1322,
+      "y": 942,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "IC",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1610,
+      "y": 942,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    }
+  ],
+  "wires": [
+    {
+      "a": "VEC.y0",
+      "b": "Ha.g",
+      "via": [],
+      "signalLabel": "VEC.y0"
+    },
+    {
+      "a": "VEC.y1",
+      "b": "Hb.g",
+      "via": [],
+      "signalLabel": "VEC.y1"
+    },
+    {
+      "a": "VEC.y2",
+      "b": "Hc.g",
+      "via": [],
+      "signalLabel": "VEC.y2"
+    },
+    {
+      "a": "W6.y",
+      "b": "SEA.u0",
+      "via": [],
+      "signalLabel": "W6.y"
+    },
+    {
+      "a": "SEA.y0",
+      "b": "LOAD.u",
+      "via": [],
+      "signalLabel": "SEA.y0"
+    },
+    {
+      "a": "W2.y",
+      "b": "DAMP.u0",
+      "via": [],
+      "signalLabel": "W2.y"
+    },
+    {
+      "a": "W3.y",
+      "b": "DAMP.u1",
+      "via": [],
+      "signalLabel": "W3.y"
+    },
+    {
+      "a": "SEA.y1",
+      "b": "DAMP.u2",
+      "via": [],
+      "signalLabel": "SEA.y1"
+    },
+    {
+      "a": "Ia.y",
+      "b": "RFOC.u0",
+      "via": [],
+      "signalLabel": "Ia.y"
+    },
+    {
+      "a": "Ib.y",
+      "b": "RFOC.u1",
+      "via": [],
+      "signalLabel": "Ib.y"
+    },
+    {
+      "a": "Ic.y",
+      "b": "RFOC.u2",
+      "via": [],
+      "signalLabel": "Ic.y"
+    },
+    {
+      "a": "M.speed",
+      "b": "RFOC.u3",
+      "via": [],
+      "signalLabel": "M.speed"
+    },
+    {
+      "a": "DAMP.y0",
+      "b": "RFOC.u4",
+      "via": [],
+      "signalLabel": "DAMP.y0"
+    },
+    {
+      "a": "RFOC.y0",
+      "b": "VEC.u0",
+      "via": [],
+      "signalLabel": "RFOC.y0"
+    },
+    {
+      "a": "RFOC.y1",
+      "b": "VEC.u1",
+      "via": [],
+      "signalLabel": "RFOC.y1"
+    },
+    {
+      "a": "RFOC.y2",
+      "b": "VEC.u2",
+      "via": [],
+      "signalLabel": "RFOC.y2"
+    },
+    {
+      "a": "M.speed",
+      "b": "W1.u",
+      "via": [],
+      "signalLabel": "M.speed"
+    },
+    {
+      "a": "M.torque",
+      "b": "TE.u",
+      "via": [],
+      "signalLabel": "M.torque"
+    },
+    {
+      "a": "SEA.y0",
+      "b": "TL.u",
+      "via": [],
+      "signalLabel": "SEA.y0"
+    },
+    {
+      "a": "DAMP.y1",
+      "b": "REF.u",
+      "via": [],
+      "signalLabel": "DAMP.y1"
+    },
+    {
+      "a": "RFOC.y3",
+      "b": "ID.u",
+      "via": [],
+      "signalLabel": "RFOC.y3"
+    },
+    {
+      "a": "RFOC.y4",
+      "b": "IQ.u",
+      "via": [],
+      "signalLabel": "RFOC.y4"
+    },
+    {
+      "a": "RFOC.y5",
+      "b": "VM.u",
+      "via": [],
+      "signalLabel": "RFOC.y5"
+    },
+    {
+      "a": "DAMP.y2",
+      "b": "REL.u",
+      "via": [],
+      "signalLabel": "DAMP.y2"
+    },
+    {
+      "a": "DAMP.y3",
+      "b": "FILTER.u",
+      "via": [],
+      "signalLabel": "DAMP.y3"
+    },
+    {
+      "a": "Ia.y",
+      "b": "IA.u",
+      "via": [],
+      "signalLabel": "Ia.y"
+    },
+    {
+      "a": "Ib.y",
+      "b": "IB.u",
+      "via": [],
+      "signalLabel": "Ib.y"
+    },
+    {
+      "a": "Ic.y",
+      "b": "IC.u",
+      "via": [],
+      "signalLabel": "Ic.y"
+    },
+    {
+      "a": "BUS.p",
+      "b": "Hb.p",
+      "via": []
+    },
+    {
+      "a": "Hb.p",
+      "b": "Ha.p",
+      "via": []
+    },
+    {
+      "a": "Hb.p",
+      "b": "Hc.p",
+      "via": []
+    },
+    {
+      "a": "BUS.n",
+      "b": "GND.g",
+      "via": []
+    },
+    {
+      "a": "GND.g",
+      "b": "Hc.b",
+      "via": []
+    },
+    {
+      "a": "Hc.b",
+      "b": "Hc.n",
+      "via": []
+    },
+    {
+      "a": "Hc.b",
+      "b": "Hb.n",
+      "via": []
+    },
+    {
+      "a": "Hb.n",
+      "b": "Hb.b",
+      "via": []
+    },
+    {
+      "a": "Hb.b",
+      "b": "Ha.n",
+      "via": []
+    },
+    {
+      "a": "Ha.n",
+      "b": "Ha.b",
+      "via": []
+    },
+    {
+      "a": "Ha.a",
+      "b": "Ia.p",
+      "via": []
+    },
+    {
+      "a": "Ia.n",
+      "b": "M.a",
+      "via": []
+    },
+    {
+      "a": "Hb.a",
+      "b": "Ib.p",
+      "via": []
+    },
+    {
+      "a": "Ib.n",
+      "b": "M.b",
+      "via": []
+    },
+    {
+      "a": "Hc.a",
+      "b": "Ic.p",
+      "via": []
+    },
+    {
+      "a": "Ic.n",
+      "b": "M.c",
+      "via": []
+    },
+    {
+      "a": "M.shaft",
+      "b": "T1.a",
+      "via": []
+    },
+    {
+      "a": "T1.b",
+      "b": "S1.a",
+      "via": []
+    },
+    {
+      "a": "S1.b",
+      "b": "T2.a",
+      "via": []
+    },
+    {
+      "a": "S1.b",
+      "b": "J2.a",
+      "via": []
+    },
+    {
+      "a": "S1.b",
+      "b": "W2.a",
+      "via": []
+    },
+    {
+      "a": "W2.b",
+      "b": "W3.b",
+      "via": []
+    },
+    {
+      "a": "W3.b",
+      "b": "W4.b",
+      "via": []
+    },
+    {
+      "a": "W4.b",
+      "b": "W5.b",
+      "via": []
+    },
+    {
+      "a": "W5.b",
+      "b": "W6.b",
+      "via": []
+    },
+    {
+      "a": "W6.b",
+      "b": "FRAME.g",
+      "via": []
+    },
+    {
+      "a": "FRAME.g",
+      "b": "LOAD.b",
+      "via": []
+    },
+    {
+      "a": "T2.b",
+      "b": "S2.a",
+      "via": []
+    },
+    {
+      "a": "S2.b",
+      "b": "T3.a",
+      "via": []
+    },
+    {
+      "a": "S2.b",
+      "b": "J3.a",
+      "via": []
+    },
+    {
+      "a": "S2.b",
+      "b": "W3.a",
+      "via": []
+    },
+    {
+      "a": "T3.b",
+      "b": "S3.a",
+      "via": []
+    },
+    {
+      "a": "S3.b",
+      "b": "T4.a",
+      "via": []
+    },
+    {
+      "a": "S3.b",
+      "b": "J4.a",
+      "via": []
+    },
+    {
+      "a": "S3.b",
+      "b": "W4.a",
+      "via": []
+    },
+    {
+      "a": "T4.b",
+      "b": "S4.a",
+      "via": []
+    },
+    {
+      "a": "S4.b",
+      "b": "T5.a",
+      "via": []
+    },
+    {
+      "a": "S4.b",
+      "b": "J5.a",
+      "via": []
+    },
+    {
+      "a": "S4.b",
+      "b": "W5.a",
+      "via": []
+    },
+    {
+      "a": "T5.b",
+      "b": "S5.a",
+      "via": []
+    },
+    {
+      "a": "S5.b",
+      "b": "LOAD.a",
+      "via": []
+    },
+    {
+      "a": "S5.b",
+      "b": "J6.a",
+      "via": []
+    },
+    {
+      "a": "S5.b",
+      "b": "W6.a",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 0.000125,
+    "stop": 3.1,
+    "stride": 2,
+    "method": "trap",
+    "align": true
+  },
+  "paper": null
+}

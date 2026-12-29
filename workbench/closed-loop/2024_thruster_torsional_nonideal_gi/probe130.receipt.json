@@ -1,0 +1,83 @@
+{
+  "project": "probe130.peproj.json",
+  "sha256": "54dba54668047b31741c22a846b674e95f4726e5095df30b1bbaf26aa65c0eea",
+  "kernel": "f83b74c5ec448d6bca511aeaf209222d09f10bb10d24d6a737c3e436c3f66e30",
+  "solver": "bc9bcc654455654a4f359c1f81f516d05bfc14bf3f0f55172f40aadc497fa6ef",
+  "variant": {
+    "stiffness_factor": 1.3,
+    "mode": "low",
+    "pwm": false,
+    "div": 4,
+    "w0": 125.66370614359172,
+    "clock_us": 250,
+    "gain": 1,
+    "limit_pu": 1.55,
+    "bandwidth": 360,
+    "identification": true,
+    "full": false,
+    "event": 2.4,
+    "duration": 0.08,
+    "stride": 1
+  },
+  "dt_s": 6.25e-05,
+  "identical": true,
+  "samples": 1281,
+  "trace_sha256": "0451fe3d2894b7678194d8a83aace6ef7bda005b3b6bb39430aa8253d69f6c31",
+  "half_project": "probe130.half.peproj.json",
+  "half_project_sha256": "e66f1f0dd4a0b5de4c703762fc60229b3c282b4fbcf0c3872cf29c36c9c744a6",
+  "half_samples": 2561,
+  "half_trace_sha256": "07108980d859b95f27f5167c2953f3f34af54e12585627142021c5a43b63f713",
+  "metrics": [
+    {
+      "stiffness": [
+        9225309.142490199,
+        232607.65282386128,
+        28829048.493296374,
+        1426669.3053292811,
+        3305734.3658503853
+      ],
+      "relative_residuals": [
+        9.634865830918094e-07,
+        1.4194996980409169e-06,
+        3.870635008052966e-06,
+        2.2560298034057308e-06,
+        2.2038572849978046e-06
+      ],
+      "undamped_Hz": [
+        10.610412558934598,
+        41.29921599337858,
+        101.70129423707557,
+        164.22435377035134,
+        569.8974620909703
+      ],
+      "high_GM_dB": 4.210640151661078
+    },
+    {
+      "stiffness": [
+        9225309.637810802,
+        232607.67767056663,
+        28829077.9246011,
+        1426669.6778442692,
+        3305735.228990573
+      ],
+      "relative_residuals": [
+        6.264757329637033e-07,
+        9.776473656887256e-07,
+        2.400822549338859e-06,
+        1.5124341039564068e-06,
+        1.5208678680065008e-06
+      ],
+      "undamped_Hz": [
+        10.610413205752481,
+        41.29922150133805,
+        101.70129701493026,
+        164.2243760067259,
+        569.8977440545016
+      ],
+      "high_GM_dB": 4.2106400202886425
+    }
+  ],
+  "source_comparisons": [],
+  "scope": "Independent sensitivity and feedback test.",
+  "assumptions": "Mechanical constants and GI design from Table I and Sections III and IV. Use Eq. (1) with the propeller at mass 6. Rated speed read approximately from Fig. 17. Independent RFOC drive parameters, limits, start, flux observer and sampled realization. Only 224-01 through 224-03 use archived tolerances. The time of their registration is unknown."
+}

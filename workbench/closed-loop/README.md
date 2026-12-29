@@ -74,6 +74,14 @@ A three-phase bridge, LC filter, RL feeder and Fig. 2 feedback realize all six T
 
 [Paper](https://doi.org/10.1109/tsg.2017.2717869) · [Results and limitations](2018_derivative_droop_virtual_impedance_poles/README.md) · [Editable circuit and results](2018_derivative_droop_virtual_impedance_poles/native-projects.zip)
 
+## 2018 four der event triggered restoration
+
+Four inverters supply two loads. Secondary control starts at 2 s. Load 2 disconnects at 7 s and returns at 12 s. Only the periodic baseline in Table II is scored. DG1 sends frequency every 5 ms. Both electrical steps give 800 sends on (2, 6] s against 799 reported, within the archived ±1 count. Excluding both endpoints gives 799.
+
+四台逆变器经线路接入两组负荷。2 s 启动二次控制，7 s 切除负荷 2，12 s 恢复。仅核对表 II 的定期通信基准。DG1 每 5 ms 发送一次频率，两种电气步长在 (2, 6] s 均发送 800 次，原表 799 次，归档容差 ±1 次。两端都不计时为 799 次。
+
+[Paper](https://doi.org/10.1109/tii.2017.2784561) · [Results and limitations](2018_four_der_event_triggered_restoration/README.md) · [Editable circuit and results](2018_four_der_event_triggered_restoration/native-projects.zip)
+
 ## 2018 ipmsm independent phase current
 
 The four original PWM subregions produce exactly 6, 6, 6 and 4 leg commutations, on both time steps. In a separate 500 rpm test, samples from a single DC-link shunt feed the HF sequence angle estimator and the current loop. Mean torque is 15.429 N·m and electrical angle RMS error is 0.176 rad.
@@ -185,6 +193,14 @@ Eight averaged converters and four R–L links connect four microgrids. Local vo
 四组微网、八个平均变换器与四段 R–L 馈线按原文接线，分别反馈电压、电流及误差积分。按图 6 的四次电流给定值阶跃，最大节点电压偏差 0.05738 V，半步长 0.05738 V；原文约 0.05 V，登记容差 ±0.02 V。末态四路受控电流跟踪 2.5、3.5、1.5、5.5 A。
 
 [Paper](https://doi.org/10.1109/TPWRS.2018.2884876) · [Results and limitations](2019_dc_pnp_cluster/README.md) · [Editable circuit and results](2019_dc_pnp_cluster/native-projects.zip)
+
+## 2019 five der stochastic secondary
+
+Use Fig. 7 with DG4 and its communication links offline from 3 to 3.5 s. DG5 loses the reference path in G1 and receives directly from DG3 in G2. The two derived graph targets are 1 and 0 unpinned modes. The 100 and 50 µs electrical grids both give 1 and 0 at zero archived tolerance. Keeping the relay leaves zero in either graph.
+
+按图 7 接线，假设 DG4 在 3 至 3.5 s 同时断开电路和通信。G1 中 DG5 失去参考路径，G2 中 DG3 直接发送给 DG5。两个原图推导值为 1 和 0 个未钉扎模式。100 和 50 µs 电气步长均复算得 1 和 0，归档容差为 0。保留 DG4 通信中继时两图均为 0。
+
+[Paper](https://doi.org/10.1109/tsg.2018.2834951) · [Results and limitations](2019_five_der_stochastic_secondary/README.md) · [Editable circuit and results](2019_five_der_stochastic_secondary/native-projects.zip)
 
 ## 2019 four dc nanogrid adaptive droop
 
@@ -721,6 +737,14 @@ The shaft-mounted PMSM runs the disturbance observer and constrained QP under al
 按原三组扰动搭建带转轴和电流反馈的永磁机，运行非线性扰动观测器和约束二次规划。三组 q 轴指令峰值分别 4.451、10.000、3.712 A，均满足原文对参考电流的 ±10 A 限制。Case II 实际绕组电流可达 10.161 A（半步长 10.148 A），不能把参考限幅解释为瞬时绕组限流。
 
 [Paper](https://doi.org/10.1109/tie.2024.3384527) · [Results and limitations](2024_pmsm_prescribed_performance_barrier_motion/README.md) · [Editable circuit and results](2024_pmsm_prescribed_performance_barrier_motion/native-projects.zip)
+
+## 2024 thruster torsional nonideal gi
+
+The speed difference across shaft 2 feeds back to the induction drive in the six-inertia thruster. Inferring stiffness from shaft torque and speed gives undamped modes of 9.41593 and 101.49797 Hz against 9.42 ±0.12 and 101.55 ±0.8 Hz. The upper endpoint of the 50 Hz design in Fig. 13 gives 4.54595 dB against 4.54 ±0.06 dB.
+
+六惯量推进轴系，第二轴的转速差反馈至感应电机转矩指令。按表 I 的转矩与转速关系反算轴刚度，第一、第三阶无阻尼频率分别为 9.41593 和 101.49797 Hz，原值 9.42 ±0.12 和 101.55 ±0.8 Hz。图 13 的 50 Hz 设计上端增益裕度为 4.54 ±0.06 dB，复算 4.54595 dB。
+
+[Paper](https://doi.org/10.1109/tpel.2023.3334486) · [Results and limitations](2024_thruster_torsional_nonideal_gi/README.md) · [Editable circuit and results](2024_thruster_torsional_nonideal_gi/native-projects.zip)
 
 ## 2025 dq dvoc steady dynamic tracking
 

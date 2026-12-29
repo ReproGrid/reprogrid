@@ -1,0 +1,172 @@
+{
+  "project": "lc_periodic.peproj.json",
+  "sha256": "c5a22da1172dd340a66adaac34b907ae0a8fd1ef51d21a145039f4601906b67a",
+  "kernel": "f83b74c5ec448d6bca511aeaf209222d09f10bb10d24d6a737c3e436c3f66e30",
+  "solver": "bc9bcc654455654a4f359c1f81f516d05bfc14bf3f0f55172f40aadc497fa6ef",
+  "variant": {
+    "mode": "periodic",
+    "alpha": 0.5,
+    "beta": 0.25,
+    "tau": 0.02,
+    "gain": 1,
+    "stop": 17,
+    "clock": 0.000125,
+    "lc": true,
+    "recheck": false
+  },
+  "samples": 3401,
+  "trace_sha256": "b3bb4642fe300ae2b575ff58829bfe5dfac8075974cdc1bf1a76ab721d06059c",
+  "half_samples": 3401,
+  "half_trace_sha256": "1a568be45943797c9c8dfc6873cb52e6acab99e2c6b2016aee4ec45561d4232c",
+  "identical": true,
+  "metrics": [
+    {
+      "packets_V_W_P": [
+        [
+          800,
+          800,
+          800
+        ],
+        [
+          800,
+          800,
+          800
+        ],
+        [
+          800,
+          800,
+          800
+        ],
+        [
+          800,
+          800,
+          800
+        ]
+      ],
+      "packet_total": 9600,
+      "DG1_open_interval": 799,
+      "windows": {
+        "008-01": 0.9818297551536483,
+        "008-02": 0.9979431248166148,
+        "008-03": 314.1068915799378,
+        "008-04": 314.1663831377394
+      },
+      "initial_average_P_kW": [
+        14.880502432837861,
+        14.88050243069447,
+        19.787902170628055,
+        19.787902169640798
+      ],
+      "final_frequency_rad_s": [
+        314.1570141153676,
+        314.157194230681,
+        314.1576699737668,
+        314.15783585244776
+      ],
+      "end_voltage_pu": [
+        1.0000014213651938,
+        1.0000030379345775,
+        1.000004495738109,
+        1.0000053588989029
+      ],
+      "active_spread_rad_s": 0.00909544188369038,
+      "voltage_range_pu": [
+        0.9262467889481362,
+        1.0040291777009824
+      ],
+      "frequency_range_rad_s": [
+        312.18994964225044,
+        315.64346798450805
+      ],
+      "combined_power_kW": [
+        77.80819612809451,
+        45.93120058058952,
+        78.12205540193591
+      ]
+    },
+    {
+      "packets_V_W_P": [
+        [
+          800,
+          800,
+          800
+        ],
+        [
+          800,
+          800,
+          800
+        ],
+        [
+          800,
+          800,
+          800
+        ],
+        [
+          800,
+          800,
+          800
+        ]
+      ],
+      "packet_total": 9600,
+      "DG1_open_interval": 799,
+      "windows": {
+        "008-01": 0.9818195788335419,
+        "008-02": 0.9979420926283187,
+        "008-03": 314.10688178867207,
+        "008-04": 314.166384237917
+      },
+      "initial_average_P_kW": [
+        14.879761874268025,
+        14.87976187660264,
+        19.7869173877344,
+        19.786917387769964
+      ],
+      "final_frequency_rad_s": [
+        314.15701117792355,
+        314.1571913074304,
+        314.1576668871114,
+        314.15783284100155
+      ],
+      "end_voltage_pu": [
+        1.000001145863905,
+        1.0000024784620694,
+        1.0000037011906069,
+        1.000004427488094
+      ],
+      "active_spread_rad_s": 0.009100840353367001,
+      "voltage_range_pu": [
+        0.9262186549510542,
+        1.0039813115864393
+      ],
+      "frequency_range_rad_s": [
+        312.1898599324872,
+        315.64494294221856
+      ],
+      "combined_power_kW": [
+        77.8083839070112,
+        45.931447235954714,
+        78.12237451699565
+      ]
+    }
+  ],
+  "source_comparisons": [
+    {
+      "row_id": "008-06",
+      "source_value": 799.0,
+      "tolerance_abs": 1.0,
+      "evidence_scope": "paper",
+      "criterion_origin": "archived_threshold",
+      "case": "lc_periodic",
+      "readings": [
+        800,
+        800
+      ],
+      "passed": [
+        true,
+        true
+      ]
+    }
+  ],
+  "scope": "Only the periodic DG1 frequency message count is scored.",
+  "assumptions": "Balanced averaged bridges. Independent LC and inner loop."
+}
