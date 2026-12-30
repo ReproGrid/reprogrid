@@ -362,6 +362,14 @@ Both native source regulators implement the measured-voltage feedback of Eq. (2)
 
 [Paper](https://doi.org/10.1109/tsg.2020.2998041) · [Results and limitations](2020_two_source_cpl_large_signal/README.md) · [Editable circuit and results](2020_two_source_cpl_large_signal/native-projects.zip)
 
+## 2021 adaptive droop pv capacity
+
+How do four inverters share the load as PV capacity changes? We corrected our Fig. 7 model by removing an extra N3–N4 feeder and repairing three line impedances. We also restored the 8% row omitted from an earlier data file. Three-phase port currents and controller voltage drops recover the Eq. (23) virtual resistance. Of 14 Table I comparisons, 12 meet the archived ±0.00055 pu tolerance. At 100% the table gives 0.0254 versus 0.0245 applied. At 8% it gives 0.4376 versus 0.4385. Both fit residuals remain visible.
+
+四台逆变器在光伏容量变化时如何分担负载？我们按图 7 更正了自己的馈线模型，去掉多接的 N3–N4 支路，修正三条线路的阻抗，并补回旧数据文件漏掉的 8% 容量点。用三相端口电流与控制器压降反算式 (23) 的虚拟电阻。按归档容差 ±0.00055 pu，表 I 的 14 项中有 12 项符合。容量 100% 时原值 0.0254，复算 0.0245。容量 8% 时原值 0.4376，复算 0.4385。两项均保留为拟合残差。
+
+[Paper](https://doi.org/10.1109/tie.2020.3022524) · [Results and limitations](2021_adaptive_droop_pv_capacity/README.md) · [Editable circuit and results](2021_adaptive_droop_pv_capacity/native-projects.zip)
+
 ## 2021 converter admittance nyquist
 
 An averaged three-phase bridge, DC-link capacitor, filter and weak grid close the voltage loops, dq current PIs and PLL. The 0.5% DC voltage reference step at 1 s excites a growing 5.230 Hz mode within the registered 5.0 ± 0.3 Hz tolerance. The Xg=0.5 pu control case decays after the same reference step.
