@@ -322,6 +322,14 @@ Four PWM buck stages, physical feeder inductances, local voltage/current PI loop
 
 [Paper](https://doi.org/10.1109/tsg.2019.2956515) · [Results and limitations](2020_dc_secondary_virtual_drop/README.md) · [Editable circuit and results](2020_dc_secondary_virtual_drop/native-projects.zip)
 
+## 2020 ipmsm freerun square wave polarity
+
+Where does the phase lag reach 45°? Fig. 22 gives the bandwidth and Fig. 8 gives the magnetic curve. Reconstructing the normalized observer input from three motor currents recovers PI gains of 75.40 and 56.85. Both step sizes give 11.882 Hz for the observer, inside the archived 11.9 ± 0.1 Hz band. The continuous model gives 11.8815 Hz. Starting at the shaft includes the motor and detector. The resulting 11.645 and 11.658 Hz fall outside this band.
+
+锁相环何时滞后 45°？带宽读数来自图 22，图 8 给出磁饱和曲线。用三相绕组电流重建归一化观测器的输入，反求比例与积分增益为 75.40 和 56.85。在两个计算步长下，观测器的交点均为 11.882 Hz，符合原记录的 11.9 ± 0.1 Hz。连续模型独立计算为 11.8815 Hz。若从转轴开始测，加入电机和检波后得到 11.645 和 11.658 Hz，均在该区间外。
+
+[Paper](https://doi.org/10.1109/tpel.2019.2958101) · [Results and limitations](2020_ipmsm_freerun_square_wave_polarity/README.md) · [Editable circuit and results](2020_ipmsm_freerun_square_wave_polarity/native-projects.zip)
+
 ## 2020 pll transient stability
 
 The native converter, sensed dq current loops, grid and adaptive PLL replay fault entry at 2.5 s and clearing at 3.1 s. Frequency and angle windows are compared with Figs. 15–16. Pre-fault current is about 0.998/0.0003 pu. For the stated low-resistance example Eq. (20) gives 1.428 Hz/s, below the specified 2.5 Hz/s floor, confirmed by two derivations and a separate RC instrument.
@@ -577,6 +585,14 @@ With grid voltage at 0.20 pu, the PLL recovers after faults lasting 80, 110 and 
 电网电压跌至 0.20 pu 后，分别在 80、110、130 和 140 ms 切除故障。三相平均桥用并网点电压驱动锁相环，实测电流反馈到桥臂。前 3 组恢复同步，140 ms 发生滑极，与表 I 一致。表中四个能量值为 0.2974、0.5496、0.7318、0.8199，工作台得到 0.3017、0.5495、0.7291、0.8144。两个步长的最大绝对偏差均小于 0.0056，符合归档容差 ±0.01。
 
 [Paper](https://doi.org/10.1109/tpwrs.2021.3089025) · [Results and limitations](2022_pll_lyapunov_roa/README.md) · [Editable circuit and results](2022_pll_lyapunov_roa/native-projects.zip)
+
+## 2022 spmsm eso inductance adaptation
+
+Can the drive estimate winding inductance at 400, 1000 and 1500 rpm? Three-phase current feedback drives an extended state observer and predictive current controller. We corrected our prediction order and aligned the modulation angle with the electrical sampling grid. Fig. 6 gives about 175 H⁻¹, with an archived tolerance of ±2 H⁻¹. Steady window means across both grids and all three speeds span 175.35–175.42 H⁻¹. They count as one comparison. Startup peaks depend on our assumed initial state and enable time.
+
+表贴式永磁同步电机在 400、1000、1500 rpm 下，能否估出绕组电感？我们用三相逆变器的电流反馈驱动扩张状态观测器和预测电流控制器，更正了旧程序中预测量的更新顺序，并按电气步长对齐调制角。图 6 的逆电感参考值约 175 H⁻¹，归档容差 ±2 H⁻¹。两个步长、三个转速下的稳态窗口均值为 175.35–175.42 H⁻¹，计作一项。图中启动尖峰来自独立设置的初值和自适应投入时刻。
+
+[Paper](https://doi.org/10.1109/tie.2021.3095816) · [Results and limitations](2022_spmsm_eso_inductance_adaptation/README.md) · [Editable circuit and results](2022_spmsm_eso_inductance_adaptation/native-projects.zip)
 
 ## 2022 teg ftsmc boost mppt
 
