@@ -818,6 +818,14 @@ The physical three-phase averaged bridge uses the authors’ published parameter
 
 [Paper](https://doi.org/10.1109/tpwrs.2026.3731445) · [Results and limitations](2026_passivity_relative_degree_wall/README.md) · [Editable circuit and results](2026_passivity_relative_degree_wall/native-projects.zip)
 
+## 2026 pmsm ultralow hfo dc offsets
+
+How slowly can the conventional PI hybrid flux observer track a surface PMSM? Page 6 gives about 20 rpm, with an archived tolerance of ±1 rpm. Using Tables IV and V, we apply opposite flux pulses in a three-phase inverter current loop. Angle errors separate at 20.4 rpm and converge at 20.5 rpm. The two grids give 20.493 and 20.480 rpm. An independent six-state linearization gives 20.463 rpm. This counts as one local threshold.
+
+传统 PI 混合磁链观测器在多低的转速下会失去局部稳定性？论文第 6 页给出约 20 rpm，归档容差 ±1 rpm。按表 IV、V 的表贴电机和增益，在三相逆变器电流环中对估计磁链施加正负小扰动。20.4 rpm 时角误差间距扩大，20.5 rpm 时缩小。两个步长识别的边界为 20.493 和 20.480 rpm，独立六状态线性化给出 20.463 rpm。只计一项局部边界。
+
+[Paper](https://doi.org/10.1109/tte.2026.3664801) · [Results and limitations](2026_pmsm_ultralow_hfo_dc_offsets/README.md) · [Editable circuit and results](2026_pmsm_ultralow_hfo_dc_offsets/native-projects.zip)
+
 ## hb dc ripple feedforward
 
 An editable half-bridge, filter inductor and resonant current regulator reproduce seven low-frequency voltage checks from Eqs. (3)–(5) within ±0.012 pu on both grids. In the 45 V / 5 kHz no-load circuit, symmetric sampling reduces the 100 Hz term from 1.192 V to 0.055 V, compared with 1.217 V and 0.241 V read from the laboratory figures. The workbench and independent Fourier integration also reproduce the Fig. 7 modulation spectrum.

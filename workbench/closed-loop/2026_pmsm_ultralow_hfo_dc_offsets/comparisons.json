@@ -1,0 +1,1378 @@
+{
+  "rechecked_targets": [
+    {
+      "row": "151-01",
+      "target": 20.0,
+      "abs_tol": 1.0,
+      "unit": "rpm",
+      "criterion": "Archival threshold, original registration time not established. The numerical boundary follows Eq. (33) on pp. 5–6. Figure 19 on p. 13 is a staircase hardware test, not the source of a continuous threshold.",
+      "within": true,
+      "continuous_rpm": 20.4627784,
+      "dyno_main": {
+        "fit_s": [
+          0.7,
+          1.35
+        ],
+        "growth": [
+          {
+            "rpm": 20,
+            "six_state_per_s": 0.8891856,
+            "growth_per_s": 0.99581887,
+            "log_residual_rms": 0.00238786,
+            "initial_half_separation_rad": 0.00013193247,
+            "final_half_separation_rad": 0.00025236721
+          },
+          {
+            "rpm": 20.4,
+            "six_state_per_s": 0.128765,
+            "growth_per_s": 0.19857423,
+            "log_residual_rms": 0.00106155,
+            "initial_half_separation_rad": 0.0001022092,
+            "final_half_separation_rad": 0.00011641616
+          },
+          {
+            "rpm": 20.5,
+            "six_state_per_s": -0.0776949,
+            "growth_per_s": -0.01500794,
+            "log_residual_rms": 0.00085722,
+            "initial_half_separation_rad": 9.502902e-05,
+            "final_half_separation_rad": 9.421195e-05
+          },
+          {
+            "rpm": 21,
+            "six_state_per_s": -1.2361401,
+            "growth_per_s": -1.20033946,
+            "log_residual_rms": 0.0003671,
+            "initial_half_separation_rad": 6.216916e-05,
+            "final_half_separation_rad": 2.853878e-05
+          }
+        ],
+        "crossing_rpm": 20.4929732,
+        "deviation_rpm": 0.4929732,
+        "within": true
+      },
+      "dyno_half": {
+        "fit_s": [
+          0.7,
+          1.35
+        ],
+        "growth": [
+          {
+            "rpm": 20,
+            "six_state_per_s": 0.8891856,
+            "growth_per_s": 0.94875989,
+            "log_residual_rms": 0.00122801,
+            "initial_half_separation_rad": 0.00013094778,
+            "final_half_separation_rad": 0.00024285234
+          },
+          {
+            "rpm": 20.4,
+            "six_state_per_s": 0.128765,
+            "growth_per_s": 0.16863769,
+            "log_residual_rms": 0.00056195,
+            "initial_half_separation_rad": 0.00010158533,
+            "final_half_separation_rad": 0.00011347246
+          },
+          {
+            "rpm": 20.5,
+            "six_state_per_s": -0.0776949,
+            "growth_per_s": -0.04172043,
+            "log_residual_rms": 0.00046644,
+            "initial_half_separation_rad": 9.447934e-05,
+            "final_half_separation_rad": 9.205499e-05
+          },
+          {
+            "rpm": 21,
+            "six_state_per_s": -1.2361401,
+            "growth_per_s": -1.21537591,
+            "log_residual_rms": 0.0003115,
+            "initial_half_separation_rad": 6.190161e-05,
+            "final_half_separation_rad": 2.814091e-05
+          }
+        ],
+        "crossing_rpm": 20.480167,
+        "deviation_rpm": 0.480167,
+        "within": true
+      },
+      "grid_delta_rpm": 0.0128062
+    }
+  ],
+  "inside": 1,
+  "outside": 0,
+  "internal_checks": {
+    "linearization": {
+      "continuous_rpm": 20.4627784,
+      "independent_six_state": [
+        {
+          "wn_rad_s": 28.5,
+          "crossing_rpm": 19.4396395
+        },
+        {
+          "wn_rad_s": 30,
+          "crossing_rpm": 20.4627784
+        },
+        {
+          "wn_rad_s": 31.5,
+          "crossing_rpm": 21.4859173
+        }
+      ],
+      "Ki_rad2_per_s2": 900,
+      "Ki_to_hit_20_exactly": 859.7522056,
+      "normalized_change": -0.04471977,
+      "scope": "The independent Jacobian uses the voltage and current model difference for the isotropic machine, stationary integral dynamics in the true rotating frame, and a q-axis active-flux PLL. Constant mechanical speed and exact parameters. The gain sweep is independent of all circuit runs."
+    },
+    "local_coefficient": {
+      "condition": "SPMSM, nonzero estimated speed. Eq. (47) with Eq. (48) versus Eq. (49). No sign change.",
+      "at_rpm": 20,
+      "constant_from_substitution_per_s2": 859.7522056,
+      "constant_printed_per_s2": 1719.5044112
+    },
+    "sensitivity": {
+      "second_window": [
+        {
+          "fit_s": [
+            0.85,
+            1.3
+          ],
+          "growth": [
+            {
+              "rpm": 20,
+              "six_state_per_s": 0.8891856,
+              "growth_per_s": 1.00265257,
+              "log_residual_rms": 0.00121617,
+              "initial_half_separation_rad": 0.00015247001,
+              "final_half_separation_rad": 0.00023948781
+            },
+            {
+              "rpm": 20.4,
+              "six_state_per_s": 0.128765,
+              "growth_per_s": 0.20178575,
+              "log_residual_rms": 0.00052744,
+              "initial_half_separation_rad": 0.00010513,
+              "final_half_separation_rad": 0.00011514399
+            },
+            {
+              "rpm": 20.5,
+              "six_state_per_s": -0.0776949,
+              "growth_per_s": -0.01241218,
+              "log_residual_rms": 0.00042144,
+              "initial_half_separation_rad": 9.471529e-05,
+              "final_half_separation_rad": 9.420438e-05
+            },
+            {
+              "rpm": 21,
+              "six_state_per_s": -1.2361401,
+              "growth_per_s": -1.19971684,
+              "log_residual_rms": 0.00014083,
+              "initial_half_separation_rad": 5.197333e-05,
+              "final_half_separation_rad": 3.029782e-05
+            }
+          ],
+          "crossing_rpm": 20.4942053,
+          "deviation_rpm": 0.4942053,
+          "within": true
+        },
+        {
+          "fit_s": [
+            0.85,
+            1.3
+          ],
+          "growth": [
+            {
+              "rpm": 20,
+              "six_state_per_s": 0.8891856,
+              "growth_per_s": 0.95225526,
+              "log_residual_rms": 0.0006304,
+              "initial_half_separation_rad": 0.00015064761,
+              "final_half_separation_rad": 0.00023129066
+            },
+            {
+              "rpm": 20.4,
+              "six_state_per_s": 0.128765,
+              "growth_per_s": 0.17024103,
+              "log_residual_rms": 0.00027683,
+              "initial_half_separation_rad": 0.00010414623,
+              "final_half_separation_rad": 0.00011245753
+            },
+            {
+              "rpm": 20.5,
+              "six_state_per_s": -0.0776949,
+              "growth_per_s": -0.0404429,
+              "log_residual_rms": 0.00022279,
+              "initial_half_separation_rad": 9.388409e-05,
+              "final_half_separation_rad": 9.220724e-05
+            },
+            {
+              "rpm": 21,
+              "six_state_per_s": -1.2361401,
+              "growth_per_s": -1.21518429,
+              "log_residual_rms": 9.354e-05,
+              "initial_half_separation_rad": 5.165011e-05,
+              "final_half_separation_rad": 2.990097e-05
+            }
+          ],
+          "crossing_rpm": 20.480804,
+          "deviation_rpm": 0.480804,
+          "within": true
+        }
+      ],
+      "free_shaft": [
+        {
+          "fit_s": [
+            0.7,
+            1.35
+          ],
+          "growth": [
+            {
+              "rpm": 20,
+              "six_state_per_s": 0.8891856,
+              "growth_per_s": 0.98110908,
+              "log_residual_rms": 0.00208168,
+              "initial_half_separation_rad": 0.00013205116,
+              "final_half_separation_rad": 0.00025032427
+            },
+            {
+              "rpm": 21,
+              "six_state_per_s": -1.2361401,
+              "growth_per_s": -1.19734001,
+              "log_residual_rms": 0.00062759,
+              "initial_half_separation_rad": 6.173848e-05,
+              "final_half_separation_rad": 2.84246e-05
+            }
+          ],
+          "crossing_rpm": 20.4503704,
+          "deviation_rpm": 0.4503704,
+          "within": true
+        },
+        {
+          "fit_s": [
+            0.7,
+            1.35
+          ],
+          "growth": [
+            {
+              "rpm": 20,
+              "six_state_per_s": 0.8891856,
+              "growth_per_s": 0.93904752,
+              "log_residual_rms": 0.00104361,
+              "initial_half_separation_rad": 0.00013124416,
+              "final_half_separation_rad": 0.00024200992
+            },
+            {
+              "rpm": 21,
+              "six_state_per_s": -1.2361401,
+              "growth_per_s": -1.21290542,
+              "log_residual_rms": 0.00056761,
+              "initial_half_separation_rad": 6.150151e-05,
+              "final_half_separation_rad": 2.803201e-05
+            }
+          ],
+          "crossing_rpm": 20.4363699,
+          "deviation_rpm": 0.4363699,
+          "within": true
+        }
+      ]
+    },
+    "offset_sweep": [
+      {
+        "p_fixed_none": {
+          "offset_pu": 0.0,
+          "angle_peak_at_7Hz_deg": 0.0,
+          "mean_fit_deg": -0.633542,
+          "linear_peak_deg": 0.0
+        },
+        "p_fixed_half": {
+          "offset_pu": 0.05,
+          "angle_peak_at_7Hz_deg": 7.77223,
+          "mean_fit_deg": -0.803325,
+          "linear_peak_deg": 7.724418
+        },
+        "p_fixed_full": {
+          "offset_pu": 0.1,
+          "angle_peak_at_7Hz_deg": 15.665833,
+          "mean_fit_deg": -1.358624,
+          "linear_peak_deg": 15.448837
+        },
+        "p_dc": {
+          "offset_pu": 0.1,
+          "angle_peak_at_7Hz_deg": 17.900208,
+          "mean_fit_deg": 1.161176,
+          "linear_peak_deg": null
+        },
+        "pi_dc": {
+          "offset_pu": 0.1,
+          "angle_peak_at_7Hz_deg": 0.002944,
+          "mean_fit_deg": -0.636056,
+          "linear_peak_deg": null
+        },
+        "adaptive_dc": {
+          "offset_pu": 0.1,
+          "angle_peak_at_7Hz_deg": 0.019639,
+          "mean_fit_deg": -0.627331,
+          "linear_peak_deg": null
+        }
+      },
+      {
+        "p_fixed_none": {
+          "offset_pu": 0.0,
+          "angle_peak_at_7Hz_deg": 0.0,
+          "mean_fit_deg": -0.658166,
+          "linear_peak_deg": 0.0
+        },
+        "p_fixed_half": {
+          "offset_pu": 0.05,
+          "angle_peak_at_7Hz_deg": 7.772283,
+          "mean_fit_deg": -0.828065,
+          "linear_peak_deg": 7.724418
+        },
+        "p_fixed_full": {
+          "offset_pu": 0.1,
+          "angle_peak_at_7Hz_deg": 15.665929,
+          "mean_fit_deg": -1.38376,
+          "linear_peak_deg": 15.448837
+        },
+        "p_dc": {
+          "offset_pu": 0.1,
+          "angle_peak_at_7Hz_deg": 17.898878,
+          "mean_fit_deg": 1.136097,
+          "linear_peak_deg": null
+        },
+        "pi_dc": {
+          "offset_pu": 0.1,
+          "angle_peak_at_7Hz_deg": 0.002939,
+          "mean_fit_deg": -0.658552,
+          "linear_peak_deg": null
+        },
+        "adaptive_dc": {
+          "offset_pu": 0.1,
+          "angle_peak_at_7Hz_deg": 0.019643,
+          "mean_fit_deg": -0.651967,
+          "linear_peak_deg": null
+        }
+      }
+    ],
+    "waveform_windows": {
+      "pi20_plus": {
+        "main": [
+          {
+            "interval_s": [
+              0.7,
+              1.35
+            ],
+            "rms_angle_deg": 0.684246,
+            "peak_angle_deg": 0.789181,
+            "mean_shaft_rpm": 20.0,
+            "shaft_std_rpm": 0.0,
+            "mean_torque_Nm": 42.999188,
+            "rms_speed_error_rpm": 0.00361,
+            "guard_fraction": 0.0
+          }
+        ],
+        "half": [
+          {
+            "interval_s": [
+              0.7,
+              1.35
+            ],
+            "rms_angle_deg": 0.600637,
+            "peak_angle_deg": 0.654321,
+            "mean_shaft_rpm": 20.0,
+            "shaft_std_rpm": 0.0,
+            "mean_torque_Nm": 42.999535,
+            "rms_speed_error_rpm": 0.001836,
+            "guard_fraction": 0.0
+          }
+        ],
+        "max_change_rms_deg": 0.083609
+      },
+      "pi20_minus": {
+        "main": [
+          {
+            "interval_s": [
+              0.7,
+              1.35
+            ],
+            "rms_angle_deg": 0.705672,
+            "peak_angle_deg": 0.8181,
+            "mean_shaft_rpm": 20.0,
+            "shaft_std_rpm": 0.0,
+            "mean_torque_Nm": 42.999086,
+            "rms_speed_error_rpm": 0.003869,
+            "guard_fraction": 0.0
+          }
+        ],
+        "half": [
+          {
+            "interval_s": [
+              0.7,
+              1.35
+            ],
+            "rms_angle_deg": 0.621504,
+            "peak_angle_deg": 0.68215,
+            "mean_shaft_rpm": 20.0,
+            "shaft_std_rpm": 0.0,
+            "mean_torque_Nm": 42.999458,
+            "rms_speed_error_rpm": 0.002075,
+            "guard_fraction": 0.0
+          }
+        ],
+        "max_change_rms_deg": 0.084168
+      },
+      "pi204_plus": {
+        "main": [
+          {
+            "interval_s": [
+              0.7,
+              1.35
+            ],
+            "rms_angle_deg": 0.616385,
+            "peak_angle_deg": 0.659629,
+            "mean_shaft_rpm": 20.4,
+            "shaft_std_rpm": 0.0,
+            "mean_torque_Nm": 42.999507,
+            "rms_speed_error_rpm": 0.00157,
+            "guard_fraction": 0.0
+          }
+        ],
+        "half": [
+          {
+            "interval_s": [
+              0.7,
+              1.35
+            ],
+            "rms_angle_deg": 0.570755,
+            "peak_angle_deg": 0.593587,
+            "mean_shaft_rpm": 20.4,
+            "shaft_std_rpm": 0.0,
+            "mean_torque_Nm": 42.999658,
+            "rms_speed_error_rpm": 0.000827,
+            "guard_fraction": 0.0
+          }
+        ],
+        "max_change_rms_deg": 0.04563
+      },
+      "pi204_minus": {
+        "main": [
+          {
+            "interval_s": [
+              0.7,
+              1.35
+            ],
+            "rms_angle_deg": 0.628879,
+            "peak_angle_deg": 0.67297,
+            "mean_shaft_rpm": 20.4,
+            "shaft_std_rpm": 0.0,
+            "mean_torque_Nm": 42.999461,
+            "rms_speed_error_rpm": 0.0016,
+            "guard_fraction": 0.0
+          }
+        ],
+        "half": [
+          {
+            "interval_s": [
+              0.7,
+              1.35
+            ],
+            "rms_angle_deg": 0.583061,
+            "peak_angle_deg": 0.60659,
+            "mean_shaft_rpm": 20.4,
+            "shaft_std_rpm": 0.0,
+            "mean_torque_Nm": 42.999621,
+            "rms_speed_error_rpm": 0.000852,
+            "guard_fraction": 0.0
+          }
+        ],
+        "max_change_rms_deg": 0.045818
+      },
+      "pi205_plus": {
+        "main": [
+          {
+            "interval_s": [
+              0.7,
+              1.35
+            ],
+            "rms_angle_deg": 0.604495,
+            "peak_angle_deg": 0.638591,
+            "mean_shaft_rpm": 20.5,
+            "shaft_std_rpm": 0.0,
+            "mean_torque_Nm": 42.999555,
+            "rms_speed_error_rpm": 0.001263,
+            "guard_fraction": 0.0
+          }
+        ],
+        "half": [
+          {
+            "interval_s": [
+              0.7,
+              1.35
+            ],
+            "rms_angle_deg": 0.565701,
+            "peak_angle_deg": 0.583888,
+            "mean_shaft_rpm": 20.5,
+            "shaft_std_rpm": 0.0,
+            "mean_torque_Nm": 42.999679,
+            "rms_speed_error_rpm": 0.000673,
+            "guard_fraction": 0.0
+          }
+        ],
+        "max_change_rms_deg": 0.038794
+      },
+      "pi205_minus": {
+        "main": [
+          {
+            "interval_s": [
+              0.7,
+              1.35
+            ],
+            "rms_angle_deg": 0.615316,
+            "peak_angle_deg": 0.649387,
+            "mean_shaft_rpm": 20.5,
+            "shaft_std_rpm": 0.0,
+            "mean_torque_Nm": 42.999518,
+            "rms_speed_error_rpm": 0.001262,
+            "guard_fraction": 0.0
+          }
+        ],
+        "half": [
+          {
+            "interval_s": [
+              0.7,
+              1.35
+            ],
+            "rms_angle_deg": 0.57638,
+            "peak_angle_deg": 0.594437,
+            "mean_shaft_rpm": 20.5,
+            "shaft_std_rpm": 0.0,
+            "mean_torque_Nm": 42.999647,
+            "rms_speed_error_rpm": 0.000668,
+            "guard_fraction": 0.0
+          }
+        ],
+        "max_change_rms_deg": 0.038936
+      },
+      "pi21_plus": {
+        "main": [
+          {
+            "interval_s": [
+              0.7,
+              1.35
+            ],
+            "rms_angle_deg": 0.565213,
+            "peak_angle_deg": 0.574471,
+            "mean_shaft_rpm": 21.0,
+            "shaft_std_rpm": 0.0,
+            "mean_torque_Nm": 42.999705,
+            "rms_speed_error_rpm": 0.0004,
+            "guard_fraction": 0.0
+          }
+        ],
+        "half": [
+          {
+            "interval_s": [
+              0.7,
+              1.35
+            ],
+            "rms_angle_deg": 0.550211,
+            "peak_angle_deg": 0.555544,
+            "mean_shaft_rpm": 21.0,
+            "shaft_std_rpm": 0.0,
+            "mean_torque_Nm": 42.999745,
+            "rms_speed_error_rpm": 0.000231,
+            "guard_fraction": 0.0
+          }
+        ],
+        "max_change_rms_deg": 0.015002
+      },
+      "pi21_minus": {
+        "main": [
+          {
+            "interval_s": [
+              0.7,
+              1.35
+            ],
+            "rms_angle_deg": 0.570154,
+            "peak_angle_deg": 0.577741,
+            "mean_shaft_rpm": 21.0,
+            "shaft_std_rpm": 0.0,
+            "mean_torque_Nm": 42.999691,
+            "rms_speed_error_rpm": 0.000328,
+            "guard_fraction": 0.0
+          }
+        ],
+        "half": [
+          {
+            "interval_s": [
+              0.7,
+              1.35
+            ],
+            "rms_angle_deg": 0.555116,
+            "peak_angle_deg": 0.558768,
+            "mean_shaft_rpm": 21.0,
+            "shaft_std_rpm": 0.0,
+            "mean_torque_Nm": 42.999732,
+            "rms_speed_error_rpm": 0.000158,
+            "guard_fraction": 0.0
+          }
+        ],
+        "max_change_rms_deg": 0.015038
+      },
+      "step20_plus": {
+        "main": [
+          {
+            "interval_s": [
+              0.7,
+              1.35
+            ],
+            "rms_angle_deg": 0.669119,
+            "peak_angle_deg": 0.768579,
+            "mean_shaft_rpm": 20.003273,
+            "shaft_std_rpm": 0.000588,
+            "mean_torque_Nm": 43.000231,
+            "rms_speed_error_rpm": 0.003423,
+            "guard_fraction": 0.0
+          }
+        ],
+        "half": [
+          {
+            "interval_s": [
+              0.7,
+              1.35
+            ],
+            "rms_angle_deg": 0.586481,
+            "peak_angle_deg": 0.635486,
+            "mean_shaft_rpm": 20.001614,
+            "shaft_std_rpm": 0.000281,
+            "mean_torque_Nm": 43.000172,
+            "rms_speed_error_rpm": 0.001675,
+            "guard_fraction": 0.0
+          }
+        ],
+        "max_change_rms_deg": 0.082638
+      },
+      "step20_minus": {
+        "main": [
+          {
+            "interval_s": [
+              0.7,
+              1.35
+            ],
+            "rms_angle_deg": 0.690469,
+            "peak_angle_deg": 0.797264,
+            "mean_shaft_rpm": 20.003508,
+            "shaft_std_rpm": 0.000636,
+            "mean_torque_Nm": 43.000241,
+            "rms_speed_error_rpm": 0.003676,
+            "guard_fraction": 0.0
+          }
+        ],
+        "half": [
+          {
+            "interval_s": [
+              0.7,
+              1.35
+            ],
+            "rms_angle_deg": 0.607335,
+            "peak_angle_deg": 0.663219,
+            "mean_shaft_rpm": 20.001838,
+            "shaft_std_rpm": 0.000323,
+            "mean_torque_Nm": 43.00018,
+            "rms_speed_error_rpm": 0.001912,
+            "guard_fraction": 0.0
+          }
+        ],
+        "max_change_rms_deg": 0.083134
+      },
+      "step21_plus": {
+        "main": [
+          {
+            "interval_s": [
+              0.7,
+              1.35
+            ],
+            "rms_angle_deg": 0.562088,
+            "peak_angle_deg": 0.572361,
+            "mean_shaft_rpm": 21.000422,
+            "shaft_std_rpm": 9.4e-05,
+            "mean_torque_Nm": 43.000109,
+            "rms_speed_error_rpm": 0.000446,
+            "guard_fraction": 0.0
+          }
+        ],
+        "half": [
+          {
+            "interval_s": [
+              0.7,
+              1.35
+            ],
+            "rms_angle_deg": 0.547285,
+            "peak_angle_deg": 0.553601,
+            "mean_shaft_rpm": 21.000259,
+            "shaft_std_rpm": 5.8e-05,
+            "mean_torque_Nm": 43.000118,
+            "rms_speed_error_rpm": 0.000275,
+            "guard_fraction": 0.0
+          }
+        ],
+        "max_change_rms_deg": 0.014803
+      },
+      "step21_minus": {
+        "main": [
+          {
+            "interval_s": [
+              0.7,
+              1.35
+            ],
+            "rms_angle_deg": 0.567001,
+            "peak_angle_deg": 0.575619,
+            "mean_shaft_rpm": 21.000353,
+            "shaft_std_rpm": 7.9e-05,
+            "mean_torque_Nm": 43.000112,
+            "rms_speed_error_rpm": 0.000374,
+            "guard_fraction": 0.0
+          }
+        ],
+        "half": [
+          {
+            "interval_s": [
+              0.7,
+              1.35
+            ],
+            "rms_angle_deg": 0.552165,
+            "peak_angle_deg": 0.556813,
+            "mean_shaft_rpm": 21.00019,
+            "shaft_std_rpm": 4.3e-05,
+            "mean_torque_Nm": 43.000121,
+            "rms_speed_error_rpm": 0.000203,
+            "guard_fraction": 0.0
+          }
+        ],
+        "max_change_rms_deg": 0.014836
+      },
+      "p_dc": {
+        "main": [
+          {
+            "interval_s": [
+              0.8,
+              1.5
+            ],
+            "rms_angle_deg": 12.984396,
+            "peak_angle_deg": 18.84835,
+            "mean_shaft_rpm": 29.974221,
+            "shaft_std_rpm": 4.476193,
+            "mean_torque_Nm": 43.221792,
+            "rms_speed_error_rpm": 6.877995,
+            "guard_fraction": 0.0
+          }
+        ],
+        "half": [
+          {
+            "interval_s": [
+              0.8,
+              1.5
+            ],
+            "rms_angle_deg": 12.98103,
+            "peak_angle_deg": 18.821369,
+            "mean_shaft_rpm": 29.974255,
+            "shaft_std_rpm": 4.476108,
+            "mean_torque_Nm": 43.221822,
+            "rms_speed_error_rpm": 6.878742,
+            "guard_fraction": 0.0
+          }
+        ],
+        "max_change_rms_deg": 0.003366
+      },
+      "pi_dc": {
+        "main": [
+          {
+            "interval_s": [
+              0.8,
+              1.5
+            ],
+            "rms_angle_deg": 0.636166,
+            "peak_angle_deg": 0.649572,
+            "mean_shaft_rpm": 29.99969,
+            "shaft_std_rpm": 0.004536,
+            "mean_torque_Nm": 43.001605,
+            "rms_speed_error_rpm": 0.003524,
+            "guard_fraction": 0.0
+          }
+        ],
+        "half": [
+          {
+            "interval_s": [
+              0.8,
+              1.5
+            ],
+            "rms_angle_deg": 0.658659,
+            "peak_angle_deg": 0.672067,
+            "mean_shaft_rpm": 29.999687,
+            "shaft_std_rpm": 0.004542,
+            "mean_torque_Nm": 43.00161,
+            "rms_speed_error_rpm": 0.003517,
+            "guard_fraction": 0.0
+          }
+        ],
+        "max_change_rms_deg": 0.022493
+      },
+      "adaptive_dc": {
+        "main": [
+          {
+            "interval_s": [
+              0.8,
+              1.5
+            ],
+            "rms_angle_deg": 0.629011,
+            "peak_angle_deg": 0.768551,
+            "mean_shaft_rpm": 29.996028,
+            "shaft_std_rpm": 0.020301,
+            "mean_torque_Nm": 42.999412,
+            "rms_speed_error_rpm": 0.020443,
+            "guard_fraction": 0.0
+          }
+        ],
+        "half": [
+          {
+            "interval_s": [
+              0.8,
+              1.5
+            ],
+            "rms_angle_deg": 0.653574,
+            "peak_angle_deg": 0.793441,
+            "mean_shaft_rpm": 29.996029,
+            "shaft_std_rpm": 0.020294,
+            "mean_torque_Nm": 42.999413,
+            "rms_speed_error_rpm": 0.02044,
+            "guard_fraction": 0.0
+          }
+        ],
+        "max_change_rms_deg": 0.024563
+      },
+      "adaptive_five": {
+        "main": [
+          {
+            "interval_s": [
+              1.3,
+              2.0
+            ],
+            "rms_angle_deg": 0.279144,
+            "peak_angle_deg": 0.604503,
+            "mean_shaft_rpm": 4.987749,
+            "shaft_std_rpm": 0.003272,
+            "mean_torque_Nm": 43.000565,
+            "rms_speed_error_rpm": 0.012897,
+            "guard_fraction": 0.0
+          }
+        ],
+        "half": [
+          {
+            "interval_s": [
+              1.3,
+              2.0
+            ],
+            "rms_angle_deg": 0.294167,
+            "peak_angle_deg": 0.628583,
+            "mean_shaft_rpm": 4.987619,
+            "shaft_std_rpm": 0.003265,
+            "mean_torque_Nm": 43.000566,
+            "rms_speed_error_rpm": 0.013047,
+            "guard_fraction": 0.0
+          }
+        ],
+        "max_change_rms_deg": 0.015023
+      },
+      "adaptive_one": {
+        "main": [
+          {
+            "interval_s": [
+              1.3,
+              2.0
+            ],
+            "rms_angle_deg": 2.957959,
+            "peak_angle_deg": 3.183207,
+            "mean_shaft_rpm": 1.0,
+            "shaft_std_rpm": 0.0,
+            "mean_torque_Nm": 42.943295,
+            "rms_speed_error_rpm": 0.016009,
+            "guard_fraction": 0.0
+          }
+        ],
+        "half": [
+          {
+            "interval_s": [
+              1.3,
+              2.0
+            ],
+            "rms_angle_deg": 3.627583,
+            "peak_angle_deg": 3.894252,
+            "mean_shaft_rpm": 1.0,
+            "shaft_std_rpm": 0.0,
+            "mean_torque_Nm": 42.914565,
+            "rms_speed_error_rpm": 0.018698,
+            "guard_fraction": 0.0
+          }
+        ],
+        "max_change_rms_deg": 0.669624
+      },
+      "pi_down": {
+        "main": [
+          {
+            "interval_s": [
+              0.75,
+              1.15
+            ],
+            "rms_angle_deg": 0.637992,
+            "peak_angle_deg": 0.638096,
+            "mean_shaft_rpm": 29.999981,
+            "shaft_std_rpm": 4.7e-05,
+            "mean_torque_Nm": 43.000278,
+            "rms_speed_error_rpm": 3.1e-05,
+            "guard_fraction": 0.0
+          },
+          {
+            "interval_s": [
+              1.95,
+              2.35
+            ],
+            "rms_angle_deg": 2.691035,
+            "peak_angle_deg": 2.748744,
+            "mean_shaft_rpm": 19.995492,
+            "shaft_std_rpm": 0.000326,
+            "mean_torque_Nm": 43.000294,
+            "rms_speed_error_rpm": 0.003621,
+            "guard_fraction": 0.0
+          },
+          {
+            "interval_s": [
+              3.15,
+              3.55
+            ],
+            "rms_angle_deg": 14.834988,
+            "peak_angle_deg": 26.913991,
+            "mean_shaft_rpm": 17.446078,
+            "shaft_std_rpm": 5.706664,
+            "mean_torque_Nm": 42.553952,
+            "rms_speed_error_rpm": 2.330792,
+            "guard_fraction": 0.0
+          },
+          {
+            "interval_s": [
+              4.35,
+              4.75
+            ],
+            "rms_angle_deg": 70.139056,
+            "peak_angle_deg": 80.050741,
+            "mean_shaft_rpm": 1.290087,
+            "shaft_std_rpm": 5.56614,
+            "mean_torque_Nm": 44.348691,
+            "rms_speed_error_rpm": 3.404035,
+            "guard_fraction": 0.029851
+          },
+          {
+            "interval_s": [
+              5.55,
+              5.95
+            ],
+            "rms_angle_deg": 70.652238,
+            "peak_angle_deg": 71.149636,
+            "mean_shaft_rpm": 0.402368,
+            "shaft_std_rpm": 0.261639,
+            "mean_torque_Nm": 43.009022,
+            "rms_speed_error_rpm": 0.167418,
+            "guard_fraction": 0.0
+          },
+          {
+            "interval_s": [
+              6.75,
+              7.15
+            ],
+            "rms_angle_deg": 70.656596,
+            "peak_angle_deg": 70.680068,
+            "mean_shaft_rpm": 0.195711,
+            "shaft_std_rpm": 0.014136,
+            "mean_torque_Nm": 42.994243,
+            "rms_speed_error_rpm": 0.007449,
+            "guard_fraction": 0.0
+          }
+        ],
+        "half": [
+          {
+            "interval_s": [
+              0.75,
+              1.15
+            ],
+            "rms_angle_deg": 0.660495,
+            "peak_angle_deg": 0.660597,
+            "mean_shaft_rpm": 29.999981,
+            "shaft_std_rpm": 4.7e-05,
+            "mean_torque_Nm": 43.000281,
+            "rms_speed_error_rpm": 3e-05,
+            "guard_fraction": 0.0
+          },
+          {
+            "interval_s": [
+              1.95,
+              2.35
+            ],
+            "rms_angle_deg": 2.714106,
+            "peak_angle_deg": 2.778677,
+            "mean_shaft_rpm": 19.994936,
+            "shaft_std_rpm": 0.000374,
+            "mean_torque_Nm": 43.000313,
+            "rms_speed_error_rpm": 0.004059,
+            "guard_fraction": 0.0
+          },
+          {
+            "interval_s": [
+              3.15,
+              3.55
+            ],
+            "rms_angle_deg": 14.853074,
+            "peak_angle_deg": 27.039254,
+            "mean_shaft_rpm": 17.433455,
+            "shaft_std_rpm": 5.721969,
+            "mean_torque_Nm": 42.535192,
+            "rms_speed_error_rpm": 2.353982,
+            "guard_fraction": 0.0
+          },
+          {
+            "interval_s": [
+              4.35,
+              4.75
+            ],
+            "rms_angle_deg": 70.162593,
+            "peak_angle_deg": 79.938253,
+            "mean_shaft_rpm": 1.244918,
+            "shaft_std_rpm": 5.550897,
+            "mean_torque_Nm": 44.296867,
+            "rms_speed_error_rpm": 3.405047,
+            "guard_fraction": 0.039801
+          },
+          {
+            "interval_s": [
+              5.55,
+              5.95
+            ],
+            "rms_angle_deg": 70.649261,
+            "peak_angle_deg": 71.153515,
+            "mean_shaft_rpm": 0.40228,
+            "shaft_std_rpm": 0.264305,
+            "mean_torque_Nm": 43.015142,
+            "rms_speed_error_rpm": 0.169148,
+            "guard_fraction": 0.0
+          },
+          {
+            "interval_s": [
+              6.75,
+              7.15
+            ],
+            "rms_angle_deg": 70.656707,
+            "peak_angle_deg": 70.680804,
+            "mean_shaft_rpm": 0.196028,
+            "shaft_std_rpm": 0.014564,
+            "mean_torque_Nm": 42.994023,
+            "rms_speed_error_rpm": 0.007727,
+            "guard_fraction": 0.0
+          }
+        ],
+        "max_change_rms_deg": 0.023537
+      },
+      "adaptive_down": {
+        "main": [
+          {
+            "interval_s": [
+              0.75,
+              1.15
+            ],
+            "rms_angle_deg": 0.63348,
+            "peak_angle_deg": 0.634515,
+            "mean_shaft_rpm": 29.999951,
+            "shaft_std_rpm": 0.000176,
+            "mean_torque_Nm": 43.000257,
+            "rms_speed_error_rpm": 0.000179,
+            "guard_fraction": 0.0
+          },
+          {
+            "interval_s": [
+              1.95,
+              2.35
+            ],
+            "rms_angle_deg": 0.472184,
+            "peak_angle_deg": 0.491741,
+            "mean_shaft_rpm": 19.998582,
+            "shaft_std_rpm": 0.006027,
+            "mean_torque_Nm": 43.001268,
+            "rms_speed_error_rpm": 0.003106,
+            "guard_fraction": 0.0
+          },
+          {
+            "interval_s": [
+              3.15,
+              3.55
+            ],
+            "rms_angle_deg": 0.400485,
+            "peak_angle_deg": 0.415797,
+            "mean_shaft_rpm": 15.002066,
+            "shaft_std_rpm": 0.002933,
+            "mean_torque_Nm": 42.999407,
+            "rms_speed_error_rpm": 0.002577,
+            "guard_fraction": 0.0
+          },
+          {
+            "interval_s": [
+              4.35,
+              4.75
+            ],
+            "rms_angle_deg": 0.285185,
+            "peak_angle_deg": 0.367036,
+            "mean_shaft_rpm": 9.996586,
+            "shaft_std_rpm": 0.00309,
+            "mean_torque_Nm": 43.001028,
+            "rms_speed_error_rpm": 0.004417,
+            "guard_fraction": 0.0
+          },
+          {
+            "interval_s": [
+              5.55,
+              5.95
+            ],
+            "rms_angle_deg": 9.868494,
+            "peak_angle_deg": 9.997021,
+            "mean_shaft_rpm": 4.991495,
+            "shaft_std_rpm": 0.002773,
+            "mean_torque_Nm": 42.999831,
+            "rms_speed_error_rpm": 0.016438,
+            "guard_fraction": 0.0
+          },
+          {
+            "interval_s": [
+              6.75,
+              7.15
+            ],
+            "rms_angle_deg": 82.508657,
+            "peak_angle_deg": 177.116162,
+            "mean_shaft_rpm": -12.547155,
+            "shaft_std_rpm": 37.373474,
+            "mean_torque_Nm": 44.417081,
+            "rms_speed_error_rpm": 47.169874,
+            "guard_fraction": 0.034826
+          }
+        ],
+        "half": [
+          {
+            "interval_s": [
+              0.75,
+              1.15
+            ],
+            "rms_angle_deg": 0.658106,
+            "peak_angle_deg": 0.659163,
+            "mean_shaft_rpm": 29.999953,
+            "shaft_std_rpm": 0.000172,
+            "mean_torque_Nm": 43.000258,
+            "rms_speed_error_rpm": 0.000176,
+            "guard_fraction": 0.0
+          },
+          {
+            "interval_s": [
+              1.95,
+              2.35
+            ],
+            "rms_angle_deg": 0.491562,
+            "peak_angle_deg": 0.511015,
+            "mean_shaft_rpm": 19.998591,
+            "shaft_std_rpm": 0.006014,
+            "mean_torque_Nm": 43.001269,
+            "rms_speed_error_rpm": 0.003099,
+            "guard_fraction": 0.0
+          },
+          {
+            "interval_s": [
+              3.15,
+              3.55
+            ],
+            "rms_angle_deg": 0.417296,
+            "peak_angle_deg": 0.432581,
+            "mean_shaft_rpm": 15.002056,
+            "shaft_std_rpm": 0.002932,
+            "mean_torque_Nm": 42.999406,
+            "rms_speed_error_rpm": 0.002575,
+            "guard_fraction": 0.0
+          },
+          {
+            "interval_s": [
+              4.35,
+              4.75
+            ],
+            "rms_angle_deg": 0.298895,
+            "peak_angle_deg": 0.38111,
+            "mean_shaft_rpm": 9.996585,
+            "shaft_std_rpm": 0.003103,
+            "mean_torque_Nm": 43.001032,
+            "rms_speed_error_rpm": 0.004432,
+            "guard_fraction": 0.0
+          },
+          {
+            "interval_s": [
+              5.55,
+              5.95
+            ],
+            "rms_angle_deg": 9.899556,
+            "peak_angle_deg": 10.026239,
+            "mean_shaft_rpm": 4.991556,
+            "shaft_std_rpm": 0.002759,
+            "mean_torque_Nm": 42.999841,
+            "rms_speed_error_rpm": 0.016256,
+            "guard_fraction": 0.0
+          },
+          {
+            "interval_s": [
+              6.75,
+              7.15
+            ],
+            "rms_angle_deg": 71.933624,
+            "peak_angle_deg": 178.754859,
+            "mean_shaft_rpm": -40.021351,
+            "shaft_std_rpm": 40.159712,
+            "mean_torque_Nm": 47.134536,
+            "rms_speed_error_rpm": 49.420109,
+            "guard_fraction": 0.039801
+          }
+        ],
+        "max_change_rms_deg": 10.575033
+      },
+      "adaptive_open": {
+        "main": [
+          {
+            "interval_s": [
+              0.8,
+              1.5
+            ],
+            "rms_angle_deg": 2.003502,
+            "peak_angle_deg": 3.330685,
+            "mean_shaft_rpm": -116.574192,
+            "shaft_std_rpm": 3.53542,
+            "mean_torque_Nm": 42.989634,
+            "rms_speed_error_rpm": 2.773971,
+            "guard_fraction": 0.0
+          }
+        ],
+        "half": [
+          {
+            "interval_s": [
+              0.8,
+              1.5
+            ],
+            "rms_angle_deg": 2.06102,
+            "peak_angle_deg": 3.410872,
+            "mean_shaft_rpm": -116.601002,
+            "shaft_std_rpm": 3.537249,
+            "mean_torque_Nm": 42.998606,
+            "rms_speed_error_rpm": 2.822594,
+            "guard_fraction": 0.0
+          }
+        ],
+        "max_change_rms_deg": 0.057518
+      },
+      "p_fixed_none": {
+        "main": [
+          {
+            "interval_s": [
+              0.8,
+              1.5
+            ],
+            "rms_angle_deg": 0.633542,
+            "peak_angle_deg": 0.633542,
+            "mean_shaft_rpm": 30.0,
+            "shaft_std_rpm": 0.0,
+            "mean_torque_Nm": 42.99989,
+            "rms_speed_error_rpm": 0.0,
+            "guard_fraction": 0.0
+          }
+        ],
+        "half": [
+          {
+            "interval_s": [
+              0.8,
+              1.5
+            ],
+            "rms_angle_deg": 0.658166,
+            "peak_angle_deg": 0.658166,
+            "mean_shaft_rpm": 30.0,
+            "shaft_std_rpm": 0.0,
+            "mean_torque_Nm": 42.999844,
+            "rms_speed_error_rpm": 0.0,
+            "guard_fraction": 0.0
+          }
+        ],
+        "max_change_rms_deg": 0.024624
+      },
+      "p_fixed_half": {
+        "main": [
+          {
+            "interval_s": [
+              0.8,
+              1.5
+            ],
+            "rms_angle_deg": 5.599163,
+            "peak_angle_deg": 8.463526,
+            "mean_shaft_rpm": 30.0,
+            "shaft_std_rpm": 0.0,
+            "mean_torque_Nm": 42.785677,
+            "rms_speed_error_rpm": 2.88409,
+            "guard_fraction": 0.0
+          }
+        ],
+        "half": [
+          {
+            "interval_s": [
+              0.8,
+              1.5
+            ],
+            "rms_angle_deg": 5.602544,
+            "peak_angle_deg": 8.488371,
+            "mean_shaft_rpm": 30.0,
+            "shaft_std_rpm": 0.0,
+            "mean_torque_Nm": 42.785582,
+            "rms_speed_error_rpm": 2.884151,
+            "guard_fraction": 0.0
+          }
+        ],
+        "max_change_rms_deg": 0.003381
+      },
+      "p_fixed_full": {
+        "main": [
+          {
+            "interval_s": [
+              0.8,
+              1.5
+            ],
+            "rms_angle_deg": 11.335079,
+            "peak_angle_deg": 16.71439,
+            "mean_shaft_rpm": 30.0,
+            "shaft_std_rpm": 0.0,
+            "mean_torque_Nm": 42.125511,
+            "rms_speed_error_rpm": 6.017312,
+            "guard_fraction": 0.0
+          }
+        ],
+        "half": [
+          {
+            "interval_s": [
+              0.8,
+              1.5
+            ],
+            "rms_angle_deg": 11.337851,
+            "peak_angle_deg": 16.739797,
+            "mean_shaft_rpm": 30.0,
+            "shaft_std_rpm": 0.0,
+            "mean_torque_Nm": 42.125237,
+            "rms_speed_error_rpm": 6.017502,
+            "guard_fraction": 0.0
+          }
+        ],
+        "max_change_rms_deg": 0.002772
+      }
+    }
+  },
+  "full_paper": false,
+  "hardware": false
+}
