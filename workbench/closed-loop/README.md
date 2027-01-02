@@ -330,6 +330,14 @@ Where does the phase lag reach 45°? Fig. 22 gives the bandwidth and Fig. 8 give
 
 [Paper](https://doi.org/10.1109/tpel.2019.2958101) · [Results and limitations](2020_ipmsm_freerun_square_wave_polarity/README.md) · [Editable circuit and results](2020_ipmsm_freerun_square_wave_polarity/native-projects.zip)
 
+## 2020 lcl pbc gain design
+
+All four archived targets fall within tolerance. The inner loop settles in 1.039 ms with 20.78% overshoot, the middle loop in 4.459 ms, and the nominal resonance is 2652.58 Hz. A separate three-phase average bridge with a PLL and state feedback gives 12.87 to 6.44 A peak at the fundamental on the weak grid.
+
+图 4、图 6 的设计阶跃与标称谐振共四项在原容差内。内环调节时间 1.039 ms、超调 20.78%，中环 4.459 ms，谐振 2652.58 Hz。另建三相平均桥、LCL、锁相环和反馈控制，直接测量状态时，弱电网的 A 相基波峰值从 12.87 A 降至 6.44 A。
+
+[Paper](https://doi.org/10.1109/tpel.2019.2963200) · [Results and limitations](2020_lcl_pbc_gain_design/README.md) · [Editable circuit and results](2020_lcl_pbc_gain_design/native-projects.zip)
+
 ## 2020 pll transient stability
 
 The native converter, sensed dq current loops, grid and adaptive PLL replay fault entry at 2.5 s and clearing at 3.1 s. Frequency and angle windows are compared with Figs. 15–16. Pre-fault current is about 0.998/0.0003 pu. For the stated low-resistance example Eq. (20) gives 1.428 Hz/s, below the specified 2.5 Hz/s floor, confirmed by two derivations and a separate RC instrument.

@@ -1,0 +1,304 @@
+{
+  "format": "phil.schematic",
+  "version": 1,
+  "title": "PBC | Loop 1 | design model",
+  "parts": [
+    {
+      "id": "GND",
+      "kind": "ground",
+      "model": "ground@1.0.0",
+      "x": 65,
+      "y": 75,
+      "rotate": 0,
+      "params": {},
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "POS",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 251,
+      "y": 95,
+      "rotate": 90,
+      "params": {
+        "v": 175
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "NEG",
+      "kind": "dc",
+      "model": "dc@1.0.0",
+      "x": 490,
+      "y": 95,
+      "rotate": 90,
+      "params": {
+        "v": 175
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "HS",
+      "kind": "halfCell",
+      "model": "halfCell@1.0.0",
+      "x": 242,
+      "y": 244,
+      "rotate": 0,
+      "params": {
+        "average": 1
+      },
+      "record": false,
+      "unit": ""
+    },
+    {
+      "id": "L1",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 450,
+      "y": 244,
+      "rotate": 0,
+      "params": {
+        "l": 0.0016,
+        "r": 0,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "IC",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 148,
+      "y": 610,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "C",
+      "kind": "capacitor",
+      "model": "capacitor@1.0.0",
+      "x": 644,
+      "y": 244,
+      "rotate": 90,
+      "params": {
+        "c": 0.000006,
+        "esr": 0,
+        "v0": 0
+      },
+      "record": false,
+      "unit": "V"
+    },
+    {
+      "id": "VC",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 342,
+      "y": 610,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "L2",
+      "kind": "inductor",
+      "model": "inductor@1.0.0",
+      "x": 845,
+      "y": 244,
+      "rotate": 0,
+      "params": {
+        "l": 0.0012,
+        "r": 0,
+        "i0": 0
+      },
+      "record": false,
+      "unit": "A"
+    },
+    {
+      "id": "IG",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 536,
+      "y": 610,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    },
+    {
+      "id": "PBC",
+      "kind": "cScript",
+      "model": "cScript@1.0.0",
+      "x": 438,
+      "y": 439,
+      "rotate": 0,
+      "params": {
+        "ts": 2e-7,
+        "nin": 3,
+        "nout": 4
+      },
+      "record": false,
+      "unit": "",
+      "code": "// The command and measurement paths share the first-order actuator lag.\nstate[0]=t>=.0001?0.00006:0;\nstate[1]=(state[0]-state[3])/Ts;state[2]=(state[1]-state[4])/Ts;\nstate[3]=state[0];state[4]=state[1];\nstate[5]=4*in[0];\nstate[6]=(in[0]-in[2])/0.000006;\nstate[5]=state[5]+0.02*(0.0012*state[6]+4*in[1]);\nstate[7]=(in[1]-0*in[2])/0.0012;state[8]=(state[6]-0*state[7])/0.0012;\nstate[5]=state[5]+8*(1.08*in[2]+0.000048*state[7]+7.2e-9*state[8]);\nstate[9]=(t>=.0001)?state[9]+0.001332444839374558*((-3.9999999999999964)*state[0]-state[5]-state[9]):0;\nstate[10]=state[9]+(16.639999999999997)*state[0]+(0.00038400000000000006)*state[1]+(5.7599999999999986e-8)*state[2];\nstate[11]=fmax(state[11],fabs(state[10]));out[3]=state[11];out[0]=clamp(.5+state[10]/350,0,1);out[1]=state[10];out[2]=state[0];"
+    },
+    {
+      "id": "UMAX",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 730,
+      "y": 610,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "CMD",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 924,
+      "y": 610,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "V"
+    },
+    {
+      "id": "REF",
+      "kind": "scope",
+      "model": "scope@1.0.0",
+      "x": 1118,
+      "y": 610,
+      "rotate": 0,
+      "params": {},
+      "record": true,
+      "unit": "A"
+    }
+  ],
+  "wires": [
+    {
+      "a": "PBC.y0",
+      "b": "HS.g",
+      "via": [],
+      "signalLabel": "PBC.y0"
+    },
+    {
+      "a": "L1.y",
+      "b": "IC.u",
+      "via": [],
+      "signalLabel": "L1.y"
+    },
+    {
+      "a": "C.y",
+      "b": "VC.u",
+      "via": [],
+      "signalLabel": "C.y"
+    },
+    {
+      "a": "L2.y",
+      "b": "IG.u",
+      "via": [],
+      "signalLabel": "L2.y"
+    },
+    {
+      "a": "L1.y",
+      "b": "PBC.u0",
+      "via": [],
+      "signalLabel": "L1.y"
+    },
+    {
+      "a": "C.y",
+      "b": "PBC.u1",
+      "via": [],
+      "signalLabel": "C.y"
+    },
+    {
+      "a": "L2.y",
+      "b": "PBC.u2",
+      "via": [],
+      "signalLabel": "L2.y"
+    },
+    {
+      "a": "PBC.y3",
+      "b": "UMAX.u",
+      "via": [],
+      "signalLabel": "PBC.y3"
+    },
+    {
+      "a": "PBC.y1",
+      "b": "CMD.u",
+      "via": [],
+      "signalLabel": "PBC.y1"
+    },
+    {
+      "a": "PBC.y2",
+      "b": "REF.u",
+      "via": [],
+      "signalLabel": "PBC.y2"
+    },
+    {
+      "a": "GND.g",
+      "b": "POS.n",
+      "via": []
+    },
+    {
+      "a": "POS.n",
+      "b": "NEG.p",
+      "via": []
+    },
+    {
+      "a": "NEG.p",
+      "b": "C.n",
+      "via": []
+    },
+    {
+      "a": "C.n",
+      "b": "L2.n",
+      "via": []
+    },
+    {
+      "a": "POS.p",
+      "b": "HS.p",
+      "via": []
+    },
+    {
+      "a": "NEG.n",
+      "b": "HS.b",
+      "via": []
+    },
+    {
+      "a": "HS.b",
+      "b": "HS.n",
+      "via": []
+    },
+    {
+      "a": "HS.a",
+      "b": "L1.p",
+      "via": []
+    },
+    {
+      "a": "L1.n",
+      "b": "C.p",
+      "via": []
+    },
+    {
+      "a": "C.p",
+      "b": "L2.p",
+      "via": []
+    }
+  ],
+  "solver": {
+    "dt": 1e-7,
+    "stop": 0.04,
+    "stride": 70,
+    "method": "trap",
+    "align": true
+  },
+  "paper": null
+}

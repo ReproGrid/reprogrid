@@ -1,0 +1,261 @@
+{
+  "id": "2020_lcl_pbc_gain_design",
+  "doi": "10.1109/tpel.2019.2963200",
+  "primary_sha256": "d53d4bd0772400507665de7f98ef91a70aa2e483fe0d8b2d472ba278ee937029",
+  "prior_sha256": "07405101d208bdf2eb8194f15053e8e18b8fbf2c58cc3d8d405d9b3eda34b116",
+  "targets": [
+    {
+      "id": "053-01",
+      "source": "Fig. 4 / Eq. (14), 2% settling",
+      "original": 1.03,
+      "unit": "ms",
+      "tolerance": 0.06
+    },
+    {
+      "id": "053-02",
+      "source": "Fig. 4 / Eq. (14), overshoot",
+      "original": 20.0,
+      "unit": "%",
+      "tolerance": 1.5
+    },
+    {
+      "id": "053-03",
+      "source": "Fig. 6 / Eq. (18), 2% settling",
+      "original": 4.46,
+      "unit": "ms",
+      "tolerance": 0.1
+    },
+    {
+      "id": "053-04",
+      "source": "p. 7, undamped nominal resonance",
+      "original": 2654.0,
+      "unit": "Hz",
+      "tolerance": 8.0
+    }
+  ],
+  "first_registered": null,
+  "nominal": {
+    "L1": 0.0012,
+    "L2": 0.0012,
+    "C": 6e-06,
+    "T": 0.0001,
+    "dc": 350,
+    "v_rms": 110,
+    "hz": 50,
+    "r1": 8,
+    "r2": 0.02,
+    "r3": 4
+  },
+  "assumptions": [
+    "Figs. 4 and 6 are reduced scalar design steps, separate from the current steps in Figs. 11 and 12. The archived 2% band is not a new threshold. All targets use absolute tolerances.",
+    "Scalar branches omit dq coupling. The 150 us design lag is an actuator state. The normalized inputs are scaled down to keep derivative pulses inside the bridge range. The passive ring uses a 30 us excitation before PBC engagement.",
+    "The independent three-phase replica uses a measured PCC, a digital PLL, filtered reference derivatives and ideal average bridge legs. The controller assumes 0.1 ohm for each winding. The observer poles, command delay, amplitude ramp and derivative bandwidth are independent settings.",
+    "Separate zero-input Routh tests apply only to Eq. (12) with equal grid and estimated grid inductance. Neither their pole signs nor the outer step are hardware acceptance tests."
+  ],
+  "observer_transition": [
+    [
+      0.44695137210538494,
+      -0.049563632375319924,
+      0.544749920533491,
+      0.06627535299328018,
+      -0.016711720617960255
+    ],
+    [
+      9.912726475063984,
+      -0.09284218519057386,
+      -9.912726475063986,
+      0.5464210925952869,
+      0.546421092595287
+    ],
+    [
+      0.5447499205334909,
+      0.04956363237531992,
+      0.44695137210538494,
+      0.016711720617960255,
+      -0.06627535299328018
+    ]
+  ],
+  "observer_gain": [
+    1.460893556306964,
+    -8.654471558297438,
+    -1.4489394409813556
+  ],
+  "cases": {
+    "gc3": {
+      "loop": 3,
+      "stop": 0.003,
+      "amp": 1,
+      "L1": 0.0012,
+      "R": 0,
+      "clock": 2e-07,
+      "interval": 5
+    },
+    "gc2": {
+      "loop": 2,
+      "stop": 0.0095,
+      "amp": 0.3,
+      "L1": 0.0012,
+      "R": 0,
+      "clock": 2e-07,
+      "interval": 5
+    },
+    "gc1": {
+      "loop": 1,
+      "stop": 0.006,
+      "amp": 6e-05,
+      "L1": 0.0012,
+      "R": 0,
+      "clock": 2e-07,
+      "interval": 5
+    },
+    "ring": {
+      "loop": 0,
+      "stop": 0.005,
+      "amp": 0,
+      "L1": 0.0012,
+      "R": 0,
+      "clock": 2e-07,
+      "interval": 5
+    },
+    "drift": {
+      "loop": 1,
+      "stop": 0.04,
+      "amp": 6e-05,
+      "L1": 0.0016,
+      "R": 0,
+      "clock": 2e-07,
+      "interval": 35
+    },
+    "damped": {
+      "loop": 1,
+      "stop": 0.04,
+      "amp": 6e-05,
+      "L1": 0.0016,
+      "R": 0.1,
+      "clock": 2e-07,
+      "interval": 35
+    },
+    "nominal": {
+      "loop": 1,
+      "stop": 0.04,
+      "amp": 6e-05,
+      "L1": 0.0012,
+      "R": 0,
+      "clock": 2e-07,
+      "interval": 35
+    },
+    "damp_control": {
+      "loop": 1,
+      "stop": 0.04,
+      "amp": 6e-05,
+      "L1": 0.0012,
+      "R": 0.1,
+      "clock": 2e-07,
+      "interval": 35
+    },
+    "stiff": {
+      "loop": "abc",
+      "L1": 0.0012,
+      "Lg": 0,
+      "R": 0.1,
+      "observer": false,
+      "derivative_Hz": 750,
+      "delay": 1,
+      "Ki": 0,
+      "clock": 0.0001,
+      "stop": 0.14,
+      "interval": 1
+    },
+    "weak": {
+      "loop": "abc",
+      "L1": 0.0012,
+      "Lg": 0.0048,
+      "R": 0.1,
+      "observer": false,
+      "derivative_Hz": 750,
+      "delay": 1,
+      "Ki": 0,
+      "clock": 0.0001,
+      "stop": 0.14,
+      "interval": 1
+    },
+    "near": {
+      "loop": "abc",
+      "L1": 0.002,
+      "Lg": 0.0048,
+      "R": 0.1,
+      "observer": false,
+      "derivative_Hz": 750,
+      "delay": 1,
+      "Ki": 0,
+      "clock": 0.0001,
+      "stop": 0.14,
+      "interval": 1
+    },
+    "observer": {
+      "loop": "abc",
+      "L1": 0.0012,
+      "Lg": 0,
+      "R": 0.1,
+      "observer": true,
+      "derivative_Hz": 750,
+      "delay": 1,
+      "Ki": 0,
+      "clock": 0.0001,
+      "stop": 0.14,
+      "interval": 1
+    },
+    "obsweak": {
+      "loop": "abc",
+      "L1": 0.0012,
+      "Lg": 0.0048,
+      "R": 0.1,
+      "observer": true,
+      "derivative_Hz": 750,
+      "delay": 1,
+      "Ki": 0,
+      "clock": 0.0001,
+      "stop": 0.14,
+      "interval": 1
+    },
+    "integral": {
+      "loop": "abc",
+      "L1": 0.0012,
+      "Lg": 0,
+      "R": 0.1,
+      "observer": true,
+      "derivative_Hz": 750,
+      "delay": 1,
+      "Ki": 800,
+      "clock": 0.0001,
+      "stop": 0.14,
+      "interval": 1
+    },
+    "direct": {
+      "loop": "abc",
+      "L1": 0.0012,
+      "Lg": 0,
+      "R": 0.1,
+      "observer": true,
+      "derivative_Hz": 750,
+      "delay": 0,
+      "Ki": 0,
+      "clock": 0.0001,
+      "stop": 0.14,
+      "interval": 1
+    },
+    "diff": {
+      "loop": "abc",
+      "L1": 0.0012,
+      "Lg": 0,
+      "R": 0.1,
+      "observer": true,
+      "derivative_Hz": 1100,
+      "delay": 1,
+      "Ki": 0,
+      "clock": 0.0001,
+      "stop": 0.14,
+      "interval": 1
+    }
+  }
+}
